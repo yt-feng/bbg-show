@@ -14,6 +14,13 @@ from kc_layout import MAIN_H, MAIN_Y, OUT_W
 from render_overlays_pillow import fitting_layout, get_font, line_text
 
 ASSET_DIR = Path(__file__).with_name("assets") / "kc_cutaways"
+CINEMA_TERMS = ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema", "movie theater")
+# The film visible on each of these screens features American football.
+FOOTBALL_SCREENS = {
+    "cinema": CINEMA_TERMS,
+    "streaming": ("流媒体", "在家观影", "视频订阅", "streaming service", "streaming platform", "video subscription"),
+}
+AMERICAN_FOOTBALL = re.compile(r"美式橄榄球|美式足球|超级碗|\b(?:nfl|american football|super bowl|gridiron)\b", re.ASCII)
 # These are original AI illustrations. Match the discussion at each insert,
 # so a clip that changes subject can also change visual subjects.
 TOPICS = {
@@ -23,9 +30,7 @@ TOPICS = {
     "energy": ("原油", "油价", "油轮", "炼油", "石油", "crude oil", "oil price", "tanker"),
     "housing": ("住房", "住宅", "楼市", "房租", "房地产", "房贷", "housing", "real estate", "apartment"),
     "rates": ("利率", "降息", "加息", "借贷", "融资成本", "贷款", "interest rate", "rate cut", "borrowing"),
-    "projection": ("放映", "影片发行", "电影发行", "电影公司", "制片厂", "film distribution", "film projector"),
-    "cinema": ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema"),
-    "streaming": ("流媒体", "在家观影", "视频订阅", "streaming service", "streaming platform", "video subscription"),
+    "projection": (*CINEMA_TERMS, "放映", "film projector"),
 }
 
 
@@ -138,12 +143,17 @@ def render_cutaways(
             card = next((card for card in cards if card["start"] <= start + 1.5 < card["end"]), {})
             analysis = card.get("comment", "").casefold()
             title = clip.get("title", "").casefold()
+            topics = TOPICS.copy()
+            if AMERICAN_FOOTBALL.search(text) or AMERICAN_FOOTBALL.search(analysis):
+                for screen, terms in FOOTBALL_SCREENS.items():
+                    if any(term in text or term in analysis for term in terms):
+                        topics[screen] = terms
             # Prefer local speech, then contemporaneous KC analysis and the clip title.
             scores = {
                 topic: sum(4 * (term in text) + 2 * (term in analysis) + (term in title) for term in terms)
-                for topic, terms in TOPICS.items() if start - last_shown.get(topic, -60) >= 60
+                for topic, terms in topics.items() if start - last_shown.get(topic, -60) >= 60
             }
-            topic = max(scores, key=scores.get, default=None)
+            topic = max(scores, key=lambda name: (scores[name], name in FOOTBALL_SCREENS), default=None)
             if topic and scores[topic]:
                 panel = photo_panel(ASSET_DIR / f"{topic}.jpg", "AI 生成示意图")
                 last_shown[topic] = start

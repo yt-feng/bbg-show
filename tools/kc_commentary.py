@@ -8,18 +8,19 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from deepseek_api import DeepSeekAPIError, RETRYABLE_HTTP_STATUSES, request_deepseek_json
 from wording_guard import WORDING_GUARD_PROMPT, sanitize_zh_wording
 
 
 SEARCH_URL = "https://api.deepseek.com/v1/tools/search"
-MAX_COMMENT_CHARS = 100
+MAX_COMMENT_CHARS = 115
 REVIEW_MODEL = "deepseek-v4-pro"
 
 
@@ -97,7 +98,23 @@ def search_sources(api_key: str, query: str) -> list[dict]:
     return sources
 
 
-def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[dict]) -> list[dict]:
+def dated_source_claim(claim: str, broadcast_date: str) -> str:
+    # An old announcement proves what was scheduled, not that the event happened.
+    match = re.search(r"将(?:于|在|从)(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日", claim)
+    if not match:
+        return claim
+    try:
+        as_of = date.fromisoformat(broadcast_date[:10])
+        scheduled = date(int(match[1] or as_of.year), int(match[2]), int(match[3]))
+    except (TypeError, ValueError):
+        return claim
+    if scheduled <= as_of:
+        return "按当时公布的安排，" + claim[:match.start()] + claim[match.start() + 1:]
+    return claim
+
+
+def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[dict],
+                   broadcast_date: str) -> list[dict]:
     excerpts = {}
     for source in sources:
         lines = re.split(r"\n+|(?<=[.!?])\s+|(?<=[。！？])", source["passage"])
@@ -108,12 +125,14 @@ def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[
                 excerpts[key] = {"source_id": source["id"], "quote": quote}
     if not excerpts:
         return []
-    prompt = """为视频各段寻找能补充谈话的网页事实。选择最多三条、每段最多一条，选不出可留空。
+    prompt = """找与本期核心讨论直接相关的外部事实，宁缺毋滥。最多选两条、每段最多一条，只选真正增加解释力的。
+不要因为出现相同人名就选一段履历、历史成就或花絮。讨论商业模式时，只有能具体解释该机制的事实才值得引入。
+仅在窗口中实际讨论该作品、产品或受众时补充发行日期、当事人或产品信息。
 仅从给出的原文 excerpts 中选句，返回其现成编号与最合适的窗口序号。zh 是该原句的简明中文翻译，8–42字，
 要有明确主语，只说引文能直接证明的事实。保留日期、范围、预计等限定。旧公告的计划日期用“公布的上线日为”等不依赖今天的表述，
 不能把旧计划写成今天仍未发生或已经发生的事实。不解释，不补充推测，不跨文章拼接。
 返回 {"facts":[{"excerpt_id":"S1.5","window_index":1,"zh":"这条原文能证实的中文事实"}]}。
-""" + json.dumps({"topic": topic, "windows": windows, "excerpts": excerpts}, ensure_ascii=False)
+""" + json.dumps({"topic": topic, "broadcast_date": broadcast_date, "windows": windows, "excerpts": excerpts}, ensure_ascii=False)
     raw = request_deepseek_json(api_key, "Select relevant verbatim source passages and translate them faithfully. Return JSON.",
                                 prompt, temperature=0.1, timeout=80, attempts=2)
     facts = {}
@@ -121,7 +140,7 @@ def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[
     selections = raw.get("facts")
     if not isinstance(selections, list):
         return []
-    for item in selections[:3]:
+    for item in selections[:2]:
         if not isinstance(item, dict):
             continue
         excerpt = excerpts.get(compact(item.get("excerpt_id")))
@@ -129,7 +148,7 @@ def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[
             idx = int(item.get("window_index"))
         except (ValueError, TypeError):
             continue
-        zh = sanitize_zh_wording(compact(item.get("zh"))).rstrip("。！？")
+        zh = dated_source_claim(sanitize_zh_wording(compact(item.get("zh"))).rstrip("。！？"), broadcast_date)
         if excerpt and idx in valid_indexes and idx not in facts and 6 <= len(zh) <= 64:
             facts[idx] = {"window_index": idx, **excerpt, "claim": zh}
     return list(facts.values())
@@ -144,15 +163,19 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
     for item, window in zip(items, windows):
         if not isinstance(item, dict) or item.get("index") != window["index"]:
             raise ValueError("commentary windows missing or out of order")
-        fact = by_window.get(window["index"])
+        fact = by_window.get(window["index"]) if item.get("use_fact", True) is not False else None
         observation = fact["claim"] if fact else sanitize_zh_wording(compact(item.get("observation"))).rstrip("。！？")
         analysis = sanitize_zh_wording(compact(item.get("analysis")))
+        if analysis.startswith(observation):
+            analysis = analysis[len(observation):].lstrip("。！？ ，,；;")
         if not observation or not analysis:
-            raise ValueError(f"window {window['index']} needs an observation and a separate analysis")
+            raise ValueError(f"window {window['index']} needs an original analysis after its opening fact")
+        if not analysis.endswith(("。", "！", "？")):
+            analysis = analysis.rstrip(" ，,；;：:") + "。"
         text = observation + "。" + analysis
         seconds = window["end"] - window["start"]
-        minimum = min(38, max(12, int(seconds * 2.5)))
-        maximum = min(MAX_COMMENT_CHARS, max(24, int(seconds * 5.5)))
+        minimum = min(30, max(12, int(seconds * 2)))
+        maximum = min(MAX_COMMENT_CHARS, max(24, int(seconds * 6.3)))
         # Latin titles and names occupy much less horizontal space than CJK text.
         length = sum(0.55 if c.isascii() else 1 for c in text)
         while length > maximum:
@@ -163,7 +186,7 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             text = observation + "。" + analysis
             length = sum(0.55 if c.isascii() else 1 for c in text)
         if length < minimum or length > maximum or not analysis.endswith(("。", "！", "？")):
-            raise ValueError(f"window {window['index']} needs two complete sentences of {minimum}–{maximum} characters")
+            raise ValueError(f"window {window['index']} has {length:.0f} character units, target {minimum}–{maximum}: {text}")
         if re.search(r"https?://|\[[FS]\d+\]", text) or text in {c["comment"] for c in cards}:
             raise ValueError("remove inline links, source identifiers, or duplicate commentary")
         highlights = item.get("comment_highlights")
@@ -221,8 +244,9 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
         print(f"KC web search unavailable ({type(exc).__name__}); using interview evidence", flush=True)
         sources, search_status = [], "unavailable"
 
+    broadcast_date = compact(plan.get("show_date")) or datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
     try:
-        facts = verified_facts(api_key, title, windows, sources)
+        facts = verified_facts(api_key, title, windows, sources, broadcast_date)
     except DeepSeekAPIError:
         facts = []
     review_model = os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL
@@ -230,7 +254,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
     for start in range(0, len(windows), 8):
         group = windows[start:start + 8]
         context = {"title": title, "speaker": clip.get("speaker", plan.get("speaker", "")),
-                   "broadcast_date": plan.get("show_date", ""), "windows": group,
+                   "broadcast_date": broadcast_date, "windows": group,
                    "preceding_comment": cards[-1]["comment"] if cards else "", "facts": facts}
         prompt = """你在为中国观众编写财经视频的 KC 专栏。按每个窗口的实际谈话写一屏判断，前后不要重复。
 每屏开头放一个事实或谈话前提，接着写自己的分析。两到三句共约56–80字，通俗易读、能回答“这对谁有什么影响”。
@@ -243,21 +267,62 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 格式 {"cards":[{"index":1,"observation":"访谈中的具体前提。","analysis":"作者判断。","comment_highlights":["短语"]}]}。
 如选事实则 observation 留空。所有窗口的 index 必须与输入相同。资料：
 """ + json.dumps(context, ensure_ascii=False)
+        # The second editor can drop a fact if it only shares a name with the interview.
+        draft = request_deepseek_json(api_key, EDITOR, prompt, temperature=0.4, timeout=100, attempts=2)
+        prompt += """
+你现在负责终审。删去跨主题硬接的资料：如果网页事实只是人物履历，却不能帮助解释本段讨论，
+请对该屏设置 use_fact=false 并补全 observation，让它纯粹基于访谈。其余屏保留相关且增益明确的事实。
+用播出日期理解早期公告的时态。访谈中的数字和具体安排要归给提问者或嘉宾；没有证据时不得断言谁“为了”什么。
+作者分析须说明条件、选择与后果，避免每屏用相同句式。不要抄回初稿的笼统推论。
+例：节目提出某种时长，用“按主持人的说法”或“如果这一安排成立”；个人履历不能用来证明产品的可信度或商业模式。
+输出每个窗口的完整修订稿，外部材料不贴切就删；不要为凑引用勉强保留。初稿：
+""" + json.dumps(draft, ensure_ascii=False)
+        accepted = {}
+        pending = {w["index"]: w for w in group}
+
+        def collect(raw: dict, origin: str) -> list[str]:
+            issues = []
+            items = raw.get("cards")
+            if not isinstance(items, list):
+                return ["missing cards array"]
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                idx = item.get("index")
+                if not isinstance(idx, int) or idx not in pending:
+                    continue
+                try:
+                    card = validate_cards({"cards": [item]}, [pending[idx]], facts)[0]
+                except ValueError as exc:
+                    issues.append(str(exc))
+                    continue
+                card["copy_stage"] = origin
+                accepted[idx] = card
+                del pending[idx]
+            return issues
+
         for attempt in range(2):
-            raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=0.3, timeout=150, attempts=2,
-                                       model=review_model)
             try:
-                cards.extend(validate_cards(raw, group, facts))
+                raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=0.2, timeout=150,
+                                           attempts=2, model=review_model)
+            except DeepSeekAPIError:
                 break
-            except ValueError as exc:
-                if attempt:
-                    raise
-                prompt += f"\n按原始资料修订上次输出，保留覆盖所有窗口。错误：{exc}。上次输出：" + json.dumps(raw, ensure_ascii=False)
+            errors = collect(raw, "reviewed")
+            if not pending:
+                break
+            prompt += ("\n只重写这些未通过校验的窗口：" + str(list(pending))
+                       + "。错误：" + str(errors) + "。上一版：" + json.dumps(raw, ensure_ascii=False))
+        if pending:
+            collect(draft, "validated_draft")
+        # Leave gaps to the renderer's existing subtitle-specific comments. A
+        # single malformed model item must not discard its accepted neighbours.
+        cards.extend(accepted[idx] for idx in sorted(accepted))
     cited_ids = {ref["source_id"] for card in cards for ref in card["evidence"]}
     return {
-        "status": "ready", "search_provider": "deepseek", "search_status": search_status,
+        "status": "ready" if len(cards) == len(windows) else ("partial" if cards else "unavailable"),
+        "search_provider": "deepseek", "search_status": search_status,
         "queries": queries, "retrieved_at": datetime.now(timezone.utc).isoformat(), "review_model": review_model,
-        "pages_reviewed": len(sources), "facts_used": len(facts),
+        "pages_reviewed": len(sources), "facts_used": sum(len(card["evidence"]) for card in cards),
         "sources": [{k: v for k, v in s.items() if k != "passage"} for s in sources if s["id"] in cited_ids],
         "cards": cards,
     }

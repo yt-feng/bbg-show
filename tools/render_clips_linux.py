@@ -294,7 +294,9 @@ def render_overlay_images(
     passages = []
     commentary = clip.get("kc_commentary") or {}
     cards = commentary.get("cards", [])
-    comment_by_index = subtitle_comment_map(clip) if not cards else {}
+    # For a partial editorial plan, retain the old commentary just in its gaps.
+    full_commentary = cards and commentary.get("status") == "ready"
+    comment_by_index = {} if full_commentary else subtitle_comment_map(clip)
     for fallback_index, subtitle in enumerate(clip.get("subtitles", []), start=1):
         start, end = relative_times(clip, subtitle)
         if end <= start:
@@ -321,7 +323,10 @@ def render_overlay_images(
         })
         timed_overlays.append((png, start, end, CAPTION_Y))
 
-        if cards:
+        if full_commentary:
+            continue
+        fallback_times = commentary_gaps(start, end, cards)
+        if not fallback_times:
             continue
         comment, comment_highlights = subtitle_comment_for_overlay(clip, subtitle, index, comment_by_index)
         if comment:
@@ -334,7 +339,7 @@ def render_overlay_images(
                 "comment": comment,
                 "commentHighlights": comment_highlights,
             })
-            timed_overlays.append((comment_png, start, end, COMMENT_Y))
+            timed_overlays.extend((comment_png, a, b, COMMENT_Y) for a, b in fallback_times)
 
     source_urls = {source["id"]: source["url"] for source in commentary.get("sources", [])}
     for number, card in enumerate(cards, 1):
@@ -366,6 +371,21 @@ def render_overlay_images(
         from kc_cutaways import render_cutaways
         timed_overlays.extend(render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text))
     return static_png, timed_overlays
+
+
+def commentary_gaps(start: float, end: float, cards: list[dict]) -> list[tuple[float, float]]:
+    """Find portions of this subtitle without an accepted editorial card."""
+    cursor = start
+    gaps = []
+    for card in cards:  # The plan stores cards in chronological order.
+        if card["start"] >= end:
+            break
+        if card["start"] > cursor:
+            gaps.append((cursor, card["start"]))
+        cursor = max(cursor, card["end"])
+    if cursor < end:
+        gaps.append((cursor, end))
+    return gaps
 
 
 def subtitle_index(subtitle: dict[str, Any], fallback: int) -> int:

@@ -41,6 +41,26 @@ class CutawayTests(unittest.TestCase):
             with Image.open(layers[0][0]) as img:
                 self.assertEqual(img.getpixel((10, 10)), (255, 0, 255))
 
+    def test_football_screen_images_require_both_topics_in_current_passage(self):
+        examples = [
+            ("新电影首映", "这部动画片在院线取得出色票房。", "projection.jpg"),
+            ("流媒体的新剧", "这部纪录片由流媒体平台发行。", None),
+            ("足球转播", "英超足球正在流媒体平台转播。", None),
+            ("NFL 与流媒体", "两家公司宣布续订纪录片。", None),
+            ("本周比赛", "美式橄榄球赛季进入尾声。", None),
+            ("新片上映", "美式橄榄球纪录片吸引了观众走进影院。", "cinema.jpg"),
+            ("体育版权", "The NFL signed with a streaming service.", "streaming.jpg"),
+            ("转播收入", "今年NFL赛事改由流媒体播出。", "streaming.jpg"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for title, speech, expected in examples:
+                with self.subTest(title=title), patch.object(inserts, "photo_panel", wraps=inserts.photo_panel) as photo:
+                    inserts.render_cutaways({"start": 0, "end": 63, "title": title}, folder, folder,
+                                            [(60, 63, {"zh": speech})], str)
+                    chosen = photo.call_args.args[0].name if photo.called else None
+                    self.assertEqual(chosen, expected)
+
     def test_layers_that_span_a_chunk_boundary_appear_on_both_sides(self):
         cutaway = (Path("insert.png"), 60, 63, render.MAIN_Y)
         comment = (Path("analysis.png"), 57, 78, render.COMMENT_Y)

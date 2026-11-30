@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import kc_commentary as kc
+from render_clips_linux import commentary_gaps
 
 
 class KCCommentaryTests(unittest.TestCase):
@@ -23,17 +24,56 @@ class KCCommentaryTests(unittest.TestCase):
         source = {"id": "S1", "passage": "The film streams on November 18."}
         extractions = {"facts": [
             {"excerpt_id": "S2.1", "window_index": 1, "zh": "这部电影十一月十八日上线"},
-            {"excerpt_id": "S1.1", "window_index": 9, "zh": "这部电影十一月十九日上线"},
             {"excerpt_id": "S1.1", "window_index": 1, "zh": "这部电影十一月十八日上线"},
         ]}
         with patch.object(kc, "request_deepseek_json", return_value=extractions):
-            facts = kc.verified_facts("abc", "电影", window, [source])
+            facts = kc.verified_facts("abc", "电影", window, [source], "2026-11-29")
         self.assertEqual(len(facts), 1)
         item = {"index": 1, "observation": "不应覆盖来源", "analysis": analysis}
         card = kc.validate_cards({"cards": [item]}, window, facts)[0]
         self.assertEqual(card["evidence"][0]["quote"], source["passage"])
         self.assertTrue(card["comment"].startswith("这部电影十一月十八日上线。"))
         self.assertIn(card["evidence"][0]["claim"], card["comment"])
+        item["analysis"] = facts[0]["claim"] + "。" + analysis
+        enriched = kc.validate_cards({"cards": [item]}, window, facts)[0]
+        self.assertEqual(enriched["comment"].count(facts[0]["claim"]), 1)
+        item.update(use_fact=False, observation="节目提到，首映窗口越来越短", analysis=analysis)
+        card = kc.validate_cards({"cards": [item]}, window, facts)[0]
+        self.assertFalse(card["evidence"])
+        self.assertTrue(card["comment"].startswith(item["observation"]))
+
+    def test_past_announcement_is_framed_as_a_plan_not_a_future_event(self):
+        claim = "《马登》将于11月18日上线"
+        self.assertEqual(kc.dated_source_claim(claim, "2026-11-29"), "按当时公布的安排，《马登》于11月18日上线")
+        self.assertEqual(kc.dated_source_claim(claim, "2026-11-01"), claim)
+
+    def test_partial_plan_only_fills_uncovered_subtitle_times(self):
+        cards = [{"start": 0, "end": 17}, {"start": 34, "end": 51}]
+        self.assertEqual(commentary_gaps(15, 39, cards), [(17, 34)])
+        self.assertEqual(commentary_gaps(4, 9, cards), [])
+        self.assertEqual(commentary_gaps(55, 60, cards), [(55, 60)])
+
+    def test_repair_preserves_accepted_cards_and_reuses_valid_draft(self):
+        clip = {"title": "影院", "start": 0, "end": 34, "subtitles": [
+            {"start": 0, "end": 17, "en": "The release window is shrinking."},
+            {"start": 17, "end": 34, "en": "Cinema tickets still cost money."},
+        ]}
+        first = {"index": 1, "observation": "节目提到影院的独占窗口正在缩短。",
+                 "analysis": "这可能让原本就想在家看片的观众少去一次影院，片方要算的是少卖一张票能换来多少新会员。"}
+        second = {"index": 2, "observation": "受访者谈到家庭观众会考虑周末的票价。",
+                  "analysis": "想带孩子看电影的一家人更可能对比出门的总成本，愿不愿多付这笔钱要看大银幕体验。"}
+        draft = {"cards": [first, second]}
+        partial = {"cards": [first, {"index": 2, "analysis": ""}]}
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, draft, partial, {"cards": []}]):
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual([c["copy_stage"] for c in result["cards"]], ["reviewed", "validated_draft"])
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, partial, partial, {"cards": []}]):
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([(c["start"], c["end"]) for c in result["cards"]], [(0, 17)])
 
     def test_search_failure_can_produce_transcript_only_cards(self):
         clip = {"title": "院线窗口期", "start": 300, "end": 318,
