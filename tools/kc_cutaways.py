@@ -231,6 +231,11 @@ def render_cutaways(
     scheduled = scheduled_cutaways(duration, passages, clip.get("cutaway_images", []))
     commentary = clip.get("kc_commentary") or {}
     cards = commentary.get("cards", [])
+    legacy_comments = {
+        str(item.get("subtitle_index", item.get("index"))): item
+        for item in clip.get("subtitle_comments", [])
+        if isinstance(item, dict)
+    }
     last_shown = {}
     overlays = []
     seen_graphics = {}
@@ -245,7 +250,11 @@ def render_cutaways(
             )
             subtitles = [sub for _, sub in candidates]
             text = " ".join(f"{sub.get('zh', '')} {sub.get('en', '')}" for sub in subtitles).casefold()
-            card = next((card for card in cards if card["start"] <= start + 1.5 < card["end"]), {})
+            midpoint = (start + end) / 2
+            card = next((card for card in cards if card["start"] <= midpoint < card["end"]), None)
+            if card is None:
+                card = next((legacy_comments[str(sub["index"])] for sub in subtitles
+                             if "index" in sub and str(sub["index"]) in legacy_comments), {})
             analysis = card.get("comment", "").casefold()
             topics = TOPICS.copy()
             if any(term in text or term in analysis for term in FILM_CONTEXT):

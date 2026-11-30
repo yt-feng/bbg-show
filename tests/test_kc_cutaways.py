@@ -72,6 +72,17 @@ class CutawayTests(unittest.TestCase):
         ]:
             self.assertEqual(inserts.METRIC.search(text).group(), expected)
 
+    def test_old_subtitle_comments_still_supply_editorial_evidence(self):
+        clip = {"start": 0, "end": 13, "subtitle_comments": [
+            {"subtitle_index": 2, "comment": "KC评论：首次回应约八秒，门店还需要人工核对。"},
+        ]}
+        subtitles = [(0, 4, {"index": 1}), (4, 9, {"index": 2, "zh": "这次点单等了一会儿。"})]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(inserts, "metric_panel", wraps=inserts.metric_panel) as metric:
+            folder = Path(tmp)
+            layers = inserts.render_cutaways(clip, folder, folder, subtitles, str)
+        self.assertEqual(len(layers), 1)
+        metric.assert_called_once_with("约八秒", "首次回应约八秒", "KC 观察中的数字")
+
     def test_football_screen_images_require_both_topics_in_current_passage(self):
         examples = [
             ("新电影首映", "这部动画片在院线取得出色票房。", "projection.jpg"),
