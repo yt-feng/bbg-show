@@ -263,11 +263,34 @@ def review_inferences(text: str, evidence: str) -> None:
     for sentence in re.split(r"[。！？；;]", text):
         # A direct source can support its own attributed result or objective.
         # Even then, a viewing peak alone cannot prove who signed up.
-        connector = re.search(r"说明|证明|证实|意味着|可见|等于|等同于|带来|带动|驱动|换来|转化为|转化成", sentence)
-        if connector and re.search(acquisition, sentence[connector.end():]):
+        links = r"说明|证明|证实|意味着|可见|等于|等同于|带来|带动|驱动|换来|转化为|转化成"
+        clause_break = r"[，,]|但是|然而|(?<!不)但|却"
+        qualified = r"未必|不能|并不|不等于|没有证明|没有证实|没法|无法|难以|不足以|能否|是否|能不能|有没有|证明不了|证实不了|说明不了"
+        for connector in re.finditer(links, sentence):
             premise = sentence[:connector.start()]
-            if re.search(attention, (previous if len(premise) <= 4 else "") + premise) and not re.search(
-                    r"未必|不能|并不|无法|难以|不足以|不等于|能否|是否|能不能", sentence[max(0, connector.start() - 8):connector.end()]):
+            if not re.search(attention, (previous if len(premise) <= 4 else "") + premise):
+                continue
+            clauses = re.split(clause_break, sentence[connector.end():])
+            local_claim = re.split(clause_break, premise)[-1] + connector[0]
+            governs = re.search(r"(?:未必|不能|并不|没有|没法|无法|难以|不足以|能否|是否|能不能|不)"
+                                r"(?:单独|直接|仅凭这一点|据此|由此|就|完全|足以|真正|会|能|地)*"
+                                rf"(?:{links})|(?:说明|证明|证实)不了", local_claim)
+            if governs or clauses[0].startswith("不了"):
+                continue
+            for position, clause in enumerate(clauses):
+                outcome = re.search(acquisition, clause)
+                if not outcome:
+                    continue
+                # Another predicate owns this later clause. Evaluate it on its
+                # own so a disclaimer cannot hide the next positive assertion.
+                if position and re.search(links, clause[:outcome.start()]):
+                    continue
+                requirement = r"(?:还[要须需得]|仍[须需得]|需要|必须|有待|须按|需按).{0,8}(?:核对|核验|追踪|对照|验证|查|看|归因|记录|数据)"
+                needs_data = re.search(requirement, clause[:outcome.start()]) or re.match(
+                    rf"(?:的)?(?:人数|数量|来源|归因|数)?{requirement}", clause[outcome.end():])
+                if (position and (re.search(qualified, clause[:outcome.start()]) or needs_data)
+                        and not re.search(r"已经|必然|确实|一定|显然|肯定", clause[:outcome.end()+4])):
+                    continue
                 raise ValueError("attention does not identify conversions; compare attributed new subscriptions with viewing by existing members")
         if not reports_conversion and re.search(
             rf"(?:要的(?:就)?是|目的(?:就)?是|就是为了|承担的(?:就)?是|主要(?:是为了|靠)).{{0,22}}(?:{acquisition})", sentence
