@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_layout import (  # noqa: E402
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
-    MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y,
+    MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
 from trump_filter import is_trump_related  # noqa: E402
 from wording_guard import sanitize_zh_wording  # noqa: E402
@@ -177,10 +177,14 @@ def main() -> None:
     if not renderer.exists():
         raise SystemExit(f"Pillow renderer not found: {renderer}")
 
+    plan_publisher = payload.get("source_publisher") or source_publisher(payload.get("source_url"))
     rendered_count = 0
     skipped_sensitive_topic = 0
     for one_based in selected:
         clip = clips[one_based - 1]
+        if not clip.get("source_publisher"):
+            publisher = source_publisher(clip["source_url"]) if clip.get("source_url") else plan_publisher
+            clip = dict(clip, source_publisher=publisher)
         if is_trump_related(clip):
             skipped_sensitive_topic += 1
             print(f"[{one_based}/{len(clips)}] Skipping sensitive-topic clip: {clip.get('title', '')}", flush=True)
@@ -270,6 +274,15 @@ def render_overlay_images(
         for item in clip.get("title_highlights", [])
         if (highlight := safe_title_text(str(item))) and (highlight in title_body or highlight in title)
     ]
+    commentary = clip.get("kc_commentary") or {}
+    cards = commentary.get("cards", [])
+    used_sources = {ref.get("source_id") for card in cards for ref in card.get("evidence", [])}
+    domains = []
+    for source in commentary.get("sources", []):
+        if source.get("id") in used_sources:
+            domain = urlsplit(source.get("url", "")).hostname
+            if domain and domain not in domains:
+                domains.append(domain)
     jobs: list[dict[str, Any]] = [
         {
             "kind": "static",
@@ -279,6 +292,8 @@ def render_overlay_images(
             "title": title,
             "titleLines": title_lines,
             "speaker": clean_display_text(str(clip.get("speaker") or "")),
+            "sourceCredit": clip.get("source_publisher") or source_publisher(clip.get("source_url")),
+            "referenceDomains": domains,
             "titleHighlights": title_highlights,
             "watermark": "KC桌面",
             "cta": "关注「KC桌面」，追踪国际热点",
@@ -287,8 +302,6 @@ def render_overlay_images(
 
     timed_overlays: list[TimedOverlay] = []
     passages = []
-    commentary = clip.get("kc_commentary") or {}
-    cards = commentary.get("cards", [])
     # For a partial editorial plan, retain the old commentary just in its gaps.
     full_commentary = cards and commentary.get("status") == "ready"
     comment_by_index = {} if full_commentary else subtitle_comment_map(clip)
@@ -336,21 +349,14 @@ def render_overlay_images(
             })
             timed_overlays.extend((comment_png, a, b, COMMENT_Y) for a, b in fallback_times)
 
-    source_urls = {source["id"]: source["url"] for source in commentary.get("sources", [])}
     for number, card in enumerate(cards, 1):
         body = safe_zh_text(str(card["comment"]))
         highlights = [safe_zh_text(h) for h in card.get("comment_highlights", [])]
-        domains = []
-        for ref in card.get("evidence", []):
-            domain = urlsplit(source_urls.get(ref.get("source_id"), "")).hostname
-            if domain and domain not in domains:
-                domains.append(domain)
         png = clip_dir / f"kc_{number:03d}.png"
         jobs.append({
             "kind": "comment", "output": str(png),
             "width": COMMENT_W, "height": COMMENT_H, "comment": body,
             "commentHighlights": [h for h in highlights if h and h in body],
-            "sourceLabel": " · ".join(domains),
         })
         timed_overlays.append((png, float(card["start"]), float(card["end"]), COMMENT_Y))
 
@@ -696,6 +702,7 @@ def build_video_piece_command(
             piece_start=piece_start,
             piece_duration=piece_duration,
             timed_overlays=timed_overlays,
+            bloomberg_source=is_bloomberg_source(clip),
         ),
         "-map", "[vout]",
         "-an",
@@ -706,15 +713,23 @@ def build_video_piece_command(
     ]
 
 
-def base_video_filter() -> str:
+def is_bloomberg_source(clip: dict[str, Any]) -> bool:
+    publisher = clip.get("source_publisher") or source_publisher(clip.get("source_url"))
+    return publisher in ("彭博社", "Bloomberg")
+
+
+def base_video_filter(*, bloomberg_source: bool = False) -> str:
     # Fill the interview window with widescreen footage, removing the TV
     # chyron from the bottom. Keep more of the person in narrower sources.
     crop_height = (
         f"if(gte(iw/ih\\,1.6)\\,min(ih*0.75\\,iw*{MAIN_H}/{OUT_W})\\,ih*0.75)"
     )
+    # The widescreen Bloomberg corner bug ends at row 114 on its 1080p feed.
+    # Round upward to a chroma-aligned row for other copies of that format.
+    top = "if(gte(iw/ih\\,1.6)\\,2*ceil(ih*116/1080/2)\\,0)" if bloomberg_source else "0"
     return (
         "[0:v]setpts=PTS-STARTPTS,"
-        f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:0,"
+        f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:{top},"
         f"scale={OUT_W}:{MAIN_H}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
         f"setsar=1,{MAIN_DEDUPE_FILTER},"
         f"pad={OUT_W}:{OUT_H}:(ow-iw)/2:{MAIN_Y}+({MAIN_H}-ih)/2:color=black[base];"
@@ -727,8 +742,9 @@ def build_video_piece_filter(
     piece_start: float,
     piece_duration: float,
     timed_overlays: list[TimedOverlay],
+    bloomberg_source: bool = False,
 ) -> str:
-    parts = [base_video_filter()]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
@@ -759,7 +775,9 @@ def build_ffmpeg_command(
     for png in [static_png] + [item[0] for item in timed_overlays]:
         image_inputs.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}", "-i", str(png)])
 
-    filter_complex = build_filter_complex(duration, timed_overlays)
+    filter_complex = build_filter_complex(
+        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip),
+    )
     return [
         "ffmpeg",
         "-hide_banner", "-y", "-nostdin", "-loglevel", "error", "-nostats",
@@ -781,8 +799,10 @@ def build_ffmpeg_command(
     ]
 
 
-def build_filter_complex(duration: float, timed_overlays: list[TimedOverlay]) -> str:
-    parts = [base_video_filter()]
+def build_filter_complex(
+    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False,
+) -> str:
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for idx, (_, start, end, y) in enumerate(timed_overlays, start=2):

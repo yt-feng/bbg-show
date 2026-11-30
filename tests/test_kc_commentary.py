@@ -62,6 +62,9 @@ class KCCommentaryTests(unittest.TestCase):
                 "analysis": "这说明片方压根没打算靠票房回本，宣传带动的会员收入才是重点。"}
         with self.assertRaisesRegex(ValueError, "private motive"):
             kc.validate_cards({"cards": [item]}, window, [])
+        item["analysis"] = "承接45天这个数字，观众等待期间会根据实际票价和上网日期来判断什么时候看。"
+        with self.assertRaisesRegex(ValueError, "editing instructions"):
+            kc.validate_cards({"cards": [item]}, window, [])
 
     def test_past_announcement_is_framed_as_a_plan_not_a_future_event(self):
         claim = "《马登》将于11月18日上线"
@@ -95,6 +98,57 @@ class KCCommentaryTests(unittest.TestCase):
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "partial")
         self.assertEqual([(c["start"], c["end"]) for c in result["cards"]], [(0, 17)])
+
+    def test_long_card_keeps_its_specific_consequence_when_shortening_a_draft(self):
+        window = [{"index": 1, "start": 0, "end": 20}]
+        item = {"index": 1, "observation": "受访者谈到观众习惯会改变发行安排。",
+                "analysis": "在家点开和专程出门是两种决定，片方能先拿到一些初步反馈。"}
+        with self.assertRaisesRegex(ValueError, "follow_through"):
+            kc.validate_cards({"cards": [item]}, window, [])
+        item["analysis"] += "有些人能在周末找出时间，也有人要等到假期才方便安排，这两群人的等待成本并不相同。" * 2
+        item["follow_through"] = "如果播放量增加而预售票纹丝不动，片方就有理由重新核算加场的代价。"
+        card = kc.validate_cards({"cards": [item]}, window, [])[0]
+        self.assertTrue(card["comment"].endswith(item["follow_through"]))
+        self.assertNotIn(item["analysis"], card["comment"])
+
+    def test_issuer_domain_is_kept_when_a_long_lookup_is_shortened(self):
+        query = kc.focused_query("release window " * 18 + "site:secondary.example", "press.studio.example")
+        self.assertTrue(query.startswith("site:press.studio.example "))
+        self.assertNotIn("site:secondary.example", query)
+        self.assertLessEqual(len(query), 128)
+        self.assertEqual(kc.focused_query("measure ticket sales", ""), "measure ticket sales")
+
+    def test_refreshes_earlier_comments_once_and_keeps_old_cards_if_incomplete(self):
+        old = {"status": "ready", "cards": [{"comment": "旧版完整内容"}]}
+        clip = {"kc_commentary": old}
+        fresh = {"version": kc.COMMENTARY_VERSION, "status": "ready", "cards": [{"comment": "新版完整内容"}]}
+        with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": "test"}), patch.object(
+                kc, "write_commentary", side_effect=[{"status": "partial", "cards": []}, fresh]) as generate:
+            kc.add_kc_commentary({"clips": [clip]})
+            self.assertIs(clip["kc_commentary"], old)
+            kc.add_kc_commentary({"clips": [clip]})
+            kc.add_kc_commentary({"clips": [clip]})
+            self.assertIs(clip["kc_commentary"], fresh)
+            self.assertEqual(generate.call_count, 2)
+
+    def test_distinct_searches_share_unique_source_ids_and_duplicate_urls_once(self):
+        clip = {"title": "影院", "start": 0, "end": 25,
+                "subtitles": [{"start": 0, "end": 25, "en": "The release windows have changed."}]}
+        primary = {"id": "S1", "url": "https://studio.example/release", "title": "Issuer", "passage": "first"}
+        mechanism = {"id": "S1", "url": "https://cinema.example/data", "title": "Ticket data", "passage": "second"}
+        analysis = "独占期缩短之后，想马上知道结局的观众可能仍会抢首映，周末只想消遣的人却更愿意等到在家也能看。"
+        output = {"cards": [{"index": 1, "observation": "主持人提到新片的发行时间变了。", "analysis": analysis,
+                             "follow_through": "两种人看上了同一部电影，但只有前一种人愿意为少等几天单独付钱。"}]}
+        with patch.object(kc, "search_sources", side_effect=[[primary], [primary, mechanism]]) as search, patch.object(
+                kc, "verified_facts", return_value=[]) as facts, patch.object(kc, "request_deepseek_json",
+                side_effect=[{"query": "issuer", "context_query": "ticket reports"}, output, output]):
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(search.call_count, 2)
+        self.assertEqual([s["scope"] for s in facts.call_args.args[3]], ["subject", "context"])
+        self.assertEqual([(s["id"], s["url"]) for s in facts.call_args.args[3]],
+                         [("S1", primary["url"]), ("S2", mechanism["url"])])
+        self.assertEqual(result["status"], "ready")
+        self.assertIn(output["cards"][0]["follow_through"], result["cards"][0]["comment"])
 
     def test_search_failure_can_produce_transcript_only_cards(self):
         clip = {"title": "院线窗口期", "start": 300, "end": 318,

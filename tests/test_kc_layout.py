@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import sys
@@ -39,19 +40,42 @@ class KCLayoutTests(unittest.TestCase):
         for name in ("迈克尔·彭博", "迈克尔 · 彭博"):
             self.assertEqual(overlays.cover_titles(title, [name, title]), ("迈克尔·彭博", title))
 
-    def test_footer_keeps_brand_cta_full_disclaimer_and_ai_note_without_a_source_badge(self):
-        for source in ({"sourceCredit": "彭博社"}, {"disclaimer": overlays.DEFAULT_DISCLAIMER
-                     + "参考资料：彭博社；部分内容由AI辅助生成。"}):
-            with self.subTest(source=source), patch.object(overlays, "draw_wrapped_text_with_highlights") as draw:
-                image = overlays.render_static_overlay({"width": layout.OUT_W, "height": layout.OUT_H, **source})
-                texts = [call.args[1] for call in draw.call_args_list]
-                self.assertIn("KC桌面", texts)
-                self.assertIn("关注「KC桌面」，追踪国际热点", texts)
-                self.assertIn(overlays.DEFAULT_DISCLAIMER, texts[-1])
-                self.assertIn("AI辅助生成", texts[-1])
-                self.assertNotIn("彭博", "".join(texts))
-                self.assertEqual(image.getpixel((0, layout.FOOTER_Y)), overlays.BLACK)
-                self.assertEqual(draw.call_args_list[-1].kwargs["color"], overlays.MUTED)
+    def test_footer_centers_cta_and_signature_and_includes_sources_in_legal_text(self):
+        domains = ["a-long-research-host.example.ai", "a-second-publisher.example.edu"]
+        with patch.object(overlays, "draw_wrapped_text_with_highlights") as draw:
+            image = overlays.render_static_overlay({
+                "width": layout.OUT_W, "height": layout.OUT_H, "sourceCredit": "彭博社",
+                "referenceDomains": domains,
+            })
+        cta, signature, footer = draw.call_args_list
+        self.assertEqual(cta.args[1], "关注「KC桌面」，追踪国际热点")
+        self.assertEqual(cta.args[6], 50)
+        for call in (cta, signature):
+            self.assertTrue(call.kwargs["centered"])
+            self.assertEqual(2 * call.args[2] + call.args[4], layout.OUT_W)
+        self.assertEqual(signature.args[1], "KC桌面")
+        self.assertIn(overlays.DEFAULT_DISCLAIMER, footer.args[1])
+        for fragment in ("原片来源：彭博社", *domains, "AI辅助生成"):
+            self.assertIn(fragment, footer.args[1])
+        self.assertEqual(image.getpixel((0, layout.FOOTER_Y)), overlays.BLACK)
+        self.assertEqual(footer.kwargs["color"], overlays.MUTED)
+
+    def test_only_cited_publishers_are_in_the_static_footer_and_never_in_comment_jobs(self):
+        clip = {"start": 0, "end": 3, "title": "题目", "source_url": "https://www.bloomberg.com/video",
+                "kc_commentary": {"sources": [
+                    {"id": "used", "url": "https://research.example.org/study"},
+                    {"id": "other", "url": "https://research.example.org/data"},
+                    {"id": "unused", "url": "https://unrelated.example.org/"},
+                ], "cards": [{"start": 0, "end": 3, "comment": "评论", "evidence": [
+                    {"source_id": "used"}, {"source_id": "other"},
+                ]}]}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(renderer, "run_render_command"):
+            renderer.render_overlay_images(Path("renderer"), Path(tmp), clip)
+            jobs = json.loads((Path(tmp) / "overlay_batch.json").read_text())["jobs"]
+        self.assertEqual(jobs[0]["sourceCredit"], "彭博社")
+        self.assertEqual(jobs[0]["referenceDomains"], ["research.example.org"])
+        self.assertNotIn("sourceLabel", jobs[1])
+        self.assertNotIn("research.example.org", str(jobs[1]))
 
     def test_source_credit_uses_only_verified_publisher_domains(self):
         for url, expected in [
@@ -86,4 +110,26 @@ class KCLayoutTests(unittest.TestCase):
                 r, g, b = image.convert("RGB").getpixel((x, layout.MAIN_Y + 5))
                 self.assertGreater(g, max(r, b) + 100)
                 r, g, b = image.convert("RGB").getpixel((x, layout.PANEL_Y - 6))
+                self.assertGreater(b, max(r, g) + 100)
+            # The analogous Bloomberg source carries its corner bug in the
+            # first 116/1080 of the source. Both render routes must trim it.
+            source = {"start": 0, "end": 1, "source_url": "https://www.bloomberg.com/videos/x"}
+            full_cmd = renderer.build_ffmpeg_command(
+                source=work / "source.mp4", clip=source, static_png=overlay,
+                timed_overlays=[], output=sample, threads=1,
+            )
+            piece_cmd = renderer.build_video_piece_command(
+                source=work / "source.mp4", clip=source, static_png=overlay, timed_overlays=[],
+                piece_start=0, piece_duration=1, output=sample, threads=1,
+            )
+            for command in (full_cmd, piece_cmd):
+                self.assertIn("ih*116/1080", command[command.index("-filter_complex") + 1])
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-nostdin", "-f", "lavfi", "-i",
+                "color=blue:s=320x180,drawbox=y=0:h=18:c=lime:t=fill", "-i", str(overlay),
+                "-filter_complex", piece_cmd[piece_cmd.index("-filter_complex") + 1],
+                "-map", "[vout]", "-frames:v", "1", str(sample),
+            ], check=True, timeout=20)
+            with Image.open(sample) as image:
+                r, g, b = image.convert("RGB").getpixel((x, layout.MAIN_Y + 5))
                 self.assertGreater(b, max(r, g) + 100)

@@ -434,6 +434,7 @@ def draw_wrapped_text_with_highlights(
     line_spacing: int = 4,
     max_lines: Optional[int] = None,
     valign: str = "top",
+    centered: bool = False,
     highlight_color: Tuple[int, int, int, int] = YELLOW,
 ) -> int:
     """Draw a left-aligned block and return the bottom of its visible text."""
@@ -457,7 +458,8 @@ def draw_wrapped_text_with_highlights(
     offset = {"top": 0, "center": free // 2, "bottom": free}[valign]
     current_y = y + offset
     for line in lines:
-        draw_line_segments(draw, line, x, current_y, font, color, ranges, highlight_color)
+        line_x = x + (max_width - line_width(draw, line, font)) / 2 if centered else x
+        draw_line_segments(draw, line, line_x, current_y, font, color, ranges, highlight_color)
         current_y += measured_line_height(draw, line_text(line), font) + line_spacing
     return current_y - line_spacing
 
@@ -508,6 +510,64 @@ def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, 
     return byline, headline or (remove_credit(lines[0]) if lines else "")
 
 
+def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list[str]) -> None:
+    """Fit one or two title lines, reserving the end of the last line for the guest."""
+    if not title:
+        return
+    x, column = 58, img.width - 116
+    draw = ImageDraw.Draw(img)
+    by_font, by_lines = fitting_layout(byline, 310, 34, 29, 18, False, 0, max_lines=1)
+    by_text = line_text(by_lines[0]) if by_lines else ""
+    by_width = text_width(draw, by_text, by_font)
+    last_width = column - by_width - (30 if by_text else 0)
+    tokens = tokenize_for_wrap(title)
+    full = [char for token in tokens for char in token]
+    for size in range(88, 25, -2):
+        font = get_font(size)
+        width = line_width(draw, full, font)
+        if width > column + last_width:
+            continue
+        if width <= last_width:
+            lines = [full]
+        else:
+            # A clause ending in punctuation makes a more natural first line
+            # than a mechanical break in the middle of the actual question.
+            splits = []
+            for i in range(1, len(tokens)):
+                cut = tokens[i][0][1]
+                a, b = trim_line(full[:cut]), trim_line(full[cut:])
+                if not a or not b:
+                    continue
+                left, right = line_width(draw, a, font), line_width(draw, b, font)
+                if left <= column and right <= last_width:
+                    preferred = a[-1][0] in "，、：。？；！,:;!?"
+                    splits.append(((not preferred, abs(left - right)), [a, b]))
+            if not splits:
+                continue
+            lines = min(splits, key=lambda candidate: candidate[0])[1]
+        height = measured_block_height(draw, lines, font, 4)
+        if height <= MAIN_Y - 24:
+            break
+    else:
+        # Exceptionally long titles still use the whole width; reserve a
+        # separate small line for the guest just above the interview.
+        draw_wrapped_text_with_highlights(
+            img, title, x, 4, column, MAIN_Y - (38 if by_text else 9), 60, 20,
+            highlights=highlights, max_lines=2, valign="center",
+        )
+        if by_text:
+            draw.text((img.width - x, MAIN_Y - 7), by_text, font=by_font, fill=SOFT_WHITE, anchor="rb")
+        return
+
+    y = (MAIN_Y - height) // 2
+    ranges = highlighted_ranges(title, highlights)
+    for line in lines:
+        draw_line_segments(draw, line, x, y, font, WHITE, ranges, YELLOW)
+        y += measured_line_height(draw, line_text(line), font) + 4
+    if by_text:
+        draw.text((img.width - x, y - 5), by_text, font=by_font, fill=SOFT_WHITE, anchor="rb")
+
+
 def render_static_overlay(job: dict) -> Image.Image:
     width, height = job["width"], job["height"]
     img = Image.new("RGBA", (width, height), BLACK)
@@ -515,33 +575,27 @@ def render_static_overlay(job: dict) -> Image.Image:
     draw.rectangle((0, MAIN_Y, width, CAPTION_Y - 1), fill=(0, 0, 0, 0))
     x, column = 60, width - 128
     byline, title = cover_titles(job.get("title", ""), job.get("titleLines") or [], job.get("speaker") or "")
-    if byline:
-        draw_wrapped_text_with_highlights(
-            img, byline, x, 16, column, 32, 30, 22, color=SOFT_WHITE, max_lines=1,
-        )
-    top = 55 if byline else 13
+    draw_cover_title(img, title, byline, job.get("titleHighlights") or [])
     draw_wrapped_text_with_highlights(
-        img, title, x, top, column, MAIN_Y - top - 10, 55, 24,
-        highlights=job.get("titleHighlights"), max_lines=2, valign="center",
-    )
-
-    draw_wrapped_text_with_highlights(
-        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 8, 164, 30, 27, 22,
-        color=MUTED, max_lines=1, valign="center",
+        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x, FOOTER_Y + 1,
+        width - 2 * x, 56, 50, 30, color=SOFT_WHITE, max_lines=1, valign="center", centered=True,
     )
     draw_wrapped_text_with_highlights(
-        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x + 164, FOOTER_Y + 9,
-        column - 164, 28, 23, 18, color=MUTED, bold=False, max_lines=1, valign="center",
+        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 55, width - 2 * x, 23, 22, 18,
+        color=MUTED, max_lines=1, valign="center", centered=True,
     )
-    # Old overlay batches can carry an explicit source credit in this string.
-    disclaimer = job.get("disclaimer", DEFAULT_DISCLAIMER + "部分内容及画面由AI辅助生成。")
-    disclaimer = re.sub(
-        r"(?:原片来源|节目来源|参考资料)[:：]\s*" + PROGRAM_NAME + r"\s*[；;。.]?",
-        "", disclaimer, flags=re.IGNORECASE,
-    )
+    disclaimer = job.get("disclaimer") or DEFAULT_DISCLAIMER
+    credit = job.get("sourceCredit")
+    if credit and credit not in disclaimer:
+        disclaimer += f"原片来源：{credit}。"
+    references = [domain for domain in job.get("referenceDomains", []) if domain and domain not in disclaimer]
+    if references:
+        disclaimer += "参考资料：" + "、".join(references) + "。"
+    if not re.search(r"AI\s*(?:辅助)?生成", disclaimer, re.IGNORECASE):
+        disclaimer += "部分内容及画面由AI辅助生成。"
     draw_wrapped_text_with_highlights(
-        img, disclaimer, x, FOOTER_Y + 44, column,
-        height - FOOTER_Y - 68, 16, 14, color=MUTED, bold=False, line_spacing=2,
+        img, disclaimer, 50, FOOTER_Y + 82, width - 100,
+        height - FOOTER_Y - 98, 15, 7, color=MUTED, bold=False, line_spacing=1,
     )
     return img
 
@@ -565,19 +619,18 @@ def render_comment_overlay(job: dict) -> Image.Image:
     draw = ImageDraw.Draw(img)
     draw.line((x, 6, width - 72, 6), fill=(95, 95, 95, 255), width=2)
     draw_wrapped_text_with_highlights(img, "KC 评论", x, 36, column, 52, 44, 36, color=YELLOW)
-    source = str(job.get("sourceLabel") or "").strip()
-    top, bottom = 109, height - (84 if source else 31)
+    top, bottom = 109, height - 31
 
     # Set the opening thought larger, then wrap the explanation into the
     # space it actually needs. This keeps mixed Chinese/English cards intact.
     sentence = re.match(r"(.{5,55}?[。！？；])(.{6,})$", body)
     lead, detail = sentence.groups() if sentence else (body, "")
     lead_height = min(350, bottom - top) if detail else bottom - top
-    lead_font, lead_lines = fitting_layout(lead, column, lead_height, 86, 36, True, 16)
+    lead_font, lead_lines = fitting_layout(lead, column, lead_height, 74, 34, True, 16)
     lead_height = measured_block_height(draw, lead_lines, lead_font, 16)
     gap = 35 if detail else 0
     detail_font, detail_lines = fitting_layout(
-        detail, column, bottom - top - lead_height - gap, 76, 30, False, 16,
+        detail, column, bottom - top - lead_height - gap, 64, 28, False, 16,
     )
     detail_height = measured_block_height(draw, detail_lines, detail_font, 16)
     y = top + max(0, bottom - top - lead_height - gap - detail_height) // 3
@@ -588,11 +641,6 @@ def render_comment_overlay(job: dict) -> Image.Image:
             y += measured_line_height(draw, line_text(line), font) + 16
         y += gap - 16
 
-    if source:
-        draw_wrapped_text_with_highlights(
-            img, "参考资料  " + source, x, height - 61, column, 36, 25, 18,
-            color=MUTED, bold=False, max_lines=1,
-        )
     return img
 
 

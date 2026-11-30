@@ -86,7 +86,7 @@ class ShowRepairTests(unittest.TestCase):
 
     def test_merge_appends_new_clip_and_renderer_skips_existing_bytes(self) -> None:
         self.prepare()
-        self.write_repaired([clip("德鲁·马图斯", 300, "New title")])
+        self.write_repaired([clip("德鲁·马图斯", 300, "New title")], source_publisher="彭博社")
         repair.merge(self.work)
         merged = repair.read_json(self.work / "highlight_plan.json")
         self.assertEqual(merged["clips"][0], self.old_clip)
@@ -104,6 +104,7 @@ class ShowRepairTests(unittest.TestCase):
         with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video"), patch.object(renderer, "render_overlay_images", return_value=(Path("static.png"), [])), patch.object(renderer, "render_clip", side_effect=fake_render) as render:
             renderer.main()
         render.assert_called_once()
+        self.assertTrue(renderer.is_bloomberg_source(render.call_args.kwargs["clip"]))
         self.assertEqual(self.old_video.read_bytes(), b"published-video-bytes")
         self.assertEqual((self.output / renderer.output_name(2, merged["clips"][1])).read_bytes(), b"new-video-bytes")
 
