@@ -1,0 +1,91 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import render_show_preview as preview
+
+
+class ShowPreviewTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.dir = Path(directory.name)
+        self.date = "2026-11-29"
+        self.url = "https://www.bloomberg.com/news/videos/2026-11-29/show"
+        self.identity = {"show_date": self.date, "show_type": "weekend", "canonical_url": self.url,
+                         "asset_id": "8d858cc1-d8f8-4b0c-b145-06ef9f13b131"}
+        self.clip = {"start": 86.3, "end": 106.3, "title": "Archive headline", "speaker": "Guest Name",
+                     "title_lines": ["旧署名", "旧标题"], "cutaway_images": [{"path": "/private/local.jpg"}],
+                     "kc_commentary": {"status": "ready", "cards": [{"comment": "old local text"}]},
+                     "subtitle_comments": [{"comment": "legacy"}],
+                     "subtitles": [{"start": 90.5, "end": 100.8, "zh": "同期访谈", "en": "Interview"}]}
+        preview.write_json(self.dir / "show.json", {"SHOW_DATE": self.date, "SHOW_URL": self.url, "SHOW_TYPE": "weekend"})
+        preview.write_json(self.dir / "source_identity.json", self.identity)
+        preview.write_json(self.dir / "highlight_plan.json", {"show_date": self.date, "clips": [self.clip]})
+
+    def test_archived_source_selection_clean_copy_and_optional_headline(self):
+        plan, identity = preview.read_selection(self.dir, self.date, "weekend", 1, "新的观察？")
+        clip = plan["clips"][0]
+        self.assertEqual(identity["asset_id"], self.identity["asset_id"])
+        self.assertEqual(clip["title_lines"], ["Guest Name", "新的观察？"])
+        self.assertEqual(clip["title_highlights"], [])
+        self.assertEqual(clip["source_url"], self.url)
+        self.assertFalse({"kc_commentary", "cutaway_images", "subtitle_comments"} & clip.keys())
+        original, _ = preview.read_selection(self.dir, self.date, "weekend", 1)
+        self.assertEqual(original["clips"][0]["title"], "Archive headline")
+        with self.assertRaisesRegex(ValueError, "show type"):
+            preview.read_selection(self.dir, self.date, "china", 1)
+        with self.assertRaisesRegex(ValueError, "index"):
+            preview.read_selection(self.dir, self.date, "weekend", 2)
+
+    def test_render_time_rebase_preserves_source_times_in_the_delivered_plan(self):
+        plan, _ = preview.read_selection(self.dir, self.date, "weekend", 1)
+        rebased = preview.rebase_plan(plan)["clips"][0]
+        self.assertEqual((rebased["start"], rebased["end"]), (0, 20))
+        cue = rebased["subtitles"][0]
+        self.assertAlmostEqual(cue["relative_start"], 4.2)
+        self.assertAlmostEqual(cue["end"], 14.5)
+        self.assertEqual(plan["clips"][0]["subtitles"][0]["start"], 90.5)
+
+    def test_selected_hls_media_retains_preroll_and_source_timing(self):
+        text = "#EXTM3U\n" + "".join(f"#EXTINF:10.1,\nseg{i}.ts\n" for i in range(10)) + "#EXT-X-ENDLIST"
+        items, actual_end = preview.segments_for_clip(text, "https://media.example.test/ep/hd.m3u8", 42, 61.5)
+        self.assertEqual(len(items), 5)
+        self.assertAlmostEqual(items[0][0], 30.3)
+        self.assertEqual(items[0][2], "https://media.example.test/ep/seg3.ts")
+        self.assertAlmostEqual(actual_end, 101)
+        with self.assertRaisesRegex(preview.SourceError, "outside"):
+            preview.segments_for_clip(text, self.url, 98, 103)
+        with self.assertRaisesRegex(preview.SourceError, "on-demand"):
+            preview.segments_for_clip(text.replace("#EXT-X-ENDLIST", ""), self.url, 40, 41)
+
+    def test_real_transport_timestamps_override_rounded_playlist_time(self):
+        with patch.object(preview, "probe", side_effect=[
+            {"format": {"start_time": "2.0"}}, {"format": {"start_time": "592.6"}},
+        ]):
+            self.assertAlmostEqual(preview.program_offset("start", "window", 591, 10), 590.6)
+
+    def test_require_the_archived_asset_and_strip_temporary_urls_from_receipt(self):
+        manifest = {"id": self.identity["asset_id"], "title": "Holiday Box Office",
+                    "streams": [{"url": self.url + "/master.m3u8?token=private-value"}],
+                    "downloadURLs": {"15000": "https://cdn.example.test/file.mp4?token=private-value"}}
+        response = Mock()
+        response.json.return_value = manifest
+        with patch.object(preview, "get", return_value=response), patch.object(
+            preview, "extract_hls", side_effect=preview.SourceError("unavailable"),
+        ), patch.object(preview, "encode_excerpt", return_value={"streams": []}) as encode:
+            result = preview.acquire_source(self.identity, 86.3, 106.3, self.dir)
+            self.assertEqual(result["transport"], "official_mp4")
+            self.assertNotIn("private-value", json.dumps(result))
+            self.assertEqual(encode.call_args.args[2:], (86.3, 20))
+            manifest["id"] = "different"
+            with self.assertRaisesRegex(preview.SourceError, "differs"):
+                preview.acquire_source(self.identity, 86.3, 106.3, self.dir)
+
+
+if __name__ == "__main__":
+    unittest.main()

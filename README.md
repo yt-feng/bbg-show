@@ -97,10 +97,11 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. Bilingual subtitles and KC commentary occupy 1,298 pixels of the
-height, including 968 pixels for the commentary. The black-and-gold layout
-keeps the guest and headline at the top and puts the production note in the
-gray footer text. Each commentary card stays
+layout. Bilingual subtitles and KC commentary occupy 1,286 pixels of the
+height, including 964 pixels for the commentary. The black-and-gold layout
+keeps the guest and headline at the top. The centered KC slogan sits above
+the gray footer, which credits the footage and cited research alongside the
+disclaimer and production note. Each commentary card stays
 on screen across several lines of dialogue. The planner uses
 `DEEPSEEK_API_KEY` to search for background material and stores the source
 URL and supporting excerpt with each cited card in `highlight_plan.json`.
@@ -117,6 +118,19 @@ To choose the image for a cutaway, add an entry such as
 Slot numbers start at one, and paths are relative to the plan.
 Existing entries with a numeric `start` keep that exact time when the full
 cutaway fits between the opening and closing shots.
+
+To replay one published clip on GitHub Actions, open **Test China Show Overlay**,
+select the branch containing the layout, and enter `published_plan_date`,
+`published_ref` (the commit containing the archived plan), and the one-based
+`clip_index`. The workflow reads the show type and source identity from that
+archive for both China Show and Bloomberg Weekend. An optional
+`preview_headline` accepts an editor’s exact wording. With an empty headline,
+the archived daily title is used. The runner uses the original programme audio
+and subtitles, researches and writes the KC cards, selects the cutaways, and
+renders the MP4 with the daily renderer. The artifact holds the MP4, editorial
+plan, and receipt for 14 days. Web results and generated commentary can change
+between runs. Pin both the code commit and the archive commit when comparing
+revisions.
 
 If a previously published show has a recorded speaker-planning failure, set
 `repair_failed_speakers=true` with its explicit `show_date`. This retries only
