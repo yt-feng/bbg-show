@@ -15,25 +15,18 @@ import sys
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kc_highlights import choose_comment_highlights
+from kc_layout import (  # noqa: E402
+    CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
+    MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
+)
 from trump_filter import is_trump_related  # noqa: E402
 from wording_guard import sanitize_zh_wording  # noqa: E402
 
 
-OUT_W = 1080
-OUT_H = 1920
-CAPTION_W = 1080
-CAPTION_H = 430
-COMMENT_W = 1080
-COMMENT_H = 112
-MAIN_Y = 690
-PANEL_Y = 1110
-CAPTION_Y = 1125
-COMMENT_Y = 1588
-SOURCE_TOP_CROP = 130
-SOURCE_BOTTOM_CROP = 210
-BG_DEDUPE_FILTER = "eq=brightness=-0.28:contrast=1.02:saturation=0.62:gamma=1.002,noise=alls=0.8:allf=t+u"
 MAIN_DEDUPE_FILTER = "eq=brightness=0.006:contrast=1.018:saturation=1.012:gamma=1.002,unsharp=5:5:0.12"
 AUDIO_DEDUPE_FILTER = (
     "highpass=f=72,lowpass=f=18500,"
@@ -47,15 +40,6 @@ MIN_PIECE_SECONDS = 0.001
 # overlay framesync waiting forever. Keep a few frames per seek at normal
 # source frame rates; merge short intervals instead of dropping their overlays.
 MIN_RENDER_PIECE_SECONDS = 0.1
-DISCLAIMER_TEXT = (
-    "免责声明：本内容仅作观点与信息分享，不构成投资、保险、理财、股票、基金等建议，"
-    "市场有风险，投资需谨慎；亦不构成任何证券或金融工具买卖的出价、征价或招揽。"
-    "评级、目标价、估值、盈利预测等分析判断，不构成对具体证券/金融工具在具体价位、"
-    "具体时点、具体市场表现的投资建议，亦不构成针对任何人的具体投资操作意见。"
-    "请结合自身情况独立评估、审慎决策并自行承担风险；本账号不保证资料的准确性、"
-    "可靠性、时效性及完整性，亦不构成任何合同或承诺的基础。"
-    "参考资料：彭博社；部分内容由AI辅助生成。"
-)
 TimedOverlay = tuple[Path, float, float, int]
 SENSITIVE_ZH_TERMS = [
     "投资",
@@ -70,6 +54,10 @@ PARAPHRASE_ZH_TERMS = [
     ("A股", "内地市场"),
     ("港股", "香港市场"),
     ("美股", "美国市场"),
+    ("零股交易", "不足一手的交易"),
+    ("零股", "零散份额"),
+    ("持股市值", "持仓市值"),
+    ("持股占比", "持仓占比"),
     ("股市", "市场"),
     ("股票", "权益资产"),
     ("个股", "单家公司"),
@@ -194,10 +182,14 @@ def main() -> None:
     if not renderer.exists():
         raise SystemExit(f"Pillow renderer not found: {renderer}")
 
+    plan_publisher = payload.get("source_publisher") or source_publisher(payload.get("source_url"))
     rendered_count = 0
     skipped_sensitive_topic = 0
     for one_based in selected:
         clip = clips[one_based - 1]
+        if not clip.get("source_publisher"):
+            publisher = source_publisher(clip["source_url"]) if clip.get("source_url") else plan_publisher
+            clip = dict(clip, source_publisher=publisher)
         if is_trump_related(clip):
             skipped_sensitive_topic += 1
             print(f"[{one_based}/{len(clips)}] Skipping sensitive-topic clip: {clip.get('title', '')}", flush=True)
@@ -221,14 +213,15 @@ def main() -> None:
         clip_dir.mkdir(parents=True, exist_ok=True)
 
         # Generate overlay PNGs
-        static_png, timed_overlays = render_overlay_images(renderer, clip_dir, clip)
+        static_png, timed_overlays = render_overlay_images(renderer, clip_dir, clip, args.plan.parent)
 
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
         comment_count = sum(1 for item in timed_overlays if item[3] == COMMENT_Y)
+        cutaway_count = sum(1 for item in timed_overlays if item[3] == MAIN_Y)
         print(
             f"[{one_based}/{len(clips)}] Rendering: {clip.get('title', '')} "
-            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments)",
+            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments, {cutaway_count} cutaways)",
             flush=True,
         )
 
@@ -274,6 +267,7 @@ def render_overlay_images(
     renderer: Path,
     clip_dir: Path,
     clip: dict[str, Any],
+    plan_dir: Path | None = None,
 ) -> tuple[Path, list[TimedOverlay]]:
     """Generate overlay PNGs using the Pillow renderer."""
     static_png = clip_dir / "static.png"
@@ -283,8 +277,17 @@ def render_overlay_images(
     title_highlights = [
         highlight
         for item in clip.get("title_highlights", [])
-        if (highlight := safe_title_text(str(item))) and highlight in title_body
+        if (highlight := safe_title_text(str(item))) and (highlight in title_body or highlight in title)
     ]
+    commentary = clip.get("kc_commentary") or {}
+    cards = commentary.get("cards", [])
+    used_sources = {ref.get("source_id") for card in cards for ref in card.get("evidence", [])}
+    domains = []
+    for source in commentary.get("sources", []):
+        if source.get("id") in used_sources:
+            domain = urlsplit(source.get("url", "")).hostname
+            if domain and domain not in domains:
+                domains.append(domain)
     jobs: list[dict[str, Any]] = [
         {
             "kind": "static",
@@ -293,19 +296,24 @@ def render_overlay_images(
             "height": OUT_H,
             "title": title,
             "titleLines": title_lines,
+            "speaker": clean_display_text(str(clip.get("speaker") or "")),
+            "sourceCredit": clip.get("source_publisher") or source_publisher(clip.get("source_url")),
+            "referenceDomains": domains,
             "titleHighlights": title_highlights,
-            "watermark": "KC桌面",
             "cta": "关注「KC桌面」，追踪国际热点",
-            "disclaimer": DISCLAIMER_TEXT,
         }
     ]
 
     timed_overlays: list[TimedOverlay] = []
-    comment_by_index = subtitle_comment_map(clip)
+    passages = []
+    # For a partial editorial plan, retain the old commentary just in its gaps.
+    full_commentary = cards and commentary.get("status") == "ready"
+    comment_by_index = {} if full_commentary else subtitle_comment_map(clip)
     for fallback_index, subtitle in enumerate(clip.get("subtitles", []), start=1):
         start, end = relative_times(clip, subtitle)
         if end <= start:
             continue
+        passages.append((start, end, subtitle))
         index = subtitle_index(subtitle, fallback_index)
         zh_source = subtitle.get("zh_filtered") or subtitle.get("zh", "")
         zh = safe_zh_text(str(zh_source))
@@ -327,6 +335,11 @@ def render_overlay_images(
         })
         timed_overlays.append((png, start, end, CAPTION_Y))
 
+        if full_commentary:
+            continue
+        fallback_times = commentary_gaps(start, end, cards)
+        if not fallback_times:
+            continue
         comment, comment_highlights = subtitle_comment_for_overlay(clip, subtitle, index, comment_by_index)
         if comment:
             comment_png = clip_dir / f"comment_{index:03d}.png"
@@ -335,10 +348,26 @@ def render_overlay_images(
                 "output": str(comment_png),
                 "width": COMMENT_W,
                 "height": COMMENT_H,
+                "followWithFooter": True,
                 "comment": comment,
-                "commentHighlights": comment_highlights,
+                "commentHighlights": choose_comment_highlights(comment, comment_highlights, zh_highlights),
             })
-            timed_overlays.append((comment_png, start, end, COMMENT_Y))
+            timed_overlays.extend((comment_png, a, b, COMMENT_Y) for a, b in fallback_times)
+
+    for number, card in enumerate(cards, 1):
+        body = safe_zh_text(str(card["comment"]))
+        highlights = [safe_zh_text(h) for h in card.get("comment_highlights", []) if isinstance(h, str)]
+        hints = [safe_zh_text(h) for a, b, sub in passages if a < card["end"] and b > card["start"]
+                 for h in sub.get("zh_highlights", []) if isinstance(h, str)]
+        pair = card.get("visual_pair") or {}
+        hints.extend(safe_zh_text(pair[k]) for k in ("left", "right") if isinstance(pair.get(k), str))
+        png = clip_dir / f"kc_{number:03d}.png"
+        jobs.append({
+            "kind": "comment", "output": str(png),
+            "width": COMMENT_W, "height": COMMENT_H, "comment": body, "followWithFooter": True,
+            "commentHighlights": choose_comment_highlights(body, highlights, hints),
+        })
+        timed_overlays.append((png, float(card["start"]), float(card["end"]), COMMENT_Y))
 
     batch_path = clip_dir / "overlay_batch.json"
     batch_path.write_text(json.dumps({"jobs": jobs}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -348,7 +377,24 @@ def render_overlay_images(
         outputs=tuple(Path(job["output"]) for job in jobs),
         timeout=max(120, math.ceil(duration_of(clip) * 2)),
     )
+    from kc_cutaways import render_cutaways
+    timed_overlays.extend(render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text))
     return static_png, timed_overlays
+
+
+def commentary_gaps(start: float, end: float, cards: list[dict]) -> list[tuple[float, float]]:
+    """Find portions of this subtitle without an accepted editorial card."""
+    cursor = start
+    gaps = []
+    for card in cards:  # The plan stores cards in chronological order.
+        if card["start"] >= end:
+            break
+        if card["start"] > cursor:
+            gaps.append((cursor, card["start"]))
+        cursor = max(cursor, card["end"])
+    if cursor < end:
+        gaps.append((cursor, end))
+    return gaps
 
 
 def subtitle_index(subtitle: dict[str, Any], fallback: int) -> int:
@@ -371,7 +417,7 @@ def subtitle_comment_map(clip: dict[str, Any]) -> dict[int, tuple[str, list[str]
             idx = int(item.get("subtitle_index", item.get("index", 0)))
         except (TypeError, ValueError):
             continue
-        comment = normalize_kc_comment(str(item.get("comment", "")), body_max_chars=34)
+        comment = normalize_kc_comment(str(item.get("comment", "")), body_max_chars=110)
         if not comment:
             continue
         highlights = item.get("comment_highlights", item.get("highlights", []))
@@ -396,6 +442,11 @@ def subtitle_comment_for_overlay(
     if index in comment_by_index:
         return comment_by_index[index]
 
+    clip_comment = normalize_kc_comment(str(clip.get("comment", "")), body_max_chars=110)
+    if clip_comment:
+        body = clip_comment.removeprefix("KC评论：")
+        return clip_comment, [body[:8]] if body else []
+
     raw_highlights = subtitle.get("zh_highlights")
     if isinstance(raw_highlights, list):
         for raw in raw_highlights:
@@ -408,11 +459,6 @@ def subtitle_comment_for_overlay(
         phrase = zh[:12].rstrip(" ，,。；;、")
         if phrase:
             return normalize_kc_comment(f"KC评论：{phrase}是关键信号", 34), [phrase[:8]]
-
-    clip_comment = normalize_kc_comment(str(clip.get("comment", "")), body_max_chars=34)
-    if clip_comment:
-        body = clip_comment.removeprefix("KC评论：")
-        return clip_comment, [body[:8]] if body else []
     return "", []
 
 
@@ -527,7 +573,7 @@ def render_clip_chunked(
     piece_dir.mkdir(parents=True, exist_ok=True)
     pieces = build_render_pieces(duration, timed_overlays)
 
-    segment_paths: list[Path] = []
+    segments: list[tuple[Path, float]] = []
     for idx, (start, end, piece_overlays) in enumerate(pieces, start=1):
         piece_duration = end - start
         if piece_duration < MIN_PIECE_SECONDS:
@@ -552,9 +598,9 @@ def render_clip_chunked(
             command, stage=f"video {static_png.parent.name} part {idx:04d}",
             duration=piece_duration, outputs=(segment_path,),
         )
-        segment_paths.append(segment_path)
+        segments.append((segment_path, piece_duration))
 
-    if not segment_paths:
+    if not segments:
         raise SystemExit("Chunked renderer produced no video segments")
 
     concat_list = piece_dir / "concat.txt"
@@ -562,7 +608,10 @@ def render_clip_chunked(
     audio_path = piece_dir / "audio.m4a"
     concat_list.write_text(
         "ffconcat version 1.0\n"
-        + "".join(f"file '{ffconcat_escape(path.resolve())}'\n" for path in segment_paths),
+        + "".join(
+            f"file '{ffconcat_escape(path.resolve())}'\nduration {seconds:.6f}\n"
+            for path, seconds in segments
+        ),
         encoding="utf-8",
     )
 
@@ -591,7 +640,6 @@ def render_clip_chunked(
         "-c:v", "copy",
         "-c:a", "copy",
         "-movflags", "+faststart",
-        "-shortest",
         str(output),
     ], stage=f"mux {static_png.parent.name}", duration=duration, outputs=(output,))
 
@@ -600,8 +648,6 @@ def build_render_pieces(
     duration: float,
     timed_overlays: list[TimedOverlay],
 ) -> list[tuple[float, float, list[TimedOverlay]]]:
-    pieces: list[tuple[float, float, list[TimedOverlay]]] = []
-    cursor = 0.0
     overlays: list[TimedOverlay] = []
     for png, raw_start, raw_end, y in sorted(timed_overlays, key=lambda item: (item[1], item[2], item[3])):
         start = max(0.0, min(duration, raw_start))
@@ -609,36 +655,26 @@ def build_render_pieces(
         if end > start:
             overlays.append((png, start, end, y))
 
-    if not overlays:
-        return [(0.0, duration, [])]
-
-    for offset in range(0, len(overlays), CHUNKED_SUBTITLES_PER_PIECE):
-        group = overlays[offset:offset + CHUNKED_SUBTITLES_PER_PIECE]
-        next_group = overlays[offset + CHUNKED_SUBTITLES_PER_PIECE:offset + CHUNKED_SUBTITLES_PER_PIECE + 1]
-        start = cursor
-        if next_group:
-            end = max(group[-1][2], next_group[0][1])
-        else:
-            end = duration
-        end = max(start, min(duration, end))
-        if end > start:
-            pieces.append((start, end, group))
-            cursor = end
-
-    if cursor < duration:
-        pieces.append((cursor, duration, []))
-
-    merged: list[tuple[float, float, list[TimedOverlay]]] = []
-    for start, end, group in pieces:
-        if merged and (
+    boundaries = {0.0, duration}
+    for offset in range(CHUNKED_SUBTITLES_PER_PIECE, len(overlays), CHUNKED_SUBTITLES_PER_PIECE):
+        boundaries.add(overlays[offset][1])
+    ordered = sorted(boundaries)
+    intervals: list[tuple[float, float]] = []
+    for start, end in zip(ordered, ordered[1:]):
+        if intervals and (
             end - start < MIN_RENDER_PIECE_SECONDS - 1e-9
-            or merged[-1][1] - merged[-1][0] < MIN_RENDER_PIECE_SECONDS - 1e-9
+            or intervals[-1][1] - intervals[-1][0] < MIN_RENDER_PIECE_SECONDS - 1e-9
         ):
-            previous_start, _, previous_overlays = merged.pop()
-            merged.append((previous_start, end, previous_overlays + group))
+            intervals[-1] = (intervals[-1][0], end)
         else:
-            merged.append((start, end, group))
-    return merged
+            intervals.append((start, end))
+
+    # Commentary and cutaways can span several subtitle groups. Each piece must
+    # keep every layer visible there, even when its input started in an earlier group.
+    return [
+        (start, end, [overlay for overlay in overlays if overlay[1] < end and overlay[2] > start])
+        for start, end in intervals
+    ]
 
 
 def build_video_piece_command(
@@ -675,6 +711,7 @@ def build_video_piece_command(
             piece_start=piece_start,
             piece_duration=piece_duration,
             timed_overlays=timed_overlays,
+            bloomberg_source=is_bloomberg_source(clip),
         ),
         "-map", "[vout]",
         "-an",
@@ -685,29 +722,42 @@ def build_video_piece_command(
     ]
 
 
+def is_bloomberg_source(clip: dict[str, Any]) -> bool:
+    publisher = clip.get("source_publisher") or source_publisher(clip.get("source_url"))
+    return publisher in ("彭博社", "Bloomberg")
+
+
+def base_video_filter(*, bloomberg_source: bool = False) -> str:
+    # Fill the interview window with widescreen footage, removing the TV
+    # chyron from the bottom. Keep more of the person in narrower sources.
+    crop_height = (
+        f"if(gte(iw/ih\\,1.6)\\,min(ih*0.75\\,iw*{MAIN_H}/{OUT_W})\\,ih*0.75)"
+    )
+    # Use the same safe area for studio panels, webcams and charts. Fit the
+    # surviving image into the window so faces keep their original proportions.
+    if bloomberg_source:
+        crop_height = "if(gte(iw/ih\\,1.6)\\,ih*0.72\\,ih*0.75)"
+    # The widescreen Bloomberg corner bug ends at row 114 on its 1080p feed.
+    # Round upward to a chroma-aligned row for other copies of that format.
+    top = "if(gte(iw/ih\\,1.6)\\,2*ceil(ih*116/1080/2)\\,0)" if bloomberg_source else "0"
+    return (
+        "[0:v]setpts=PTS-STARTPTS,"
+        f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:{top},"
+        f"scale={OUT_W}:{MAIN_H}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
+        f"setsar=1,{MAIN_DEDUPE_FILTER},"
+        f"pad={OUT_W}:{OUT_H}:(ow-iw)/2:{MAIN_Y}+({MAIN_H}-ih)/2:color=black[base];"
+        "[base][1:v]overlay=0:0:format=auto[v1]"
+    )
+
+
 def build_video_piece_filter(
     *,
     piece_start: float,
     piece_duration: float,
     timed_overlays: list[TimedOverlay],
+    bloomberg_source: bool = False,
 ) -> str:
-    parts = [
-        "[0:v]setpts=PTS-STARTPTS,split=2[bgsrc][mainsrc]",
-        (
-            f"[bgsrc]crop=iw:ih-{SOURCE_TOP_CROP + SOURCE_BOTTOM_CROP}:0:{SOURCE_TOP_CROP},"
-            "scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,{BG_DEDUPE_FILTER}[bg]"
-        ),
-        (
-            f"[mainsrc]crop=iw:ih-{SOURCE_TOP_CROP + SOURCE_BOTTOM_CROP}:0:{SOURCE_TOP_CROP},"
-            f"scale=1080:-2,{MAIN_DEDUPE_FILTER}[main]"
-        ),
-        (
-            f"[bg][main]overlay=0:{MAIN_Y}:format=auto,"
-            f"drawbox=x=0:y={PANEL_Y}:w=1080:h={OUT_H - PANEL_Y}:color=black@0.88:t=fill[base]"
-        ),
-        "[base][1:v]overlay=0:0:format=auto[v1]",
-    ]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
@@ -738,7 +788,9 @@ def build_ffmpeg_command(
     for png in [static_png] + [item[0] for item in timed_overlays]:
         image_inputs.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}", "-i", str(png)])
 
-    filter_complex = build_filter_complex(duration, timed_overlays)
+    filter_complex = build_filter_complex(
+        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip),
+    )
     return [
         "ffmpeg",
         "-hide_banner", "-y", "-nostdin", "-loglevel", "error", "-nostats",
@@ -760,24 +812,10 @@ def build_ffmpeg_command(
     ]
 
 
-def build_filter_complex(duration: float, timed_overlays: list[TimedOverlay]) -> str:
-    parts = [
-        "[0:v]setpts=PTS-STARTPTS,split=2[bgsrc][mainsrc]",
-        (
-            f"[bgsrc]crop=iw:ih-{SOURCE_TOP_CROP + SOURCE_BOTTOM_CROP}:0:{SOURCE_TOP_CROP},"
-            "scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,{BG_DEDUPE_FILTER}[bg]"
-        ),
-        (
-            f"[mainsrc]crop=iw:ih-{SOURCE_TOP_CROP + SOURCE_BOTTOM_CROP}:0:{SOURCE_TOP_CROP},"
-            f"scale=1080:-2,{MAIN_DEDUPE_FILTER}[main]"
-        ),
-        (
-            f"[bg][main]overlay=0:{MAIN_Y}:format=auto,"
-            f"drawbox=x=0:y={PANEL_Y}:w=1080:h={OUT_H - PANEL_Y}:color=black@0.88:t=fill[base]"
-        ),
-        "[base][1:v]overlay=0:0:format=auto[v1]",
-    ]
+def build_filter_complex(
+    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False,
+) -> str:
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
@@ -834,15 +872,15 @@ def title_lines_for_clip(clip: dict[str, Any]) -> list[str]:
     lines = clip.get("title_lines")
     if isinstance(lines, list) and len(lines) >= 3:
         cleaned = [
-            clean_display_text(str(item)).replace("：", "").replace(":", "")
+            clean_display_text(str(item))
             for item in lines[:3]
         ]
         if all(cleaned):
             return cleaned
     if isinstance(lines, list) and len(lines) >= 2:
-        cleaned = [clean_display_text(str(item)).replace("：", "").replace(":", "") for item in lines[:2]]
+        cleaned = [clean_display_text(str(item)) for item in lines[:2]]
         if all(cleaned):
-            return [cleaned[0], *split_title_topic(cleaned[1])]
+            return cleaned
 
     title = clean_display_text(str(clip.get("title", "")))
     if "：" in title:

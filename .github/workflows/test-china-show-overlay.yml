@@ -1,4 +1,5 @@
 name: Test China Show Overlay
+run-name: ${{ inputs.published_plan_date && format('KC preview {0} clip {1}', inputs.published_plan_date, inputs.clip_index) || 'Test China Show Overlay' }}
 
 on:
   workflow_dispatch:
@@ -34,15 +35,114 @@ on:
           - wqy-microhei
         default: noto-serif-sc
 
+      published_plan_date:
+        description: "Replay one published China Show or Bloomberg Weekend clip (YYYY-MM-DD)."
+        type: string
+      published_ref:
+        description: "Commit containing the published plan. Defaults to main."
+        type: string
+        default: main
+      clip_index:
+        description: "One-based position in the published plan."
+        type: number
+        default: 1
+      preview_headline:
+        description: "Optional exact headline for editorial review."
+        type: string
+
+      reviewed_run:
+        description: "Optional successful preview run ID to reuse the same commentary and translations."
+        type: string
+
 permissions:
   contents: read
 
 concurrency:
-  group: test-china-show-overlay-${{ github.ref }}
+  group: test-china-show-overlay-${{ github.ref }}-${{ inputs.published_plan_date }}-${{ inputs.clip_index }}
   cancel-in-progress: true
 
 jobs:
+  render-published-clip:
+    name: Render a published show sample
+    permissions:
+      contents: read
+      actions: read
+    if: inputs.published_plan_date != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PREVIEW_DATE: ${{ inputs.published_plan_date }}
+      PREVIEW_REF: ${{ inputs.published_ref || 'main' }}
+      CLIP_INDEX: ${{ inputs.clip_index || 1 }}
+      HEADLINE: ${{ inputs.preview_headline }}
+      REVIEWED_RUN: ${{ inputs.reviewed_run }}
+      BBG_OVERLAY_FONT_PRESET: ${{ inputs.font_preset || 'noto-serif-sc' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Read the archived clip plan and source identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PYINPUT'
+          import os, re
+          from datetime import date
+          day = os.environ["PREVIEW_DATE"]
+          if date.fromisoformat(day).isoformat() != day:
+              raise SystemExit("Enter the archived show date as YYYY-MM-DD.")
+          if not re.fullmatch(r"main|[0-9a-fA-F]{40}", os.environ["PREVIEW_REF"]):
+              raise SystemExit("Use main or a full 40-character commit SHA.")
+          if not re.fullmatch(r"[1-9][0-9]*", os.environ["CLIP_INDEX"]):
+              raise SystemExit("Clip positions start at 1.")
+          PYINPUT
+          archive_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$PREVIEW_REF" --jq .sha)
+          echo "PREVIEW_ARCHIVE_SHA=$archive_sha" >> "$GITHUB_ENV"
+          mkdir -p work/preview-input
+          for file in highlight_plan.json show.json source_identity.json; do
+            gh api --method GET "repos/$GITHUB_REPOSITORY/contents/rendered-clips/$PREVIEW_DATE/$file" \
+              -f "ref=$archive_sha" -H 'Accept: application/vnd.github.raw+json' > "work/preview-input/$file"
+          done
+          echo "Archive commit: \`$archive_sha\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Load reviewed copy for a layout comparison
+        if: inputs.reviewed_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$REVIEWED_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$REVIEWED_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name "kc-preview-$PREVIEW_DATE-clip-$CLIP_INDEX" --dir work/reviewed
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-wqy-zenhei fonts-wqy-microhei
+          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1'
+      - name: Research, write and render with the daily pipeline
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          show_type=$(jq -er '.SHOW_TYPE' work/preview-input/show.json)
+          args=()
+          if [[ -n "$HEADLINE" ]]; then args+=(--headline "$HEADLINE"); fi
+          if [[ -n "$REVIEWED_RUN" ]]; then args+=(--reviewed-preview work/reviewed); fi
+          python tools/render_show_preview.py --show-date "$PREVIEW_DATE" --show-type "$show_type" \
+            --clip-index "$CLIP_INDEX" --metadata-dir work/preview-input \
+            --work-dir work/show-preview --out-dir work/preview-artifact "${args[@]}"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: kc-preview-${{ inputs.published_plan_date }}-clip-${{ inputs.clip_index }}
+          path: work/preview-artifact/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   test-overlay:
+    if: inputs.published_plan_date == ''
     name: Render One Test Clip
     runs-on: ubuntu-latest
     timeout-minutes: 180

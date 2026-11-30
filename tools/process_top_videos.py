@@ -23,6 +23,8 @@ from content_fingerprint import (  # noqa: E402
 )
 from download_bloomberg_video import safe_file_part, slug_from_url  # noqa: E402
 from top_video_sources import find_duplicate_content  # noqa: E402
+from kc_commentary import add_kc_commentary
+from scrape_top_videos import YOUTUBE_CHANNEL_ID
 from title_refinement_status import read_title_refinement_status  # noqa: E402
 from trump_filter import is_trump_related, remove_trump_clips_from_plan  # noqa: E402
 
@@ -363,6 +365,10 @@ def process_one(
             clip_fingerprints=clip_fingerprints,
         )
 
+    if item.get("source") == "youtube-backup" and item.get("channel_id") == YOUTUBE_CHANNEL_ID:
+        plan["source_publisher"] = "彭博社"
+    add_kc_commentary(plan)
+    plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[top-video {index:02d}] Rendering KC Desktop clip", flush=True)
     if render_dir.exists():
         shutil.rmtree(render_dir)
