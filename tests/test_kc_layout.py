@@ -51,20 +51,47 @@ class KCLayoutTests(unittest.TestCase):
             self.assertIn("ih*116/1080", graph)
             self.assertNotIn("ih*0.72", function(**args, timed_overlays=[]))
 
-    def test_footer_centers_cta_and_signature_and_includes_sources_in_legal_text(self):
+    def test_title_safe_area_and_ink_centering_for_each_line_and_guest(self):
+        for title, guest in (
+            ("新片很快就能在家看，谁还会买票？", "Caleb Silver"),
+            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian"),
+            ("这个故事在不同市场有不同版本，当地如何回应公众的问题？" * 4,
+             "Alexandra Catherine Montgomery-Sánchez · 亚太区长期策略研究负责人兼市场分析师"),
+        ):
+            with self.subTest(title=title):
+                image = Image.new("RGBA", (layout.OUT_W, layout.MAIN_Y), overlays.BLACK)
+                with patch.object(overlays, "draw_line_segments", wraps=overlays.draw_line_segments) as draw:
+                    overlays.draw_cover_title(image, title, guest, ["新片", "元大投信"])
+                ink = image.convert("L")
+                self.assertIsNone(ink.crop((0, 0, image.width, layout.TITLE_SAFE_TOP)).getbbox())
+                by_color = {}
+                previous_bottom = 0
+                for call in draw.call_args_list:
+                    brush, chars, _, y, font, color, *_ = call.args
+                    text = overlays.line_text(chars)
+                    by_color[color] = by_color.get(color, "") + text
+                    bottom = y + overlays.measured_line_height(brush, text, font)
+                    self.assertGreater(y, previous_bottom)
+                    self.assertLessEqual(bottom, layout.MAIN_Y - 5)
+                    left, _, right, _ = ink.crop((0, y, image.width, bottom)).getbbox()
+                    self.assertAlmostEqual((left + right) / 2, image.width / 2, delta=2)
+                    previous_bottom = bottom
+                self.assertEqual(by_color[overlays.WHITE].replace(" ", ""), title.replace(" ", ""))
+                self.assertEqual(by_color[overlays.SOFT_WHITE].replace(" ", ""), guest.replace(" ", ""))
+
+    def test_footer_has_one_centered_cta_and_includes_sources_in_legal_text(self):
         domains = ["a-long-research-host.example.ai", "a-second-publisher.example.edu"]
         with patch.object(overlays, "draw_wrapped_text_with_highlights") as draw:
             image = overlays.render_static_overlay({
                 "width": layout.OUT_W, "height": layout.OUT_H, "sourceCredit": "彭博社",
-                "referenceDomains": domains,
+                "referenceDomains": domains, "watermark": "旧版额外署名",
             })
-        cta, signature, footer = draw.call_args_list
+        cta, footer = draw.call_args_list
         self.assertEqual(cta.args[1], "关注「KC桌面」，追踪国际热点")
         self.assertEqual(cta.args[6], 50)
-        for call in (cta, signature):
-            self.assertTrue(call.kwargs["centered"])
-            self.assertEqual(2 * call.args[2] + call.args[4], layout.OUT_W)
-        self.assertEqual(signature.args[1], "KC桌面")
+        self.assertTrue(cta.kwargs["centered"])
+        self.assertEqual(2 * cta.args[2] + cta.args[4], layout.OUT_W)
+        self.assertGreaterEqual(footer.args[3] - (cta.args[3] + cta.args[5]), 8)
         self.assertIn(overlays.DEFAULT_DISCLAIMER, footer.args[1])
         for fragment in ("原片来源：彭博社", *domains, "AI辅助生成"):
             self.assertIn(fragment, footer.args[1])

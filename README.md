@@ -97,10 +97,12 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. Bilingual subtitles and KC commentary occupy 1,286 pixels of the
-height, including 964 pixels for the commentary. The black-and-gold layout
-keeps the guest and headline at the top. The centered KC slogan sits above
-the gray footer, which credits the footage and cited research alongside the
+layout. Bilingual subtitles and KC commentary occupy 1,288 pixels of the
+height, including 982 pixels for the commentary. The black-and-gold layout
+centers the headline below an 84-pixel black top margin and keeps the guest
+in a separate byline. Each commentary card uses a single regular-weight paragraph
+at 48 pixels on the 1080p canvas. The centered KC slogan sits above the gray
+footer, which credits the footage and cited research alongside the
 disclaimer and production note. Both China Show and Bloomberg Weekend use the
 same crop for widescreen Bloomberg footage. At 1080p it starts 116 pixels
 below the top and keeps 72% of the source height. The remaining image fits

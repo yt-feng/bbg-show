@@ -18,7 +18,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y
+from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP
 
 # Colors
 WHITE = (255, 255, 255, 255)
@@ -515,23 +515,24 @@ def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, 
 
 
 def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list[str]) -> None:
-    """Fit one or two title lines, reserving the end of the last line for the guest."""
+    """Center the headline and guest beneath the phone's camera cutout."""
     if not title:
         return
-    x, column = 58, img.width - 116
+    column = img.width - 96
     draw = ImageDraw.Draw(img)
-    by_font, by_lines = fitting_layout(byline, 310, 34, 29, 18, False, 0, max_lines=1)
-    by_text = line_text(by_lines[0]) if by_lines else ""
-    by_width = text_width(draw, by_text, by_font)
-    last_width = column - by_width - (30 if by_text else 0)
+    by_font, by_lines = fitting_layout(byline, column, 40, 25, 13, False, 2, max_lines=2)
+    by_height = measured_block_height(draw, by_lines, by_font, 2)
+    guest_gap = 6 if by_lines else 0
+    title_room = MAIN_Y - TITLE_SAFE_TOP - 6 - guest_gap - by_height
+    line_gap = 4
     tokens = tokenize_for_wrap(title)
     full = [char for token in tokens for char in token]
     for size in range(88, 25, -2):
         font = get_font(size)
         width = line_width(draw, full, font)
-        if width > column + last_width:
+        if width > column * 2:
             continue
-        if width <= last_width:
+        if width <= column:
             lines = [full]
         else:
             # A clause ending in punctuation makes a more natural first line
@@ -543,33 +544,41 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
                 if not a or not b:
                     continue
                 left, right = line_width(draw, a, font), line_width(draw, b, font)
-                if left <= column and right <= last_width:
+                if left <= column and right <= column:
                     preferred = a[-1][0] in "，、：。？；！,:;!?"
                     splits.append(((not preferred, abs(left - right)), [a, b]))
             if not splits:
                 continue
             lines = min(splits, key=lambda candidate: candidate[0])[1]
-        height = measured_block_height(draw, lines, font, 4)
-        if height <= MAIN_Y - 24:
+        height = measured_block_height(draw, lines, font, line_gap)
+        if height <= title_room:
             break
     else:
-        # Exceptionally long titles still use the whole width; reserve a
-        # separate small line for the guest just above the interview.
-        draw_wrapped_text_with_highlights(
-            img, title, x, 4, column, MAIN_Y - (38 if by_text else 9), 60, 20,
-            highlights=highlights, max_lines=2, valign="center",
+        # Keep every word of unusually long headlines when two lines at 26px
+        # cannot fit. The guest still has a separate reserved band.
+        font, lines = fitting_layout(
+            title, column, title_room, 26, 10, True, line_gap,
         )
-        if by_text:
-            draw.text((img.width - x, MAIN_Y - 7), by_text, font=by_font, fill=SOFT_WHITE, anchor="rb")
-        return
+        height = measured_block_height(draw, lines, font, line_gap)
 
-    y = (MAIN_Y - height) // 2
+    def centered_x(line, face):
+        # Include side bearings and the unused half of full-width punctuation.
+        # Centering glyph advances alone makes a question line lean left.
+        mask, (offset, _) = face.getmask2(line_text(line), mode="L")
+        bounds = mask.getbbox()
+        if bounds is None:
+            return img.width / 2
+        return (img.width - bounds[0] - bounds[2]) / 2 - offset
+
+    y = TITLE_SAFE_TOP + (title_room - height) // 2
     ranges = highlighted_ranges(title, highlights)
     for line in lines:
-        draw_line_segments(draw, line, x, y, font, WHITE, ranges, YELLOW)
-        y += measured_line_height(draw, line_text(line), font) + 4
-    if by_text:
-        draw.text((img.width - x, y - 5), by_text, font=by_font, fill=SOFT_WHITE, anchor="rb")
+        draw_line_segments(draw, line, centered_x(line, font), y, font, WHITE, ranges, YELLOW)
+        y += measured_line_height(draw, line_text(line), font) + line_gap
+    y += guest_gap - line_gap
+    for line in by_lines:
+        draw_line_segments(draw, line, centered_x(line, by_font), y, by_font, SOFT_WHITE, [], SOFT_WHITE)
+        y += measured_line_height(draw, line_text(line), by_font) + 2
 
 
 def render_static_overlay(job: dict) -> Image.Image:
@@ -577,16 +586,12 @@ def render_static_overlay(job: dict) -> Image.Image:
     img = Image.new("RGBA", (width, height), BLACK)
     draw = ImageDraw.Draw(img)
     draw.rectangle((0, MAIN_Y, width, CAPTION_Y - 1), fill=(0, 0, 0, 0))
-    x, column = 60, width - 128
+    x = 60
     byline, title = cover_titles(job.get("title", ""), job.get("titleLines") or [], job.get("speaker") or "")
     draw_cover_title(img, title, byline, job.get("titleHighlights") or [])
     draw_wrapped_text_with_highlights(
         img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x, FOOTER_Y + 1,
-        width - 2 * x, 56, 50, 30, color=SOFT_WHITE, max_lines=1, valign="center", centered=True,
-    )
-    draw_wrapped_text_with_highlights(
-        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 55, width - 2 * x, 23, 22, 18,
-        color=MUTED, max_lines=1, valign="center", centered=True,
+        width - 2 * x, 54, 50, 30, color=SOFT_WHITE, max_lines=1, valign="center", centered=True,
     )
     disclaimer = job.get("disclaimer") or DEFAULT_DISCLAIMER
     credit = job.get("sourceCredit")
@@ -598,8 +603,8 @@ def render_static_overlay(job: dict) -> Image.Image:
     if not re.search(r"AI\s*(?:辅助)?生成", disclaimer, re.IGNORECASE):
         disclaimer += "部分内容及画面由AI辅助生成。"
     draw_wrapped_text_with_highlights(
-        img, disclaimer, 50, FOOTER_Y + 82, width - 100,
-        height - FOOTER_Y - 98, 15, 7, color=MUTED, bold=False, line_spacing=1,
+        img, disclaimer, 50, FOOTER_Y + 63, width - 100,
+        height - FOOTER_Y - 67, 15, 7, color=MUTED, bold=False, line_spacing=1,
     )
     return img
 
@@ -611,39 +616,47 @@ def render_comment_overlay(job: dict) -> Image.Image:
     if not body:
         return img
 
-    highlights = job.get("commentHighlights") or []
-    if height < 250:
-        draw_wrapped_text_with_highlights(
-            img, "KC评论：" + body, 54, 10, width - 108, height - 20, 30, 18,
-            highlights=highlights, valign="center", max_lines=3,
-        )
-        return img
-
-    x, column = 60, width - 132
+    # Join archived hard breaks into the paragraph. Preserve the word boundary
+    # when an English name or phrase was split across two source lines.
+    body = re.sub(r"(?<=[A-Za-z0-9])\s*[\r\n]+\s*(?=[A-Za-z0-9])", " ", body)
+    body = re.sub(r"\s*[\r\n]+\s*", "", body)
     draw = ImageDraw.Draw(img)
-    draw.line((x, 6, width - 72, 6), fill=(95, 95, 95, 255), width=2)
-    draw_wrapped_text_with_highlights(img, "KC 评论", x, 36, column, 52, 44, 36, color=YELLOW)
-    top, bottom = 109, height - 31
+    scale = width / 1080
+    x = round(92 * scale)
+    column = width - 2 * x
+    if height < 250 * scale:
+        # Older render jobs allowed only a narrow strip for commentary.
+        body = "KC评论：" + body
+        top, bottom, size = round(10 * scale), height - round(10 * scale), round(30 * scale)
+    else:
+        draw.line((x, round(8 * scale), width - x, round(8 * scale)),
+                  fill=(95, 95, 95, 255), width=max(1, round(2 * scale)))
+        draw.text((x, round(39 * scale)), "KC 评论", fill=YELLOW,
+                  font=get_font(max(1, round(36 * scale)), bold=False), anchor="lt")
+        top, bottom, size = round(123 * scale), height - round(62 * scale), round(48 * scale)
 
-    # Set the opening thought larger, then wrap the explanation into the
-    # space it actually needs. This keeps mixed Chinese/English cards intact.
-    sentence = re.match(r"(.{5,55}?[。！？；])(.{6,})$", body)
-    lead, detail = sentence.groups() if sentence else (body, "")
-    lead_height = min(350, bottom - top) if detail else bottom - top
-    lead_font, lead_lines = fitting_layout(lead, column, lead_height, 74, 34, True, 16)
-    lead_height = measured_block_height(draw, lead_lines, lead_font, 16)
-    gap = 35 if detail else 0
-    detail_font, detail_lines = fitting_layout(
-        detail, column, bottom - top - lead_height - gap, 64, 28, False, 16,
-    )
-    detail_height = measured_block_height(draw, detail_lines, detail_font, 16)
-    y = top + max(0, bottom - top - lead_height - gap - detail_height) // 3
-    for text, font, lines in ((lead, lead_font, lead_lines), (detail, detail_font, detail_lines)):
-        ranges = highlighted_ranges(text, highlights)
-        for line in lines:
-            draw_line_segments(draw, line, x, y, font, WHITE, ranges, YELLOW)
-            y += measured_line_height(draw, line_text(line), font) + 16
-        y += gap - 16
+    # A short card keeps the same type as a full card. Historical overlength
+    # copy shrinks as a whole, retaining every line and its emphasis.
+    available_height = max(1, bottom - top)
+    while True:
+        font = get_font(max(1, size), bold=False)
+        lines = wrap_text(body, font, column, draw)
+        if not lines:
+            return img
+        boxes = [draw.textbbox((0, 0), line_text(line), font=font, anchor="ls") for line in lines]
+        ascent = -min(box[1] for box in boxes)
+        ink_height = ascent + max(box[3] for box in boxes)
+        pitch = ink_height + round(size * 20 / 48)
+        block_height = (len(lines) - 1) * pitch + ink_height
+        if block_height <= available_height or size <= 1:
+            break
+        size = max(1, min(size - 1, int(size * (available_height / block_height) ** 0.5)))
+
+    baseline = top + ascent
+    ranges = highlighted_ranges(body, job.get("commentHighlights"))
+    for line, box in zip(lines, boxes):
+        draw_line_segments(draw, line, x, baseline + box[1], font, WHITE, ranges, YELLOW)
+        baseline += pitch
 
     return img
 

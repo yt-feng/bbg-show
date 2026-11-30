@@ -25,12 +25,43 @@ class KCCommentaryTests(unittest.TestCase):
             {"relative_start": a, "relative_end": b, "en": f"cue {n}"}
             for n, (a, b) in enumerate(zip(starts, ends), 1)
         ]}
-        windows = kc.commentary_windows(clip, [4, 6, 8, 10])
-        self.assertEqual([w["start"] for w in windows], [0, 22, 40, 56, 70])
-        self.assertEqual(windows[0]["dialogue"], "cue 1 cue 2 cue 3")
-        self.assertGreater(windows[0]["reading_target"], windows[3]["reading_target"])
-        for invalid in ([2, 6, 8], [6, 4], [4, 99], [4, 4], [True]):
+        windows = kc.commentary_windows(clip, [5, 9])
+        self.assertEqual([w["start"] for w in windows], [0, 29, 62])
+        self.assertEqual(windows[0]["dialogue"], "cue 1 cue 2 cue 3 cue 4")
+        self.assertGreater(windows[1]["reading_target"], windows[0]["reading_target"])
+        for invalid in ([4, 6, 8, 10], [2, 6, 8], [6, 4], [4, 99], [4, 4], [True]):
             self.assertEqual(kc.commentary_windows(clip, invalid), kc.commentary_windows(clip))
+
+    def test_real_episode_boundaries_support_three_developed_arguments(self):
+        starts = [0, 10.06, 21.5, 30.06, 39.66, 50.14, 59.18, 67.34, 77.26, 86.7]
+        clip = {"start": 606.4, "end": 697.7, "subtitles": [
+            {"relative_start": a, "relative_end": b, "en": f"cue {n}"}
+            for n, (a, b) in enumerate(zip(starts, starts[1:] + [91.3]), 1)]}
+        windows = kc.commentary_windows(clip)
+        self.assertEqual([w["start"] for w in windows], [0, 30.06, 59.18])
+        self.assertTrue(all(140 <= w["reading_min"] <= w["reading_target"] <= 180 for w in windows))
+        short = {"index": 1, "observation": "影院和平台争的是观众的时间。",
+                 "analysis": "家里已经开通会员的一家人，多等一周就能一起看同一部电影。",
+                 "follow_through": "首周票房也会受排片数量影响，单看占比还分不清观众是赶时间还是喜欢电影。"}
+        with self.assertRaisesRegex(ValueError, "character units"):
+            kc.validate_cards({"cards": [short]}, windows[:1], [])
+
+    def test_attention_alone_cannot_establish_subscription_growth_or_sole_objective(self):
+        evidence = "The movie might appeal to fans during the football season."
+        for overreach in (
+            "观看集中在开赛前后，说明它承担的是平台拉新，院线票房只是附带结果。",
+            "比赛日影片的点击格外集中。这说明片子能带来新会员。",
+            "亚马逊要的是把体育观众拉进Prime，而不是只卖一张票。",
+        ):
+            with self.subTest(overreach=overreach), self.assertRaises(ValueError):
+                kc.review_inferences(overreach, evidence)
+        for valid in (
+            "观看高峰不能证明这部片为平台带来新会员。",
+            "更多人观看，是否就意味着新增会员？先分清新开通和原本就在的人。",
+            "球迷愿意点开和愿意为此开通会员是两件事。可以比较非会员看片前后的注册记录。",
+        ):
+            kc.review_inferences(valid, evidence)
+        kc.review_inferences("按公司披露，这次活动的目的是拉新。", "The event aimed to drive subscriber acquisition.")
 
     def test_writers_see_reviewed_translation_alongside_original(self):
         clip = {"start": 0, "end": 18, "subtitles": [
@@ -149,9 +180,9 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(commentary_gaps(55, 60, cards), [(55, 60)])
 
     def test_repair_preserves_accepted_cards_and_reuses_valid_draft(self):
-        clip = {"title": "影院", "start": 0, "end": 34, "subtitles": [
+        clip = {"title": "影院", "start": 0, "end": 35, "subtitles": [
             {"start": 0, "end": 17, "en": "The release window is shrinking."},
-            {"start": 17, "end": 34, "en": "Cinema tickets still cost money."},
+            {"start": 17, "end": 35, "en": "Cinema tickets still cost money."},
         ]}
         first = {"index": 1, "observation": "节目提到影院的独占窗口正在缩短。",
                  "analysis": "这可能让原本就想在家看片的观众少去一次影院，片方要算的是少卖一张票能换来多少新会员。"}
@@ -207,7 +238,7 @@ class KCCommentaryTests(unittest.TestCase):
                 "subtitles": [{"start": 0, "end": 25, "en": "The release windows have changed."}]}
         primary = {"id": "S1", "url": "https://studio.example/release", "title": "Issuer", "passage": "first"}
         mechanism = {"id": "S1", "url": "https://cinema.example/data", "title": "Ticket data", "passage": "second"}
-        analysis = "独占期缩短之后，想马上知道结局的观众可能仍会抢首映，周末只想消遣的人却更愿意等到在家也能看。"
+        analysis = "独占期缩短之后，想马上知道结局的观众可能仍会抢首映，周末只想消遣的人却更愿意等到在家也能看。后者家里若已经有会员，出门的成本还要算上往返路程和另外一张电影票。"
         output = {"cards": [{"index": 1, "observation": "主持人提到新片的发行时间变了。", "analysis": analysis,
                              "follow_through": "两种人看上了同一部电影，但只有前一种人愿意为少等几天单独付钱。"}]}
         with patch.object(kc, "search_sources", side_effect=[[primary], [primary, mechanism]]) as search, patch.object(

@@ -20,13 +20,23 @@ from wording_guard import WORDING_GUARD_PROMPT, sanitize_zh_wording
 
 
 SEARCH_URL = "https://api.deepseek.com/v1/tools/search"
-MAX_COMMENT_CHARS = 155
-COMMENTARY_VERSION = 3
+MAX_COMMENT_CHARS = 190
+COMMENTARY_VERSION = 4
 REVIEW_MODEL = "deepseek-v4-pro"
 
 
 def compact(value: Any) -> str:
     return " ".join(str(value or "").split())
+
+
+def reading_budget(seconds: float) -> tuple[int, int, int]:
+    # Brief transitions need fewer words. A full-length opinion has time for
+    # evidence, a developed argument and a concrete example or limitation.
+    minimum_rate = min(4.95, max(2.4, 2.4 + (seconds - 16) * 0.27))
+    minimum = min(172, max(8, round(seconds * minimum_rate)))
+    target = min(180, max(16, round(seconds * 5.55)))
+    maximum = min(MAX_COMMENT_CHARS, max(22, round(seconds * 6)))
+    return minimum, target, maximum
 
 
 def subtitle_timeline(clip: dict) -> list[tuple[float, float, str]]:
@@ -58,25 +68,29 @@ def commentary_windows(clip: dict, section_starts: list | None = None) -> list[d
 
     # The editor picks subtitle numbers, never freehand timestamps. Accept a
     # complete set only if every resulting card has a readable dwell time.
+    count = max(1, math.ceil(duration / 34), round(duration / 31))
     boundaries = []
-    if isinstance(section_starts, list) and all(type(n) is int and 1 < n <= len(timed) for n in section_starts):
+    if (isinstance(section_starts, list) and len(section_starts) == count - 1
+            and all(type(n) is int and 1 < n <= len(timed) for n in section_starts)):
         selected = [0.0, *(timed[n - 1][0] for n in section_starts), duration]
-        if all(14 <= b - a <= 33 for a, b in zip(selected, selected[1:])):
+        if all(max(14, duration / count - 5) <= b - a <= 36 for a, b in zip(selected, selected[1:])):
             boundaries = selected
     if not boundaries:
-        count = max(1, math.ceil(duration / 33), round(duration / 24))
         boundaries = [0.0]
         for index in range(1, count):
             ideal = duration * index / count
-            nearby = [t for t, _, _ in timed if abs(t - ideal) <= 4 and t - boundaries[-1] >= 14]
+            nearby = [t for t, _, _ in timed if abs(t - ideal) <= 3.5
+                      and 14 <= t - boundaries[-1] <= 36
+                      and duration - t <= 36 * (count - index)]
             boundaries.append(round(min(nearby, key=lambda t: abs(t - ideal), default=ideal), 3))
         boundaries.append(duration)
-    return [
-        {"index": index, "start": start, "end": end,
-         "reading_target": max(20, min(145, round((end - start) * 5.1))),
-         "dialogue": " ".join(line for a, b, line in timed if a < end and b > start)[:1800]}
-        for index, (start, end) in enumerate(zip(boundaries, boundaries[1:]), 1)
-    ]
+    windows = []
+    for index, (start, end) in enumerate(zip(boundaries, boundaries[1:]), 1):
+        minimum, target, maximum = reading_budget(end - start)
+        windows.append({"index": index, "start": start, "end": end, "reading_min": minimum,
+                        "reading_target": target, "reading_max": maximum,
+                        "dialogue": " ".join(line for a, b, line in timed if a < end and b > start)[:2400]})
+    return windows
 
 
 def focused_query(query: str, domain: str) -> str:
@@ -229,7 +243,31 @@ SCHEDULED_ACTIONS = (
 
 def review_inferences(text: str, evidence: str) -> None:
     """Reject a few recurring claims that should go back to the editor for repair."""
+    # Views measure attention, including that of existing customers. They do
+    # not label which viewers converted, renewed or made an additional purchase.
+    attention = r"观看|收视|开播|播放|点播|流量|热度|点击|浏览|人气|时长"
+    acquisition = r"拉新|获客|新增(?:付费)?(?:会员|订户|用户)|新(?:会员|订户)|续订|续费|把.{1,15}拉[进入来]"
+    direct_source = (r"(?:新(?:增)?(?:付费)?(?:会员|订户)|获客|续订|新註冊|新訂戶|"
+                     r"new (?:paid )?(?:subscribers|members)|(?:sign[ -]?ups|renewals|subscriber acquisition))")
+    reports_conversion = any(re.search(direct_source, line, re.I) and re.search(
+        r"追踪|追蹤|归因|歸因|统计|統計|报告|報告|调查|調查|可归因|旨在|目标是|aim(?:s|ed)? to|"
+        r"(?:attribut|track|measur|report|survey|generat|convert|dr[io]ve)", line, re.I)
+        for line in re.split(r"[。！？；;.!?\n]", evidence))
+    previous = ""
     for sentence in re.split(r"[。！？；;]", text):
+        # A direct source can support its own attributed result or objective.
+        # Even then, a viewing peak alone cannot prove who signed up.
+        connector = re.search(r"说明|证明|证实|意味着|可见|等于|等同于|带来|带动|驱动|换来|转化为|转化成", sentence)
+        if connector and re.search(acquisition, sentence[connector.end():]):
+            premise = sentence[:connector.start()]
+            if re.search(attention, (previous if len(premise) <= 4 else "") + premise) and not re.search(
+                    r"未必|不能|并不|无法|难以|不足以|不等于|能否|是否|能不能", sentence[max(0, connector.start() - 8):connector.end()]):
+                raise ValueError("attention does not identify conversions; compare attributed new subscriptions with viewing by existing members")
+        if not reports_conversion and re.search(
+            rf"(?:要的(?:就)?是|目的(?:就)?是|就是为了|承担的(?:就)?是|主要(?:是为了|靠)).{{0,22}}(?:{acquisition})", sentence
+        ):
+            raise ValueError("unsupported acquisition objective: distinguish a possible benefit from a stated company purpose")
+        previous = sentence
         # An execution timetable needs the same action AND period in the
         # original evidence. A monthly contribution cannot establish monthly sales.
         for cadence, en_cadence in EXECUTION_CADENCES:
@@ -315,18 +353,17 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             follow_through = follow_through.rstrip(" ，,；;：:") + "。"
         text = observation + "。" + analysis + follow_through
         # More time can support a more developed argument without increasing reading speed.
-        minimum = min(70, max(12, int(seconds * 2)))
-        maximum = min(MAX_COMMENT_CHARS, max(24, int(seconds * 6.0)))
+        minimum, target, maximum = reading_budget(seconds)
         # Latin titles and names occupy much less horizontal space than CJK text.
         length = sum(0.55 if c.isascii() else 1 for c in text)
-        while length > maximum:
+        while length > maximum or len(text) > MAX_COMMENT_CHARS:
             previous = re.match(r"^(.+[。！？]).+?[。！？]$", analysis)
             if not previous:
                 break
             analysis = previous[1]
             text = observation + "。" + analysis + follow_through
             length = sum(0.55 if c.isascii() else 1 for c in text)
-        if length > maximum and follow_through:
+        if (length > maximum or len(text) > MAX_COMMENT_CHARS) and follow_through:
             # Keep complete sentences. Remove extra exposition before discarding
             # an otherwise usable example or an entire approved window.
             first_consequence = re.split(r"(?<=[。！？])", follow_through)[0]
@@ -338,8 +375,9 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             if length > maximum and len(first_consequence) >= 20:
                 text = observation + "。" + first_consequence
                 length = sum(0.55 if c.isascii() else 1 for c in text)
-        if length < minimum or length > maximum or not analysis.endswith(("。", "！", "？")):
-            raise ValueError(f"window {window['index']} has {length:.0f} character units, target {minimum}–{maximum}: {text}")
+        if not minimum <= length <= maximum or len(text) > MAX_COMMENT_CHARS or not analysis.endswith(("。", "！", "？")):
+            raise ValueError(f"window {window['index']} has {length:.0f} character units; write about {target} "
+                             f"(allowed {minimum}–{maximum}). Develop a mechanism, example or alternative explanation: {text}")
         if re.search(r"https?://|\[[FS]\d+\]", text) or text in {c["comment"] for c in cards}:
             raise ValueError("remove inline links, source identifiers, or duplicate commentary")
         highlights = item.get("comment_highlights")
@@ -393,8 +431,8 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
             "Do not search another version of the same headline. Omit context_query if it adds nothing. "
             "For section_starts, choose the subtitle NUMBER at the start of each new editorial section "
             "after the opening (never include 1). Prefer an actual turn of the conversation, a question, "
-            "or a change of actor or example. Aim for 22–29 seconds per section, including the last. Combine related remarks to give readers time. "
-            "Every section must be 14–33 seconds. Return [] when timing is unsuitable. "
+            f"or a change of actor or example. Group related remarks into exactly {len(windows)} sections. Aim for 28–33 seconds when possible "
+            "and a similar reading time for the last. Use up to 36 seconds for a natural transition. Return [] if no cue fits. "
             f"Duration: {windows[-1]['end']}. Numbered subtitles: {json.dumps(cues, ensure_ascii=False)}",
             temperature=0.1, timeout=45, attempts=2,
         )
@@ -448,13 +486,15 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                    "preceding_comment": cards[-1]["comment"] if cards else "", "facts": facts}
         prompt = """你在为中国观众编写财经视频的 KC 专栏。按每个窗口的实际谈话写一屏判断，前后不要重复。
 先把整组看作一篇能顺着读下去的专栏，各屏各推进一步。同一观点不要换词重说。
-每个窗口的 reading_target 按实际停留时间估算。较长的窗口可用三四句写成一小段专栏。reading_target 是 observation、analysis、follow_through 三项的总篇幅。
-analysis 通常30–50个汉字，follow_through 通常25–42个汉字，各自只写一件事。两字段不能互相重复，也不要在句前加“观察点/可检验的条件”的标签。
+按每个窗口 reading_target 写够一段能单独读懂的专栏，reading_min / reading_max 是三项合计的硬范围。停留约30秒时，写约160–175个字（含标点），短段依该窗口目标收紧。
+这段文字由 observation、analysis、follow_through 接续成篇，读者看不到字段名。长段先交代具体争点，用两三句推演选择和代价，再用实例、反例或一项能分清不同解释的指标把话说完；每句加新信息，避免重复同一理由、凭空补背景，或三屏都用“我会看”结尾。
+约30秒的一屏可用15–32字交代缘起、75–92字展开判断、42–60字把后果讲具体，按材料灵活分配。每一项都须与上下句直接相连。不要在句前加“观察点/可检验的条件”等标签。
 观众同时会看到逐字字幕，背景只给读懂判断所需的信息。请把主要篇幅留给字幕之外的分析。
 在 analysis 里把一个因果说透：从哪一个具体条件出发，谁会改变什么行为，后果如何传到下一方。
 写之前核对材料观测的是谁、做了什么、分母是什么。只有买入人数不能推出卖压、持有期或主流交易方式；持仓占比不能说明机构在回调时申购、抵消了谁的赎回。要验证，分别看同一期间双方的实际净流量。
 区分访问、意向、授权和成交。材料只给拜访名单，就写哪条后续披露会让判断前进一步。没有同一主体、同一操作的原话或引文时，删去具体交易频率，包括冠以“可能”“通常”的季度买入、每月卖出等猜测。可以明确是作者想按什么频率对照披露。
 单一指标和同向变化只能提示待查的关系。首周票房集中也可能是后续场次少，两项数据一起上升也可能共同受宣传影响。给出能区分解释的比较，或准确说明还不知道哪一步。不要把相关性当成观众动机、平台决策或另一方行为。
+注意力、付费转化、经营目标分开写。观看集中只知道观众何时打开，既有会员也能播放。要写拉新或续订，材料须有同批观众可归因的开户或续费数据，或公司清楚表明的目标。只有总播放量时，可以提问能否带来新人，并说明要看什么才能回答。
 再在 follow_through 补上能检验这一判断的一项观察、一个能使它失效的条件，或一个日常例子。
 背景、判断、例子都为同一个问题服务。停留不少于19秒时必须单独填写 follow_through，用一个具体后果、假设性场景或核验条件。
 不能为了填这个字段杜撰已经发生的事件。短窗口可以留空。终审也须保留这个单独的 JSON 字段。
@@ -478,6 +518,7 @@ analysis 通常30–50个汉字，follow_through 通常25–42个汉字，各自
 你现在负责终审。删去跨主题硬接的资料：如果网页事实只是人物履历，却不能帮助解释本段讨论，
 请对该屏设置 use_fact=false 并补全 observation，让它纯粹基于访谈。其余屏保留相关且增益明确的事实。
 证据只允许推到它实际能到的位置：影院卖票、平台观看、续订会员分别是不同的数据，除非来源明说，不能推定发行方已掌握或使用另外两者。
+逐屏检查是否达到 reading_target 附近，短于 reading_min 的稿子不合格。把新增篇幅用在新的论据或具体例子上。复核每个“所以/说明”：播放峰值本身不能说明谁因此开户、续费或为什么买票。不得把关注度说成“平台要的就是拉新、票房只是附带”；只有直接披露才能归给平台。说明已有会员同样可以观看，或指出需要哪种来源归因的新订阅数据。
 逐句对照本窗口原话、校对译文及原始引文，不能用初稿自身作证。重点检查从人数到买卖金额、从人群结构到对手方成交、从见面到配置或执行周期的跳跃。原文没有实际买卖方向或执行周期时，删掉这项惯例，换成可观察的成交、披露或尚待验证的问题；加“可能”仍然引入未经证实的周期。
 上屏文字避开会被遮字的“投资”和“革命”。按原话选择定投、买入、持有等准确动词，保留谁做什么；不要替换出处、专名或不同口径的数据。
 对以“若某个指标…就说明…”收尾的句子，写出同一数据能否由别的原因产生。首周占比不能区分赶档与喜爱，热度与排片同涨不能证明热度决定排片，赛季后观看时长不能单独证明题材留住观众，机构占比不动不能证明从未获配。保留有判别力的比较、直接证据或明确的未知；数值太少无需虚构检验结果。

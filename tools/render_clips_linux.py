@@ -295,7 +295,6 @@ def render_overlay_images(
             "sourceCredit": clip.get("source_publisher") or source_publisher(clip.get("source_url")),
             "referenceDomains": domains,
             "titleHighlights": title_highlights,
-            "watermark": "KC桌面",
             "cta": "关注「KC桌面」，追踪国际热点",
         }
     ]
