@@ -40,16 +40,16 @@ class KCLayoutTests(unittest.TestCase):
         for name in ("迈克尔·彭博", "迈克尔 · 彭博"):
             self.assertEqual(overlays.cover_titles(title, [name, title]), ("迈克尔·彭博", title))
 
-    def test_title_hook_keeps_the_reported_guest_and_china_show_fits_more_of_a_closeup(self):
+    def test_title_hook_keeps_the_guest_and_both_render_paths_use_the_same_safe_area(self):
         title = "台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？"
         self.assertEqual(overlays.cover_titles(title, ["台湾50不只散户买", "元大投信跑六地"], "Julian"),
                          ("Julian", title))
         for function, args in ((renderer.build_filter_complex, {"duration": 1}), (
                 renderer.build_video_piece_filter, {"piece_start": 0, "piece_duration": 1})):
-            graph = function(**args, timed_overlays=[], bloomberg_source=True, show_type="china")
-            self.assertIn("ih*0.70", graph)
+            graph = function(**args, timed_overlays=[], bloomberg_source=True)
+            self.assertIn("ih*0.72", graph)
             self.assertIn("ih*116/1080", graph)
-            self.assertNotIn("ih*0.70", function(**args, timed_overlays=[], bloomberg_source=True, show_type="weekend"))
+            self.assertNotIn("ih*0.72", function(**args, timed_overlays=[]))
 
     def test_footer_centers_cta_and_signature_and_includes_sources_in_legal_text(self):
         domains = ["a-long-research-host.example.ai", "a-second-publisher.example.edu"]

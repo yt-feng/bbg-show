@@ -90,9 +90,8 @@ def merge(work: Path) -> None:
         original_name = retry["speakers"][retry_index - 1]["speaker"]
         clip["daily_speaker_index"] = indexes[original_name]
     merged = copy.deepcopy(previous)
-    for key in ("source_publisher", "show_type"):
-        if not merged.get(key) and repaired.get(key):
-            merged[key] = repaired[key]
+    if not merged.get("source_publisher") and repaired.get("source_publisher"):
+        merged["source_publisher"] = repaired["source_publisher"]
     retained_count = len(previous["clips"])
     merged["clips"].extend(repaired["clips"])
     merged["skipped_speakers"] = [

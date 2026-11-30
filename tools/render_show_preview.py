@@ -26,6 +26,7 @@ from download_bloomberg_video import BROWSER_UA, hls_urls_from_manifest, parse_p
 from kc_commentary import COMMENTARY_VERSION, add_kc_commentary
 from kc_cutaways import ASSET_DIR, photo_panel, scheduled_cutaways
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
+from subtitle_review import official_captions, review_show_subtitles
 from render_clips_linux import output_name, relative_times, validate_video
 from show_source_guard import UUID_RE, canonical_url, parse_show_date, validate_manifest
 
@@ -220,6 +221,10 @@ def acquire_source(identity, start, end, work):
     issue = validate_manifest(manifest, identity["show_date"], identity["show_type"])
     if issue:
         raise SourceError("Official manifest date or program differs from the archive")
+    # The caption URI may be signed. Only store parsed text inside the temporary work directory.
+    captions = official_captions(manifest)
+    if captions:
+        write_json(work / "english-captions.json", captions)
     # Related stories and advertisement URLs elsewhere in the response must
     # never become input candidates for this clip.
     streams = {k: manifest.get(k) or [] for k in ("streams", "secureStreams")}
@@ -291,6 +296,11 @@ def run(args):
     with tempfile.TemporaryDirectory(dir=args.work_dir, prefix="preview-") as tmp:
         work = Path(tmp)
         source = acquire_source(identity, clip["start"], clip["end"], work)
+        captions = work / "english-captions.json"
+        review_show_subtitles(plan, json.loads(captions.read_text(encoding="utf-8")) if captions.is_file() else [])
+        subtitle_review = clip.get("subtitle_review") or {}
+        if subtitle_review.get("status") != "reviewed":
+            raise ValueError("The published-show preview requires a completed Chinese subtitle review")
         add_kc_commentary(plan)
         commentary = clip.get("kc_commentary") or {}
         if (not commentary.get("cards") or commentary.get("status") != "ready"
@@ -314,6 +324,7 @@ def run(args):
                    "source_url": plan["source_url"], "asset_id": identity["asset_id"],
                    "source_start": clip["start"], "source_end": clip["end"], "source": source,
                    "commentary_status": commentary.get("status"), "search_status": commentary.get("search_status"),
+                   "subtitle_review": subtitle_review,
                    "commentary_version": COMMENTARY_VERSION, "pages_reviewed": commentary.get("pages_reviewed", 0),
                    "facts_used": commentary.get("facts_used", 0),
                    "commentary_cards": len(commentary["cards"]), "cutaways": cutaways, "output_probe": probe(movie),

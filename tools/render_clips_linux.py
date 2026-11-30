@@ -182,8 +182,6 @@ def main() -> None:
     skipped_sensitive_topic = 0
     for one_based in selected:
         clip = clips[one_based - 1]
-        if not clip.get("show_type") and payload.get("show_type"):
-            clip = dict(clip, show_type=payload["show_type"])
         if not clip.get("source_publisher"):
             publisher = source_publisher(clip["source_url"]) if clip.get("source_url") else plan_publisher
             clip = dict(clip, source_publisher=publisher)
@@ -704,7 +702,7 @@ def build_video_piece_command(
             piece_start=piece_start,
             piece_duration=piece_duration,
             timed_overlays=timed_overlays,
-            bloomberg_source=is_bloomberg_source(clip), show_type=clip.get("show_type", ""),
+            bloomberg_source=is_bloomberg_source(clip),
         ),
         "-map", "[vout]",
         "-an",
@@ -720,17 +718,16 @@ def is_bloomberg_source(clip: dict[str, Any]) -> bool:
     return publisher in ("彭博社", "Bloomberg")
 
 
-def base_video_filter(*, bloomberg_source: bool = False, show_type: str = "") -> str:
+def base_video_filter(*, bloomberg_source: bool = False) -> str:
     # Fill the interview window with widescreen footage, removing the TV
     # chyron from the bottom. Keep more of the person in narrower sources.
     crop_height = (
         f"if(gte(iw/ih\\,1.6)\\,min(ih*0.75\\,iw*{MAIN_H}/{OUT_W})\\,ih*0.75)"
     )
-    # China Show frequently uses close webcam interviews and full-frame charts.
-    # Keep enough height for a guest's mouth and chin, fitting the view into
-    # the same black window as the wider studio interview.
-    if bloomberg_source and show_type == "china":
-        crop_height = "ih*0.70"
+    # Use the same safe area for studio panels, webcams and charts. Fit the
+    # surviving image into the window so faces keep their original proportions.
+    if bloomberg_source:
+        crop_height = "if(gte(iw/ih\\,1.6)\\,ih*0.72\\,ih*0.75)"
     # The widescreen Bloomberg corner bug ends at row 114 on its 1080p feed.
     # Round upward to a chroma-aligned row for other copies of that format.
     top = "if(gte(iw/ih\\,1.6)\\,2*ceil(ih*116/1080/2)\\,0)" if bloomberg_source else "0"
@@ -749,9 +746,9 @@ def build_video_piece_filter(
     piece_start: float,
     piece_duration: float,
     timed_overlays: list[TimedOverlay],
-    bloomberg_source: bool = False, show_type: str = "",
+    bloomberg_source: bool = False,
 ) -> str:
-    parts = [base_video_filter(bloomberg_source=bloomberg_source, show_type=show_type)]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
@@ -783,7 +780,7 @@ def build_ffmpeg_command(
         image_inputs.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}", "-i", str(png)])
 
     filter_complex = build_filter_complex(
-        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip), show_type=clip.get("show_type", ""),
+        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip),
     )
     return [
         "ffmpeg",
@@ -807,9 +804,9 @@ def build_ffmpeg_command(
 
 
 def build_filter_complex(
-    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False, show_type: str = "",
+    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False,
 ) -> str:
-    parts = [base_video_filter(bloomberg_source=bloomberg_source, show_type=show_type)]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
 
     previous = "v1"
     for idx, (_, start, end, y) in enumerate(timed_overlays, start=2):

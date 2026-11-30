@@ -15,6 +15,7 @@ from typing import Any
 
 from kc_commentary import add_kc_commentary
 from kc_layout import source_publisher
+from subtitle_review import daily_captions, review_show_subtitles
 from plan_speaker_highlights import NO_ELIGIBLE_CLIPS_EXIT_CODE
 from title_refinement_status import read_title_refinement_status
 from trump_filter import remove_trump_clips_from_plan
@@ -433,6 +434,7 @@ def main() -> None:
         final_combined,
         stage="post_title_refine" if not args.skip_title_refine else "final_validation",
     )
+    review_show_subtitles(final_combined, daily_captions(args.transcript))
     add_kc_commentary(final_combined)
     final_count = len(final_combined.get("clips", [])) if isinstance(final_combined.get("clips", []), list) else 0
     final_combined["planning_status"] = "planned" if final_count else "no_eligible_clips"

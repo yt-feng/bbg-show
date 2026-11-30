@@ -101,7 +101,10 @@ layout. Bilingual subtitles and KC commentary occupy 1,286 pixels of the
 height, including 964 pixels for the commentary. The black-and-gold layout
 keeps the guest and headline at the top. The centered KC slogan sits above
 the gray footer, which credits the footage and cited research alongside the
-disclaimer and production note. Each commentary card stays
+disclaimer and production note. Both China Show and Bloomberg Weekend use the
+same crop for widescreen Bloomberg footage. At 1080p it starts 116 pixels
+below the top and keeps 72% of the source height. The remaining image fits
+inside the interview window with its original proportions. Each commentary card stays
 on screen across several lines of dialogue. The planner uses
 `DEEPSEEK_API_KEY` to search for background material and stores the source
 URL and supporting excerpt with each cited card in `highlight_plan.json`.
@@ -125,9 +128,9 @@ select the branch containing the layout, and enter `published_plan_date`,
 `clip_index`. The workflow reads the show type and source identity from that
 archive for both China Show and Bloomberg Weekend. An optional
 `preview_headline` accepts an editor’s exact wording. With an empty headline,
-the archived daily title is used. The runner uses the original programme audio
-and subtitles, researches and writes the KC cards, selects the cutaways, and
-renders the MP4 with the daily renderer. The artifact holds the MP4, editorial
+the archived daily title is used. Both paths keep the original programme audio,
+English dialogue and cue timings. They check Chinese subtitles in context, using the official timed English captions
+when available. They then research and write the KC cards and select the cutaways. The artifact holds the MP4, editorial
 plan, and receipt for 14 days. Web results and generated commentary can change
 between runs. Pin both the code commit and the archive commit when comparing
 revisions.
