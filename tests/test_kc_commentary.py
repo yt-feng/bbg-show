@@ -32,6 +32,17 @@ class KCCommentaryTests(unittest.TestCase):
         for invalid in ([2, 6, 8], [6, 4], [4, 99], [4, 4], [True]):
             self.assertEqual(kc.commentary_windows(clip, invalid), kc.commentary_windows(clip))
 
+    def test_writers_see_reviewed_translation_alongside_original(self):
+        clip = {"start": 0, "end": 18, "subtitles": [
+            {"start": 0, "end": 18, "en": "One week before it is available on Prime.",
+             "zh_filtered": "先在院线上映，一周后才上Prime。"}]}
+        clip["subtitle_review"] = {"status": "unavailable"}
+        self.assertNotIn("院线", kc.commentary_windows(clip)[0]["dialogue"])
+        clip["subtitle_review"] = {"status": "reviewed", "changed_indices": [1]}
+        window = kc.commentary_windows(clip)[0]
+        self.assertIn(clip["subtitles"][0]["en"], window["dialogue"])
+        self.assertIn(clip["subtitles"][0]["zh_filtered"], window["dialogue"])
+
     def test_missing_or_fabricated_citation_is_rejected(self):
         window = [{"index": 1, "start": 0, "end": 18}]
         analysis = "对本来就打算等会员上线的观众来说，影院如果要卖出这张票，就得给他们一个今天就出门的理由。"
@@ -65,6 +76,66 @@ class KCCommentaryTests(unittest.TestCase):
         item["analysis"] = "承接45天这个数字，观众等待期间会根据实际票价和上网日期来判断什么时候看。"
         with self.assertRaisesRegex(ValueError, "editing instructions"):
             kc.validate_cards({"cards": [item]}, window, [])
+
+    def test_recurring_purchase_fact_keeps_quote_and_denominator_without_screen_mask(self):
+        source = {"id": "S1", "passage": "參與ETF定期定額的投資人中，投資元大台灣50的人數超過三成。"}
+        result = {"facts": [{"excerpt_id": "S1.1", "window_index": 1,
+                             "zh": "2024年定期定额ETF中，投资元大台湾50的人数超过三成"}]}
+        with patch.object(kc, "request_deepseek_json", return_value=result):
+            fact = kc.verified_facts("abc", "台湾50", [{"index": 1}], [source], "2026-11-29")[0]
+        self.assertEqual(fact["quote"], source["passage"])
+        self.assertEqual(fact["claim"], "2024年定投ETF的人中，定投元大台湾50的人数超过三成")
+
+    def test_trade_schedule_needs_support_for_same_action_period_and_investor(self):
+        source = "Retail investors buy monthly. We met with sovereign funds in six markets."
+        for unsupported in (
+            "卖出压力被摊到每个月。", "机构可能每季加仓。", "主权类资金一旦纳入，买入节奏按季度走。",
+            "主权基金按月买入。",
+        ):
+            with self.subTest(unsupported=unsupported), self.assertRaisesRegex(ValueError, "execution schedule"):
+                kc.review_inferences(unsupported, source)
+        for contrary in ("The issuer does not restock weekly.", "The auditor restocks annually."):
+            with self.subTest(contrary=contrary), self.assertRaisesRegex(ValueError, "execution schedule"):
+                kc.review_inferences("这家公司每周补货。", contrary)
+        kc.review_inferences("散户按月买入。", source)
+        kc.review_inferences("主权基金按季度调仓。", "This sovereign fund rebalances quarterly.")
+        kc.review_inferences("我会按季度比较披露的持仓，再看能否查到具体的交易。", source)
+
+    def test_aggregate_shares_and_comovement_cannot_identify_trades_or_motives(self):
+        for text in (
+            "若海外机构占比上升，台股回调时本地散户的赎回会被机构申购部分对冲。",
+            "若占比不动，这趟六地拜访就还停留在接触阶段。",
+            "扣款人数增加而成交萎缩，说明持有人结构在变稳。",
+            "若首周占比明显偏高，说明观众在赶窗口，而不是被影片本身吸引。",
+            "若家数随平台热度同步放大，说明数据确实在指挥排片。",
+            "如果赛季结束后观看时长仍能维持，说明题材本身留住了人。",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                kc.review_inferences(text, "")
+        for supportable in (
+            "只有机构真的净申购，才可能抵消一部分同期散户赎回。最好能拆开两组净流量。",
+            "首周占比高还可能因为次周场次少。可以对照同档期、场次数量相近的片子。",
+            "若家数随热度同步放大，仍不能说明数据确实在指挥排片。",
+        ):
+            kc.review_inferences(supportable, "")
+
+    def test_unfounded_usual_practice_cannot_slip_through_draft_fallback(self):
+        clip = {"title": "海外机构接洽", "start": 0, "end": 18, "subtitles": [
+            {"start": 0, "end": 18, "en": "We met with sovereign funds in six markets."}]}
+        ungrounded = {"cards": [{"index": 1, "observation": "投信在多个市场接洽基金经理。",
+                                "analysis": "主权基金一旦纳入，可能每季加仓，因此资金流更稳定。"}]}
+        corrected = {"cards": [{"index": 1, "observation": "投信在多个市场接洽基金经理。",
+                               "analysis": "拜访只表明双方谈过，要判断有没有资金进来，可以等基金经理披露持仓变化后再对照。"}]}
+        proposal = {"query": "issuer"}
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(kc, "request_deepseek_json",
+                side_effect=[proposal, ungrounded, ungrounded, corrected]) as request:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "ready")
+        self.assertIn("unsupported execution schedule", request.call_args.args[2])
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(kc, "request_deepseek_json",
+                side_effect=[proposal, ungrounded, ungrounded, {"cards": []}]):
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["cards"], [])
 
     def test_past_announcement_is_framed_as_a_plan_not_a_future_event(self):
         claim = "《马登》将于11月18日上线"

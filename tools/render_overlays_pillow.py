@@ -496,7 +496,11 @@ def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, 
     headline = remove_credit(title)
     if byline and headline.startswith(byline):
         tail = headline[len(byline):]
-        if tail[:1] in ("：", ":", "｜", "|", " ", "—"):
+        # Archived plans also put an editorial hook before a colon. An
+        # identified guest should keep the byline in that case.
+        if speaker and speaker.casefold() not in byline.casefold():
+            byline = ""
+        elif tail[:1] in ("：", ":", "｜", "|", " ", "—"):
             headline = tail.lstrip(" ：:｜|—")
         elif tail:
             # A topical first line is already part of the complete headline.

@@ -35,24 +35,32 @@ FILM_IMAGES = {
                        "theatrical window", "release window", "release schedule"),
 }
 AMERICAN_FOOTBALL = re.compile(r"美式橄榄球|美式足球|超级碗|\b(?:nfl|american football|super bowl|gridiron)\b", re.ASCII)
+ETF_TERM = re.compile(r"(?<![a-z0-9])etfs?(?![a-z0-9])")
 # These are original AI illustrations. Match the discussion at each insert,
 # so a clip that changes subject can also change visual subjects.
 TOPICS = {
     "chips": ("芯片", "晶圆", "半导体", "chipmaker", "semiconductor", "wafer"),
     "trade": ("港口", "海运", "集装箱", "航运", "关税", "出口货物", "tariff", "shipping", "freight"),
-    "retail": ("零售", "超市", "购物", "消费者支出", "消费支出", "retail", "grocery", "consumer spending"),
+    # Bare “retail” can identify individual investors. The checkout photo
+    # needs evidence of shopping, stores or consumer sales.
+    "retail": ("零售门店", "零售商店", "零售额", "超市", "购物", "消费者支出", "消费支出",
+               "retail store", "supermarket", "grocery", "consumer spending", "retail sales"),
     "energy": ("原油", "油价", "油轮", "炼油", "石油", "crude oil", "oil price", "tanker"),
     "housing": ("住房", "住宅", "楼市", "房租", "房地产", "房贷", "housing", "real estate", "apartment"),
     "rates": ("利率", "降息", "加息", "借贷", "融资成本", "贷款", "interest rate", "rate cut", "borrowing"),
     "datacenter": ("数据中心", "算力", "服务器机柜", "data center", "datacenter", "compute capacity"),
     "grid": ("电网", "输电", "变电站", "电力需求", "power grid", "electricity demand", "transmission line"),
     "factory": ("汽车制造", "生产线", "工业机器人", "汽车工厂", "assembly line", "industrial robot", "auto plant"),
-    "markets": ("交易员", "交易台", "资产管理", "基金经理", "trading desk", "asset manager", "fund manager"),
+    "markets": ("交易员", "交易台", "资产管理", "基金经理", "基金定投", "指数定投", "定投基金",
+                "主权基金", "养老基金", "退休基金", "机构申购", "散户申赎", "机构投资者", "交易所交易基金",
+                "trading desk", "asset manager", "fund manager", "sovereign fund", "sovereign wealth fund",
+                "pension fund", "exchange-traded fund", "institutional investors", "retail investors"),
     "projection": (*CINEMA_TERMS, "放映", "film projector"),
-    "rental": ("租到录像带", "录像带出租", "录像带租赁", "录像带店", "video rental", "video store"),
+    "rental": ("租到录像带", "录像带出租", "录像带租赁", "录像带店", "租碟", "租赁版", "video rental", "video store", "on rental"),
     "rewind": ("倒带", "录像带倒回", "rewind the tape", "rewind those tapes"),
     "returns": ("归还录像带", "还录像带", "百视达", "return the tape", "blockbuster video"),
 }
+TAPE_SCENES = {"rental", "returns", "rewind"}
 
 
 def insert_windows(duration: float, passages=()) -> Iterator[tuple[float, float]]:
@@ -245,11 +253,12 @@ def render_cutaways(
         else:
             # A subtitle can straddle the cut. Put the longest overlap first.
             candidates = sorted(
-                ((min(end, b) - max(start, a), sub) for a, b, sub in passages if a < end and b > start),
+                ((min(end, b) - max(start, a), sub, a, b) for a, b, sub in passages if a < end and b > start),
                 key=lambda item: item[0], reverse=True,
             )
-            subtitles = [sub for _, sub in candidates]
-            text = " ".join(f"{sub.get('zh', '')} {sub.get('en', '')}" for sub in subtitles).casefold()
+            subtitles = [item[1] for item in candidates]
+            primary = subtitles[0] if subtitles else {}
+            text = f"{primary.get('zh', '')} {primary.get('en', '')}".casefold()
             midpoint = (start + end) / 2
             card = next((card for card in cards if card["start"] <= midpoint < card["end"]), None)
             if card is None:
@@ -263,17 +272,43 @@ def render_cutaways(
                 for screen, terms in FOOTBALL_SCREENS.items():
                     if any(term in text or term in analysis for term in terms):
                         topics[screen] = terms
-            # Rank the actual scene being discussed above broader KC context.
-            scores = {
-                topic: sum(4 * (term in text) + (term in analysis) for term in terms)
-                for topic, terms in topics.items() if start - last_shown.get(topic, -60) >= 60
-            }
-            topic = max(scores, key=lambda name: (scores[name], name in FOOTBALL_SCREENS), default=None)
-            if topic and scores[topic]:
+            spoken = {topic: sum(term in text for term in terms) for topic, terms in topics.items()}
+            context = {topic: sum(term in analysis for term in terms) for topic, terms in topics.items()}
+            # Match ETF/ETFs in bilingual captions without matching “Netflix”.
+            spoken["markets"] += bool(ETF_TERM.search(text))
+            context["markets"] += bool(ETF_TERM.search(analysis))
+            available = [name for name in topics if start - last_shown.get(name, -60) >= 60]
+            local_matches = {name for name in topics if spoken[name]}
+            if local_matches:
+                choices = [name for name in available if name in local_matches]
+                if not choices and local_matches & TAPE_SCENES:
+                    choices = [name for name in available if name in TAPE_SCENES]
+            else:
+                choices = [name for name in available if context[name]]
+            distances = {}
+            if len(choices) > 1 and local_matches:
+                # One archived subtitle may span two shots and two subjects.
+                # Break ties by their order within that same spoken sentence.
+                _, _, first, last = candidates[0]
+                progress = (midpoint - first) / (last - first)
+                lines = [primary.get(language, "").casefold() for language in ("zh", "en")]
+                for name in choices:
+                    distances[name] = min((
+                        abs(progress - (line.index(term) + len(term) / 2) / len(line))
+                        for line in lines for term in topics[name] if term in line
+                    ), default=1)
+            topic = max(choices, key=lambda name: (
+                spoken[name], -distances.get(name, 0), context[name], name in FOOTBALL_SCREENS,
+            ), default=None)
+            if topic:
                 panel = photo_panel(ASSET_DIR / f"{topic}.jpg")
                 last_shown[topic] = start
             else:
-                panel = analysis_panel(clip, card, subtitles, clean_text, index, seen_graphics, start)
+                panel = None
+                if local_matches:
+                    panel = analysis_panel({}, {}, [primary], clean_text, index, seen_graphics, start)
+                if panel is None:
+                    panel = analysis_panel(clip, card, subtitles, clean_text, index, seen_graphics, start)
                 if panel is None:
                     continue
         path = clip_dir / f"cutaway_{index + 1:04d}.png"

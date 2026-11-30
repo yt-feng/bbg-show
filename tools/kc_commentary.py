@@ -31,6 +31,7 @@ def compact(value: Any) -> str:
 
 def subtitle_timeline(clip: dict) -> list[tuple[float, float, str]]:
     origin = float(clip["start"])
+    reviewed = (clip.get("subtitle_review") or {}).get("status") == "reviewed"
     timed = []
     for sub in clip.get("subtitles", []):
         if not isinstance(sub, dict):
@@ -39,7 +40,11 @@ def subtitle_timeline(clip: dict) -> list[tuple[float, float, str]]:
             start, end = float(sub["relative_start"]), float(sub["relative_end"])
         else:
             start, end = float(sub["start"]) - origin, float(sub["end"]) - origin
-        dialogue = compact(sub.get("en") or sub.get("zh_filtered") or sub.get("zh"))
+        original = compact(sub.get("en"))
+        chinese = compact(sub.get("zh_filtered") or sub.get("zh"))
+        dialogue = original or chinese
+        if reviewed and original and chinese and original != chinese:
+            dialogue = f"{original} 【校对译文】{chinese}"
         if end > start and dialogue:
             timed.append((round(start, 3), round(end, 3), dialogue))
     return sorted(timed)
@@ -166,7 +171,8 @@ scope 为 context 的一般背景最多用一处：必须能解释此刻说话�
 不要因为出现相同人名就选一段履历、历史成就或花絮。讨论商业模式时，只有能具体解释该机制的事实才值得引入。
 仅在窗口中实际讨论该作品、产品或受众时补充发行日期、当事人或产品信息。
 仅从给出的原文 excerpts 中选句，返回其现成编号与最合适的窗口序号。zh 是该原句的简明中文翻译，8–42字，
-要有明确主语，只说引文能直接证明的事实。保留日期、范围、预计等限定。旧公告的计划日期用“公布的上线日为”等不依赖今天的表述，
+zh 会直接上屏。保留原文的动作和分母，例如“定投ETF的人中，有三成定投某产品”。少用“投资某产品”这类会被画面遮字的说法。来源说买入人数就写买入，不能偷换成持有人数。
+要有明确主语，只说引文能直接证明的事实。保留分母、人群、买卖方向、发生或意向、日期、范围、预计等限定。旧公告的计划日期用“公布的上线日为”等不依赖今天的表述，
 不能把旧计划写成今天仍未发生或已经发生的事实。不解释，不补充推测，不跨文章拼接。
 返回 {"facts":[{"excerpt_id":"S1.5","window_index":1,"zh":"这条原文能证实的中文事实"}]}。
 """ + json.dumps({"topic": topic, "broadcast_date": broadcast_date, "windows": windows, "source_catalog": source_catalog, "excerpts": excerpts}, ensure_ascii=False)
@@ -188,6 +194,11 @@ scope 为 context 的一般背景最多用一处：必须能解释此刻说话�
         except (ValueError, TypeError):
             continue
         zh = dated_source_claim(sanitize_zh_wording(compact(item.get("zh"))).rstrip("。！？"), broadcast_date)
+        # Inside a recurring-purchase count, the narrower verb is accurate.
+        # Do not substitute "hold": a purchase count cannot establish holdings.
+        if excerpt and re.search(r"定期定[额額]", excerpt["quote"]) and "定期定额" in zh:
+            zh = re.sub(r"([，、])投资(?=[^，。；]{2,26}的人数)", r"\1定投", zh)
+            zh = re.sub(r"(?:定期定额ETF|ETF定期定额)中，(?=定投[^，。；]{2,26}的人数)", "定投ETF的人中，", zh)
         background = bool(excerpt and excerpt["source_id"] in background_ids)
         if background and background_used:
             continue
@@ -195,6 +206,68 @@ scope 为 context 的一般背景最多用一处：必须能解释此刻说话�
             facts[idx] = {"window_index": idx, **excerpt, "claim": zh}
             background_used = background_used or background
     return list(facts.values())
+
+
+EXECUTION_CADENCES = (
+    (r"每(?:个)?交易日|每日|按日|每天", r"daily|every (?:trading )?day"),
+    (r"(?:每|按)(?:一)?(?:周|週)|每星期", r"weekly|every week"),
+    (r"(?:每|按)(?:个|個)?月", r"monthly|(?:each|every) month"),
+    (r"(?:每|按)(?:个|個)?季(?:度)?", r"quarterly|(?:each|every) quarter"),
+    (r"(?:每|按)年", r"annually|yearly|(?:each|every) year"),
+)
+SCHEDULED_ACTIONS = (
+    (r"买入|買入|申购|申購|加仓|加倉|增持|建仓|建倉",
+     r"buy(?:s|ing)?|bought|purchas(?:e[ds]?|ing)|subscrib(?:e[ds]?|ing)"),
+    (r"卖出|賣出|卖压|卖盘|賣壓|赎回|贖回|减持|減持",
+     r"sell(?:s|ing)?|sold|redeem(?:s|ed|ing)?|redemptions?"),
+    (r"调仓|調倉|再平衡", r"rebalanc(?:e[ds]?|ing)"),
+    (r"调价|調價|重新定价", r"repric(?:e[ds]?|ing)|adjust(?:s|ed|ing)? prices"),
+    (r"补库|补货|補貨", r"restock(?:s|ed|ing)?|replenish(?:es|ed|ing)?"),
+    (r"排片|调整场次", r"schedul(?:e[ds]?|ing) screenings"),
+)
+
+
+def review_inferences(text: str, evidence: str) -> None:
+    """Reject a few recurring claims that should go back to the editor for repair."""
+    for sentence in re.split(r"[。！？；;]", text):
+        # An execution timetable needs the same action AND period in the
+        # original evidence. A monthly contribution cannot establish monthly sales.
+        for cadence, en_cadence in EXECUTION_CADENCES:
+            if not re.search(cadence, sentence):
+                continue
+            for action, en_action in SCHEDULED_ACTIONS:
+                reversal = rf"(?:{action})(?:节奏|頻率|频率|压力)?(?:可能|通常|一般)?(?:会|會|是|被|都)?(?:摊到|分散到|集中在|固定在|在)?"
+                # Only match descriptions of execution. A cadence for comparing
+                # holdings or inspecting published data is an editorial choice.
+                executed = rf"(?:{cadence})(?:一次|都会|就会|进行|固定|集中)?(?:{action})|{reversal}(?:{cadence})"
+                if not re.search(executed, sentence):
+                    continue
+                evidence_period = rf"(?:{cadence}|\b(?:{en_cadence})\b)"
+                evidence_action = rf"(?:{action}|\b(?:{en_action})\b)"
+                nearby = r"[^。！？；;.,，\n]{0,90}"
+                supported = rf"{evidence_period}{nearby}{evidence_action}|{evidence_action}{nearby}{evidence_period}"
+                source_sentences = re.split(r"[。！？；;.!?\n]", evidence)
+                if re.search(r"主权|主權", sentence):
+                    source_sentences = [s for s in source_sentences if re.search(r"主[权權]|sovereign", s, re.I)]
+                elif re.search(r"机构|機構", sentence):
+                    source_sentences = [s for s in source_sentences if re.search(r"[机機][构構]|institution|sovereign", s, re.I)]
+                if any(re.search(supported, src, re.I) and not re.search(
+                       r"(?:并不|不一定|并非|未必|不按|不会|没有)|\b(?:not|never|might|whether)\b", src, re.I)
+                       for src in source_sentences):
+                    continue
+                raise ValueError("unsupported execution schedule: omit the frequency or support the same actor, action and period in the source")
+        claim = re.search(r"(?:说明|证明|证实)(?!不了)(.{1,55})", sentence)
+        if claim and not re.search(r"未必|[不未]能|无法|难以|不足以|不能据此", sentence[max(0, claim.start() - 7):claim.start()]):
+            conclusion = claim[1]
+            if (re.search(r"占比|比例|热度|时长|成交|扣款|同步|同涨|同降", sentence[:claim.start()])
+                    and re.search(r"而不是|而非|确实.{0,8}(?:指挥|决定|驱动)|本身.{0,4}(?:留住|吸引)|持有人(?:结构)?(?:在|更|变|得)*稳", conclusion)):
+                raise ValueError("a single indicator cannot establish that motive or cause; identify another explanation or a comparison")
+        if (re.search(r"(?:机构|機構|外资|外資).{0,5}(?:占比|比重)(?:上升|增加|提高)", sentence)
+                and re.search(r"(?:赎回|贖回).{0,10}(?:会被|将被).{0,12}(?:申购|申購).{0,8}(?:对冲|抵消)", sentence)):
+            raise ValueError("a holdings share cannot imply offsetting purchases and redemptions; condition the inference on actual flows")
+        if (re.search(r"(?:占比|比重|比例)(?:不动|不变|没有变|未变)", sentence)
+                and re.search(r"(?:就|表明|说明|证明).{0,10}(?:只|仍|还).{0,4}停留在(?:接触|意向|洽谈)", sentence)):
+            raise ValueError("unchanged aggregate shares cannot establish that no individual transaction occurred")
 
 
 def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[dict]:
@@ -234,6 +307,8 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
         # The fact card establishes an event, not a private business motive.
         if re.search(r"压根(?:儿)?(?:没|不)|真正(?:的)?目的(?:是|在于)|要的就是|它要的是|唯一目的", full_analysis):
             raise ValueError(f"window {window['index']} asserts a private motive; describe a conditional choice or observable outcome")
+        evidence = compact(window.get("dialogue")) + "\n" + (fact["quote"] if fact else "")
+        review_inferences(observation + "。" + analysis + "。" + follow_through, evidence)
         if not analysis.endswith(("。", "！", "？")):
             analysis = analysis.rstrip(" ，,；;：:") + "。"
         if follow_through and not follow_through.endswith(("。", "！", "？")):
@@ -377,6 +452,9 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 analysis 通常30–50个汉字，follow_through 通常25–42个汉字，各自只写一件事。两字段不能互相重复，也不要在句前加“观察点/可检验的条件”的标签。
 观众同时会看到逐字字幕，背景只给读懂判断所需的信息。请把主要篇幅留给字幕之外的分析。
 在 analysis 里把一个因果说透：从哪一个具体条件出发，谁会改变什么行为，后果如何传到下一方。
+写之前核对材料观测的是谁、做了什么、分母是什么。只有买入人数不能推出卖压、持有期或主流交易方式；持仓占比不能说明机构在回调时申购、抵消了谁的赎回。要验证，分别看同一期间双方的实际净流量。
+区分访问、意向、授权和成交。材料只给拜访名单，就写哪条后续披露会让判断前进一步。没有同一主体、同一操作的原话或引文时，删去具体交易频率，包括冠以“可能”“通常”的季度买入、每月卖出等猜测。可以明确是作者想按什么频率对照披露。
+单一指标和同向变化只能提示待查的关系。首周票房集中也可能是后续场次少，两项数据一起上升也可能共同受宣传影响。给出能区分解释的比较，或准确说明还不知道哪一步。不要把相关性当成观众动机、平台决策或另一方行为。
 再在 follow_through 补上能检验这一判断的一项观察、一个能使它失效的条件，或一个日常例子。
 背景、判断、例子都为同一个问题服务。停留不少于19秒时必须单独填写 follow_through，用一个具体后果、假设性场景或核验条件。
 不能为了填这个字段杜撰已经发生的事件。短窗口可以留空。终审也须保留这个单独的 JSON 字段。
@@ -385,6 +463,7 @@ analysis 通常30–50个汉字，follow_through 通常25–42个汉字，各自
 篇幅重点留给 KC 的判断，写清哪个人会作什么选择、为什么。可以用生活中一个具体动作、反例、成本差别或可观察的结果，
 拆开原话里没有讲明白的一步。明确条件的推演无需假装已经发生。不要每屏依次套“事实、影响、反例”的同一套句式。
 若 facts 中有匹配该窗口 index 的事实，程序已指定其 claim 作为该屏首句，observation 留空。analysis 和 follow_through 直接写观众要读的文字。
+材料中出现【校对译文】时，将该行与紧邻的英文原话结合理解；保留校对清楚的时间顺序、单位、主体和不确定措辞。
 不要重复已有的事实句。不要自行写新引文或添加数字。其余窗口的 observation 根据原话写出该段讨论的具体前提。主持人的问题、假设和当事人的观点要保留归属，
 有出入的时长与顺序以“如果”展开，别写成定论。analysis 不引入新的数字、时长或行业既成事实，要从首句承接一个具体推论。
 避免把个案推广为整个行业。区分已知和判断，但可以用疑问、取舍、对照或具体人物的选择来表达。
@@ -399,6 +478,9 @@ analysis 通常30–50个汉字，follow_through 通常25–42个汉字，各自
 你现在负责终审。删去跨主题硬接的资料：如果网页事实只是人物履历，却不能帮助解释本段讨论，
 请对该屏设置 use_fact=false 并补全 observation，让它纯粹基于访谈。其余屏保留相关且增益明确的事实。
 证据只允许推到它实际能到的位置：影院卖票、平台观看、续订会员分别是不同的数据，除非来源明说，不能推定发行方已掌握或使用另外两者。
+逐句对照本窗口原话、校对译文及原始引文，不能用初稿自身作证。重点检查从人数到买卖金额、从人群结构到对手方成交、从见面到配置或执行周期的跳跃。原文没有实际买卖方向或执行周期时，删掉这项惯例，换成可观察的成交、披露或尚待验证的问题；加“可能”仍然引入未经证实的周期。
+上屏文字避开会被遮字的“投资”和“革命”。按原话选择定投、买入、持有等准确动词，保留谁做什么；不要替换出处、专名或不同口径的数据。
+对以“若某个指标…就说明…”收尾的句子，写出同一数据能否由别的原因产生。首周占比不能区分赶档与喜爱，热度与排片同涨不能证明热度决定排片，赛季后观看时长不能单独证明题材留住观众，机构占比不动不能证明从未获配。保留有判别力的比较、直接证据或明确的未知；数值太少无需虚构检验结果。
 写“我想拿什么数据比较”比声称“数据决定了什么”更准确。不要把一种可能的经济解释写成已知的经营目的。
 用播出日期理解早期公告的时态。访谈中的数字和具体安排要归给提问者或嘉宾；没有证据时不得断言谁“为了”什么。
 当分析只用同义词重说字幕时，换成一个具体的场景，或观众之后能够拿来验证的判断。

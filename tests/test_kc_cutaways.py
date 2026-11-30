@@ -83,6 +83,20 @@ class CutawayTests(unittest.TestCase):
         self.assertEqual(len(layers), 1)
         metric.assert_called_once_with("约八秒", "首次回应约八秒", "KC 观察中的数字")
 
+    def test_local_actions_beat_the_broader_commentary_during_cooldown(self):
+        clip = {"start": 0, "end": 18, "kc_commentary": {"cards": [
+            {"start": 0, "end": 18, "comment": "影院要为新片排片，再加场。"},
+        ]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for speech, expected in [
+                ("你还记得以前怎么倒带吗？", ["rewind.jpg", "rental.jpg"]),
+                ("百视达当年的做法已成过去，如今电影公司按当地情况排片。", ["returns.jpg", "screen_booking.jpg"]),
+            ]:
+                with self.subTest(speech=speech), patch.object(inserts, "photo_panel", wraps=inserts.photo_panel) as photo:
+                    inserts.render_cutaways(clip, folder, folder, [(0, 4, {}), (4, 15, {"zh": speech})], str)
+                    self.assertEqual([call.args[0].name for call in photo.call_args_list], expected)
+
     def test_football_screen_images_require_both_topics_in_current_passage(self):
         examples = [
             ("新电影首映", "这部动画片在院线取得出色票房。", "projection.jpg"),
@@ -106,6 +120,28 @@ class CutawayTests(unittest.TestCase):
                                             [(0, 4, {"zh": "开场"}), (4, 8, {"zh": speech})], str)
                     chosen = photo.call_args.args[0].name if photo.called else None
                     self.assertEqual(chosen, expected)
+
+    def test_market_participants_and_physical_shoppers_get_different_images(self):
+        cases = [
+            ("本地和国际，以及零售和机构。", "as well as retail and institutional", "散户申赎与机构申购。", "markets.jpg"),
+            ("本地和国际，以及零售和机构。", "as well as retail and institutional", "", None),
+            ("更多人定期定额买入ETF。", "", "", "markets.jpg"),
+            ("", "Demand for ETFs grew.", "", "markets.jpg"),
+            ("主权基金与养老基金", "", "", "markets.jpg"),
+            ("基金定投的持有人", "", "", "markets.jpg"),
+            ("超市购物支出增加。", "Retail sales at grocery stores rose.", "", "retail.jpg"),
+            ("争取市场份额。", "maintaining market share", "", None),
+            ("", "Netflix increased its market share.", "", None),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for zh, en, comment, expected in cases:
+                clip = {"start": 0, "end": 13, "kc_commentary": {"cards": [
+                    {"start": 0, "end": 13, "comment": comment},
+                ]}}
+                with self.subTest(zh=zh, en=en, comment=comment), patch.object(inserts, "photo_panel", wraps=inserts.photo_panel) as photo:
+                    inserts.render_cutaways(clip, folder, folder, [(0, 4, {}), (4, 9, {"zh": zh, "en": en})], str)
+                    self.assertEqual(photo.call_args.args[0].name if photo.called else None, expected)
 
     def test_layers_that_span_a_chunk_boundary_appear_on_both_sides(self):
         cutaway = (Path("insert.png"), 60, 63, render.MAIN_Y)
