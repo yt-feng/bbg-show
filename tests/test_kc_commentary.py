@@ -1,3 +1,5 @@
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -62,6 +64,21 @@ class KCCommentaryTests(unittest.TestCase):
         ):
             kc.review_inferences(valid, evidence)
         kc.review_inferences("按公司披露，这次活动的目的是拉新。", "The event aimed to drive subscriber acquisition.")
+
+    def test_real_duplicate_release_lead_is_returned_to_the_editor(self):
+        window = {"index": 1, "start": 0, "end": 29}
+        raw = {"index": 1, "observation": "亚马逊米高梅11月11日先在美国小范围院线上映，一周后才上线流媒体。",
+               "analysis": "独占期从几个月缩到几天，改变的是观众愿不愿意为了早点知道结局特地出门。亚马逊米高梅让马登传记片先在美国小范围院线上映，一周后上线Prime。",
+               "follow_through": "同样爱看橄榄球，一个孩子已经有季票的家庭，可能把预算留给周末现场；总怕朋友讲出结局的球迷却愿意买票抢先看。"}
+        with self.assertRaisesRegex(ValueError, "opening fact is restated"):
+            kc.validate_cards({"cards": [raw]}, [window], [])
+
+    def test_syndicated_copy_does_not_become_the_original_source(self):
+        entries = [{"url": f"https://{host}/release", "title": "Release timetable",
+                    "content": "The release date was discussed.", "rerank_score": 0.9}
+                   for host in ("opera.news", "www.msn.com", "issuer.example")]
+        with patch.object(kc, "urlopen", return_value=io.BytesIO(json.dumps({"results": entries}).encode())):
+            self.assertEqual([s["url"] for s in kc.search_sources("abc", "release")], ["https://issuer.example/release"])
 
     def test_writers_see_reviewed_translation_alongside_original(self):
         clip = {"start": 0, "end": 18, "subtitles": [
@@ -138,6 +155,7 @@ class KCCommentaryTests(unittest.TestCase):
             "若占比不动，这趟六地拜访就还停留在接触阶段。",
             "扣款人数增加而成交萎缩，说明持有人结构在变稳。",
             "若首周占比明显偏高，说明观众在赶窗口，而不是被影片本身吸引。",
+            "如果首周票房集中、第二周迅速转淡，说明窗口期确实在压缩观众耐心。",
             "若家数随平台热度同步放大，说明数据确实在指挥排片。",
             "如果赛季结束后观看时长仍能维持，说明题材本身留住了人。",
         ):
@@ -164,7 +182,7 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(result["status"], "ready")
         self.assertIn("unsupported execution schedule", request.call_args.args[2])
         with patch.object(kc, "search_sources", return_value=[]), patch.object(kc, "request_deepseek_json",
-                side_effect=[proposal, ungrounded, ungrounded, {"cards": []}]):
+                side_effect=[proposal, ungrounded, ungrounded, {"cards": []}, ungrounded, ungrounded]):
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["cards"], [])
 
@@ -196,10 +214,35 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(result["status"], "ready")
         self.assertEqual([c["copy_stage"] for c in result["cards"]], ["reviewed", "validated_draft"])
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
-                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, partial, partial, {"cards": []}]):
+                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, partial, partial, {"cards": []}, {}, {}]):
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "partial")
         self.assertEqual([(c["start"], c["end"]) for c in result["cards"]], [(0, 17)])
+
+    def test_targeted_repair_keeps_sound_short_draft_and_appends_one_useful_point(self):
+        clip = {"title": "影院", "start": 0, "end": 30, "subtitles": [
+            {"start": 0, "end": 30, "en": "This film reaches streaming one week after cinemas."}]}
+        item = {"index": "1", "observation": "访谈把同一部片在影院和平台的档期放在一起比较。",
+                "analysis": "对原本就有会员的家庭，等一周就能在家看；对怕朋友讲出结局的观众，电影票买到的还有抢先讨论的机会。",
+                "follow_through": "要分清两群观众有多少，单看首日售票远远不够，还可以问他们为什么当晚要来。"}
+        extra = "可以用同城、同场次的相似影片做对照，再看实际到场与预售变化。若上映规模先缩小，票房减少也可能只是可选场次少了。"
+        replies = [{"query":"cinema"}, {"cards": [item]}, {"cards": [item]}, {"cards": []}, {"append": extra}]
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=replies) as api:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["cards"][0]["copy_stage"], "single_repair")
+        self.assertEqual(result["cards"][0]["comment"], item["observation"] + item["analysis"] + item["follow_through"] + extra)
+        self.assertIn("请补约", api.call_args.args[2])
+
+    def test_overshoot_reports_real_submitted_length_if_no_complete_cut_will_fit(self):
+        window = {"index": 2, "start": 30, "end": 60}
+        intro, reason, ending = "这是问题的前提", "甲" * 135 + "。", "乙" * 64 + "。"
+        with self.assertRaises(kc.CardLengthError) as error:
+            kc.fit_card(window, intro, reason, ending)
+        self.assertEqual(error.exception.category, "too_long")
+        self.assertEqual(error.exception.units, len(intro + "。" + reason + ending))
+        self.assertIn("请减约", str(error.exception))
 
     def test_long_card_keeps_its_specific_consequence_when_shortening_a_draft(self):
         window = [{"index": 1, "start": 0, "end": 20}]

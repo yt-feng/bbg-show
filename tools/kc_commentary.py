@@ -9,6 +9,7 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from difflib import SequenceMatcher
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -127,6 +128,10 @@ def search_sources(api_key: str, query: str) -> list[dict]:
         url = compact(item.get("url"))
         parsed = urlsplit(url)
         if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or url in seen:
+            continue
+        # Syndicated copies do not identify the publisher that actually made
+        # an announcement. Keep looking for its original instead.
+        if parsed.hostname.removeprefix("www.") in ("opera.news", "msn.com", "news.google.com"):
             continue
         # Verify cited text against the returned page itself, never a generated search summary.
         content = str(item.get("content") or "").strip()
@@ -297,8 +302,8 @@ def review_inferences(text: str, evidence: str) -> None:
         claim = re.search(r"(?:说明|证明|证实)(?!不了)(.{1,55})", sentence)
         if claim and not re.search(r"未必|[不未]能|无法|难以|不足以|不能据此", sentence[max(0, claim.start() - 7):claim.start()]):
             conclusion = claim[1]
-            if (re.search(r"占比|比例|热度|时长|成交|扣款|同步|同涨|同降", sentence[:claim.start()])
-                    and re.search(r"而不是|而非|确实.{0,8}(?:指挥|决定|驱动)|本身.{0,4}(?:留住|吸引)|持有人(?:结构)?(?:在|更|变|得)*稳", conclusion)):
+            if (re.search(r"占比|比例|票房|上座|排片|热度|时长|成交|扣款|同步|同涨|同降", sentence[:claim.start()])
+                    and re.search(r"而不是|而非|确实.{0,8}(?:指挥|决定|驱动|压缩)|观众(?:的)?耐心|本身.{0,4}(?:留住|吸引)|持有人(?:结构)?(?:在|更|变|得)*稳", conclusion)):
                 raise ValueError("a single indicator cannot establish that motive or cause; identify another explanation or a comparison")
         if (re.search(r"(?:机构|機構|外资|外資).{0,5}(?:占比|比重)(?:上升|增加|提高)", sentence)
                 and re.search(r"(?:赎回|贖回).{0,10}(?:会被|将被).{0,12}(?:申购|申購).{0,8}(?:对冲|抵消)", sentence)):
@@ -306,6 +311,48 @@ def review_inferences(text: str, evidence: str) -> None:
         if (re.search(r"(?:占比|比重|比例)(?:不动|不变|没有变|未变)", sentence)
                 and re.search(r"(?:就|表明|说明|证明).{0,10}(?:只|仍|还).{0,4}停留在(?:接触|意向|洽谈)", sentence)):
             raise ValueError("unchanged aggregate shares cannot establish that no individual transaction occurred")
+
+
+def character_units(text: str) -> float:
+    return sum(0.55 if c.isascii() else 1 for c in text)
+
+
+class CardLengthError(ValueError):
+    def __init__(self, window: dict, text: str, minimum: int, target: int, maximum: int):
+        units = character_units(text)
+        self.units = units
+        self.category = "too_short" if units < minimum else "too_long"
+        action = "补" if units < minimum else "减"
+        difference = max(round(abs(target - units)), len(text) - MAX_COMMENT_CHARS)
+        super().__init__(f"window {window['index']} ({window['end']-window['start']:.1f}s): "
+                         f"{len(text)}个实际字符，{units:.1f} character units。"
+                         f"目标{target}，允许{minimum}–{maximum}，实际字符不得超过{MAX_COMMENT_CHARS}。"
+                         f"请{action}约{difference}字。")
+
+
+def fit_card(window: dict, observation: str, analysis: str, follow_through: str) -> str:
+    minimum, target, maximum = reading_budget(window["end"] - window["start"])
+    text = observation + "。" + analysis + follow_through
+    units = character_units(text)
+    if minimum <= units <= maximum and len(text) <= MAX_COMMENT_CHARS:
+        return text
+    if units >= minimum:
+        # Try removing complete trailing sentences only. Keep the opening,
+        # at least one sentence of reasoning, and at least one of the payoff.
+        reasons = [s for s in re.split(r"(?<=[。！？])", analysis) if s]
+        payoffs = [s for s in re.split(r"(?<=[。！？])", follow_through) if s] or [""]
+        candidates = []
+        for n in range(1, len(reasons) + 1):
+            for m in range(1, len(payoffs) + 1):
+                candidate = observation + "。" + "".join(reasons[:n] + payoffs[:m])
+                size = character_units(candidate)
+                if minimum <= size <= maximum and len(candidate) <= MAX_COMMENT_CHARS:
+                    candidates.append((abs(size - target), candidate))
+        if candidates:
+            return min(candidates, key=lambda pair: pair[0])[1]
+    # Report the actual submitted draft. A discarded trial cut may have
+    # undershot the minimum even though the author really needs to shorten it.
+    raise CardLengthError(window, text, minimum, target, maximum)
 
 
 def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[dict]:
@@ -351,35 +398,17 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             analysis = analysis.rstrip(" ，,；;：:") + "。"
         if follow_through and not follow_through.endswith(("。", "！", "？")):
             follow_through = follow_through.rstrip(" ，,；;：:") + "。"
-        text = observation + "。" + analysis + follow_through
-        # More time can support a more developed argument without increasing reading speed.
-        minimum, target, maximum = reading_budget(seconds)
-        # Latin titles and names occupy much less horizontal space than CJK text.
-        length = sum(0.55 if c.isascii() else 1 for c in text)
-        while length > maximum or len(text) > MAX_COMMENT_CHARS:
-            previous = re.match(r"^(.+[。！？]).+?[。！？]$", analysis)
-            if not previous:
-                break
-            analysis = previous[1]
-            text = observation + "。" + analysis + follow_through
-            length = sum(0.55 if c.isascii() else 1 for c in text)
-        if (length > maximum or len(text) > MAX_COMMENT_CHARS) and follow_through:
-            # Keep complete sentences. Remove extra exposition before discarding
-            # an otherwise usable example or an entire approved window.
-            first_consequence = re.split(r"(?<=[。！？])", follow_through)[0]
-            text = observation + "。" + analysis + first_consequence
-            length = sum(0.55 if c.isascii() else 1 for c in text)
-            if length > maximum and not fact:
-                text = analysis + first_consequence
-                length = sum(0.55 if c.isascii() else 1 for c in text)
-            if length > maximum and len(first_consequence) >= 20:
-                text = observation + "。" + first_consequence
-                length = sum(0.55 if c.isascii() else 1 for c in text)
-        if not minimum <= length <= maximum or len(text) > MAX_COMMENT_CHARS or not analysis.endswith(("。", "！", "？")):
-            raise ValueError(f"window {window['index']} has {length:.0f} character units; write about {target} "
-                             f"(allowed {minimum}–{maximum}). Develop a mechanism, example or alternative explanation: {text}")
+        text = fit_card(window, observation, analysis, follow_through)
         if re.search(r"https?://|\[[FS]\d+\]", text) or text in {c["comment"] for c in cards}:
             raise ValueError("remove inline links, source identifiers, or duplicate commentary")
+        # Catch factual leads copied again mid-paragraph, even if the writer
+        # swaps the date, adds a proper name, or changes the ending slightly.
+        lead, *body = [re.sub(r"[^\w]", "", s).lower() for s in re.split(r"[。！？]", text) if s]
+        for sentence in body:
+            if len(lead) >= 15 and len(sentence) >= 15:
+                similarity = SequenceMatcher(None, lead, sentence)
+                if similarity.ratio() > 0.62 and similarity.find_longest_match().size >= 10:
+                    raise ValueError("the opening fact is restated; use those words to explain a different choice, cost or counterexample")
         highlights = item.get("comment_highlights")
         if not isinstance(highlights, list):
             highlights = []
@@ -536,25 +565,54 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
         accepted = {}
         pending = {w["index"]: w for w in group}
 
-        def collect(raw: dict, origin: str) -> list[str]:
+        repairs = {}
+
+        def collect(raw: dict, origin: str, requested: set[int]) -> list[str]:
             issues = []
+            seen = set()
             items = raw.get("cards")
             if not isinstance(items, list):
-                return ["missing cards array"]
+                items = [raw] if len(requested) == 1 and raw.get("analysis") else []
             for item in items:
                 if not isinstance(item, dict):
                     continue
                 idx = item.get("index")
-                if not isinstance(idx, int) or idx not in pending:
+                if idx is None and len(requested) == 1 and (origin == "single_repair" or len(group) == 1):
+                    idx = next(iter(requested))
+                if isinstance(idx, str) and re.fullmatch(r"[1-9][0-9]*", idx):
+                    idx = int(idx)
+                if type(idx) is not int or idx not in pending or idx not in requested:
                     continue
+                item = dict(item, index=idx)
+                window = pending[idx]
+                seen.add(idx)
                 try:
-                    card = validate_cards({"cards": [item]}, [pending[idx]], facts)[0]
+                    card = validate_cards({"cards": [item]}, [window], facts)[0]
                 except ValueError as exc:
-                    issues.append(str(exc))
+                    detail = str(exc)
+                    if isinstance(exc, CardLengthError):
+                        category = exc.category
+                    elif "opening fact is restated" in detail:
+                        category = "duplicate_fact"
+                    elif any(word in detail for word in ("motive", "unsupported", "indicator", "cannot", "conversions")):
+                        category = "unsupported_inference"
+                    else:
+                        category = "copy_format"
+                    print(f"KC review stage={origin} window={idx} result={category} detail={detail}", flush=True)
+                    issues.append(f"window {idx}: {detail}")
+                    # A structurally sound argument needing only length edits is
+                    # a better repair seed than one containing an unsupported claim.
+                    score = abs(exc.units - window["reading_target"]) if isinstance(exc, CardLengthError) else 1000
+                    if idx not in repairs or score <= repairs[idx][0]:
+                        repairs[idx] = (score, item, detail, category)
                     continue
                 card["copy_stage"] = origin
                 accepted[idx] = card
                 del pending[idx]
+                print(f"KC review stage={origin} window={idx} result=accepted chars={len(card['comment'])}", flush=True)
+            for idx in sorted(requested - seen):
+                issues.append(f"window {idx}: missing card")
+                print(f"KC review stage={origin} window={idx} result=missing_card", flush=True)
             return issues
 
         for attempt in range(2):
@@ -562,14 +620,48 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                 raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=0.2, timeout=150,
                                            attempts=2, model=review_model)
             except DeepSeekAPIError:
+                print(f"KC review stage=reviewed windows={sorted(pending)} result=model_unavailable", flush=True)
                 break
-            errors = collect(raw, "reviewed")
+            errors = collect(raw, "reviewed", set(pending))
             if not pending:
                 break
-            prompt += ("\n只重写这些未通过校验的窗口：" + str(list(pending))
-                       + "。错误：" + str(errors) + "。上一版：" + json.dumps(raw, ensure_ascii=False))
+            prompt += ("\n只重写这些未通过校验的窗口：" + str(list(pending)) + "。错误：" + str(errors)
+                       + "。按每屏 reading_target 核字数。初稿已有观点就保留，用新的具体例子或对照补足。上一版："
+                       + json.dumps(raw, ensure_ascii=False))
         if pending:
-            collect(draft, "validated_draft")
+            collect(draft, "validated_draft", set(pending))
+
+        # A group editor working on three long arguments can repeatedly miss
+        # one window's budget. Repair each outstanding item in isolation.
+        for idx, window in list(pending.items()):
+            fact = next((f for f in facts if f["window_index"] == idx), None)
+            for attempt in range(2):
+                _, seed, issue, category = repairs.get(idx, (0, {}, "没有收到完整稿件", "missing_card"))
+                data = {"topic": title, "date": broadcast_date, "window": window, "fact": fact,
+                        "rejected_draft": seed, "required_fix": issue}
+                instruction = """只负责给定这一屏，不写相邻屏。按阅读时长、实际差额和 reading_target 修订。事实、因果和具体后果需连贯，句句增加信息。
+原始引文与对话是依据，初稿不能作证。不能仅凭浏览、播放或票房证明开户、新会员归属、观众动机或经营目的。引用只在原文直接支持此段时使用；不能加入未证实的时间、交易周期或数字。
+数据口径不够时，说明还有哪种解释，或什么额外证据才能回答。保持主体、时间和动作一致。不得重复开头事实或用同义句凑字。
+"""
+                if category == "too_short":
+                    instruction += """当前已核对的原论证可用。只返回 {"append":"一到两句可直接接在现稿结尾的新内容。"}，长度对准差额。可以具体解释已有判断对另一方的后果，或增加能区分另一种解释的对照。程序会保留原文、合并并重新校验。"""
+                else:
+                    instruction += """过长时，在完整保留开头前提、判断和后果的基础上精简整句；其余问题根据 required_fix 重写。只返回 {"index":1,"use_fact":true,"observation":"事实启用时留空","analysis":"独立判断","follow_through":"具体后果、比较或局限"}，index 使用输入编号。"""
+                try:
+                    fixed = request_deepseek_json(api_key, EDITOR, instruction + "\n" + json.dumps(data, ensure_ascii=False),
+                                                 temperature=0.25, timeout=100, attempts=2, model=review_model)
+                except DeepSeekAPIError:
+                    print(f"KC review stage=single_repair window={idx} result=model_unavailable", flush=True)
+                    break
+                if category == "too_short" and isinstance(fixed.get("append"), str):
+                    ending = compact(seed.get("follow_through")).rstrip("。！？")
+                    addition = compact(fixed["append"])
+                    fixed = {"cards": [dict(seed, follow_through=(ending + "。" if ending else "") + addition)]}
+                collect(fixed, "single_repair", {idx})
+                if idx not in pending:
+                    break
+        if pending:
+            print(f"KC review result=incomplete accepted={sorted(accepted)} missing={sorted(pending)}", flush=True)
         # Leave gaps to the renderer's existing subtitle-specific comments. A
         # single malformed model item must not discard its accepted neighbours.
         cards.extend(accepted[idx] for idx in sorted(accepted))
