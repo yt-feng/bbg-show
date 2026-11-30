@@ -190,6 +190,8 @@ SPOKEN_PAIR = re.compile(r"(?:一边|一手)(?:是|通过)?([^，。；、]{2,10
 CHOICE_PAIR = re.compile(r"(?:分清|辨别|判断|区分|究竟)是([^，。；！？]{2,10}?)还是([^，。；！？]{2,10})(?=[，。；！？]|$)")
 FORMULA = re.compile(r"(?<![a-zA-Z])([a-zA-Z])\s*(乘以|除以|加上|减去|[×÷+−])\s*([a-zA-Z])\s*"
                      r"(?:等于|=)\s*([a-zA-Z])\s*[，,:：]\s*([^。！？；]{4,26})(?=[。！？；]|$)")
+CHECK = re.compile(r"(?:我会|我们会|可以|要|值得)(?:看|核对|对照|比较|检验|观察)")
+QUESTION_WORD = re.compile(r"是否|能否|有没有|有多少|占多少|会不会|值不值|要不要|该不该")
 
 
 def editorial_excerpts(body):
@@ -200,20 +202,31 @@ def editorial_excerpts(body):
     for sentence in re.findall(r"[^。！？；!?;]+[。！？；!?;]?", body):
         sentence = sentence.strip()
         phrase = sentence.rstrip("。；;")
+        if (re.search(r"(?:必然|肯定|一定|必定)(?:会|能|导致|决定)", phrase)
+                and not re.search(r"不代表|不意味着|并非|未必|不能断定", phrase)):
+            continue
         parts = re.split(r"[，：]", phrase)
         if phrase.endswith(("？", "?")) and 6 <= len(phrase) <= 34:
             yield phrase, "KC 提问"
             continue
         for i, part in enumerate(parts):
             following = parts[i + 1] if i + 1 < len(parts) else ""
-            if CONDITION.match(part) or following.startswith(("而是", "而不是", "而非", "意味着", "因此")):
+            if i and part.startswith(("以及", "还有")) and CHECK.search(phrase) and QUESTION_WORD.search(part):
+                question = part[2:].strip()
+                if 8 <= len(question) <= 30:
+                    yield question + "？", "KC 提问"
+            explicit_contrast = following.startswith(("与", "和", "跟")) and re.search(r"两种|两回事|不同", following)
+            if CONDITION.match(part) or explicit_contrast or following.startswith(("而是", "而不是", "而非", "意味着", "因此")):
                 if following and not CONDITION.match(following):
                     claim = part + "，" + following
                     if 10 <= len(claim) <= 36:
                         yield claim, "KC 判断"
             elif (not CONTINUATION.match(part) and not (i and CONDITION.match(parts[i - 1]))
-                  and 9 <= len(part) <= 30 and JUDGMENT.search(part)):
-                yield part, "KC 观察"
+                  and 9 <= len(part) <= 30):
+                if CHECK.match(part) and re.search(r"比例|人数|占比|认知度|份额|时长|次数|是否|能否|有没有|走向|变化", part):
+                    yield part, "KC 验证线索"
+                elif JUDGMENT.search(part) or re.search(r"不(?:等于|代表|意味着)|成了.{2,12}(?:指标|依据|门槛|条件)", part):
+                    yield part, "KC 观察"
 
 
 def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
@@ -249,7 +262,12 @@ def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
                 if (match and 4 <= len(clause) <= 32 and not CONDITION.match(clause)
                         and not (i and CONDITION.match(clauses[i - 1]))
                         and not CONTINUATION.match(clause) and not clause.endswith(("的人", "的观众", "的时候"))):
-                    metrics.append((metric_panel, (match.group(), clause, label)))
+                    context = clause
+                    if match.start() == 0 and re.match(r"(?:以|之)?[前后起]", clause[match.end():]):
+                        if not i or len(clauses[i - 1] + clause) > 31:
+                            continue
+                        context = clauses[i - 1] + "，" + clause
+                    metrics.append((metric_panel, (match.group(), context, label)))
     if index % 2:
         choices[:0] = metrics
     else:
@@ -262,7 +280,16 @@ def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
     # Rank verbatim editorial observations against the current spoken subject.
     # A pair of isolated caption highlights cannot establish a relationship.
     caption = " ".join(spoken)
-    excerpts = sorted(editorial_excerpts(body), key=lambda item: (
+    excerpts = list(editorial_excerpts(body))
+    # Keep the writer's qualifications and attribution verbatim. A short
+    # reviewed fact can stand alone even when it contains no numeric metric.
+    for evidence in card.get("evidence") or []:
+        if not isinstance(evidence, dict) or not evidence.get("source_id") or not evidence.get("quote"):
+            continue
+        claim = clean_text(evidence.get("claim") or "").strip().rstrip("。")
+        if 8 <= len(claim) <= 36 and re.search(r"(?:^|[。！？；])" + re.escape(claim) + r"(?=$|[，。！？；])", body):
+            excerpts.append((claim, "事件背景"))
+    excerpts.sort(key=lambda item: (
         sum(item[0][i:i + 2] in caption for i in range(len(item[0]) - 1)),
         item[1] == "KC 提问", -abs(len(item[0]) - 17),
     ), reverse=True)

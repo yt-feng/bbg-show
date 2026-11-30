@@ -105,6 +105,32 @@ class CutawayTests(unittest.TestCase):
             self.assertEqual(photos, ["energy.jpg", "chips.jpg", "housing.jpg", "grid.jpg",
                                       "factory.jpg", "markets.jpg"])
 
+    def test_natural_editorial_prose_yields_complete_contrasts_and_testable_questions(self):
+        body = ("这个做法有个代价：数据好不代表有人愿意出门买票。"
+                "会员的点击可能来自顺手打开，和专门去影院是两种行为。"
+                "要检验这个判断，我会看非球迷中的认知度，以及票房里有多少来自比赛日之外的场次。"
+                "热度必然会决定所有场次的票房。")
+        excerpts = dict(inserts.editorial_excerpts(body))
+        self.assertIn("数据好不代表有人愿意出门买票", excerpts)
+        self.assertIn("会员的点击可能来自顺手打开，和专门去影院是两种行为", excerpts)
+        self.assertEqual(excerpts["我会看非球迷中的认知度"], "KC 验证线索")
+        self.assertEqual(excerpts["票房里有多少来自比赛日之外的场次？"], "KC 提问")
+        self.assertNotIn("热度必然会决定所有场次的票房", excerpts)
+        self.assertNotIn("这个做法有个代价", excerpts)
+
+    def test_reported_fact_keeps_its_attribution_and_release_timing_keeps_its_subject(self):
+        reported = "多家媒体报道亚马逊宣传主要限于周四赛事时段"
+        card = {"comment": reported + "。", "evidence": [
+            {"claim": "亚马逊宣传主要限于周四赛事时段", "quote": "Reported by multiple outlets.", "source_id": "S1"},
+            {"claim": reported, "quote": "Reported by multiple outlets.", "source_id": "S1"},
+        ]}
+        with patch.object(inserts, "excerpt_panel", wraps=inserts.excerpt_panel) as excerpt:
+            inserts.analysis_panel({}, card, [], str, 0, {}, 10)
+        excerpt.assert_called_once_with(reported, "事件背景", 0)
+        with patch.object(inserts, "metric_panel", wraps=inserts.metric_panel) as metric:
+            inserts.analysis_panel({}, {}, [{"zh": "影片先在院线上映，一周后才在线上推出。"}], str, 1, {}, 10)
+        metric.assert_called_once_with("一周", "影片先在院线上映，一周后才在线上推出", "发言中的数字")
+
     def test_fact_rich_interview_uses_fresh_graphics_in_successive_windows(self):
         comment = "产品规模达到9亿元，参与人数超过20万人。持有人更分散，意味着单一渠道的占比会降低。"
         clip = {"start": 0, "end": 34, "kc_commentary": {"cards": [{"start": 0, "end": 34, "comment": comment}]}}
