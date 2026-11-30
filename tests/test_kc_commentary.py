@@ -18,6 +18,20 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual([(w["start"], w["end"], w["dialogue"]) for w in windows],
                          [(0, 20, "first"), (20, 37, "第二句")])
 
+    def test_editor_sections_follow_subtitle_numbers_and_reading_time(self):
+        starts = [0, 6, 12, 22, 29, 40, 48, 56, 62, 70, 78]
+        ends = starts[1:] + [88]
+        clip = {"start": 100, "end": 188, "subtitles": [
+            {"relative_start": a, "relative_end": b, "en": f"cue {n}"}
+            for n, (a, b) in enumerate(zip(starts, ends), 1)
+        ]}
+        windows = kc.commentary_windows(clip, [4, 6, 8, 10])
+        self.assertEqual([w["start"] for w in windows], [0, 22, 40, 56, 70])
+        self.assertEqual(windows[0]["dialogue"], "cue 1 cue 2 cue 3")
+        self.assertGreater(windows[0]["reading_target"], windows[3]["reading_target"])
+        for invalid in ([2, 6, 8], [6, 4], [4, 99], [4, 4], [True]):
+            self.assertEqual(kc.commentary_windows(clip, invalid), kc.commentary_windows(clip))
+
     def test_missing_or_fabricated_citation_is_rejected(self):
         window = [{"index": 1, "start": 0, "end": 18}]
         analysis = "对本来就打算等会员上线的观众来说，影院如果要卖出这张票，就得给他们一个今天就出门的理由。"
@@ -41,6 +55,13 @@ class KCCommentaryTests(unittest.TestCase):
         card = kc.validate_cards({"cards": [item]}, window, facts)[0]
         self.assertFalse(card["evidence"])
         self.assertTrue(card["comment"].startswith(item["observation"]))
+
+    def test_discussion_of_a_choice_does_not_declare_a_private_motive(self):
+        window = [{"index": 1, "start": 0, "end": 18}]
+        item = {"index": 1, "observation": "片方先安排了小范围放映。",
+                "analysis": "这说明片方压根没打算靠票房回本，宣传带动的会员收入才是重点。"}
+        with self.assertRaisesRegex(ValueError, "private motive"):
+            kc.validate_cards({"cards": [item]}, window, [])
 
     def test_past_announcement_is_framed_as_a_plan_not_a_future_event(self):
         claim = "《马登》将于11月18日上线"

@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_layout import (  # noqa: E402
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
-    MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
+    MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y,
 )
 from trump_filter import is_trump_related  # noqa: E402
 from wording_guard import sanitize_zh_wording  # noqa: E402
@@ -177,7 +177,6 @@ def main() -> None:
     if not renderer.exists():
         raise SystemExit(f"Pillow renderer not found: {renderer}")
 
-    plan_publisher = payload.get("source_publisher") or source_publisher(payload.get("source_url"))
     rendered_count = 0
     skipped_sensitive_topic = 0
     for one_based in selected:
@@ -205,7 +204,7 @@ def main() -> None:
         clip_dir.mkdir(parents=True, exist_ok=True)
 
         # Generate overlay PNGs
-        static_png, timed_overlays = render_overlay_images(renderer, clip_dir, clip, args.plan.parent, plan_publisher)
+        static_png, timed_overlays = render_overlay_images(renderer, clip_dir, clip, args.plan.parent)
 
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
@@ -260,7 +259,6 @@ def render_overlay_images(
     clip_dir: Path,
     clip: dict[str, Any],
     plan_dir: Path | None = None,
-    plan_publisher: str = "",
 ) -> tuple[Path, list[TimedOverlay]]:
     """Generate overlay PNGs using the Pillow renderer."""
     static_png = clip_dir / "static.png"
@@ -270,11 +268,8 @@ def render_overlay_images(
     title_highlights = [
         highlight
         for item in clip.get("title_highlights", [])
-        if (highlight := safe_title_text(str(item))) and highlight in title_body
+        if (highlight := safe_title_text(str(item))) and (highlight in title_body or highlight in title)
     ]
-    publisher = clip.get("source_publisher") or (
-        source_publisher(clip["source_url"]) if clip.get("source_url") else plan_publisher
-    )
     jobs: list[dict[str, Any]] = [
         {
             "kind": "static",
@@ -283,10 +278,10 @@ def render_overlay_images(
             "height": OUT_H,
             "title": title,
             "titleLines": title_lines,
+            "speaker": clean_display_text(str(clip.get("speaker") or "")),
             "titleHighlights": title_highlights,
             "watermark": "KC桌面",
             "cta": "关注「KC桌面」，追踪国际热点",
-            "sourceCredit": publisher,
         }
     ]
 
@@ -367,9 +362,8 @@ def render_overlay_images(
         outputs=tuple(Path(job["output"]) for job in jobs),
         timeout=max(120, math.ceil(duration_of(clip) * 2)),
     )
-    if duration_of(clip) >= 63:
-        from kc_cutaways import render_cutaways
-        timed_overlays.extend(render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text))
+    from kc_cutaways import render_cutaways
+    timed_overlays.extend(render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text))
     return static_png, timed_overlays
 
 
@@ -723,7 +717,7 @@ def base_video_filter() -> str:
         f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:0,"
         f"scale={OUT_W}:{MAIN_H}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
         f"setsar=1,{MAIN_DEDUPE_FILTER},"
-        f"pad={OUT_W}:{OUT_H}:(ow-iw)/2:{MAIN_Y}+({MAIN_H}-ih)/2:color=0x101e28[base];"
+        f"pad={OUT_W}:{OUT_H}:(ow-iw)/2:{MAIN_Y}+({MAIN_H}-ih)/2:color=black[base];"
         "[base][1:v]overlay=0:0:format=auto[v1]"
     )
 
@@ -845,15 +839,15 @@ def title_lines_for_clip(clip: dict[str, Any]) -> list[str]:
     lines = clip.get("title_lines")
     if isinstance(lines, list) and len(lines) >= 3:
         cleaned = [
-            clean_display_text(str(item)).replace("：", "").replace(":", "")
+            clean_display_text(str(item))
             for item in lines[:3]
         ]
         if all(cleaned):
             return cleaned
     if isinstance(lines, list) and len(lines) >= 2:
-        cleaned = [clean_display_text(str(item)).replace("：", "").replace(":", "") for item in lines[:2]]
+        cleaned = [clean_display_text(str(item)) for item in lines[:2]]
         if all(cleaned):
-            return [cleaned[0], *split_title_topic(cleaned[1])]
+            return cleaned
 
     title = clean_display_text(str(clip.get("title", "")))
     if "：" in title:

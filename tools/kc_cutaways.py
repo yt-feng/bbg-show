@@ -1,9 +1,10 @@
-"""Prepare three-second editorial inserts in the interview window of long KC clips."""
+"""Plan editorial cutaways around speech boundaries in the KC interview window."""
 
 from __future__ import annotations
 
 import math
 import re
+from bisect import bisect_left, bisect_right
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
@@ -15,10 +16,23 @@ from render_overlays_pillow import fitting_layout, get_font, line_text
 
 ASSET_DIR = Path(__file__).with_name("assets") / "kc_cutaways"
 CINEMA_TERMS = ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema", "movie theater")
-# The film visible on each of these screens features American football.
+# These images visibly depict American football, including the broadcast booth.
 FOOTBALL_SCREENS = {
     "cinema": CINEMA_TERMS,
-    "streaming": ("流媒体", "在家观影", "视频订阅", "streaming service", "streaming platform", "video subscription"),
+    "streaming": ("流媒体", "在家观影", "视频订阅", "点开一场 nfl 直播", "streaming service", "streaming platform", "video subscription"),
+    "football_booth": ("解说员", "解说席", "体育解说", "broadcast booth", "sports broadcaster", "color commentator"),
+}
+FILM_CONTEXT = ("电影", "影院", "院线", "观影", "片方", "影迷", "大片", "新片", "这部片", "纪录片",
+                "传记片", "续集", "排片", "上映", "试映", "theatrical", "movie", "film", "cinema")
+FILM_IMAGES = {
+    "box_office": ("售票", "买票", "票钱", "电影票", "这张票", "预售", "一笔票房", "票房分账", "票房收入", "buy a ticket", "ticket sales"),
+    "home_catalogue": ("流媒体", "在家看", "在家观影", "上网开播", "视频订阅", "prime", "netflix",
+                       "streaming service", "streaming platform", "video on demand"),
+    "screen_booking": ("排片", "挑场次", "多少家影院", "加场", "定场次", "which theaters", "how many theaters"),
+    "screen_test": ("观众测试", "测试观众", "试映", "test screening", "audience test"),
+    "film_development": ("续集", "拍下一部", "剧本开发", "分镜设计", "sequel", "storyboard"),
+    "release_window": ("发行窗口", "窗口期", "上映档期", "影院只早一周", "再等好几个月", "窗口同样缩短",
+                       "theatrical window", "release window", "release schedule"),
 }
 AMERICAN_FOOTBALL = re.compile(r"美式橄榄球|美式足球|超级碗|\b(?:nfl|american football|super bowl|gridiron)\b", re.ASCII)
 # These are original AI illustrations. Match the discussion at each insert,
@@ -30,18 +44,44 @@ TOPICS = {
     "energy": ("原油", "油价", "油轮", "炼油", "石油", "crude oil", "oil price", "tanker"),
     "housing": ("住房", "住宅", "楼市", "房租", "房地产", "房贷", "housing", "real estate", "apartment"),
     "rates": ("利率", "降息", "加息", "借贷", "融资成本", "贷款", "interest rate", "rate cut", "borrowing"),
+    "datacenter": ("数据中心", "算力", "服务器机柜", "data center", "datacenter", "compute capacity"),
+    "grid": ("电网", "输电", "变电站", "电力需求", "power grid", "electricity demand", "transmission line"),
+    "factory": ("汽车制造", "生产线", "工业机器人", "汽车工厂", "assembly line", "industrial robot", "auto plant"),
+    "markets": ("交易员", "交易台", "资产管理", "基金经理", "trading desk", "asset manager", "fund manager"),
     "projection": (*CINEMA_TERMS, "放映", "film projector"),
+    "rental": ("租到录像带", "录像带出租", "录像带租赁", "录像带店", "video rental", "video store"),
+    "rewind": ("倒带", "录像带倒回", "rewind the tape", "rewind those tapes"),
+    "returns": ("归还录像带", "还录像带", "百视达", "return the tape", "blockbuster video"),
 }
 
 
-def insert_windows(duration: float) -> Iterator[tuple[int, int]]:
-    for start in range(60, math.floor(duration) - 2, 10):
-        yield start, start + 3
+def insert_windows(duration: float, passages=()) -> Iterator[tuple[float, float]]:
+    """Preserve the opening line and a closing beat. Snap to nearby subtitle cuts."""
+    intervals = sorted((max(0.0, a), min(duration, b)) for a, b, _ in passages if b > max(a, 0))
+    boundaries = sorted({time for interval in intervals for time in interval})
+
+    def near_boundary(target, earliest, latest):
+        candidates = boundaries[bisect_left(boundaries, earliest):bisect_right(boundaries, latest)]
+        return min(candidates, key=lambda t: abs(t - target), default=target)
+
+    start = max(3.4, intervals[0][1]) if intervals and intervals[0][0] <= 2 else 4.5
+    lengths = (2.8, 2.6, 3.0)
+    index = 0
+    while start + 2.6 <= duration - 3.2:
+        end = near_boundary(round(start + lengths[index % 3], 3), round(start + 2.6, 3), round(start + 3, 3))
+        end = round(min(end, duration - 3.2), 3)
+        yield start, end
+        start = near_boundary(round(start + 6, 3), round(start + 5, 3), round(start + 7, 3))
+        index += 1
 
 
-def photo_panel(path: Path, credit: str) -> Image.Image:
+def photo_panel(path: Path, credit: str = "") -> Image.Image:
     with Image.open(path) as opened:
         panel = ImageOps.fit(ImageOps.exif_transpose(opened).convert("RGB"), (OUT_W, MAIN_H), Image.Resampling.LANCZOS)
+    # The shared footer carries the production disclosure. Retain independently
+    # supplied photographer credits on licensed third-party material.
+    if not credit or re.search(r"(?<![a-z])AI(?:GC)?(?![a-z])|人工智能", credit, re.I):
+        return panel
     draw = ImageDraw.Draw(panel, "RGBA")
     font = get_font(24, False)
     label_width = math.ceil(draw.textlength(credit, font=font))
@@ -86,35 +126,100 @@ def comparison_panel(left: str, right: str, relation: str) -> Image.Image:
     return panel
 
 
-def analysis_panel(clip, card, subtitles, clean_text, index):
+NUMBER = r"[+−-]?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
+METRIC = re.compile(
+    r"(?:不超过|不低于|至少|接近|约|近)?(?:[0-9]{1,2}月[0-9]{1,2}日|"
+    + NUMBER + r"(?:[%％]?\s*[-–—~～至到]\s*" + NUMBER + r")?"
+    + r"(?:%|％|个百分点|个基点|亿(?:美元|元)?|万(?:美元|元)?|倍|周|个月|天|秒)"
+    + r"|[一两三四五六七八九十]{1,3}(?:周|个月|天|倍|秒))"
+)
+
+
+def metric_panel(number: str, context: str, label: str) -> Image.Image:
+    panel = Image.new("RGB", (OUT_W, MAIN_H), "#e9dfc6")
+    draw = ImageDraw.Draw(panel)
+    draw.text((50, 48), label, font=get_font(25), fill="#6f5433", anchor="lm")
+    draw.line((50, 83, OUT_W - 50, 83), fill="#ad9974", width=2)
+    draw.line((400, 112, 400, MAIN_H - 42), fill="#ad9974", width=1)
+    middle = MAIN_H // 2 + 28
+    for text, center, width, max_size in ((number, 219, 343, 83), (context, 716, 535, 42)):
+        font, lines = fitting_layout(text, width, MAIN_H - 128, max_size, 27, True, 7, max_lines=3)
+        block = "\n".join(line_text(line) for line in lines)
+        draw.multiline_text((center, middle), block, font=font, fill="#2b382f", anchor="mm", align="center", spacing=7)
+    return panel
+
+
+def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
     body = clean_text(card.get("comment", "") or clip.get("comment", "")).removeprefix("KC评论：")
     pair = card.get("visual_pair") or {}
     left, right = (clean_text(str(pair.get(key, ""))) for key in ("left", "right"))
     relation = pair.get("relation")
-    terms_in_body = all(2 <= len(term) <= 10 and term in body for term in (left, right))
-    if relation in ("传导", "对照", "观察") and left != right and terms_in_body:
-        return comparison_panel(left, right, relation)
+    choices = []
+    if (relation in ("传导", "对照", "观察") and left != right
+            and all(2 <= len(term) <= 10 and term in body for term in (left, right))):
+        choices.append((comparison_panel, (left, right, relation)))
 
-    # For previous plans, juxtapose two terms from the passage without
-    # inventing a causal relationship. Avoid one term merely repeating the other.
+    # A measured value stays alongside the complete clause that supplied it.
+    # This also keeps attribution, units and qualifiers visible.
+    spoken = [clean_text(sub.get("zh_filtered") or sub.get("zh", "")) for sub in subtitles]
+    metrics = []
+    for content, label in [(body, "KC 观察中的数字")] + [(line, "发言中的数字") for line in spoken]:
+        for clause in re.split(r"[，。！？；]", content):
+            match = METRIC.search(clause)
+            if match and 4 <= len(clause.strip()) <= 38:
+                metrics.append((metric_panel, (match.group(), clause.strip(), label)))
+    if index % 2:
+        choices[:0] = metrics
+    else:
+        choices.extend(metrics)
+
+    # For older plans, use two independent terms that appear in the passage.
+    # Visually juxtapose them without assigning a causal direction.
     terms = []
     highlights = list(card.get("comment_highlights", []))
     for subtitle in subtitles:
         highlights.extend(subtitle.get("zh_highlights", []))
-    for highlight in highlights:
-        term = clean_text(str(highlight))
-        if 2 <= len(term) <= 12 and all(term not in prior and prior not in term for prior in terms):
+    context = body + " ".join(spoken)
+    for raw in highlights:
+        term = clean_text(str(raw))
+        if 2 <= len(term) <= 12 and term in context and all(term not in prior and prior not in term for prior in terms):
             terms.append(term)
-            if len(terms) == 2:
-                return comparison_panel(*terms, "观察")
+    for offset in range(0, len(terms) - 1, 2):
+        choices.append((comparison_panel, (terms[offset], terms[offset + 1], "观察")))
 
-    if body:
-        # Keep complete sentences, including qualifications following a comma.
-        sentences = [part.strip() for part in re.split(r"(?<=[。！？])", body) if part.strip()]
-        if sentences:
-            return excerpt_panel(sentences[index % len(sentences)], "KC 观点摘录", index)
-    topic = terms[0] if terms else clean_text(clip.get("title", ""))
-    return excerpt_panel(topic, "本段话题", index) if topic else None
+    # Save questions worth thinking about for the remaining close-ups. Never
+    # paint the current subtitles or a copy of the clip title over themselves.
+    for sentence in re.split(r"(?<=[。！？])", body):
+        if sentence.endswith(("？", "?")) and 4 <= len(sentence.strip()) <= 54:
+            choices.append((excerpt_panel, (sentence.strip(), "KC 提问")))
+    for draw, args in choices:
+        key = (draw, *args)
+        if start - shown.get(key, -60) >= 60:
+            shown[key] = start
+            return draw(*args, index) if draw is excerpt_panel else draw(*args)
+    return None
+
+
+def scheduled_cutaways(duration, passages, authored):
+    windows = list(insert_windows(duration, passages))
+    if not windows:
+        return []
+    slots = {int(item["slot"]): item for item in authored if "slot" in item}
+    # Existing plans can pin exact times. Give those cues room on both sides
+    # and leave the remaining slots available for automatic editorial inserts.
+    pinned = []
+    for item in authored:
+        if "slot" in item or "start" not in item:
+            continue
+        start = float(item["start"])
+        end = start + 3
+        if start >= windows[0][0] and end <= duration - 3.2:
+            pinned.append((start, end, item))
+    scheduled = list(pinned)
+    for slot, (start, end) in enumerate(windows, 1):
+        if all(start >= b + 1.4 or end + 1.4 <= a for a, b, _ in pinned):
+            scheduled.append((start, end, slots.get(slot)))
+    return sorted(scheduled, key=lambda cue: cue[0])
 
 
 def render_cutaways(
@@ -123,15 +228,15 @@ def render_cutaways(
 ) -> list[tuple[Path, float, float, int]]:
     """Return ordinary timed overlays. An explicit image path is relative to the plan."""
     duration = float(clip["end"]) - float(clip["start"])
-    supplied = {float(item["start"]): item for item in clip.get("cutaway_images", [])}
+    scheduled = scheduled_cutaways(duration, passages, clip.get("cutaway_images", []))
     commentary = clip.get("kc_commentary") or {}
     cards = commentary.get("cards", [])
     last_shown = {}
     overlays = []
-    for index, (start, end) in enumerate(insert_windows(duration)):
-        explicit = supplied.get(start)
+    seen_graphics = {}
+    for index, (start, end, explicit) in enumerate(scheduled):
         if explicit:
-            panel = photo_panel(plan_dir / explicit["path"], explicit.get("credit") or "编辑配图")
+            panel = photo_panel(plan_dir / explicit["path"], explicit.get("credit") or "")
         else:
             # A subtitle can straddle the cut. Put the longest overlap first.
             candidates = sorted(
@@ -142,26 +247,27 @@ def render_cutaways(
             text = " ".join(f"{sub.get('zh', '')} {sub.get('en', '')}" for sub in subtitles).casefold()
             card = next((card for card in cards if card["start"] <= start + 1.5 < card["end"]), {})
             analysis = card.get("comment", "").casefold()
-            title = clip.get("title", "").casefold()
             topics = TOPICS.copy()
+            if any(term in text or term in analysis for term in FILM_CONTEXT):
+                topics.update(FILM_IMAGES)
             if AMERICAN_FOOTBALL.search(text) or AMERICAN_FOOTBALL.search(analysis):
                 for screen, terms in FOOTBALL_SCREENS.items():
                     if any(term in text or term in analysis for term in terms):
                         topics[screen] = terms
-            # Prefer local speech, then contemporaneous KC analysis and the clip title.
+            # Rank the actual scene being discussed above broader KC context.
             scores = {
-                topic: sum(4 * (term in text) + 2 * (term in analysis) + (term in title) for term in terms)
+                topic: sum(4 * (term in text) + (term in analysis) for term in terms)
                 for topic, terms in topics.items() if start - last_shown.get(topic, -60) >= 60
             }
             topic = max(scores, key=lambda name: (scores[name], name in FOOTBALL_SCREENS), default=None)
             if topic and scores[topic]:
-                panel = photo_panel(ASSET_DIR / f"{topic}.jpg", "AI 生成示意图")
+                panel = photo_panel(ASSET_DIR / f"{topic}.jpg")
                 last_shown[topic] = start
             else:
-                panel = analysis_panel(clip, card, subtitles, clean_text, index)
+                panel = analysis_panel(clip, card, subtitles, clean_text, index, seen_graphics, start)
                 if panel is None:
                     continue
-        path = clip_dir / f"cutaway_{start:04d}.png"
+        path = clip_dir / f"cutaway_{index + 1:04d}.png"
         panel.save(path)
         overlays.append((path, start, end, MAIN_Y))
     return overlays

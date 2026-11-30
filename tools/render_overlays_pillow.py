@@ -23,10 +23,9 @@ from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y
 # Colors
 WHITE = (255, 255, 255, 255)
 YELLOW = (255, 209, 51, 255)
-INK = (16, 30, 40, 255)
-PAPER = (248, 244, 233, 255)
-WARM_ACCENT = (140, 62, 34, 255)
-MUTED = (170, 191, 202, 255)
+BLACK = (0, 0, 0, 255)
+MUTED = (184, 184, 184, 255)
+SOFT_WHITE = (230, 230, 230, 255)
 DEFAULT_DISCLAIMER = (
     "免责声明：本内容仅作观点与信息分享，不构成投资、保险、理财、股票、基金等建议，"
     "市场有风险，投资需谨慎；亦不构成任何证券或金融工具买卖的出价、征价或招揽。"
@@ -463,120 +462,156 @@ def draw_wrapped_text_with_highlights(
     return current_y - line_spacing
 
 
+# Match source badges at an edge, never bare words in a quotation, an
+# employer's name in a person's job title, or a middle dot inside a name.
+PROGRAM_NAME = (
+    r"(?:彭博(?:社|财经|电视台)?(?:周末访谈|周末节目|周末秀|周末|中国秀|访谈|独家|报道)?"
+    r"|Bloomberg(?:\s+(?:This Weekend|The China Show|China Show|Weekend|Top Videos?|Top|TV|Exclusive|L\.?P\.?))?"
+    r"|(?:The )?China Show|CNN(?:\s+(?:Business|News))?|ARK\s*Invest(?:\s+In The Know)?|In The Know)"
+)
+BRACKETED_CREDIT = re.compile(
+    r"^\s*[【\[]\s*" + PROGRAM_NAME + r"\s*[】\]]\s*[·•|｜／/：:—–-]?\s*", re.IGNORECASE,
+)
+CREDIT_PREFIX = re.compile(
+    r"^\s*(?:(?:原片|节目|视频)?来源\s*[:：]\s*)?" + PROGRAM_NAME
+    + r"(?:\s*[|｜／/：:—–-]\s*|\s+[·•]\s+|\s*$)", re.IGNORECASE,
+)
+CREDIT_SUFFIX = re.compile(
+    r"(?:\s*[|｜／/—–]\s*|\s+[·•]\s+(?!(?:彭博|Bloomberg)\s*$))"
+    r"(?:(?:原片|节目|视频)?来源\s*[:：]\s*)?"
+    + PROGRAM_NAME + r"\s*$", re.IGNORECASE,
+)
+
+
+def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, str]:
+    def remove_credit(text: str) -> str:
+        unbranded = CREDIT_PREFIX.sub("", BRACKETED_CREDIT.sub("", text))
+        return CREDIT_SUFFIX.sub("", unbranded).strip()
+
+    # The first planned line can combine the show and the actual guest. Keep
+    # the remaining identity even when the headline itself contains no name.
+    byline = remove_credit(lines[0]) if len(lines) > 1 else ""
+    headline = remove_credit(title)
+    if byline and headline.startswith(byline):
+        tail = headline[len(byline):]
+        if tail[:1] in ("：", ":", "｜", "|", " ", "—"):
+            headline = tail.lstrip(" ：:｜|—")
+        elif tail:
+            # A topical first line is already part of the complete headline.
+            byline = ""
+    if not headline or headline == byline:
+        headline = " ".join(filter(None, (remove_credit(line) for line in lines[1:]))) or byline
+    if headline == byline:
+        byline = ""
+    byline = byline or remove_credit(speaker)
+    byline = re.sub(r"(?<=[\u3400-\u9fff])\s*·\s*(?=[\u3400-\u9fff])", "·", byline)
+    return byline, headline or (remove_credit(lines[0]) if lines else "")
+
+
 def render_static_overlay(job: dict) -> Image.Image:
     width, height = job["width"], job["height"]
-    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    img = Image.new("RGBA", (width, height), BLACK)
     draw = ImageDraw.Draw(img)
-    draw.rectangle((0, 0, width, MAIN_Y - 1), fill=INK)
-    draw.rectangle((0, CAPTION_Y, width, COMMENT_Y - 1), fill=INK)
-    draw.rectangle((0, COMMENT_Y, width, FOOTER_Y - 1), fill=PAPER)
-    draw.rectangle((0, FOOTER_Y, width, height), fill=INK)
-
-    title = job.get("title", "").strip()
-    lines = [line.strip() for line in (job.get("titleLines") or []) if line.strip()]
-    x, column = 60, width - 120
-    highlights = job.get("titleHighlights") or []
-    if len(lines) > 1:
+    draw.rectangle((0, MAIN_Y, width, CAPTION_Y - 1), fill=(0, 0, 0, 0))
+    x, column = 60, width - 128
+    byline, title = cover_titles(job.get("title", ""), job.get("titleLines") or [], job.get("speaker") or "")
+    if byline:
         draw_wrapped_text_with_highlights(
-            img, lines[0], x, 18, column, 34, 32, 22,
-            color=(231, 196, 130, 255), max_lines=1, valign="center",
+            img, byline, x, 16, column, 32, 30, 22, color=SOFT_WHITE, max_lines=1,
         )
-        draw_wrapped_text_with_highlights(
-            img, " ".join(lines[1:]), x, 59, column, MAIN_Y - 72, 58, 24,
-            highlights=highlights, max_lines=2, valign="center",
-        )
-    else:
-        draw_wrapped_text_with_highlights(
-            img, title or "".join(lines), x, 16, column, MAIN_Y - 32, 60, 24,
-            highlights=highlights, max_lines=2, valign="center",
-        )
-
-    footer_text = (212, 222, 226, 255)
+    top = 55 if byline else 13
     draw_wrapped_text_with_highlights(
-        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 8, 170, 27, 24, 18,
-        color=WHITE, max_lines=1,
+        img, title, x, top, column, MAIN_Y - top - 10, 55, 24,
+        highlights=job.get("titleHighlights"), max_lines=2, valign="center",
+    )
+
+    draw_wrapped_text_with_highlights(
+        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 8, 164, 30, 27, 22,
+        color=MUTED, max_lines=1, valign="center",
     )
     draw_wrapped_text_with_highlights(
-        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x + 170, FOOTER_Y + 10,
-        column - 170, 24, 20, 16, color=footer_text, bold=False, max_lines=1,
+        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x + 164, FOOTER_Y + 9,
+        column - 164, 28, 23, 18, color=MUTED, bold=False, max_lines=1, valign="center",
     )
-    source = job.get("sourceCredit", "")
-    credit = f"原片来源：{source}。" if source else ""
-    disclaimer = job.get("disclaimer", DEFAULT_DISCLAIMER + credit + "部分内容由AI辅助生成。")
+    # Old overlay batches can carry an explicit source credit in this string.
+    disclaimer = job.get("disclaimer", DEFAULT_DISCLAIMER + "部分内容及画面由AI辅助生成。")
+    disclaimer = re.sub(
+        r"(?:原片来源|节目来源|参考资料)[:：]\s*" + PROGRAM_NAME + r"\s*[；;。.]?",
+        "", disclaimer, flags=re.IGNORECASE,
+    )
     draw_wrapped_text_with_highlights(
-        img, disclaimer, x, FOOTER_Y + 38, column,
-        height - FOOTER_Y - 42, 12, 8, color=MUTED, bold=False, line_spacing=2,
+        img, disclaimer, x, FOOTER_Y + 44, column,
+        height - FOOTER_Y - 68, 16, 14, color=MUTED, bold=False, line_spacing=2,
     )
     return img
 
 
 def render_comment_overlay(job: dict) -> Image.Image:
     width, height = job["width"], job["height"]
-    img = Image.new("RGBA", (width, height), PAPER)
+    img = Image.new("RGBA", (width, height), BLACK)
     body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
     if not body:
         return img
 
-    # Saved overlay batches can still request the original 112-pixel strip.
+    highlights = job.get("commentHighlights") or []
     if height < 250:
         draw_wrapped_text_with_highlights(
             img, "KC评论：" + body, 54, 10, width - 108, height - 20, 30, 18,
-            color=INK, highlights=job.get("commentHighlights"), highlight_color=WARM_ACCENT,
-            valign="center", max_lines=3,
+            highlights=highlights, valign="center", max_lines=3,
         )
         return img
 
-    x, column = 64, width - 128
+    x, column = 60, width - 132
     draw = ImageDraw.Draw(img)
-    draw.rectangle((x, 58, x + 66, 64), fill=WARM_ACCENT)
-    draw_wrapped_text_with_highlights(
-        img, "KC 评论", x, 88, column, 55, 43, 36, color=WARM_ACCENT,
-    )
-
-    # Lead with the first complete thought, then set the explanation below it.
-    # A single-sentence legacy comment remains readable as a standalone lead.
-    first_sentence = re.match(r"(.{6,52}?[。！？；])(.{6,})$", body)
-    lead, detail = first_sentence.groups() if first_sentence else (body, "")
-    highlights = job.get("commentHighlights") or []
+    draw.line((x, 6, width - 72, 6), fill=(95, 95, 95, 255), width=2)
+    draw_wrapped_text_with_highlights(img, "KC 评论", x, 36, column, 52, 44, 36, color=YELLOW)
     source = str(job.get("sourceLabel") or "").strip()
-    body_bottom = height - (115 if source else 56)
-    top = 185
-    lead_height = 350 if detail else body_bottom - top
-    bottom = draw_wrapped_text_with_highlights(
-        img, lead, x, top, column, lead_height, 62, 30,
-        color=INK, highlights=highlights, highlight_color=WARM_ACCENT, line_spacing=18,
+    top, bottom = 109, height - (84 if source else 31)
+
+    # Set the opening thought larger, then wrap the explanation into the
+    # space it actually needs. This keeps mixed Chinese/English cards intact.
+    sentence = re.match(r"(.{5,55}?[。！？；])(.{6,})$", body)
+    lead, detail = sentence.groups() if sentence else (body, "")
+    lead_height = min(350, bottom - top) if detail else bottom - top
+    lead_font, lead_lines = fitting_layout(lead, column, lead_height, 86, 36, True, 16)
+    lead_height = measured_block_height(draw, lead_lines, lead_font, 16)
+    gap = 35 if detail else 0
+    detail_font, detail_lines = fitting_layout(
+        detail, column, bottom - top - lead_height - gap, 76, 30, False, 16,
     )
-    if detail:
-        top = bottom + 38
-        draw_wrapped_text_with_highlights(
-            img, detail, x, top, column, body_bottom - top, 50, 28, color=INK,
-            bold=False, highlights=highlights, highlight_color=WARM_ACCENT, line_spacing=15,
-        )
+    detail_height = measured_block_height(draw, detail_lines, detail_font, 16)
+    y = top + max(0, bottom - top - lead_height - gap - detail_height) // 3
+    for text, font, lines in ((lead, lead_font, lead_lines), (detail, detail_font, detail_lines)):
+        ranges = highlighted_ranges(text, highlights)
+        for line in lines:
+            draw_line_segments(draw, line, x, y, font, WHITE, ranges, YELLOW)
+            y += measured_line_height(draw, line_text(line), font) + 16
+        y += gap - 16
+
     if source:
-        draw.line((x, height - 90, width - x, height - 90), fill=(201, 194, 180, 255), width=2)
         draw_wrapped_text_with_highlights(
-            img, "参考资料  " + source, x, height - 67, column, 35, 26, 18,
-            color=(89, 84, 73, 255), bold=False, max_lines=1,
+            img, "参考资料  " + source, x, height - 61, column, 36, 25, 18,
+            color=MUTED, bold=False, max_lines=1,
         )
     return img
 
 
 def render_subtitle_overlay(job: dict) -> Image.Image:
     width, height = job["width"], job["height"]
-    img = Image.new("RGBA", (width, height), INK)
+    img = Image.new("RGBA", (width, height), BLACK)
     x, column = 62, width - 124
     zh, en = job.get("zh", ""), job.get("en", "")
     if zh and en:
         # Anchor around a common separator so short translations stay paired.
         split = height // 2
         draw_wrapped_text_with_highlights(
-            img, zh, x, 22, column, split - 46, 46, 22, valign="bottom",
-            line_spacing=8, highlights=job.get("zhHighlights"),
+            img, zh, x, 9, column, split - 23, 44, 20, valign="bottom",
+            line_spacing=6, highlights=job.get("zhHighlights"),
         )
         ImageDraw.Draw(img).rectangle((x, split - 2, x + 55, split + 1), fill=MUTED)
         draw_wrapped_text_with_highlights(
-            img, en, x, split + 23, column, height - split - 43, 38, 20,
-            color=(212, 223, 229, 255), bold=False, line_spacing=7, highlights=job.get("enHighlights"),
+            img, en, x, split + 12, column, height - split - 23, 36, 18,
+            color=SOFT_WHITE, bold=False, line_spacing=5, highlights=job.get("enHighlights"),
         )
     else:
         draw_wrapped_text_with_highlights(

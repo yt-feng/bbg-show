@@ -28,11 +28,8 @@ def compact(value: Any) -> str:
     return " ".join(str(value or "").split())
 
 
-def commentary_windows(clip: dict) -> list[dict]:
+def subtitle_timeline(clip: dict) -> list[tuple[float, float, str]]:
     origin = float(clip["start"])
-    duration = round(float(clip["end"]) - origin, 3)
-    if not math.isfinite(duration) or duration <= 0:
-        return []
     timed = []
     for sub in clip.get("subtitles", []):
         if not isinstance(sub, dict):
@@ -43,22 +40,36 @@ def commentary_windows(clip: dict) -> list[dict]:
             start, end = float(sub["start"]) - origin, float(sub["end"]) - origin
         dialogue = compact(sub.get("en") or sub.get("zh_filtered") or sub.get("zh"))
         if end > start and dialogue:
-            timed.append((start, end, dialogue))
-    if not timed:
+            timed.append((round(start, 3), round(end, 3), dialogue))
+    return sorted(timed)
+
+
+def commentary_windows(clip: dict, section_starts: list | None = None) -> list[dict]:
+    duration = round(float(clip["end"]) - float(clip["start"]), 3)
+    timed = subtitle_timeline(clip)
+    if not timed or not math.isfinite(duration) or duration <= 0:
         return []
-    timed.sort()
-    count = max(1, round(duration / 17))
-    bounds = [0.0]
-    for index in range(1, count):
-        ideal = duration * index / count
-        nearby = [start for start, _, _ in timed if abs(start - ideal) <= 2.5 and start - bounds[-1] >= 12]
-        boundary = min(nearby, key=lambda start: abs(start - ideal), default=ideal)
-        bounds.append(round(boundary, 3))
-    bounds.append(duration)
+
+    # The editor picks subtitle numbers, never freehand timestamps. Accept a
+    # complete set only if every resulting card has a readable dwell time.
+    boundaries = []
+    if isinstance(section_starts, list) and all(type(n) is int and 1 < n <= len(timed) for n in section_starts):
+        selected = [0.0, *(timed[n - 1][0] for n in section_starts), duration]
+        if all(12 <= b - a <= 26 for a, b in zip(selected, selected[1:])):
+            boundaries = selected
+    if not boundaries:
+        count = max(1, round(duration / 18.5))
+        boundaries = [0.0]
+        for index in range(1, count):
+            ideal = duration * index / count
+            nearby = [t for t, _, _ in timed if abs(t - ideal) <= 3.5 and t - boundaries[-1] >= 12]
+            boundaries.append(round(min(nearby, key=lambda t: abs(t - ideal), default=ideal), 3))
+        boundaries.append(duration)
     return [
         {"index": index, "start": start, "end": end,
+         "reading_target": max(20, min(108, round((end - start) * 4.9))),
          "dialogue": " ".join(line for a, b, line in timed if a < end and b > start)[:1800]}
-        for index, (start, end) in enumerate(zip(bounds, bounds[1:]), 1)
+        for index, (start, end) in enumerate(zip(boundaries, boundaries[1:]), 1)
     ]
 
 
@@ -126,6 +137,7 @@ def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[
     if not excerpts:
         return []
     prompt = """找与本期核心讨论直接相关的外部事实，宁缺毋滥。最多选两条、每段最多一条，只选真正增加解释力的。
+优先采用当事机构或发行方的一手材料。有冲突的日期只作为注明出处的早期安排；无法区分时换用别的事实。
 不要因为出现相同人名就选一段履历、历史成就或花絮。讨论商业模式时，只有能具体解释该机制的事实才值得引入。
 仅在窗口中实际讨论该作品、产品或受众时补充发行日期、当事人或产品信息。
 仅从给出的原文 excerpts 中选句，返回其现成编号与最合适的窗口序号。zh 是该原句的简明中文翻译，8–42字，
@@ -170,6 +182,9 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             analysis = analysis[len(observation):].lstrip("。！？ ，,；;")
         if not observation or not analysis:
             raise ValueError(f"window {window['index']} needs an original analysis after its opening fact")
+        # The fact card establishes an event, not a private business motive.
+        if re.search(r"压根(?:儿)?(?:没|不)|真正(?:的)?目的(?:是|在于)|要的就是|它要的是|唯一目的", analysis):
+            raise ValueError(f"window {window['index']} asserts a private motive; describe a conditional choice or observable outcome")
         if not analysis.endswith(("。", "！", "？")):
             analysis = analysis.rstrip(" ，,；;：:") + "。"
         text = observation + "。" + analysis
@@ -219,16 +234,27 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
     title = compact(clip.get("source_title") or plan.get("source_title") or clip.get("title"))
     sample = "\n".join(w["dialogue"][:500] for w in windows[::max(1, len(windows) // 5)][:6])
     query = title[:128] or sample[:128]
+    timed = subtitle_timeline(clip)
+    # Keep whole-clip inputs bounded. Long interviews still use local timing.
+    cues = [{"n": n, "at": start, "speech": line[:170]}
+            for n, (start, _, line) in enumerate(timed, 1)] if len(timed) <= 90 else []
     try:
         proposal = request_deepseek_json(
-            api_key, "Create one web search query for a fact-checker. Return JSON.",
-            f"Topic: {title}\nSpoken excerpts: {sample}\nWrite {{\"query\":\"...\"}}. "
+            api_key, "You are a fact-checker and spoken-video editor. Return JSON.",
+            f"Topic: {title}\nSpoken excerpts: {sample}\nWrite {{\"query\":\"...\", \"section_starts\":[...]}}. "
             "In under 110 characters name the concrete subject and original issuer. Target a relevant "
             "primary source with site: if known. Use the product, issuer, and event, with only 3–7 keywords. "
-            "Do not search for a speculative conclusion or include the interviewer's name.",
+            "Do not search for a speculative conclusion or include the interviewer's name. "
+            "For section_starts, choose the subtitle NUMBER at the start of each new editorial section "
+            "after the opening (never include 1). Prefer an actual turn of the conversation, a question, "
+            "or a change of actor or example. Aim for 16–23 seconds per section, including the last. "
+            "Every section must be 12–26 seconds. Return [] when timing is unsuitable. "
+            f"Duration: {windows[-1]['end']}. Numbered subtitles: {json.dumps(cues, ensure_ascii=False)}",
             temperature=0.1, timeout=45, attempts=2,
         )
         query = compact(proposal.get("query"))[:128] or query
+        if cues and isinstance(proposal.get("section_starts"), list):
+            windows = commentary_windows(clip, proposal["section_starts"])
     except DeepSeekAPIError:
         pass
     queries = [query]
@@ -257,12 +283,16 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                    "broadcast_date": broadcast_date, "windows": group,
                    "preceding_comment": cards[-1]["comment"] if cards else "", "facts": facts}
         prompt = """你在为中国观众编写财经视频的 KC 专栏。按每个窗口的实际谈话写一屏判断，前后不要重复。
-每屏开头放一个事实或谈话前提，接着写自己的分析。两到三句共约56–80字，通俗易读、能回答“这对谁有什么影响”。
-分析可以拆开一个因果、说清谁会因而改变选择、给出一个反例或下次验证判断的方法。
+先把整组看作一篇能顺着读下去的专栏，各屏各推进一步。同一观点不要换词重说。
+每个窗口给了 reading_target，是按实际停留时间估算的中文篇幅；用两三句讲透一件事即可，无须凑满字数。
+首句可以直接提出观众想追问的问题、点明原话里隐含的前提，或摆出有出处的事实。少写“节目指出”“嘉宾表示”这类开场。
+篇幅重点留给 KC 的判断，写清哪个人会作什么选择、为什么。可以用生活中一个具体动作、反例、成本差别或可观察的结果，
+拆开原话里没有讲明白的一步。明确条件的推演无需假装已经发生。不要每屏依次套“事实、影响、反例”的同一套句式。
 若 facts 中有匹配该窗口 index 的事实，程序已指定其 claim 作为该屏首句，请只写承接该句的 analysis，observation 留空。
 不要重复已有的事实句。不要自行写新引文或添加数字。其余窗口的 observation 根据原话写出该段讨论的具体前提。主持人的问题、假设和当事人的观点要保留归属，
 有出入的时长与顺序以“如果”展开，别写成定论。analysis 不引入新的数字、时长或行业既成事实，要从首句承接一个具体推论。
-避免把个案推广为整个行业。用“如果…那么…”或具体反例检验节目中的假设。analysis 以句号收束。
+避免把个案推广为整个行业。区分已知和判断，但可以用疑问、取舍、对照或具体人物的选择来表达。
+作者真正介意哪个指标时可以说“我会看…”，不必每屏自称。优先使用普通人能看懂的动词，少用空泛的“影响”“逻辑”“信号”。
 可选 visual_pair：提取两个正文中的2–10字短语 left、right，relation 为“对照”“传导”“观察”之一；没有就省略。
 格式 {"cards":[{"index":1,"observation":"访谈中的具体前提。","analysis":"作者判断。","comment_highlights":["短语"]}]}。
 如选事实则 observation 留空。所有窗口的 index 必须与输入相同。资料：
@@ -273,7 +303,10 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 你现在负责终审。删去跨主题硬接的资料：如果网页事实只是人物履历，却不能帮助解释本段讨论，
 请对该屏设置 use_fact=false 并补全 observation，让它纯粹基于访谈。其余屏保留相关且增益明确的事实。
 用播出日期理解早期公告的时态。访谈中的数字和具体安排要归给提问者或嘉宾；没有证据时不得断言谁“为了”什么。
-作者分析须说明条件、选择与后果，避免每屏用相同句式。不要抄回初稿的笼统推论。
+当分析只用同义词重说字幕时，换成一个具体的场景，或观众之后能够拿来验证的判断。
+检查相邻屏是否反复说同一件事，把篇幅还给这段对话里新出现的冲突。句子有进展、来得及读比堆满版面重要。
+不同屏根据谈话自然选择展开方式；保留有用例子，删去套话和重复归纳。有限放映、一次价格变化或一张财报都不能单独证明
+企业“根本没打算”做什么、另一件事“只是为了”什么；改为写这一动作可能产生什么可观察的影响，以及还有什么解释。
 例：节目提出某种时长，用“按主持人的说法”或“如果这一安排成立”；个人履历不能用来证明产品的可信度或商业模式。
 输出每个窗口的完整修订稿，外部材料不贴切就删；不要为凑引用勉强保留。初稿：
 """ + json.dumps(draft, ensure_ascii=False)

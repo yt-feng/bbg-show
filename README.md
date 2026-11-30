@@ -97,19 +97,26 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. Bilingual subtitles and KC commentary occupy 1,288 pixels of the
-height, including 830 pixels for the commentary. Each commentary card stays
+layout. Bilingual subtitles and KC commentary occupy 1,298 pixels of the
+height, including 968 pixels for the commentary. The black-and-gold layout
+keeps the guest and headline at the top and puts the production note in the
+gray footer text. Each commentary card stays
 on screen across several lines of dialogue. The planner uses
 `DEEPSEEK_API_KEY` to search for background material and stores the source
 URL and supporting excerpt with each cited card in `highlight_plan.json`.
 
-Starting at 60 seconds, the renderer inserts a three-second visual in the
-interview window every ten seconds when the whole insert fits. It selects
-from the [original image library](tools/assets/kc_cutaways/SOURCES.md) and
-can compose a graphic from the current commentary. To choose an image for
-a specific slot, add an entry to the clip's `cutaway_images` array, for
-example `{"start": 60, "path": "art/cinema.jpg", "credit": "AI 生成示意图"}`.
-Image paths are relative to the plan.
+The first line and the closing seconds stay on the speaker. Between them,
+the renderer looks for subtitle boundaries roughly five to seven seconds apart
+for 2.6–3-second cutaways. It selects a matching original illustration or
+composes a figure from the passage’s comparisons, amounts and questions.
+An image or figure can reappear after at least a minute. The footer identifies
+AI-generated material. [Original image library](tools/assets/kc_cutaways/SOURCES.md)
+
+To choose the image for a cutaway, add an entry such as
+`{"slot": 1, "path": "art/cinema.jpg"}` to the clip's `cutaway_images` array.
+Slot numbers start at one, and paths are relative to the plan.
+Existing entries with a numeric `start` keep that exact time when the full
+cutaway fits between the opening and closing shots.
 
 If a previously published show has a recorded speaker-planning failure, set
 `repair_failed_speakers=true` with its explicit `show_date`. This retries only
