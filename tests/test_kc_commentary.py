@@ -226,13 +226,16 @@ class KCCommentaryTests(unittest.TestCase):
                 "analysis": "对原本就有会员的家庭，等一周就能在家看；对怕朋友讲出结局的观众，电影票买到的还有抢先讨论的机会。",
                 "follow_through": "要分清两群观众有多少，单看首日售票远远不够，还可以问他们为什么当晚要来。"}
         extra = "可以用同城、同场次的相似影片做对照，再看实际到场与预售变化。若上映规模先缩小，票房减少也可能只是可选场次少了。"
-        replies = [{"query":"cinema"}, {"cards": [item]}, {"cards": [item]}, {"cards": []}, {"append": extra}]
+        highlights = ["抢先讨论", "预售变化"]
+        replies = [{"query":"cinema"}, {"cards": [item]}, {"cards": [item]}, {"cards": []},
+                   {"append": extra, "comment_highlights": highlights}]
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
                 kc, "request_deepseek_json", side_effect=replies) as api:
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "ready")
         self.assertEqual(result["cards"][0]["copy_stage"], "single_repair")
         self.assertEqual(result["cards"][0]["comment"], item["observation"] + item["analysis"] + item["follow_through"] + extra)
+        self.assertTrue(set(highlights).issubset(result["cards"][0]["comment_highlights"]))
         self.assertIn("请补约", api.call_args.args[2])
 
     def test_overshoot_reports_real_submitted_length_if_no_complete_cut_will_fit(self):
@@ -243,6 +246,66 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(error.exception.category, "too_long")
         self.assertEqual(error.exception.units, len(intro + "。" + reason + ending))
         self.assertIn("请减约", str(error.exception))
+
+    def test_shortening_one_window_never_empties_its_valid_opening_or_changes_its_citation(self):
+        clip = {"title": "影片档期", "start": 0, "end": 30,
+                "subtitles": [{"start": 0, "end": 30, "en": "Cinemas get the film before streaming."}]}
+        seed = {"index": 1, "observation": "主持人提到影片先在影院放映，一周后上线平台。",
+                "analysis": "等待" * 77 + "。", "follow_through": "片单" * 28 + "。"}
+        fixed = {"analysis": "对已经开通会员的家庭，一周后的电影几乎不用再花钱；想在朋友聊剧情前就看完的人，却可能愿意为抢先讨论多买一张票。同一张票在这两类人眼里有不同的价值。",
+                 "follow_through": "即使两群人都关心这部片，影院座位也只数得到愿意出门的那群人。比较它和同档期、类似放映规模的片子，才容易区分是场次少还是愿意等的人多。",
+                 "comment_highlights": ["开通会员", "放映规模"]}
+        for fact in (None, {"window_index": 1, "source_id": "S1", "quote": "The film arrives in cinemas before streaming.",
+                            "claim": "片方公布的安排是先在影院放映，然后开放线上观看"}):
+            with self.subTest(with_fact=bool(fact)), patch.object(kc, "search_sources", return_value=[]), patch.object(
+                    kc, "verified_facts", return_value=[fact] if fact else []), patch.object(
+                    kc, "request_deepseek_json", side_effect=[{"query":"cinema"}] + [{"cards": [seed]}] * 3 + [fixed]) as api:
+                result = kc.write_commentary("abc", {}, clip)
+            self.assertEqual(result["status"], "ready")
+            card = result["cards"][0]
+            self.assertEqual(card["copy_stage"], "single_repair")
+            self.assertTrue(card["comment"].startswith(fact["claim"] if fact else seed["observation"]))
+            self.assertEqual(len(card["evidence"]), int(bool(fact)))
+            self.assertTrue(set(fixed["comment_highlights"]).issubset(card["comment_highlights"]))
+            self.assertIn("body_target", api.call_args.args[2])
+
+    def test_long_window_recovers_existing_sentences_when_the_editor_left_the_opening_blank(self):
+        sentences = ["一个赛季里，爱看橄榄球的人会在什么时刻想起这部电影，决定了片方能抓住哪批观众。",
+                     "已经开通会员的人可以看完比赛再顺手点开，原本没有会员的人却要先考虑值不值得为一部影片付费。",
+                     "两类人都能让播放曲线在比赛日抬头，却只有后一类人的开户记录能回答片子有没有吸引新订户。",
+                     "如果能分开既有会员的观看与新用户报名时列举的理由，就能看看两批人的选择究竟有什么不同。"]
+        window = [{"index": 3, "start": 59.18, "end": 91.30, "dialogue": "A football film might appeal during the season."}]
+        for body in ({"analysis":"".join(sentences[:3]), "follow_through":sentences[-1]},
+                     {"paragraph":"".join(sentences)}):
+            card = kc.validate_cards({"cards":[dict(body, index=3, use_fact=False, observation="")]}, window, [])[0]
+            self.assertEqual(card["comment"], "".join(sentences))
+            self.assertGreaterEqual(len(card["comment_highlights"]), 2)
+        with self.assertRaisesRegex(ValueError, "private motive"):
+            kc.validate_cards({"cards": [{"index": 3, "paragraph": "平台唯一目的是拉新。" + "".join(sentences[1:])}]}, window, [])
+        # When even the source draft is malformed, the last editor gets a
+        # paragraph-only request, not the same three-field template again.
+        clip = {"title": "赛季电影", "start": 0, "end": 32.12,
+                "subtitles": [{"start": 0, "end": 32.12, "en": window[0]["dialogue"]}]}
+        invalid = {"cards": [{"index": 1, "analysis": "", "observation": ""}]}
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=[{"query": "season film"}, invalid, invalid, invalid,
+                                                          {"paragraph": "".join(sentences)}]) as api:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["cards"][0]["copy_stage"], "single_repair")
+        self.assertIn('{"paragraph"', api.call_args.args[2])
+
+    def test_cached_ready_card_gets_two_real_highlights_without_regenerating_its_copy(self):
+        text = ("本地散户和海外机构同时参与，并不代表他们在同一时刻买入。"
+                "要判断申购是否真的抵消赎回，还需要分开看两类人的净流量。")
+        card = {"comment": text, "comment_highlights": ["整段没有这个词"]}
+        plan = {"clips": [{"kc_commentary": {"version": kc.COMMENTARY_VERSION, "status": "ready", "cards": [card]}}]}
+        with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": ""}), patch.object(kc, "write_commentary") as generate:
+            kc.add_kc_commentary(plan)
+        generate.assert_not_called()
+        self.assertEqual(card["comment"], text)
+        self.assertIn(len(card["comment_highlights"]), (2, 3))
+        self.assertTrue(all(2 <= len(h) <= 12 and h in text for h in card["comment_highlights"]))
 
     def test_long_card_keeps_its_specific_consequence_when_shortening_a_draft(self):
         window = [{"index": 1, "start": 0, "end": 20}]

@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
-          python -m pip install 'Pillow>=10' 'requests>=2.31'
+          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1'
       - name: Verify delivery recovery, exclusions, and processing failures
         run: >-
           python -m unittest tests.test_ark_processing_outcomes tests.test_ark_title_refinement_fallback

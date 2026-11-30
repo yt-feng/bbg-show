@@ -42,6 +42,25 @@ class ShowPreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "index"):
             preview.read_selection(self.dir, self.date, "weekend", 2)
 
+    def test_layout_replay_reuses_only_reviewed_copy_on_the_same_clock(self):
+        plan, identity = preview.read_selection(self.dir, self.date, "weekend", 1)
+        reviewed = json.loads(json.dumps(plan))
+        old = reviewed["clips"][0]
+        old["subtitle_review"] = {"status": "reviewed"}
+        old["kc_commentary"] = {"status": "ready", "cards": [{"comment": "原有评论"}]}
+        old["subtitles"][0]["zh"] = "校对后的译文"
+        old["cutaway_images"] = [{"path": "previous-only.jpg"}]
+        preview.write_json(self.dir / "receipt.json", {"asset_id": identity["asset_id"], "archive_clip_index": 1,
+                                                     "rendered_mp4_sha256": "fingerprint"})
+        preview.write_json(self.dir / "highlight_plan.json", reviewed)
+        self.assertEqual(preview.reuse_reviewed_copy(plan, identity, self.dir, 1), "fingerprint")
+        self.assertEqual(plan["clips"][0]["subtitles"][0]["zh"], "校对后的译文")
+        self.assertNotIn("cutaway_images", plan["clips"][0])
+        old["subtitles"][0]["start"] += 1
+        preview.write_json(self.dir / "highlight_plan.json", reviewed)
+        with self.assertRaisesRegex(ValueError, "cue clock"):
+            preview.reuse_reviewed_copy(plan, identity, self.dir, 1)
+
     def test_render_time_rebase_preserves_source_times_in_the_delivered_plan(self):
         plan, _ = preview.read_selection(self.dir, self.date, "weekend", 1)
         rebased = preview.rebase_plan(plan)["clips"][0]

@@ -50,6 +50,10 @@ on:
         description: "Optional exact headline for editorial review."
         type: string
 
+      reviewed_run:
+        description: "Optional successful preview run ID to reuse the same commentary and translations."
+        type: string
+
 permissions:
   contents: read
 
@@ -60,6 +64,9 @@ concurrency:
 jobs:
   render-published-clip:
     name: Render a published show sample
+    permissions:
+      contents: read
+      actions: read
     if: inputs.published_plan_date != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -68,6 +75,7 @@ jobs:
       PREVIEW_REF: ${{ inputs.published_ref || 'main' }}
       CLIP_INDEX: ${{ inputs.clip_index || 1 }}
       HEADLINE: ${{ inputs.preview_headline }}
+      REVIEWED_RUN: ${{ inputs.reviewed_run }}
       BBG_OVERLAY_FONT_PRESET: ${{ inputs.font_preset || 'noto-serif-sc' }}
       PYTHONUNBUFFERED: "1"
     steps:
@@ -101,11 +109,19 @@ jobs:
               -f "ref=$archive_sha" -H 'Accept: application/vnd.github.raw+json' > "work/preview-input/$file"
           done
           echo "Archive commit: \`$archive_sha\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Load reviewed copy for a layout comparison
+        if: inputs.reviewed_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$REVIEWED_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$REVIEWED_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name "kc-preview-$PREVIEW_DATE-clip-$CLIP_INDEX" --dir work/reviewed
       - name: Install renderer
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-wqy-zenhei fonts-wqy-microhei
-          python -m pip install 'Pillow>=10' 'requests>=2.31'
+          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1'
       - name: Research, write and render with the daily pipeline
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -113,6 +129,7 @@ jobs:
           show_type=$(jq -er '.SHOW_TYPE' work/preview-input/show.json)
           args=()
           if [[ -n "$HEADLINE" ]]; then args+=(--headline "$HEADLINE"); fi
+          if [[ -n "$REVIEWED_RUN" ]]; then args+=(--reviewed-preview work/reviewed); fi
           python tools/render_show_preview.py --show-date "$PREVIEW_DATE" --show-type "$show_type" \
             --clip-index "$CLIP_INDEX" --metadata-dir work/preview-input \
             --work-dir work/show-preview --out-dir work/preview-artifact "${args[@]}"

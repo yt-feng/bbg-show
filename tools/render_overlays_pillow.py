@@ -518,48 +518,64 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
     """Center the headline and guest beneath the phone's camera cutout."""
     if not title:
         return
-    column = img.width - 96
+    column = img.width - 72
     draw = ImageDraw.Draw(img)
     by_font, by_lines = fitting_layout(byline, column, 40, 25, 13, False, 2, max_lines=2)
     by_height = measured_block_height(draw, by_lines, by_font, 2)
     guest_gap = 6 if by_lines else 0
     title_room = MAIN_Y - TITLE_SAFE_TOP - 6 - guest_gap - by_height
-    line_gap = 4
-    tokens = tokenize_for_wrap(title)
-    full = [char for token in tokens for char in token]
-    for size in range(88, 25, -2):
-        font = get_font(size)
-        width = line_width(draw, full, font)
-        if width > column * 2:
-            continue
-        if width <= column:
-            lines = [full]
+    line_gap = 3
+
+    # Keep a highlighted term or an English word together when a clause
+    # cannot fit. Punctuation marks the preferred headline breaks.
+    ranges = highlighted_ranges(title, highlights)
+    words = []
+    clauses = []
+    for token in tokenize_for_wrap(title):
+        start = token[0][1]
+        if words and any(left < start < right for left, right in ranges):
+            words[-1].extend(token)
         else:
-            # A clause ending in punctuation makes a more natural first line
-            # than a mechanical break in the middle of the actual question.
-            splits = []
-            for i in range(1, len(tokens)):
-                cut = tokens[i][0][1]
-                a, b = trim_line(full[:cut]), trim_line(full[cut:])
-                if not a or not b:
-                    continue
-                left, right = line_width(draw, a, font), line_width(draw, b, font)
-                if left <= column and right <= column:
-                    preferred = a[-1][0] in "，、：。？；！,:;!?"
-                    splits.append(((not preferred, abs(left - right)), [a, b]))
-            if not splits:
-                continue
-            lines = min(splits, key=lambda candidate: candidate[0])[1]
-        height = measured_block_height(draw, lines, font, line_gap)
-        if height <= title_room:
+            words.append(token.copy())
+        if not clauses or clauses[-1][-1][0] in "，、：。？；！,:;!?":
+            clauses.append([])
+        clauses[-1].extend(token)
+
+    def wrap_units(units, face):
+        lines = []
+        line = []
+        for unit in units:
+            line = append_wrapped_token(lines, line, unit, draw, face, column)
+        tail = trim_line(line)
+        if tail:
+            lines.append(tail)
+        return lines
+
+    chosen = None
+    for size in range(88, 19, -2):
+        face = get_font(size)
+        if text_width(draw, title, face) > 3 * column:
+            continue
+        # Prefer a complete clause when it fits within four pixels of the
+        # largest readable layout.
+        if all(line_width(draw, clause, face) <= column for clause in clauses):
+            natural = wrap_units(clauses, face)
+            block = measured_block_height(draw, natural, face, line_gap)
+            if len(natural) <= 3 and block <= title_room:
+                chosen = (face, natural, block)
+                break
+        if chosen is None:
+            wrapped = wrap_units(words, face)
+            block = measured_block_height(draw, wrapped, face, line_gap)
+            if len(wrapped) <= 3 and block <= title_room:
+                chosen = (face, wrapped, block)
+        if chosen is not None and size <= chosen[0].size - 4:
             break
-    else:
-        # Keep every word of unusually long headlines when two lines at 26px
-        # cannot fit. The guest still has a separate reserved band.
-        font, lines = fitting_layout(
-            title, column, title_room, 26, 10, True, line_gap,
-        )
+    if chosen is None:
+        font, lines = fitting_layout(title, column, title_room, 20, 8, True, line_gap, max_lines=3)
         height = measured_block_height(draw, lines, font, line_gap)
+    else:
+        font, lines, height = chosen
 
     def centered_x(line, face):
         # Include side bearings and the unused half of full-width punctuation.
@@ -571,7 +587,6 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
         return (img.width - bounds[0] - bounds[2]) / 2 - offset
 
     y = TITLE_SAFE_TOP + (title_room - height) // 2
-    ranges = highlighted_ranges(title, highlights)
     for line in lines:
         draw_line_segments(draw, line, centered_x(line, font), y, font, WHITE, ranges, YELLOW)
         y += measured_line_height(draw, line_text(line), font) + line_gap
@@ -609,7 +624,7 @@ def render_static_overlay(job: dict) -> Image.Image:
     return img
 
 
-def render_comment_overlay(job: dict) -> Image.Image:
+def render_comment_overlay(job: dict, footer: Optional[Image.Image] = None) -> Image.Image:
     width, height = job["width"], job["height"]
     img = Image.new("RGBA", (width, height), BLACK)
     body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
@@ -658,6 +673,18 @@ def render_comment_overlay(job: dict) -> Image.Image:
         draw_line_segments(draw, line, x, baseline + box[1], font, WHITE, ranges, YELLOW)
         baseline += pitch
 
+    if footer is not None:
+        # Move the exact static CTA and legal text together. The full-height
+        # opaque card covers their fallback position for its entire interval.
+        last_ink = baseline - pitch + boxes[-1][3]
+        step = max(1, round(16 * scale))
+        minimum = round(height * 0.53)  # keep brief archived cards in the lower half
+        target = max(minimum, last_ink + round(56 * scale))
+        footer_y = min(height, ((target + step - 1) // step) * step)
+        card = Image.new("RGBA", (width, height + footer.height), BLACK)
+        card.paste(img, (0, 0))
+        card.paste(footer, (0, footer_y))
+        return card
     return img
 
 
@@ -694,6 +721,7 @@ def main() -> None:
     data = json.loads(batch_path.read_text(encoding="utf-8"))
     jobs = data.get("jobs", [])
 
+    footer = None
     for job in jobs:
         kind = job.get("kind", "")
         output_path = Path(job["output"])
@@ -701,10 +729,11 @@ def main() -> None:
 
         if kind == "static":
             img = render_static_overlay(job)
+            footer = img.crop((0, FOOTER_Y, img.width, img.height)) if img.height > FOOTER_Y else None
         elif kind == "subtitle":
             img = render_subtitle_overlay(job)
         elif kind == "comment":
-            img = render_comment_overlay(job)
+            img = render_comment_overlay(job, footer if job.get("followWithFooter") else None)
         else:
             print(f"Unknown job kind: {kind}", file=sys.stderr)
             continue

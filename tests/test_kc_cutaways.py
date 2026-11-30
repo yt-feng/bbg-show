@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import kc_cutaways as inserts
@@ -14,12 +14,12 @@ import render_clips_linux as render
 class CutawayTests(unittest.TestCase):
     def test_sentence_aware_rhythm_keeps_the_opening_and_the_close(self):
         self.assertEqual(list(inserts.insert_windows(8)), [])
-        passages = [(0, 5.2, {}), (5.2, 11.4, {}), (11.4, 14.2, {}), (14.2, 24, {})]
-        self.assertEqual(list(inserts.insert_windows(24, passages)), [(5.2, 8), (11.4, 14.2), (17.4, 20.4)])
+        passages = [(0, 5.2, {}), (5.2, 10.9, {}), (10.9, 13.7, {}), (13.7, 24, {})]
+        self.assertEqual(list(inserts.insert_windows(24, passages)), [(5.2, 8), (10.9, 13.7), (16.4, 19.4)])
         windows = list(inserts.insert_windows(600))
         self.assertGreater(len(windows), 90)
         self.assertTrue(all(2.599 < end - start < 3.001 for start, end in windows))
-        self.assertTrue(all(5 <= after[0] - before[0] <= 7 for before, after in zip(windows, windows[1:])))
+        self.assertTrue(all(5 <= after[0] - before[0] <= 6 for before, after in zip(windows, windows[1:])))
         self.assertGreaterEqual(600 - windows[-1][1], 3.2)
 
     def test_plan_relative_slot_image_and_topic_then_analysis(self):
@@ -40,7 +40,7 @@ class CutawayTests(unittest.TestCase):
                 layers = inserts.render_cutaways(clip, work, folder, passages, str)
             self.assertEqual([call.args[0].name for call in photo.call_args_list], ["custom.png", "chips.jpg"])
             diagram.assert_called_once_with("上游库存", "下游交付", "观察")
-            self.assertEqual([(a, b) for _, a, b, _ in layers], [(4, 6.8), (10.2, 12.8), (16.2, 19.2)])
+            self.assertEqual([(a, b) for _, a, b, _ in layers], [(4, 6.8), (9.5, 12.1), (15, 18)])
             for path, _, _, y in layers:
                 with Image.open(path) as img:
                     self.assertEqual((y, img.size), (render.MAIN_Y, (render.OUT_W, render.MAIN_H)))
@@ -69,8 +69,65 @@ class CutawayTests(unittest.TestCase):
         for text, expected in [
             ("同比变化为−1.5%", "−1.5%"), ("区间预计为3–5%", "3–5%"),
             ("成本不超过8万元", "不超过8万元"), ("新片定于11月18日上线", "11月18日"),
+            ("市场整体规模1.15万亿新台币", "1.15万亿新台币"), ("受益人数超过200万人", "超过200万人"),
+            ("2025年外资持仓市值占比接近五成", "接近五成"),
         ]:
             self.assertEqual(inserts.METRIC.search(text).group(), expected)
+
+    def test_source_questions_and_qualified_judgments_survive_but_unrelated_tags_do_not(self):
+        body = "观众比较的不再是“早看还是晚看”，而是“大银幕值不值这张票”。若供应长期不足，交货期才会延长。"
+        excerpts = dict(inserts.editorial_excerpts(body))
+        self.assertEqual(excerpts["大银幕值不值这张票？"], "KC 提问")
+        self.assertEqual(excerpts["若供应长期不足，交货期才会延长"], "KC 判断")
+        self.assertNotIn("交货期才会延长", excerpts)
+        self.assertNotIn("观众比较的不再是“早看还是晚看”", excerpts)
+        with patch.object(inserts, "metric_panel", wraps=inserts.metric_panel) as metric:
+            inserts.analysis_panel({}, {"comment": "如果运力不足，交货会延长两周。"}, [], str, 1, {}, 10)
+            metric.assert_not_called()
+        card = {"comment": "本场嘉宾谈到影院。票房另有报道。", "comment_highlights": ["影院", "票房"],
+                "visual_pair": {"left": "影院", "right": "票房", "relation": "观察"}}
+        self.assertIsNone(inserts.analysis_panel({}, card, [], str, 1, {}, 10))
+
+    def test_photo_rich_passages_still_get_text_graphics_every_two_or_three_inserts(self):
+        subjects = ["原油", "芯片", "航运", "楼市", "超市", "电网", "生产线", "数据中心", "主权基金"]
+        passages = [(0, 4, {})]
+        cards = []
+        for i, subject in enumerate(subjects):
+            start = 4 + i * 5.5
+            passages.append((start, start + 5.5, {"zh": subject}))
+            cards.append({"start": start, "end": start + 5.5,
+                          "comment": f"{subject}的需求取决于交货进度。"})
+        clip = {"start": 0, "end": 56, "kc_commentary": {"cards": cards}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(inserts, "photo_panel", wraps=inserts.photo_panel) as photo:
+            layers = inserts.render_cutaways(clip, Path(tmp), Path(tmp), passages, str)
+            self.assertEqual(len(layers), 9)
+            photos = [call.args[0].name for call in photo.call_args_list]
+            self.assertEqual(photos, ["energy.jpg", "chips.jpg", "housing.jpg", "grid.jpg",
+                                      "factory.jpg", "markets.jpg"])
+
+    def test_graphic_text_fits_the_197_pixel_band_without_truncation(self):
+        original = ImageDraw.ImageDraw.text
+        painted = []
+
+        def record(draw, xy, text, *args, **kwargs):
+            box = draw.textbbox(xy, text, font=kwargs["font"], anchor=kwargs["anchor"])
+            painted.append((text, box, kwargs["font"].size))
+            return original(draw, xy, text, *args, **kwargs)
+
+        for draw, args in [
+            (inserts.excerpt_panel, ("若赛季内该片在Prime的观看集中在开赛前后，说明它承担的是平台拉新", "KC 判断", 0)),
+            (inserts.comparison_panel, ("零散份额交易", "定期定额", "对照")),
+            (inserts.metric_panel, ("1.15万亿新台币", "0050资产规模达到1.15万亿新台币", "发言中的数字")),
+        ]:
+            with self.subTest(panel=draw.__name__), patch.object(inserts, "MAIN_H", 197), patch.object(
+                    ImageDraw.ImageDraw, "text", record):
+                painted.clear()
+                self.assertEqual(draw(*args).size, (1080, 197))
+                shown = "".join(text for text, _, _ in painted[1:])
+                self.assertEqual(shown, args[0] if draw is inserts.excerpt_panel else args[0] + args[1])
+                for _, (x, y, right, bottom), size in painted[1:]:
+                    self.assertTrue(0 <= x < right <= 1080 and 52 <= y < bottom <= 192)
+                    self.assertGreaterEqual(size, 30)
 
     def test_old_subtitle_comments_still_supply_editorial_evidence(self):
         clip = {"start": 0, "end": 13, "subtitle_comments": [

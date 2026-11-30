@@ -12,7 +12,7 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageOps
 
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
-from render_overlays_pillow import fitting_layout, get_font, line_text
+from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font, tokenize_for_wrap
 
 ASSET_DIR = Path(__file__).with_name("assets") / "kc_cutaways"
 CINEMA_TERMS = ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema", "movie theater")
@@ -53,6 +53,7 @@ TOPICS = {
     "factory": ("汽车制造", "生产线", "工业机器人", "汽车工厂", "assembly line", "industrial robot", "auto plant"),
     "markets": ("交易员", "交易台", "资产管理", "基金经理", "基金定投", "指数定投", "定投基金",
                 "主权基金", "养老基金", "退休基金", "机构申购", "散户申赎", "机构投资者", "交易所交易基金",
+                "零股交易", "定期定额", "一级市场", "二级市场",
                 "trading desk", "asset manager", "fund manager", "sovereign fund", "sovereign wealth fund",
                 "pension fund", "exchange-traded fund", "institutional investors", "retail investors"),
     "projection": (*CINEMA_TERMS, "放映", "film projector"),
@@ -79,7 +80,7 @@ def insert_windows(duration: float, passages=()) -> Iterator[tuple[float, float]
         end = near_boundary(round(start + lengths[index % 3], 3), round(start + 2.6, 3), round(start + 3, 3))
         end = round(min(end, duration - 3.2), 3)
         yield start, end
-        start = near_boundary(round(start + 6, 3), round(start + 5, 3), round(start + 7, 3))
+        start = near_boundary(round(start + 5.5, 3), round(start + 5, 3), round(start + 6, 3))
         index += 1
 
 
@@ -106,11 +107,38 @@ def excerpt_panel(text: str, label: str, index: int) -> Image.Image:
     draw = ImageDraw.Draw(panel)
     for radius in range(95, 345, 26):
         draw.arc((OUT_W - radius, -radius, OUT_W + radius, radius), 90, 180, fill="#56656a", width=2)
-    draw.line((60, 69, 111, 69), fill="#ffcb75", width=4)
-    draw.text((130, 70), label, fill="#efca91", anchor="lm", font=get_font(26))
-    font, lines = fitting_layout(text, OUT_W - 128, MAIN_H - 141, 62, 30, True, 9, max_lines=3)
-    block = "\n".join(line_text(line) for line in lines)
-    draw.multiline_text((62, MAIN_H // 2 + 16), block, fill="#f9f5e9", font=font, spacing=9, anchor="lm")
+    draw.line((60, 32, 109, 32), fill="#ffcb75", width=3)
+    draw.text((127, 32), label, fill="#efca91", anchor="lm", font=get_font(24))
+    column = OUT_W - 120
+    font = get_font(55)
+    size = min(55, int(55 * column / max(1, draw.textlength(text, font=font))))
+    lines = [text]
+    if size < 41:
+        # Balance a long observation around a real clause boundary where
+        # possible, without breaking an English word or dropping qualifiers.
+        splits = [token[0][1] for token in tokenize_for_wrap(text)[1:]]
+        choices = []
+        for at in splits:
+            a, b = text[:at].strip(), text[at:].strip()
+            if not a or not b:
+                continue
+            widths = [draw.textlength(s, font=font) for s in (a, b)]
+            preferred = a[-1] in "，。：；、" and min(widths) >= max(widths) * 0.55
+            choices.append(((not preferred, max(widths)), [a, b]))
+        if choices:
+            lines = min(choices, key=lambda item: item[0])[1]
+            widest = max(draw.textlength(s, font=font) for s in lines)
+            size = min(55, int(55 * column / widest))
+    for size in range(max(1, size), 0, -1):
+        font = get_font(size)
+        heights = [draw.textbbox((0, 0), line, font=font, anchor="lt")[3] for line in lines]
+        total = sum(heights) + 7 * (len(lines) - 1)
+        if total <= MAIN_H - 72:
+            break
+    y = 56 + (MAIN_H - 72 - total) // 2
+    for line, height in zip(lines, heights):
+        draw.text((60, y), line, font=font, fill="#f9f5e9", anchor="lt")
+        y += height + 7
     return panel
 
 
@@ -118,43 +146,71 @@ def comparison_panel(left: str, right: str, relation: str) -> Image.Image:
     panel = Image.new("RGB", (OUT_W, MAIN_H), "#193746")
     draw = ImageDraw.Draw(panel)
     headings = {"对照": "KC 观点对照", "传导": "KC 传导分析", "观察": "KC 观察变量"}
-    draw.text((52, 55), headings[relation], anchor="lm", fill="#f6c77e", font=get_font(26))
-    draw.line((52, 94, OUT_W - 52, 94), fill="#71858b", width=1)
-    for center, term in ((OUT_W // 4, left), (3 * OUT_W // 4, right)):
-        font, lines = fitting_layout(term, OUT_W // 2 - 125, MAIN_H - 146, 66, 36, True, 8, max_lines=2)
-        draw.multiline_text((center, MAIN_H // 2 + 26), "\n".join(line_text(line) for line in lines),
-                            anchor="mm", align="center", spacing=8, font=font, fill="#faf3df")
-    center = (OUT_W // 2, MAIN_H // 2 + 26)
+    draw.text((52, 30), headings[relation], anchor="lm", fill="#f6c77e", font=get_font(24))
+    draw.line((52, 55, OUT_W - 52, 55), fill="#71858b", width=1)
+    for x, term in ((52, left), (OUT_W // 2 + 55, right)):
+        draw_wrapped_text_with_highlights(panel, term, x, 65, OUT_W // 2 - 107, MAIN_H - 82,
+                                          60, 20, color="#faf3df", line_spacing=5, valign="center", centered=True)
+    center = (OUT_W // 2, (MAIN_H + 46) // 2)
     if relation == "传导":
         x, y = center
         draw.line((x - 26, y, x + 23, y), fill="#f6c77e", width=4)
         draw.line([(x + 11, y - 10), (x + 24, y), (x + 11, y + 10)], fill="#f6c77e", width=4)
     else:
-        draw.line((center[0], 136, center[0], MAIN_H - 50), fill="#71858b", width=1)
+        draw.line((center[0], 77, center[0], MAIN_H - 27), fill="#71858b", width=1)
     return panel
 
 
 NUMBER = r"[+−-]?[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 METRIC = re.compile(
-    r"(?:不超过|不低于|至少|接近|约|近)?(?:[0-9]{1,2}月[0-9]{1,2}日|"
+    r"(?:不超过|不低于|超过|突破|至少|接近|约|近)?(?:(?:[0-9]{4}年)?[0-9]{1,2}月[0-9]{1,2}日|"
     + NUMBER + r"(?:[%％]?\s*[-–—~～至到]\s*" + NUMBER + r")?"
-    + r"(?:%|％|个百分点|个基点|亿(?:美元|元)?|万(?:美元|元)?|倍|周|个月|天|秒)"
-    + r"|[一两三四五六七八九十]{1,3}(?:周|个月|天|倍|秒))"
+    + r"(?:%|％|个百分点|个基点|(?:万亿|亿|兆|万)(?:新台币|美元|港元|元|人|户|股)?|倍|周|个月|天|秒)"
+    + r"|[一两三四五六七八九十]{1,3}(?:成|周|个月|天|倍|秒))"
 )
 
 
 def metric_panel(number: str, context: str, label: str) -> Image.Image:
     panel = Image.new("RGB", (OUT_W, MAIN_H), "#e9dfc6")
     draw = ImageDraw.Draw(panel)
-    draw.text((50, 48), label, font=get_font(25), fill="#6f5433", anchor="lm")
-    draw.line((50, 83, OUT_W - 50, 83), fill="#ad9974", width=2)
-    draw.line((400, 112, 400, MAIN_H - 42), fill="#ad9974", width=1)
-    middle = MAIN_H // 2 + 28
-    for text, center, width, max_size in ((number, 219, 343, 83), (context, 716, 535, 42)):
-        font, lines = fitting_layout(text, width, MAIN_H - 128, max_size, 27, True, 7, max_lines=3)
-        block = "\n".join(line_text(line) for line in lines)
-        draw.multiline_text((center, middle), block, font=font, fill="#2b382f", anchor="mm", align="center", spacing=7)
+    draw.text((50, 30), label, font=get_font(24), fill="#6f5433", anchor="lm")
+    draw.line((50, 55, OUT_W - 50, 55), fill="#ad9974", width=1)
+    draw.line((400, 75, 400, MAIN_H - 25), fill="#ad9974", width=1)
+    for text, x, width, max_size in ((number, 40, 334, 76), (context, 425, 606, 44)):
+        draw_wrapped_text_with_highlights(panel, text, x, 65, width, MAIN_H - 82, max_size, 20,
+                                          color="#2b382f", line_spacing=5, valign="center", centered=True)
     return panel
+
+
+CONDITION = re.compile(r"^(?:若|假如|如果|倘若|一旦|只要|除非|当.+时|只有)")
+CONTINUATION = re.compile(r"^(?:则|才|就|说明|意味着|那才|才能|因此|所以|否则|而是|而不是|另一|一边|另一手|要不然|那么|还是|而非|以及|再反过来|再等|更早|这些|这两类)")
+JUDGMENT = re.compile(r"决定|交给|要看|得看|值不值|取决于|能否|能留住|更容易|更可能|要的是|可以|变成|变为|成为|转向|改变|要过|未必|难以|不再|不是|并非|无法|不会|才会|需要|比.{1,8}更|比.{1,8}低|比.{1,8}高|要等|还得等|缩短|压到|压缩|影响|冲击|门槛|分流|更看|超过|突破|接近")
+SPOKEN_PAIR = re.compile(r"(?:一边|一手)(?:是|通过)?([^，。；、]{2,10})[，、](?:另?一边|另一手)(?:是|通过)?([^，。；！？]{2,10})(?=[，。；！？]|$)")
+CHOICE_PAIR = re.compile(r"(?:分清|辨别|判断|区分|究竟)是([^，。；！？]{2,10}?)还是([^，。；！？]{2,10})(?=[，。；！？]|$)")
+
+
+def editorial_excerpts(body):
+    """Pull complete observations and questions; keep conditions with their conclusions."""
+    for quote in re.findall(r'“([^”]{5,24})”', body):
+        if re.search(r"值不值|会不会|能不能|有没有|要不要|该不该", quote):
+            yield quote.rstrip("？?") + "？", "KC 提问"
+    for sentence in re.findall(r"[^。！？；!?;]+[。！？；!?;]?", body):
+        sentence = sentence.strip()
+        phrase = sentence.rstrip("。；;")
+        parts = re.split(r"[，：]", phrase)
+        if phrase.endswith(("？", "?")) and 6 <= len(phrase) <= 34:
+            yield phrase, "KC 提问"
+            continue
+        for i, part in enumerate(parts):
+            following = parts[i + 1] if i + 1 < len(parts) else ""
+            if CONDITION.match(part) or following.startswith(("而是", "而不是", "而非")):
+                if following and not CONDITION.match(following):
+                    claim = part + "，" + following
+                    if 10 <= len(claim) <= 36:
+                        yield claim, "KC 判断"
+            elif (not CONTINUATION.match(part) and not (i and CONDITION.match(parts[i - 1]))
+                  and 9 <= len(part) <= 30 and JUDGMENT.search(part)):
+                yield part, "KC 观察"
 
 
 def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
@@ -163,8 +219,11 @@ def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
     left, right = (clean_text(str(pair.get(key, ""))) for key in ("left", "right"))
     relation = pair.get("relation")
     choices = []
-    if (relation in ("传导", "对照", "观察") and left != right
-            and all(2 <= len(term) <= 10 and term in body for term in (left, right))):
+    linked = any(left in sentence and right in sentence and re.search(
+        r"观察|比较|对照|跟踪|分清|确认|对比|比起|取决于|推动|影响|决定|传导|导致|带动|变成|转向|而非|而是|是否|若", sentence)
+        for sentence in re.split(r"[。！？；]", body))
+    if (relation in ("传导", "对照", "观察") and left not in right and right not in left
+            and all(2 <= len(term) <= 10 for term in (left, right)) and linked):
         choices.append((comparison_panel, (left, right, relation)))
 
     # A measured value stays alongside the complete clause that supplied it.
@@ -172,37 +231,35 @@ def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
     spoken = [clean_text(sub.get("zh_filtered") or sub.get("zh", "")) for sub in subtitles]
     metrics = []
     for content, label in [(body, "KC 观察中的数字")] + [(line, "发言中的数字") for line in spoken]:
-        for clause in re.split(r"[，。！？；]", content):
-            match = METRIC.search(clause)
-            if match and 4 <= len(clause.strip()) <= 38:
-                metrics.append((metric_panel, (match.group(), clause.strip(), label)))
+        for sentence in re.split(r"[。！？；]", content):
+            clauses = [part.strip() for part in re.split(r"[，：]", sentence)]
+            for i, clause in enumerate(clauses):
+                match = METRIC.search(clause)
+                if (match and 4 <= len(clause) <= 32 and not CONDITION.match(clause)
+                        and not (i and CONDITION.match(clauses[i - 1]))
+                        and not CONTINUATION.match(clause) and not clause.endswith(("的人", "的观众", "的时候"))):
+                    metrics.append((metric_panel, (match.group(), clause, label)))
     if index % 2:
         choices[:0] = metrics
     else:
         choices.extend(metrics)
 
-    # For older plans, use two independent terms that appear in the passage.
-    # Visually juxtapose them without assigning a causal direction.
-    terms = []
-    highlights = list(card.get("comment_highlights", []))
-    for subtitle in subtitles:
-        highlights.extend(subtitle.get("zh_highlights", []))
-    context = body + " ".join(spoken)
-    for raw in highlights:
-        term = clean_text(str(raw))
-        if 2 <= len(term) <= 12 and term in context and all(term not in prior and prior not in term for prior in terms):
-            terms.append(term)
-    for offset in range(0, len(terms) - 1, 2):
-        choices.append((comparison_panel, (terms[offset], terms[offset + 1], "观察")))
-
-    # Save questions worth thinking about for the remaining close-ups. Never
-    # paint the current subtitles or a copy of the clip title over themselves.
-    for sentence in re.split(r"(?<=[。！？])", body):
-        if sentence.endswith(("？", "?")) and 4 <= len(sentence.strip()) <= 54:
-            choices.append((excerpt_panel, (sentence.strip(), "KC 提问")))
+    for content in [*spoken, body]:
+        for match_rule in (SPOKEN_PAIR, CHOICE_PAIR):
+            for match in match_rule.finditer(content):
+                choices.append((comparison_panel, (*match.groups(), "对照")))
+    # Rank verbatim editorial observations against the current spoken subject.
+    # A pair of isolated caption highlights cannot establish a relationship.
+    caption = " ".join(spoken)
+    excerpts = sorted(editorial_excerpts(body), key=lambda item: (
+        sum(item[0][i:i + 2] in caption for i in range(len(item[0]) - 1)),
+        item[1] == "KC 提问", -abs(len(item[0]) - 17),
+    ), reverse=True)
+    choices.extend((excerpt_panel, item) for item in excerpts)
     for draw, args in choices:
-        key = (draw, *args)
-        if start - shown.get(key, -60) >= 60:
+        content = args[1] if draw is metric_panel else "".join(args[:2]) if draw is comparison_panel else args[0]
+        key = re.sub(r"[\W_]+", "", content).casefold()
+        if not any(start - time < 60 and (prior in key or key in prior) for prior, time in shown.items()):
             shown[key] = start
             return draw(*args, index) if draw is excerpt_panel else draw(*args)
     return None
@@ -247,9 +304,12 @@ def render_cutaways(
     last_shown = {}
     overlays = []
     seen_graphics = {}
+    photos_since_graphic = graphics_count = consecutive_graphics = 0
     for index, (start, end, explicit) in enumerate(scheduled):
         if explicit:
             panel = photo_panel(plan_dir / explicit["path"], explicit.get("credit") or "")
+            photos_since_graphic += 1
+            consecutive_graphics = 0
         else:
             # A subtitle can straddle the cut. Put the longest overlap first.
             candidates = sorted(
@@ -300,17 +360,30 @@ def render_cutaways(
             topic = max(choices, key=lambda name: (
                 spoken[name], -distances.get(name, 0), context[name], name in FOOTBALL_SCREENS,
             ), default=None)
-            if topic:
-                panel = photo_panel(ASSET_DIR / f"{topic}.jpg")
-                last_shown[topic] = start
-            else:
-                panel = None
+            panel = None
+            # Alternate two photographs and one photograph between graphics.
+            # Give a text-only passage a longer return to the interview after
+            # two consecutive graphics, even if it has plenty of numbers.
+            if not topic and consecutive_graphics >= 2:
+                consecutive_graphics = 0
+                continue
+            if not topic or photos_since_graphic >= (2 if graphics_count % 2 == 0 else 1):
                 if local_matches:
                     panel = analysis_panel({}, {}, [primary], clean_text, index, seen_graphics, start)
                 if panel is None:
                     panel = analysis_panel(clip, card, subtitles, clean_text, index, seen_graphics, start)
-                if panel is None:
-                    continue
+            if panel is not None:
+                photos_since_graphic = 0
+                graphics_count += 1
+                consecutive_graphics += 1
+            elif topic:
+                panel = photo_panel(ASSET_DIR / f"{topic}.jpg")
+                last_shown[topic] = start
+                photos_since_graphic += 1
+                consecutive_graphics = 0
+            else:
+                consecutive_graphics = 0
+                continue
         path = clip_dir / f"cutaway_{index + 1:04d}.png"
         panel.save(path)
         overlays.append((path, start, end, MAIN_Y))

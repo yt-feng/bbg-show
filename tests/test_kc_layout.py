@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import kc_layout as layout
@@ -52,11 +52,14 @@ class KCLayoutTests(unittest.TestCase):
             self.assertNotIn("ih*0.72", function(**args, timed_overlays=[]))
 
     def test_title_safe_area_and_ink_centering_for_each_line_and_guest(self):
-        for title, guest in (
-            ("新片很快就能在家看，谁还会买票？", "Caleb Silver"),
-            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian"),
+        for title, guest, min_size, line_count in (
+            ("资金从哪里来？", "Julian", 84, 1),
+            ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 84, 2),
+            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 74, 2),
+            ("国际市场的资金流向何处，现在企业又是如何应对变化，个人客户接下来最关心什么？",
+             "Julian", 60, 3),
             ("这个故事在不同市场有不同版本，当地如何回应公众的问题？" * 4,
-             "Alexandra Catherine Montgomery-Sánchez · 亚太区长期策略研究负责人兼市场分析师"),
+             "Alexandra Catherine Montgomery-Sánchez · 亚太区长期策略研究负责人兼市场分析师", 20, 3),
         ):
             with self.subTest(title=title):
                 image = Image.new("RGBA", (layout.OUT_W, layout.MAIN_Y), overlays.BLACK)
@@ -64,6 +67,11 @@ class KCLayoutTests(unittest.TestCase):
                     overlays.draw_cover_title(image, title, guest, ["新片", "元大投信"])
                 ink = image.convert("L")
                 self.assertIsNone(ink.crop((0, 0, image.width, layout.TITLE_SAFE_TOP)).getbbox())
+                headline = [c for c in draw.call_args_list if c.args[5] == overlays.WHITE]
+                self.assertEqual(len(headline), line_count)
+                self.assertGreaterEqual(headline[0].args[4].size, min_size)
+                if line_count == 3 and title.count("，") == line_count - 1:
+                    self.assertTrue(all(overlays.line_text(c.args[1]).endswith("，") for c in headline[:-1]))
                 by_color = {}
                 previous_bottom = 0
                 for call in draw.call_args_list:
@@ -114,6 +122,30 @@ class KCLayoutTests(unittest.TestCase):
         self.assertEqual(jobs[0]["referenceDomains"], ["research.example.org"])
         self.assertNotIn("sourceLabel", jobs[1])
         self.assertNotIn("research.example.org", str(jobs[1]))
+        self.assertTrue(jobs[1]["followWithFooter"])
+
+    def test_card_footer_follows_last_visible_line_and_covers_static_footer(self):
+        static = overlays.render_static_overlay({"width": layout.OUT_W, "height": layout.OUT_H,
+                                                 "referenceDomains": ["example.edu"]})
+        footer = static.crop((0, layout.FOOTER_Y, layout.OUT_W, layout.OUT_H))
+        footer_ink = footer.convert("L")
+        for repetitions in (7, 10):
+            job = {"width": layout.COMMENT_W, "height": layout.COMMENT_H,
+                   "comment": "等候时间会改变家庭观影的决定。" * repetitions, "commentHighlights": ["等候时间"]}
+            plain = overlays.render_comment_overlay(job)
+            composite = overlays.render_comment_overlay(job, footer)
+            body_end = plain.convert("L").getbbox()[3]
+            self.assertIsNone(ImageChops.difference(plain.crop((0, 0, plain.width, body_end)).convert("RGB"),
+                                                     composite.crop((0, 0, plain.width, body_end)).convert("RGB")).getbbox())
+            lower = composite.convert("L").crop((0, body_end, composite.width, composite.height))
+            gap = lower.getbbox()[1]
+            self.assertIn(gap, range(50, 86))
+            footer_y = body_end + gap - footer_ink.getbbox()[1]
+            self.assertEqual(composite.height + layout.COMMENT_Y, layout.OUT_H)
+            actual = composite.crop((0, footer_y, composite.width, footer_y + footer.height)).convert("L")
+            self.assertIsNone(ImageChops.difference(footer_ink, actual).getbbox())
+            self.assertIsNone(composite.convert("L").crop((0, footer_y + footer.height,
+                                                           composite.width, composite.height)).getbbox())
 
     def test_source_credit_uses_only_verified_publisher_domains(self):
         for url, expected in [

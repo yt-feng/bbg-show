@@ -18,6 +18,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kc_highlights import choose_comment_highlights
 from kc_layout import (  # noqa: E402
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
@@ -53,6 +54,10 @@ PARAPHRASE_ZH_TERMS = [
     ("A股", "内地市场"),
     ("港股", "香港市场"),
     ("美股", "美国市场"),
+    ("零股交易", "不足一手的交易"),
+    ("零股", "零散份额"),
+    ("持股市值", "持仓市值"),
+    ("持股占比", "持仓占比"),
     ("股市", "市场"),
     ("股票", "权益资产"),
     ("个股", "单家公司"),
@@ -343,19 +348,24 @@ def render_overlay_images(
                 "output": str(comment_png),
                 "width": COMMENT_W,
                 "height": COMMENT_H,
+                "followWithFooter": True,
                 "comment": comment,
-                "commentHighlights": comment_highlights,
+                "commentHighlights": choose_comment_highlights(comment, comment_highlights, zh_highlights),
             })
             timed_overlays.extend((comment_png, a, b, COMMENT_Y) for a, b in fallback_times)
 
     for number, card in enumerate(cards, 1):
         body = safe_zh_text(str(card["comment"]))
-        highlights = [safe_zh_text(h) for h in card.get("comment_highlights", [])]
+        highlights = [safe_zh_text(h) for h in card.get("comment_highlights", []) if isinstance(h, str)]
+        hints = [safe_zh_text(h) for a, b, sub in passages if a < card["end"] and b > card["start"]
+                 for h in sub.get("zh_highlights", []) if isinstance(h, str)]
+        pair = card.get("visual_pair") or {}
+        hints.extend(safe_zh_text(pair[k]) for k in ("left", "right") if isinstance(pair.get(k), str))
         png = clip_dir / f"kc_{number:03d}.png"
         jobs.append({
             "kind": "comment", "output": str(png),
-            "width": COMMENT_W, "height": COMMENT_H, "comment": body,
-            "commentHighlights": [h for h in highlights if h and h in body],
+            "width": COMMENT_W, "height": COMMENT_H, "comment": body, "followWithFooter": True,
+            "commentHighlights": choose_comment_highlights(body, highlights, hints),
         })
         timed_overlays.append((png, float(card["start"]), float(card["end"]), COMMENT_Y))
 

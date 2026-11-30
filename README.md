@@ -97,11 +97,11 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. Bilingual subtitles and KC commentary occupy 1,288 pixels of the
-height, including 982 pixels for the commentary. The black-and-gold layout
+layout. Bilingual subtitles and KC commentary occupy 1,284 pixels of the
+height, including 976 pixels for the commentary. The black-and-gold layout
 centers the headline below an 84-pixel black top margin and keeps the guest
 in a separate byline. Each commentary card uses a single regular-weight paragraph
-at 48 pixels on the 1080p canvas. The centered KC slogan sits above the gray
+at 48 pixels on the 1080p canvas with two or three phrases highlighted in gold. The centered KC slogan follows the last commentary line and sits above the gray
 footer, which credits the footage and cited research alongside the
 disclaimer and production note. Both China Show and Bloomberg Weekend use the
 same crop for widescreen Bloomberg footage. At 1080p it starts 116 pixels
@@ -112,7 +112,7 @@ on screen across several lines of dialogue. The planner uses
 URL and supporting excerpt with each cited card in `highlight_plan.json`.
 
 The first line and the closing seconds stay on the speaker. Between them,
-the renderer looks for subtitle boundaries roughly five to seven seconds apart
+the renderer looks for subtitle boundaries roughly five to six seconds apart
 for 2.6–3-second cutaways. It selects a matching original illustration or
 composes a figure from the passage’s comparisons, amounts and questions.
 An image or figure can reappear after at least a minute. The footer identifies
@@ -130,7 +130,8 @@ select the branch containing the layout, and enter `published_plan_date`,
 `clip_index`. The workflow reads the show type and source identity from that
 archive for both China Show and Bloomberg Weekend. An optional
 `preview_headline` accepts an editor’s exact wording. With an empty headline,
-the archived daily title is used. Both paths keep the original programme audio,
+the archived daily title is used. For a layout-only comparison, enter a successful
+preview ID in `reviewed_run` to reuse its Chinese subtitles and KC copy. Both paths keep the original programme audio,
 English dialogue and cue timings. They check Chinese subtitles in context, using the official timed English captions
 when available. They then research and write the KC cards and select the cutaways. The artifact holds the MP4, editorial
 plan, and receipt for 14 days. Web results and generated commentary can change

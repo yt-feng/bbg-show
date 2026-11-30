@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from deepseek_api import DeepSeekAPIError, RETRYABLE_HTTP_STATUSES, request_deepseek_json
+from kc_highlights import choose_comment_highlights
 from wording_guard import WORDING_GUARD_PROMPT, sanitize_zh_wording
 
 
@@ -317,6 +318,25 @@ def character_units(text: str) -> float:
     return sum(0.55 if c.isascii() else 1 for c in text)
 
 
+def combined_highlights(*versions: dict) -> list[str]:
+    phrases = []
+    for version in versions:
+        supplied = version.get("comment_highlights")
+        if isinstance(supplied, list):
+            for term in supplied:
+                if isinstance(term, str):
+                    phrase = sanitize_zh_wording(compact(term))
+                    if phrase and phrase not in phrases:
+                        phrases.append(phrase)
+    return phrases
+
+
+def final_highlights(text: str, item: dict, cue_terms=()) -> list[str]:
+    pair = item.get("visual_pair")
+    hints = [compact(pair.get(k)) for k in ("left", "right")] if isinstance(pair, dict) else []
+    return choose_comment_highlights(text, combined_highlights(item), [*hints, *cue_terms])
+
+
 class CardLengthError(ValueError):
     def __init__(self, window: dict, text: str, minimum: int, target: int, maximum: int):
         units = character_units(text)
@@ -369,6 +389,23 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
         analysis = sanitize_zh_wording(compact(item.get("analysis")))
         follow_through = sanitize_zh_wording(compact(item.get("follow_through")))
         seconds = window["end"] - window["start"]
+        if not observation or not analysis:
+            # Writers sometimes supply a complete argument in one field, or
+            # leave the opening blank after deciding to drop an external fact.
+            # Reassign only complete model-written sentences in their original
+            # order. The finished argument still goes through every check below.
+            paragraph = sanitize_zh_wording(compact(item.get("paragraph") or item.get("comment")))
+            if not paragraph:
+                parts = [s for s in ("" if fact else observation, analysis, follow_through) if s]
+                paragraph = "".join(s if s.endswith(("。", "！", "？")) else s + "。" for s in parts)
+            sentences = [s for s in re.split(r"(?<=[。！？])", paragraph) if s.strip()]
+            if fact and sentences and sentences[0].rstrip("。！？") == fact["claim"]:
+                sentences.pop(0)
+            if not fact and len(sentences) >= 2:
+                observation = sentences.pop(0).rstrip("。！？")
+            if observation and sentences:
+                analysis = "".join(sentences[:-1]) if len(sentences) > 1 else sentences[0]
+                follow_through = sentences[-1] if len(sentences) > 1 else ""
         # Keep the payoff on screen when shortening a verbose draft. An analysis
         # ending that happens to exceed the budget is usually the valuable part.
         if follow_through and analysis.endswith(follow_through):
@@ -384,13 +421,15 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
                 raise ValueError(f"window {window['index']} needs a specific example, counterexample or check in follow_through")
         if analysis.startswith(observation):
             analysis = analysis[len(observation):].lstrip("。！？ ，,；;")
-        if not observation or not analysis:
+        if not observation:
+            raise ValueError(f"window {window['index']} needs an opening observation from the local dialogue: no external fact supplied it")
+        if not analysis:
             raise ValueError(f"window {window['index']} needs an original analysis after its opening fact")
-        full_analysis = analysis + follow_through
-        if re.search(r"承接.{0,20}(?:这个|这一|这句|上文|上一|数字)|(?:依照|按)提示词|这一屏|这张卡片", full_analysis):
+        authored_text = ("" if fact else observation + "。") + analysis + follow_through
+        if re.search(r"承接.{0,20}(?:这个|这一|这句|上文|上一|数字)|(?:依照|按)提示词|这一屏|这张卡片", authored_text):
             raise ValueError(f"window {window['index']} contains editing instructions; write directly to the viewer")
         # The fact card establishes an event, not a private business motive.
-        if re.search(r"压根(?:儿)?(?:没|不)|真正(?:的)?目的(?:是|在于)|要的就是|它要的是|唯一目的", full_analysis):
+        if re.search(r"压根(?:儿)?(?:没|不)|真正(?:的)?目的(?:是|在于)|要的就是|它要的是|唯一目的", authored_text):
             raise ValueError(f"window {window['index']} asserts a private motive; describe a conditional choice or observable outcome")
         evidence = compact(window.get("dialogue")) + "\n" + (fact["quote"] if fact else "")
         review_inferences(observation + "。" + analysis + "。" + follow_through, evidence)
@@ -409,15 +448,12 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
                 similarity = SequenceMatcher(None, lead, sentence)
                 if similarity.ratio() > 0.62 and similarity.find_longest_match().size >= 10:
                     raise ValueError("the opening fact is restated; use those words to explain a different choice, cost or counterexample")
-        highlights = item.get("comment_highlights")
-        if not isinstance(highlights, list):
-            highlights = []
+        pair = item.get("visual_pair")
         card = {
             "start": window["start"], "end": window["end"], "comment": text,
-            "comment_highlights": [h for h in highlights if isinstance(h, str) and h and h in text][:2],
+            "comment_highlights": final_highlights(text, item),
             "evidence": [{k: fact[k] for k in ("source_id", "quote", "claim")}] if fact else [],
         }
-        pair = item.get("visual_pair")
         if isinstance(pair, dict):
             left, right = compact(pair.get("left")), compact(pair.get("right"))
             relation = pair.get("relation")
@@ -538,7 +574,8 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 避免把个案推广为整个行业。区分已知和判断，但可以用疑问、取舍、对照或具体人物的选择来表达。
 作者真正介意哪个指标时可以说“我会看…”，不必每屏自称。优先使用普通人能看懂的动词，少用空泛的“影响”“逻辑”“信号”。
 可选 visual_pair：提取两个正文中的2–10字短语 left、right，relation 为“对照”“传导”“观察”之一；没有就省略。
-格式 {"cards":[{"index":1,"observation":"访谈中的具体前提。","analysis":"作者判断及其具体原因。","follow_through":"进一步的例子、反例或可检验条件。","comment_highlights":["短语"]}]}。
+每屏必填 comment_highlights。从这屏最终正文原样摘取2–3个互不重叠的实词组，每个约2–10字，不含标点或整句。选择相隔开的不同位置：先抓住具体对象或数值，再抓关键判断、代价或核验指标。不选“如果”“我会看”等过渡词。
+格式 {"cards":[{"index":1,"observation":"访谈中的具体前提。","analysis":"作者判断及其具体原因。","follow_through":"进一步的例子、反例或可检验条件。","comment_highlights":["正文中的对象短语","正文后半的判断短语"]}]}。
 如选事实则 observation 留空。所有窗口的 index 必须与输入相同。资料：
 """ + json.dumps(context, ensure_ascii=False)
         # The second editor can drop a fact if it only shares a name with the interview.
@@ -560,6 +597,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 不同屏根据谈话自然选择展开方式；保留有用例子，删去套话和重复归纳。有限放映、一次价格变化或一张财报都不能单独证明
 企业“根本没打算”做什么、另一件事“只是为了”什么；改为写这一动作可能产生什么可观察的影响，以及还有什么解释。
 例：节目提出某种时长，用“按主持人的说法”或“如果这一安排成立”；个人履历不能用来证明产品的可信度或商业模式。
+最后从修订后的正文逐字重选 comment_highlights，至少两处、至多三处。删去不再出现的标签、同义改写的词和整句。
 输出每个窗口的完整修订稿，外部材料不贴切就删；不要为凑引用勉强保留。初稿：
 """ + json.dumps(draft, ensure_ascii=False)
         accepted = {}
@@ -572,7 +610,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
             seen = set()
             items = raw.get("cards")
             if not isinstance(items, list):
-                items = [raw] if len(requested) == 1 and raw.get("analysis") else []
+                items = [raw] if len(requested) == 1 and any(raw.get(k) for k in ("analysis", "paragraph", "comment")) else []
             for item in items:
                 if not isinstance(item, dict):
                     continue
@@ -644,9 +682,20 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 数据口径不够时，说明还有哪种解释，或什么额外证据才能回答。保持主体、时间和动作一致。不得重复开头事实或用同义句凑字。
 """
                 if category == "too_short":
-                    instruction += """当前已核对的原论证可用。只返回 {"append":"一到两句可直接接在现稿结尾的新内容。"}，长度对准差额。可以具体解释已有判断对另一方的后果，或增加能区分另一种解释的对照。程序会保留原文、合并并重新校验。"""
+                    instruction += """当前已核对的原论证可用。只返回 {"append":"一到两句可直接接在现稿结尾的新内容。","comment_highlights":["原文中的实词组","补写段中的实词组"]}，长度对准差额。可以具体解释已有判断对另一方的后果，或增加能区分另一种解释的对照。程序会保留原文、合并并重新校验。"""
+                elif category == "too_long":
+                    opening = fact["claim"] if fact and seed.get("use_fact", True) is not False else compact(seed.get("observation"))
+                    data["fixed_opening"] = opening
+                    data["body_target"] = max(20, round(window["reading_target"] - character_units(opening) - 1))
+                    instruction += """原稿超长，程序将原样保留 fixed_opening 和引文。只重写后面两项，合计对准 body_target。删去复述、保留因果和一个必要的例子或后果。只返回 {"analysis":"承接固定首句的独立分析","follow_through":"例子或局限","comment_highlights":["成文前部的实词组","后部的判断短语"]}，不要改首句或重报原始引文。"""
+                elif category in ("copy_format", "missing_card"):
+                    instruction += """这个窗口改用整段格式，不必拆成字段。只返回 {"paragraph":"完整的连续中文评论","comment_highlights":["前半的关键短语","后半的关键短语"]}，写三个以上完整句子。首句立住具体争点，继续写新的判断、原因及一个反例或可观察条件。按 reading_target 控制总字数。"""
+                    if fact:
+                        instruction += "若采用 fact，这条 claim 是固定首句，计入总字数，只写其后的正文；若弃用则加 use_fact=false，写完整首句。"
                 else:
-                    instruction += """过长时，在完整保留开头前提、判断和后果的基础上精简整句；其余问题根据 required_fix 重写。只返回 {"index":1,"use_fact":true,"observation":"事实启用时留空","analysis":"独立判断","follow_through":"具体后果、比较或局限"}，index 使用输入编号。"""
+                    instruction += """根据 required_fix 重写，只返回 {"index":1,"observation":"具体争点","analysis":"独立判断","follow_through":"具体后果、比较或局限","comment_highlights":["成文前部的实词组","后部的判断短语"]}，index 使用输入编号。"""
+                    instruction += ("材料有 fact，可采用该事实作首句；弃用须设置 use_fact=false 并写明 observation。"
+                                    if fact else "本窗口没有外部 fact，必须用本窗口对话写出非空的 observation。")
                 try:
                     fixed = request_deepseek_json(api_key, EDITOR, instruction + "\n" + json.dumps(data, ensure_ascii=False),
                                                  temperature=0.25, timeout=100, attempts=2, model=review_model)
@@ -656,7 +705,15 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                 if category == "too_short" and isinstance(fixed.get("append"), str):
                     ending = compact(seed.get("follow_through")).rstrip("。！？")
                     addition = compact(fixed["append"])
-                    fixed = {"cards": [dict(seed, follow_through=(ending + "。" if ending else "") + addition)]}
+                    fixed = {"cards": [dict(seed, follow_through=(ending + "。" if ending else "") + addition,
+                                            comment_highlights=combined_highlights(fixed, seed))]}
+                if category == "too_long":
+                    fields = fixed.get("cards", [fixed])
+                    if isinstance(fields, list) and len(fields) == 1 and isinstance(fields[0], dict):
+                        revision = {k: fields[0][k] for k in ("analysis", "follow_through")
+                                    if isinstance(fields[0].get(k), str) and fields[0][k].strip()}
+                        revision["comment_highlights"] = combined_highlights(fields[0], seed)
+                        fixed = {"cards": [dict(seed, **revision)]}
                 collect(fixed, "single_repair", {idx})
                 if idx not in pending:
                     break
@@ -677,6 +734,16 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 
 
 def add_kc_commentary(plan: dict) -> None:
+    # Previously approved copy needs no new model request to restore missing
+    # emphasis, including when a rerender uses an archived plan without a key.
+    for clip in plan.get("clips", []):
+        for card in (clip.get("kc_commentary") or {}).get("cards", []):
+            if isinstance(card, dict) and isinstance(card.get("comment"), str):
+                start, end = card.get("start", 0), card.get("end", 0)
+                cue_terms = [term for sub in clip.get("subtitles", []) if isinstance(sub, dict)
+                             and sub.get("relative_start", end) < end and sub.get("relative_end", start) > start
+                             for term in (sub.get("zh_highlights") or []) if isinstance(term, str)]
+                card["comment_highlights"] = final_highlights(card["comment"], card, cue_terms)
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         return

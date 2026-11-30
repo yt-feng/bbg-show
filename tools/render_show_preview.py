@@ -285,8 +285,32 @@ def audit_cutaways(movie, render_dir, clip):
     return results
 
 
+def reuse_reviewed_copy(plan, identity, directory, index):
+    """Keep the approved clip and clock fixed while testing a new layout."""
+    receipt = json.loads((directory / "receipt.json").read_text(encoding="utf-8"))
+    previous = json.loads((directory / "highlight_plan.json").read_text(encoding="utf-8"))
+    clip = plan["clips"][0]
+    if (receipt.get("asset_id") != identity["asset_id"] or receipt.get("archive_clip_index") != index
+            or previous.get("show_date") != plan["show_date"] or len(previous["clips"]) != 1):
+        raise ValueError("The reviewed preview must belong to the selected show and source clip")
+    old = previous["clips"][0]
+    def cue_clock(items):
+        return [(s.get("index"), s.get("start"), s.get("end"), s.get("relative_start"),
+                 s.get("relative_end"), s.get("en")) for s in items]
+    if (any(old.get(key) != clip.get(key) for key in ("start", "end", "speaker"))
+            or cue_clock(old["subtitles"]) != cue_clock(clip["subtitles"])):
+        raise ValueError("The reviewed preview has a different interview interval or English cue clock")
+    clip["subtitle_review"] = old["subtitle_review"]
+    clip["kc_commentary"] = old["kc_commentary"]
+    for dest, source in zip(clip["subtitles"], old["subtitles"]):
+        for key in ("zh", "zh_filtered", "zh_highlights"):
+            if key in source:
+                dest[key] = source[key]
+    return receipt["rendered_mp4_sha256"]
+
+
 def run(args):
-    if not os.environ.get("DEEPSEEK_API_KEY", "").strip():
+    if not args.reviewed_preview and not os.environ.get("DEEPSEEK_API_KEY", "").strip():
         raise ValueError("DEEPSEEK_API_KEY is required to generate fresh KC commentary")
     date = parse_show_date(args.show_date, context="--show-date")
     metadata = args.metadata_dir or Path("rendered-clips") / date
@@ -296,12 +320,16 @@ def run(args):
     with tempfile.TemporaryDirectory(dir=args.work_dir, prefix="preview-") as tmp:
         work = Path(tmp)
         source = acquire_source(identity, clip["start"], clip["end"], work)
-        captions = work / "english-captions.json"
-        review_show_subtitles(plan, json.loads(captions.read_text(encoding="utf-8")) if captions.is_file() else [])
+        previous_fingerprint = None
+        if args.reviewed_preview:
+            previous_fingerprint = reuse_reviewed_copy(plan, identity, args.reviewed_preview, args.clip_index)
+        else:
+            captions = work / "english-captions.json"
+            review_show_subtitles(plan, json.loads(captions.read_text(encoding="utf-8")) if captions.is_file() else [])
+        add_kc_commentary(plan)
         subtitle_review = clip.get("subtitle_review") or {}
         if subtitle_review.get("status") != "reviewed":
             raise ValueError("The published-show preview requires a completed Chinese subtitle review")
-        add_kc_commentary(plan)
         commentary = clip.get("kc_commentary") or {}
         if (not commentary.get("cards") or commentary.get("status") != "ready"
                 or commentary.get("search_status") != "retrieved" or commentary.get("version") != COMMENTARY_VERSION):
@@ -324,7 +352,7 @@ def run(args):
                    "source_url": plan["source_url"], "asset_id": identity["asset_id"],
                    "source_start": clip["start"], "source_end": clip["end"], "source": source,
                    "commentary_status": commentary.get("status"), "search_status": commentary.get("search_status"),
-                   "subtitle_review": subtitle_review,
+                   "subtitle_review": subtitle_review, "replayed_preview_sha256": previous_fingerprint,
                    "commentary_version": COMMENTARY_VERSION, "pages_reviewed": commentary.get("pages_reviewed", 0),
                    "facts_used": commentary.get("facts_used", 0),
                    "commentary_cards": len(commentary["cards"]), "cutaways": cutaways, "output_probe": probe(movie),
@@ -342,6 +370,7 @@ def main():
     parser.add_argument("--show-type", required=True, choices=("china", "weekend"))
     parser.add_argument("--clip-index", required=True, type=int)
     parser.add_argument("--headline", default="")
+    parser.add_argument("--reviewed-preview", type=Path, help="Reuse reviewed copy and subtitles from a previous preview")
     parser.add_argument("--metadata-dir", type=Path)
     parser.add_argument("--work-dir", type=Path, default=Path("work/show-preview"))
     parser.add_argument("--out-dir", type=Path, default=Path("work/preview-artifact"))
