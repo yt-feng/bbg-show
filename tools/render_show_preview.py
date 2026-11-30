@@ -23,7 +23,7 @@ import requests
 from PIL import Image, ImageChops, ImageStat
 
 from download_bloomberg_video import BROWSER_UA, hls_urls_from_manifest, parse_playlist_variants
-from kc_commentary import COMMENTARY_VERSION, add_kc_commentary
+from kc_commentary import COMMENTARY_VERSION, add_kc_commentary, fill_saved_comment_highlights
 from kc_cutaways import ASSET_DIR, photo_panel, scheduled_cutaways
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
 from subtitle_review import official_captions, review_show_subtitles
@@ -323,16 +323,18 @@ def run(args):
         previous_fingerprint = None
         if args.reviewed_preview:
             previous_fingerprint = reuse_reviewed_copy(plan, identity, args.reviewed_preview, args.clip_index)
+            fill_saved_comment_highlights(plan)
         else:
             captions = work / "english-captions.json"
             review_show_subtitles(plan, json.loads(captions.read_text(encoding="utf-8")) if captions.is_file() else [])
-        add_kc_commentary(plan)
+            add_kc_commentary(plan)
         subtitle_review = clip.get("subtitle_review") or {}
         if subtitle_review.get("status") != "reviewed":
             raise ValueError("The published-show preview requires a completed Chinese subtitle review")
         commentary = clip.get("kc_commentary") or {}
         if (not commentary.get("cards") or commentary.get("status") != "ready"
-                or commentary.get("search_status") != "retrieved" or commentary.get("version") != COMMENTARY_VERSION):
+                or commentary.get("search_status") != "retrieved"
+                or (not previous_fingerprint and commentary.get("version") != COMMENTARY_VERSION)):
             raise ValueError("Preview needs complete fresh commentary, successful web retrieval and the current commentary version")
         local = rebase_plan(plan)
         local_plan = work / "render-plan.json"
@@ -353,7 +355,7 @@ def run(args):
                    "source_start": clip["start"], "source_end": clip["end"], "source": source,
                    "commentary_status": commentary.get("status"), "search_status": commentary.get("search_status"),
                    "subtitle_review": subtitle_review, "replayed_preview_sha256": previous_fingerprint,
-                   "commentary_version": COMMENTARY_VERSION, "pages_reviewed": commentary.get("pages_reviewed", 0),
+                   "commentary_version": commentary.get("version"), "pages_reviewed": commentary.get("pages_reviewed", 0),
                    "facts_used": commentary.get("facts_used", 0),
                    "commentary_cards": len(commentary["cards"]), "cutaways": cutaways, "output_probe": probe(movie),
                    "rendered_mp4_sha256": hashlib.sha256(movie.read_bytes()).hexdigest()}

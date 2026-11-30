@@ -733,7 +733,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
     }
 
 
-def add_kc_commentary(plan: dict) -> None:
+def fill_saved_comment_highlights(plan: dict) -> None:
     # Previously approved copy needs no new model request to restore missing
     # emphasis, including when a rerender uses an archived plan without a key.
     for clip in plan.get("clips", []):
@@ -744,6 +744,10 @@ def add_kc_commentary(plan: dict) -> None:
                              and sub.get("relative_start", end) < end and sub.get("relative_end", start) > start
                              for term in (sub.get("zh_highlights") or []) if isinstance(term, str)]
                 card["comment_highlights"] = final_highlights(card["comment"], card, cue_terms)
+
+
+def add_kc_commentary(plan: dict) -> None:
+    fill_saved_comment_highlights(plan)
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         return

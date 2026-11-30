@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 OUT_W = 1080
 OUT_H = 1920
 TITLE_SAFE_TOP = 84
-MAIN_Y = 317
+MAIN_Y = 316
 PANEL_Y = 514
 CAPTION_Y = PANEL_Y
 COMMENT_Y = 822

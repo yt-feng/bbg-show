@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -60,6 +61,49 @@ class ShowPreviewTests(unittest.TestCase):
         preview.write_json(self.dir / "highlight_plan.json", reviewed)
         with self.assertRaisesRegex(ValueError, "cue clock"):
             preview.reuse_reviewed_copy(plan, identity, self.dir, 1)
+
+    def test_replay_renders_reviewed_older_version_without_deepseek(self):
+        reviewed_dir = self.dir / "reviewed"
+        reviewed_dir.mkdir()
+        plan, _ = preview.read_selection(self.dir, self.date, "weekend", 1)
+        clip = plan["clips"][0]
+        old_version = preview.COMMENTARY_VERSION - 1
+        original = "院线窗口缩短，家庭观众可以比较整家的电影票价与在家等待的成本。"
+        clip["subtitle_review"] = {"status": "reviewed"}
+        clip["subtitles"][0]["zh"] = "已经校对过的原字幕"
+        clip["kc_commentary"] = {"version": old_version, "status": "ready", "search_status": "retrieved",
+                                 "cards": [{"start": 0, "end": 20, "comment": original}]}
+        preview.write_json(reviewed_dir / "highlight_plan.json", plan)
+        preview.write_json(reviewed_dir / "receipt.json", {"asset_id": self.identity["asset_id"],
+                           "archive_clip_index": 1, "rendered_mp4_sha256": "previous-render"})
+        args = SimpleNamespace(show_date=self.date, show_type="weekend", clip_index=1, headline="", threads=1,
+                               metadata_dir=self.dir, reviewed_preview=reviewed_dir,
+                               work_dir=self.dir / "work", out_dir=self.dir / "output")
+
+        def render(command, *, check):
+            self.assertTrue(check)
+            self.assertEqual(Path(command[1]).name, "render_clips_linux.py")
+            rendered = json.loads(Path(command[command.index("--plan") + 1]).read_text())["clips"][0]
+            self.assertEqual(rendered["kc_commentary"]["cards"][0]["comment"], original)
+            self.assertEqual(rendered["subtitles"][0]["zh"], "已经校对过的原字幕")
+            destination = Path(command[command.index("--out-dir") + 1])
+            destination.mkdir()
+            (destination / preview.output_name(1, rendered)).write_bytes(b"rendered fixture")
+
+        with (patch.dict(preview.os.environ, {"DEEPSEEK_API_KEY": ""}),
+              patch.object(preview, "acquire_source", return_value={}),
+              patch.object(preview, "review_show_subtitles") as review,
+              patch.object(preview, "add_kc_commentary") as generate,
+              patch.object(preview.subprocess, "run", side_effect=render) as renderer,
+              patch.object(preview, "validate_video"), patch.object(preview, "audit_cutaways", return_value=[]),
+              patch.object(preview, "probe", return_value={})):
+            preview.run(args)
+        review.assert_not_called()
+        generate.assert_not_called()
+        renderer.assert_called_once()
+        receipt = json.loads((args.out_dir / "receipt.json").read_text())
+        self.assertEqual(receipt["commentary_version"], old_version)
+        self.assertEqual(receipt["replayed_preview_sha256"], "previous-render")
 
     def test_render_time_rebase_preserves_source_times_in_the_delivered_plan(self):
         plan, _ = preview.read_selection(self.dir, self.date, "weekend", 1)

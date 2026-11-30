@@ -17,6 +17,9 @@ import render_overlays_pillow as overlays
 
 class KCLayoutTests(unittest.TestCase):
     def test_full_width_editorial_bands_meet_requested_proportions(self):
+        # The encoded 4:2:0 interview and insert window share chroma boundaries.
+        for edge in (layout.MAIN_Y, layout.MAIN_H, layout.PANEL_Y, layout.OUT_W):
+            self.assertEqual(edge % 2, 0)
         self.assertEqual(layout.COMMENT_W, layout.OUT_W)
         self.assertEqual(layout.CAPTION_W, layout.OUT_W)
         self.assertEqual(layout.CAPTION_Y + layout.CAPTION_H, layout.COMMENT_Y)
