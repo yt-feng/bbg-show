@@ -338,9 +338,10 @@ def final_highlights(text: str, item: dict, cue_terms=()) -> list[str]:
 
 
 class CardLengthError(ValueError):
-    def __init__(self, window: dict, text: str, minimum: int, target: int, maximum: int):
+    def __init__(self, window: dict, text: str, minimum: int, target: int, maximum: int, fields: dict):
         units = character_units(text)
         self.units = units
+        self.fields = fields
         self.category = "too_short" if units < minimum else "too_long"
         action = "补" if units < minimum else "减"
         difference = max(round(abs(target - units)), len(text) - MAX_COMMENT_CHARS)
@@ -350,11 +351,18 @@ class CardLengthError(ValueError):
                          f"请{action}约{difference}字。")
 
 
-def fit_card(window: dict, observation: str, analysis: str, follow_through: str) -> str:
-    minimum, target, maximum = reading_budget(window["end"] - window["start"])
+def fit_card(window: dict, observation: str, analysis: str, follow_through: str, *, final_repair: bool = False) -> str:
+    seconds = window["end"] - window["start"]
+    minimum, target, maximum = reading_budget(seconds)
     text = observation + "。" + analysis + follow_through
     units = character_units(text)
     if minimum <= units <= maximum and len(text) <= MAX_COMMENT_CHARS:
+        return text
+    # Only a completed final repair of a long window may come in just below
+    # budget. Preserve both the reasoning and its payoff, with the usual cap.
+    if (final_repair and seconds >= 28 and max(135, minimum * 0.88) <= units < minimum
+            and len(text) <= MAX_COMMENT_CHARS and character_units(analysis) >= 32
+            and character_units(follow_through) >= 16):
         return text
     if units >= minimum:
         # Try removing complete trailing sentences only. Keep the opening,
@@ -372,10 +380,11 @@ def fit_card(window: dict, observation: str, analysis: str, follow_through: str)
             return min(candidates, key=lambda pair: pair[0])[1]
     # Report the actual submitted draft. A discarded trial cut may have
     # undershot the minimum even though the author really needs to shorten it.
-    raise CardLengthError(window, text, minimum, target, maximum)
+    raise CardLengthError(window, text, minimum, target, maximum,
+                          {"observation": observation, "analysis": analysis, "follow_through": follow_through})
 
 
-def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[dict]:
+def validate_cards(raw: dict, windows: list[dict], facts: list[dict], *, final_repair: bool = False) -> list[dict]:
     items = raw.get("cards")
     if not isinstance(items, list) or len(items) != len(windows):
         raise ValueError("one commentary card required per time window")
@@ -437,7 +446,7 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict]) -> list[di
             analysis = analysis.rstrip(" ，,；;：:") + "。"
         if follow_through and not follow_through.endswith(("。", "！", "？")):
             follow_through = follow_through.rstrip(" ，,；;：:") + "。"
-        text = fit_card(window, observation, analysis, follow_through)
+        text = fit_card(window, observation, analysis, follow_through, final_repair=final_repair)
         if re.search(r"https?://|\[[FS]\d+\]", text) or text in {c["comment"] for c in cards}:
             raise ValueError("remove inline links, source identifiers, or duplicate commentary")
         # Catch factual leads copied again mid-paragraph, even if the writer
@@ -605,7 +614,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
 
         repairs = {}
 
-        def collect(raw: dict, origin: str, requested: set[int]) -> list[str]:
+        def collect(raw: dict, origin: str, requested: set[int], *, final_repair: bool = False) -> list[str]:
             issues = []
             seen = set()
             items = raw.get("cards")
@@ -625,11 +634,15 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                 window = pending[idx]
                 seen.add(idx)
                 try:
-                    card = validate_cards({"cards": [item]}, [window], facts)[0]
+                    card = validate_cards({"cards": [item]}, [window], facts, final_repair=final_repair)[0]
                 except ValueError as exc:
                     detail = str(exc)
                     if isinstance(exc, CardLengthError):
                         category = exc.category
+                        # Reuse the exact copy that was counted. In particular,
+                        # discard a stale whole paragraph after splitting it into fields.
+                        item = {k: v for k, v in item.items() if k not in ("paragraph", "comment")}
+                        item.update(exc.fields)
                     elif "opening fact is restated" in detail:
                         category = "duplicate_fact"
                     elif any(word in detail for word in ("motive", "unsupported", "indicator", "cannot", "conversions")):
@@ -641,13 +654,15 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                     # A structurally sound argument needing only length edits is
                     # a better repair seed than one containing an unsupported claim.
                     score = abs(exc.units - window["reading_target"]) if isinstance(exc, CardLengthError) else 1000
-                    if idx not in repairs or score <= repairs[idx][0]:
+                    if (idx not in repairs or score <= repairs[idx][0]
+                            or (origin == "single_repair" and isinstance(exc, CardLengthError))):
                         repairs[idx] = (score, item, detail, category)
                     continue
                 card["copy_stage"] = origin
                 accepted[idx] = card
                 del pending[idx]
-                print(f"KC review stage={origin} window={idx} result=accepted chars={len(card['comment'])}", flush=True)
+                margin = " reading=final_margin" if character_units(card["comment"]) < window["reading_min"] else ""
+                print(f"KC review stage={origin} window={idx} result=accepted chars={len(card['comment'])}{margin}", flush=True)
             for idx in sorted(requested - seen):
                 issues.append(f"window {idx}: missing card")
                 print(f"KC review stage={origin} window={idx} result=missing_card", flush=True)
@@ -703,18 +718,29 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                     print(f"KC review stage=single_repair window={idx} result=model_unavailable", flush=True)
                     break
                 if category == "too_short" and isinstance(fixed.get("append"), str):
-                    ending = compact(seed.get("follow_through")).rstrip("。！？")
+                    ending = compact(seed.get("follow_through"))
+                    if ending and not ending.endswith(("。", "！", "？")):
+                        ending += "。"
                     addition = compact(fixed["append"])
-                    fixed = {"cards": [dict(seed, follow_through=(ending + "。" if ending else "") + addition,
+                    fixed = {"cards": [dict(seed, follow_through=ending + addition,
                                             comment_highlights=combined_highlights(fixed, seed))]}
                 if category == "too_long":
                     fields = fixed.get("cards", [fixed])
                     if isinstance(fields, list) and len(fields) == 1 and isinstance(fields[0], dict):
                         revision = {k: fields[0][k] for k in ("analysis", "follow_through")
                                     if isinstance(fields[0].get(k), str) and fields[0][k].strip()}
+                        if not revision:
+                            # Some editors return the rewritten body as a paragraph.
+                            # Parse it instead of submitting the original long body again.
+                            body = compact(fields[0].get("paragraph") or fields[0].get("comment"))
+                            sentences = [s for s in re.split(r"(?<=[。！？])", body) if s]
+                            if sentences and sentences[0].rstrip("。！？") == opening.rstrip("。！？"):
+                                sentences.pop(0)
+                            if len(sentences) >= 2:
+                                revision = {"analysis": "".join(sentences[:-1]), "follow_through": sentences[-1]}
                         revision["comment_highlights"] = combined_highlights(fields[0], seed)
                         fixed = {"cards": [dict(seed, **revision)]}
-                collect(fixed, "single_repair", {idx})
+                collect(fixed, "single_repair", {idx}, final_repair=attempt == 1)
                 if idx not in pending:
                     break
         if pending:

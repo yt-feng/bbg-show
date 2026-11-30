@@ -247,6 +247,51 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(error.exception.units, len(intro + "。" + reason + ending))
         self.assertIn("请减约", str(error.exception))
 
+    def test_second_repair_uses_the_rewritten_paragraph_and_accepts_a_complete_near_floor_column(self):
+        clip = {"title": "电影档期", "start": 0, "end": 32.12,
+                "subtitles": [{"start": 0, "end": 32.12, "en": "The football film may appeal to existing fans."}]}
+        opening = "约翰·马登的传记片遇到橄榄球赛季，嘉宾认为球迷会对这部电影感兴趣。"
+        reason = "球迷在比赛前后打开Prime Video，或许只是为了接着看一部熟悉的体育片；家里本来就有会员，也能让播放曲线看起来很热闹。"
+        payoff = "要判断Madden 带来了多少新订户，需要区分首次开通Prime Video与既有会员的观看，还得知道他们为什么开户。"
+        near = opening + reason + payoff
+        self.assertEqual(len(near), 154)
+        self.assertAlmostEqual(kc.character_units(near), 140.95)
+        window = kc.commentary_windows(clip)
+        with self.assertRaisesRegex(kc.CardLengthError, "请补约"):
+            kc.validate_cards({"cards": [{"index": 1, "paragraph": near}]}, window, [])
+        # This original overshoot is closer to the numerical target than the
+        # revision. The next edit must still use the new paragraph as its seed.
+        original = opening + "原有素材" * 27 + "。" + "原有后果" * 14 + "。"
+        old = {"cards": [{"index": 1, "paragraph": original}]}
+        replies = [{"query": "football film"}, old, old, old, {"paragraph": near}, {"append": ""}]
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=replies) as api:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["cards"][0]["comment"], near)
+        self.assertEqual(result["cards"][0]["copy_stage"], "single_repair")
+        first_fix = json.loads(api.call_args_list[-2].args[2].rsplit("\n", 1)[1])
+        second_fix = json.loads(api.call_args_list[-1].args[2].rsplit("\n", 1)[1])
+        self.assertEqual(first_fix["fixed_opening"], opening[:-1])
+        self.assertNotIn("paragraph", second_fix["rejected_draft"])
+        self.assertEqual(second_fix["rejected_draft"]["analysis"], reason)
+        self.assertEqual(second_fix["rejected_draft"]["follow_through"], payoff)
+        self.assertIn("请补约", second_fix["required_fix"])
+        with self.assertRaisesRegex(ValueError, "private motive"):
+            kc.validate_cards({"cards":[{"index":1, "paragraph": near.replace("球迷在比赛前后", "平台唯一目的是拉新。球迷在比赛前后")}]},
+                              window, [], final_repair=True)
+
+    def test_final_margin_does_not_admit_overlong_shallow_or_short_window_copy(self):
+        long = {"index": 1, "start": 0, "end": 32.12}
+        for window, intro, reason, payoff in (
+            (long, "甲" * 20, "乙" * 90 + "。", "丙" * 18 + "。"),  # below the absolute floor
+            (long, "甲" * 90, "乙" * 34 + "。", "丙" * 14 + "。"),  # no developed payoff
+            (long, "甲" * 25, "乙" * 140 + "。", "丙" * 55 + "。"),  # over the cap
+            (dict(long, end=27.5), "甲" * 20, "乙" * 85 + "。", "丙" * 27 + "。"),  # short window
+        ):
+            with self.subTest(window=window, reason_chars=len(reason)), self.assertRaises(kc.CardLengthError):
+                kc.fit_card(window, intro, reason, payoff, final_repair=True)
+
     def test_shortening_one_window_never_empties_its_valid_opening_or_changes_its_citation(self):
         clip = {"title": "影片档期", "start": 0, "end": 30,
                 "subtitles": [{"start": 0, "end": 30, "en": "Cinemas get the film before streaming."}]}
