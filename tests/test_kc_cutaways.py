@@ -105,6 +105,26 @@ class CutawayTests(unittest.TestCase):
             self.assertEqual(photos, ["energy.jpg", "chips.jpg", "housing.jpg", "grid.jpg",
                                       "factory.jpg", "markets.jpg"])
 
+    def test_fact_rich_interview_uses_fresh_graphics_in_successive_windows(self):
+        comment = "产品规模达到9亿元，参与人数超过20万人。持有人更分散，意味着单一渠道的占比会降低。"
+        clip = {"start": 0, "end": 34, "kc_commentary": {"cards": [{"start": 0, "end": 34, "comment": comment}]}}
+        passages = [(0, 4, {"zh": "先来看看产品规模。"}),
+                    (4, 9.5, {"zh": "P乘以Q等于V，当P上升时，Q会下降。"}),
+                    (9.5, 34, {"zh": "接下来看看参与人群。"})]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            inserts, "metric_panel", wraps=inserts.metric_panel,
+        ) as metric, patch.object(inserts, "excerpt_panel", wraps=inserts.excerpt_panel) as excerpt:
+            layers = inserts.render_cutaways(clip, Path(tmp), Path(tmp), passages, str)
+        self.assertEqual([call.args[:2] for call in metric.call_args_list], [
+            ("P × Q = V", "当P上升时，Q会下降"), ("9亿元", "产品规模达到9亿元"), ("超过20万人", "参与人数超过20万人"),
+        ])
+        excerpt.assert_called_once_with("持有人更分散，意味着单一渠道的占比会降低", "KC 判断", 3)
+        self.assertEqual([a for _, a, _, _ in layers], [4, 9.5, 15, 20.5])
+        for (_, _, end, _), (_, start, _, _) in zip(layers, layers[1:]):
+            self.assertTrue(2 <= start - end <= 3)
+        # The next scheduled window has no distinct fact left to illustrate.
+        self.assertEqual(len(list(inserts.insert_windows(34, passages))), 5)
+
     def test_graphic_text_fits_the_197_pixel_band_without_truncation(self):
         original = ImageDraw.ImageDraw.text
         painted = []

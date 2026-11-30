@@ -178,7 +178,8 @@ def metric_panel(number: str, context: str, label: str) -> Image.Image:
     draw.line((400, 75, 400, MAIN_H - 25), fill="#ad9974", width=1)
     for text, x, width, max_size in ((number, 40, 334, 76), (context, 425, 606, 44)):
         draw_wrapped_text_with_highlights(panel, text, x, 65, width, MAIN_H - 82, max_size, 20,
-                                          color="#2b382f", line_spacing=5, valign="center", centered=True)
+                                          color="#2b382f", line_spacing=5, valign="center", centered=True,
+                                          max_lines=1 if text == number else None)
     return panel
 
 
@@ -187,6 +188,8 @@ CONTINUATION = re.compile(r"^(?:则|才|就|说明|意味着|那才|才能|因�
 JUDGMENT = re.compile(r"决定|交给|要看|得看|值不值|取决于|能否|能留住|更容易|更可能|要的是|可以|变成|变为|成为|转向|改变|要过|未必|难以|不再|不是|并非|无法|不会|才会|需要|比.{1,8}更|比.{1,8}低|比.{1,8}高|要等|还得等|缩短|压到|压缩|影响|冲击|门槛|分流|更看|超过|突破|接近")
 SPOKEN_PAIR = re.compile(r"(?:一边|一手)(?:是|通过)?([^，。；、]{2,10})[，、](?:另?一边|另一手)(?:是|通过)?([^，。；！？]{2,10})(?=[，。；！？]|$)")
 CHOICE_PAIR = re.compile(r"(?:分清|辨别|判断|区分|究竟)是([^，。；！？]{2,10}?)还是([^，。；！？]{2,10})(?=[，。；！？]|$)")
+FORMULA = re.compile(r"(?<![a-zA-Z])([a-zA-Z])\s*(乘以|除以|加上|减去|[×÷+−])\s*([a-zA-Z])\s*"
+                     r"(?:等于|=)\s*([a-zA-Z])\s*[，,:：]\s*([^。！？；]{4,26})(?=[。！？；]|$)")
 
 
 def editorial_excerpts(body):
@@ -203,7 +206,7 @@ def editorial_excerpts(body):
             continue
         for i, part in enumerate(parts):
             following = parts[i + 1] if i + 1 < len(parts) else ""
-            if CONDITION.match(part) or following.startswith(("而是", "而不是", "而非")):
+            if CONDITION.match(part) or following.startswith(("而是", "而不是", "而非", "意味着", "因此")):
                 if following and not CONDITION.match(following):
                     claim = part + "，" + following
                     if 10 <= len(claim) <= 36:
@@ -229,6 +232,14 @@ def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
     # A measured value stays alongside the complete clause that supplied it.
     # This also keeps attribution, units and qualifiers visible.
     spoken = [clean_text(sub.get("zh_filtered") or sub.get("zh", "")) for sub in subtitles]
+    # An equation is useful alongside the speaker's own explanation of its
+    # variables. Keep that explanation and any conditional wording intact.
+    operators = {"乘以": "×", "除以": "÷", "加上": "+", "减去": "−"}
+    for source in spoken:
+        for a, op, b, result, context in FORMULA.findall(source):
+            if a in context and b in context:
+                formula = f"{a} {operators.get(op, op)} {b} = {result}"
+                choices.append((metric_panel, (formula, context, "发言中的关系式")))
     metrics = []
     for content, label in [(body, "KC 观察中的数字")] + [(line, "发言中的数字") for line in spoken]:
         for sentence in re.split(r"[。！？；]", content):
@@ -304,12 +315,11 @@ def render_cutaways(
     last_shown = {}
     overlays = []
     seen_graphics = {}
-    photos_since_graphic = graphics_count = consecutive_graphics = 0
+    photos_since_graphic = graphics_count = 0
     for index, (start, end, explicit) in enumerate(scheduled):
         if explicit:
             panel = photo_panel(plan_dir / explicit["path"], explicit.get("credit") or "")
             photos_since_graphic += 1
-            consecutive_graphics = 0
         else:
             # A subtitle can straddle the cut. Put the longest overlap first.
             candidates = sorted(
@@ -362,11 +372,8 @@ def render_cutaways(
             ), default=None)
             panel = None
             # Alternate two photographs and one photograph between graphics.
-            # Give a text-only passage a longer return to the interview after
-            # two consecutive graphics, even if it has plenty of numbers.
-            if not topic and consecutive_graphics >= 2:
-                consecutive_graphics = 0
-                continue
+            # The interview returns between all scheduled windows, including
+            # consecutive numeric or editorial graphics.
             if not topic or photos_since_graphic >= (2 if graphics_count % 2 == 0 else 1):
                 if local_matches:
                     panel = analysis_panel({}, {}, [primary], clean_text, index, seen_graphics, start)
@@ -375,14 +382,11 @@ def render_cutaways(
             if panel is not None:
                 photos_since_graphic = 0
                 graphics_count += 1
-                consecutive_graphics += 1
             elif topic:
                 panel = photo_panel(ASSET_DIR / f"{topic}.jpg")
                 last_shown[topic] = start
                 photos_since_graphic += 1
-                consecutive_graphics = 0
             else:
-                consecutive_graphics = 0
                 continue
         path = clip_dir / f"cutaway_{index + 1:04d}.png"
         panel.save(path)
