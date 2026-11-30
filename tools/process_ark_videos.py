@@ -40,6 +40,7 @@ from download_bloomberg_video import (  # noqa: E402
     slug_from_url,
 )
 import proxy_hls_downloader as hls_downloader  # noqa: E402
+from kc_commentary import add_kc_commentary
 from title_refinement_status import read_title_refinement_status  # noqa: E402
 from trump_filter import is_trump_related, remove_trump_clips_from_plan  # noqa: E402
 
@@ -1584,6 +1585,8 @@ def process_one(
     if not plan.get("clips"):
         raise RuntimeError("ARK video skipped by sensitive topic filter")
 
+    add_kc_commentary(plan)
+    plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[ark {index:02d}] Rendering KC Desktop clip", flush=True)
     if render_dir.exists():
         shutil.rmtree(render_dir)

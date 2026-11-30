@@ -6,12 +6,15 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from kc_commentary import add_kc_commentary
+from kc_layout import source_publisher
 from plan_speaker_highlights import NO_ELIGIBLE_CLIPS_EXIT_CODE
 from title_refinement_status import read_title_refinement_status
 from trump_filter import remove_trump_clips_from_plan
@@ -234,6 +237,9 @@ def write_combined_plan(
         "deduplicated_clips": [],
         "clips": clips,
     }
+    publisher = source_publisher(os.environ.get("SHOW_URL"))
+    if publisher:
+        combined["source_publisher"] = publisher
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return combined
@@ -427,6 +433,7 @@ def main() -> None:
         final_combined,
         stage="post_title_refine" if not args.skip_title_refine else "final_validation",
     )
+    add_kc_commentary(final_combined)
     final_count = len(final_combined.get("clips", [])) if isinstance(final_combined.get("clips", []), list) else 0
     final_combined["planning_status"] = "planned" if final_count else "no_eligible_clips"
     final_combined.setdefault("title_refinement_status", title_refinement_status)

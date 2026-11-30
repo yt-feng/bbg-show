@@ -96,6 +96,21 @@ defaults to `auto`, which uses China Show for Monday-Friday show dates and
 Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
+The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
+layout. Bilingual subtitles and KC commentary occupy 1,288 pixels of the
+height, including 830 pixels for the commentary. Each commentary card stays
+on screen across several lines of dialogue. The planner uses
+`DEEPSEEK_API_KEY` to search for background material and stores the source
+URL and supporting excerpt with each cited card in `highlight_plan.json`.
+
+Starting at 60 seconds, the renderer inserts a three-second visual in the
+interview window every ten seconds when the whole insert fits. It selects
+from the [original image library](tools/assets/kc_cutaways/SOURCES.md) and
+can compose a graphic from the current commentary. To choose an image for
+a specific slot, add an entry to the clip's `cutaway_images` array, for
+example `{"start": 60, "path": "art/cinema.jpg", "credit": "AI 生成示意图"}`.
+Image paths are relative to the plan.
+
 If a previously published show has a recorded speaker-planning failure, set
 `repair_failed_speakers=true` with its explicit `show_date`. This retries only
 the failed speakers and appends eligible clips while preserving existing MP4s.

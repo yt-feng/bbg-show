@@ -78,6 +78,7 @@ def request_deepseek_json(
     attempts: int = 3,
     retry_delays: Sequence[float] = (5.0, 10.0),
     log_prefix: str = "  ",
+    model: str | None = None,
 ) -> dict[str, Any]:
     """Call DeepSeek Chat Completions and parse the JSON object in message.content."""
     max_attempts = max(1, int(attempts))
@@ -86,6 +87,8 @@ def request_deepseek_json(
         user_prompt,
         temperature=temperature,
     )
+    if model:
+        payload["model"] = model
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = Request(
         DEEPSEEK_URL,

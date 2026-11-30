@@ -11,16 +11,22 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
+
+from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y
 
 # Colors
 WHITE = (255, 255, 255, 255)
 YELLOW = (255, 209, 51, 255)
-SHADOW_COLOR = (0, 0, 0, 199)  # ~78% alpha
+INK = (16, 30, 40, 255)
+PAPER = (248, 244, 233, 255)
+WARM_ACCENT = (140, 62, 34, 255)
+MUTED = (170, 191, 202, 255)
 DEFAULT_DISCLAIMER = (
     "免责声明：本内容仅作观点与信息分享，不构成投资、保险、理财、股票、基金等建议，"
     "市场有风险，投资需谨慎；亦不构成任何证券或金融工具买卖的出价、征价或招揽。"
@@ -28,7 +34,6 @@ DEFAULT_DISCLAIMER = (
     "具体时点、具体市场表现的投资建议，亦不构成针对任何人的具体投资操作意见。"
     "请结合自身情况独立评估、审慎决策并自行承担风险；本账号不保证资料的准确性、"
     "可靠性、时效性及完整性，亦不构成任何合同或承诺的基础。"
-    "参考资料：彭博社；部分内容由AI辅助生成。"
 )
 
 FontSpec = Tuple[str, int]
@@ -44,8 +49,8 @@ FONT_PRESETS: dict[str, dict[str, list[FontSpec]]] = {
             ("/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc", 2),
             ("/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc", 2),
             ("/System/Library/Fonts/PingFang.ttc", 0),
-            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
-            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 1),
         ],
         "regular": [
             ("/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf", 0),
@@ -63,12 +68,14 @@ FONT_PRESETS: dict[str, dict[str, list[FontSpec]]] = {
             ("/usr/share/fonts/noto/NotoSerifCJKsc-Bold.otf", 0),
             ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 2),
             ("/usr/share/fonts/noto-cjk/NotoSerifCJK-Bold.ttc", 2),
+            ("/System/Library/Fonts/Supplemental/Songti.ttc", 1),
         ],
         "regular": [
             ("/usr/share/fonts/opentype/noto/NotoSerifCJKsc-Regular.otf", 0),
             ("/usr/share/fonts/noto/NotoSerifCJKsc-Regular.otf", 0),
             ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 2),
             ("/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc", 2),
+            ("/System/Library/Fonts/Supplemental/Songti.ttc", 6),
         ],
     },
     "wqy-zenhei": {
@@ -94,8 +101,8 @@ FONT_PRESETS: dict[str, dict[str, list[FontSpec]]] = {
     "pingfang": {
         "bold": [
             ("/System/Library/Fonts/PingFang.ttc", 0),
-            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
-            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 1),
         ],
         "regular": [
             ("/System/Library/Fonts/PingFang.ttc", 0),
@@ -227,6 +234,9 @@ def tokenize_for_wrap(text: str) -> list[list[IndexedChar]]:
                 j += 1
             tokens.append([(text[k], k) for k in range(i, j)])
             i = j
+        elif tokens and char in "，。！？；：、）》」』】”’％":
+            tokens[-1].append((char, i))
+            i += 1
         else:
             tokens.append([(char, i)])
             i += 1
@@ -242,7 +252,7 @@ def append_wrapped_token(
     max_width: int,
 ) -> list[IndexedChar]:
     candidate = line + token
-    if not line or line_width(draw, candidate, font) <= max_width:
+    if line_width(draw, candidate, font) <= max_width:
         return candidate
 
     trimmed = trim_line(line)
@@ -344,16 +354,13 @@ def fitting_layout(
     tmp = Image.new("RGBA", (1, 1))
     draw = ImageDraw.Draw(tmp)
     floor_size = min_size if max_lines is None else min(min_size, 28)
-    last_font = get_font(floor_size, bold)
-    last_lines = wrap_text(text, last_font, max_width, draw)
     for size in range(max_size, floor_size - 1, -2):
         font = get_font(size, bold)
         lines = wrap_text(text, font, max_width, draw)
         height = measured_block_height(draw, lines, font, line_spacing)
         if height <= max_height and (max_lines is None or len(lines) <= max_lines):
             return font, lines
-        last_font, last_lines = font, lines
-    return last_font, clamp_lines_to_max(draw, last_lines, last_font, max_width, max_lines)
+    return font, clamp_lines_to_max(draw, lines, font, max_width, max_lines)
 
 
 def highlighted_ranges(text: str, highlights: Optional[List[str]]) -> list[Tuple[int, int]]:
@@ -388,7 +395,9 @@ def draw_line_segments(
     font: ImageFont.FreeTypeFont,
     base_color: Tuple[int, int, int, int],
     ranges: Sequence[Tuple[int, int]],
+    highlight_color: Tuple[int, int, int, int],
 ) -> None:
+    baseline = y - draw.textbbox((0, 0), line_text(line), font=font, anchor="ls")[1]
     segment: list[str] = []
     segment_color: Tuple[int, int, int, int] | None = None
     cursor = x
@@ -398,12 +407,12 @@ def draw_line_segments(
         if not segment or segment_color is None:
             return
         text = "".join(segment)
-        draw.text((cursor, y), text, font=font, fill=segment_color, anchor="lt")
+        draw.text((cursor, baseline), text, font=font, fill=segment_color, anchor="ls")
         cursor += text_width(draw, text, font)
         segment = []
 
     for char, original_index in line:
-        color = YELLOW if is_highlighted(original_index, ranges) else base_color
+        color = highlight_color if is_highlighted(original_index, ranges) else base_color
         if segment_color is not None and color != segment_color:
             flush()
         segment_color = color
@@ -423,16 +432,14 @@ def draw_wrapped_text_with_highlights(
     color: Tuple[int, int, int, int] = WHITE,
     highlights: Optional[List[str]] = None,
     bold: bool = True,
-    shadow: bool = True,
-    align: str = "center",
     line_spacing: int = 4,
-    shadow_alpha: float = 0.78,
-    shadow_blur: float = 5.0,
     max_lines: Optional[int] = None,
-) -> None:
-    """Draw AppKit-style wrapped text with optional yellow keyword highlights."""
+    valign: str = "top",
+    highlight_color: Tuple[int, int, int, int] = YELLOW,
+) -> int:
+    """Draw a left-aligned block and return the bottom of its visible text."""
     if not text.strip():
-        return
+        return y
 
     font, lines = fitting_layout(
         text=text,
@@ -444,211 +451,138 @@ def draw_wrapped_text_with_highlights(
         line_spacing=line_spacing,
         max_lines=max_lines,
     )
-    tmp = Image.new("RGBA", (1, 1))
-    measure_draw = ImageDraw.Draw(tmp)
-    ranges = highlighted_ranges(text, highlights)
-
-    if shadow:
-        shadow_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        shadow_draw = ImageDraw.Draw(shadow_layer)
-        current_y = float(y + 2)
-        shadow_color = (0, 0, 0, int(255 * shadow_alpha))
-        for line in lines:
-            text_line = line_text(line)
-            width = line_width(measure_draw, line, font)
-            line_x = x + (max_width - width) / 2 if align == "center" else x
-            shadow_draw.text((line_x, current_y), text_line, font=font, fill=shadow_color, anchor="lt")
-            current_y += measured_line_height(measure_draw, text_line, font) + line_spacing
-        shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
-        img.alpha_composite(shadow_layer)
-
     draw = ImageDraw.Draw(img)
-    current_y = float(y)
+    ranges = highlighted_ranges(text, highlights)
+    height = measured_block_height(draw, lines, font, line_spacing)
+    free = max(0, max_height - height)
+    offset = {"top": 0, "center": free // 2, "bottom": free}[valign]
+    current_y = y + offset
     for line in lines:
-        text_line = line_text(line)
-        width = line_width(measure_draw, line, font)
-        line_x = x + (max_width - width) / 2 if align == "center" else x
-        draw_line_segments(draw, line, line_x, current_y, font, color, ranges)
-        current_y += measured_line_height(measure_draw, text_line, font) + line_spacing
-
-
-def draw_title_backdrop(img: Image.Image) -> None:
-    """Darken the title area so white/yellow text remains legible over bright footage."""
-    width, _height = img.size
-    shade = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(shade)
-    draw.rectangle((0, 218, width, 704), fill=(0, 0, 0, 142))
-    draw.rectangle((0, 520, width, 704), fill=(0, 0, 0, 42))
-    shade = shade.filter(ImageFilter.GaussianBlur(radius=1.2))
-    img.alpha_composite(shade)
+        draw_line_segments(draw, line, x, current_y, font, color, ranges, highlight_color)
+        current_y += measured_line_height(draw, line_text(line), font) + line_spacing
+    return current_y - line_spacing
 
 
 def render_static_overlay(job: dict) -> Image.Image:
-    """Render static overlay: title + watermark + CTA + disclaimer."""
-    width = job["width"]
-    height = job["height"]
+    width, height = job["width"], job["height"]
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 0, width, MAIN_Y - 1), fill=INK)
+    draw.rectangle((0, CAPTION_Y, width, COMMENT_Y - 1), fill=INK)
+    draw.rectangle((0, COMMENT_Y, width, FOOTER_Y - 1), fill=PAPER)
+    draw.rectangle((0, FOOTER_Y, width, height), fill=INK)
 
-    title = job.get("title", "")
-    title_lines = [l for l in (job.get("titleLines") or []) if l.strip()]
-    title_highlights = job.get("titleHighlights") or []
-    watermark = job.get("watermark", "KC桌面")
-    cta = job.get("cta", "关注「KC桌面」，追踪国际热点")
-    disclaimer = job.get("disclaimer", DEFAULT_DISCLAIMER)
-
-    # Draw title
-    if title_lines or title:
-        draw_title_backdrop(img)
-
-    if len(title_lines) >= 3:
-        # Keep each logical title line in its own box. If generated title lines
-        # are too long, shrink before wrapping so adjacent boxes never collide.
+    title = job.get("title", "").strip()
+    lines = [line.strip() for line in (job.get("titleLines") or []) if line.strip()]
+    x, column = 60, width - 120
+    highlights = job.get("titleHighlights") or []
+    if len(lines) > 1:
         draw_wrapped_text_with_highlights(
-            img, title_lines[0],
-            x=26, y=238, max_width=1028, max_height=172,
-            max_font=138, min_font=54,
-            line_spacing=0,
-            highlights=title_highlights,
-            max_lines=1,
+            img, lines[0], x, 18, column, 34, 32, 22,
+            color=(231, 196, 130, 255), max_lines=1, valign="center",
         )
         draw_wrapped_text_with_highlights(
-            img, title_lines[1],
-            x=42, y=416, max_width=996, max_height=120,
-            max_font=104, min_font=40,
-            line_spacing=0,
-            highlights=title_highlights,
-            max_lines=1,
+            img, " ".join(lines[1:]), x, 59, column, MAIN_Y - 72, 58, 24,
+            highlights=highlights, max_lines=2, valign="center",
         )
+    else:
         draw_wrapped_text_with_highlights(
-            img, title_lines[2],
-            x=42, y=548, max_width=996, max_height=116,
-            max_font=96, min_font=38,
-            line_spacing=0,
-            highlights=title_highlights,
-            max_lines=1,
-        )
-    elif len(title_lines) >= 2:
-        draw_wrapped_text_with_highlights(
-            img, title_lines[0],
-            x=70, y=112, max_width=940, max_height=78,
-            max_font=72, min_font=58,
-            line_spacing=0,
-            highlights=title_highlights,
-        )
-        draw_wrapped_text_with_highlights(
-            img, title_lines[1],
-            x=70, y=198, max_width=940, max_height=92,
-            max_font=66, min_font=50,
-            line_spacing=4,
-            highlights=title_highlights,
-        )
-    elif title:
-        draw_wrapped_text_with_highlights(
-            img, title,
-            x=70, y=116, max_width=940, max_height=182,
-            max_font=66, min_font=50,
-            line_spacing=8,
-            highlights=title_highlights,
+            img, title or "".join(lines), x, 16, column, MAIN_Y - 32, 60, 24,
+            highlights=highlights, max_lines=2, valign="center",
         )
 
-    # Watermark at bottom
+    footer_text = (212, 222, 226, 255)
     draw_wrapped_text_with_highlights(
-        img, watermark,
-        x=0, y=1766, max_width=width, max_height=58,
-        max_font=48, min_font=48,
-        color=(209, 209, 209, 240),  # white 82% with 94% alpha
-        bold=True, shadow=True, line_spacing=0,
-        shadow_alpha=0.65, shadow_blur=5.0,
+        img, job.get("watermark", "KC桌面"), x, FOOTER_Y + 8, 170, 27, 24, 18,
+        color=WHITE, max_lines=1,
     )
-
-    # CTA above watermark
     draw_wrapped_text_with_highlights(
-        img, cta,
-        x=44, y=1708, max_width=width - 88, max_height=42,
-        max_font=28, min_font=28,
-        color=(224, 224, 224, 245),  # white 88% with 96% alpha
-        bold=True, shadow=True, line_spacing=0,
-        shadow_alpha=0.70, shadow_blur=4.0,
+        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x + 170, FOOTER_Y + 10,
+        column - 170, 24, 20, 16, color=footer_text, bold=False, max_lines=1,
     )
-
-    # Small legal footer at the very bottom of every rendered clip.
+    source = job.get("sourceCredit", "")
+    credit = f"原片来源：{source}。" if source else ""
+    disclaimer = job.get("disclaimer", DEFAULT_DISCLAIMER + credit + "部分内容由AI辅助生成。")
     draw_wrapped_text_with_highlights(
-        img, disclaimer,
-        x=36, y=1840, max_width=width - 72, max_height=72,
-        max_font=12, min_font=8,
-        color=(190, 190, 190, 214),  # muted white, deliberately below CTA emphasis
-        bold=False, shadow=True, line_spacing=2,
-        shadow_alpha=0.56, shadow_blur=2.4,
-        max_lines=4,
+        img, disclaimer, x, FOOTER_Y + 38, column,
+        height - FOOTER_Y - 42, 12, 8, color=MUTED, bold=False, line_spacing=2,
     )
-
     return img
 
 
 def render_comment_overlay(job: dict) -> Image.Image:
-    """Render dynamic KC commentary for one subtitle time window."""
-    width = job["width"]
-    height = job["height"]
-    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-
-    comment = job.get("comment", "")
-    if not comment:
+    width, height = job["width"], job["height"]
+    img = Image.new("RGBA", (width, height), PAPER)
+    body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
+    if not body:
         return img
 
-    comment_highlights = ["KC评论"] + [item for item in (job.get("commentHighlights") or []) if item]
+    # Saved overlay batches can still request the original 112-pixel strip.
+    if height < 250:
+        draw_wrapped_text_with_highlights(
+            img, "KC评论：" + body, 54, 10, width - 108, height - 20, 30, 18,
+            color=INK, highlights=job.get("commentHighlights"), highlight_color=WARM_ACCENT,
+            valign="center", max_lines=3,
+        )
+        return img
+
+    x, column = 64, width - 128
     draw = ImageDraw.Draw(img)
-    box_top = 8
-    box_bottom = min(height - 10, 92)
-    draw.rounded_rectangle(
-        (46, box_top, width - 46, box_bottom),
-        radius=22,
-        fill=(0, 0, 0, 122),
-        outline=(255, 209, 51, 72),
-        width=2,
-    )
+    draw.rectangle((x, 58, x + 66, 64), fill=WARM_ACCENT)
     draw_wrapped_text_with_highlights(
-        img, comment,
-        x=78, y=box_top + 16, max_width=width - 156, max_height=box_bottom - box_top - 26,
-        max_font=30, min_font=22,
-        color=(244, 244, 244, 248),
-        highlights=comment_highlights,
-        bold=True, shadow=True, align="left", line_spacing=6,
-        shadow_alpha=0.72, shadow_blur=3.5,
-        max_lines=2,
+        img, "KC 评论", x, 88, column, 55, 43, 36, color=WARM_ACCENT,
     )
+
+    # Lead with the first complete thought, then set the explanation below it.
+    # A single-sentence legacy comment remains readable as a standalone lead.
+    first_sentence = re.match(r"(.{6,52}?[。！？；])(.{6,})$", body)
+    lead, detail = first_sentence.groups() if first_sentence else (body, "")
+    highlights = job.get("commentHighlights") or []
+    source = str(job.get("sourceLabel") or "").strip()
+    body_bottom = height - (115 if source else 56)
+    top = 185
+    lead_height = 350 if detail else body_bottom - top
+    bottom = draw_wrapped_text_with_highlights(
+        img, lead, x, top, column, lead_height, 62, 30,
+        color=INK, highlights=highlights, highlight_color=WARM_ACCENT, line_spacing=18,
+    )
+    if detail:
+        top = bottom + 38
+        draw_wrapped_text_with_highlights(
+            img, detail, x, top, column, body_bottom - top, 50, 28, color=INK,
+            bold=False, highlights=highlights, highlight_color=WARM_ACCENT, line_spacing=15,
+        )
+    if source:
+        draw.line((x, height - 90, width - x, height - 90), fill=(201, 194, 180, 255), width=2)
+        draw_wrapped_text_with_highlights(
+            img, "参考资料  " + source, x, height - 67, column, 35, 26, 18,
+            color=(89, 84, 73, 255), bold=False, max_lines=1,
+        )
     return img
 
 
 def render_subtitle_overlay(job: dict) -> Image.Image:
-    """Render subtitle overlay: Chinese text + English text."""
-    width = job["width"]
-    height = job["height"]
-    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-
-    zh = job.get("zh", "")
-    en = job.get("en", "")
-    zh_highlights = job.get("zhHighlights") or []
-    en_highlights = job.get("enHighlights") or []
-
-    if zh:
+    width, height = job["width"], job["height"]
+    img = Image.new("RGBA", (width, height), INK)
+    x, column = 62, width - 124
+    zh, en = job.get("zh", ""), job.get("en", "")
+    if zh and en:
+        # Anchor around a common separator so short translations stay paired.
+        split = height // 2
         draw_wrapped_text_with_highlights(
-            img, zh,
-            x=70, y=20, max_width=940, max_height=150,
-            max_font=52, min_font=34,
-            line_spacing=6,
-            highlights=zh_highlights,
+            img, zh, x, 22, column, split - 46, 46, 22, valign="bottom",
+            line_spacing=8, highlights=job.get("zhHighlights"),
         )
-
-    if en:
+        ImageDraw.Draw(img).rectangle((x, split - 2, x + 55, split + 1), fill=MUTED)
         draw_wrapped_text_with_highlights(
-            img, en,
-            x=76, y=190, max_width=928, max_height=180,
-            max_font=52, min_font=34,
-            color=(255, 255, 255, 240),  # 94% alpha
-            line_spacing=6,
-            highlights=en_highlights,
+            img, en, x, split + 23, column, height - split - 43, 38, 20,
+            color=(212, 223, 229, 255), bold=False, line_spacing=7, highlights=job.get("enHighlights"),
         )
-
+    else:
+        draw_wrapped_text_with_highlights(
+            img, zh or en, x, 26, column, height - 52, 46 if zh else 38, 20,
+            highlights=job.get("zhHighlights" if zh else "enHighlights"), valign="center",
+        )
     return img
 
 
