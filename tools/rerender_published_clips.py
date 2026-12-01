@@ -14,7 +14,8 @@ import sys
 
 from render_show_preview import acquire_source, rebase_plan, write_json
 from render_clips_linux import output_name, validate_video
-from kc_commentary import add_kc_commentary
+from kc_commentary import add_kc_commentary, editorial_problem
+from kc_layout import COMMENT_Y, FOOTER_Y, OUT_W, OUT_H
 from show_source_guard import parse_show_date, UUID_RE
 
 TOOLS = Path(__file__).resolve().parent
@@ -110,6 +111,33 @@ def verify_audio(movie, source, duration):
     return checks
 
 
+def verify_comment_frames(movie, cards):
+    """Check encoded body emphasis and the absolute positions of both footer lines on every card."""
+    import numpy as np
+
+    positions = []
+    for card in cards:
+        t = (card["start"] + card["end"]) / 2
+        data = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(movie),
+                               "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                              check=True, capture_output=True, timeout=60).stdout
+        frame = np.frombuffer(data, dtype=np.uint8).reshape(OUT_H, OUT_W, 3)
+        body = frame[COMMENT_Y+110:FOOTER_Y, 60:OUT_W-60].astype(np.int16)
+        r, g, b = body.transpose(2, 0, 1)
+        if np.count_nonzero((r > 145) & (g > 95) & (r-b > 82)) < 200:
+            raise ValueError(f"Encoded KC body lacks highlighted text at {t:.2f}s")
+        lines = []
+        for top, end, threshold in ((FOOTER_Y, FOOTER_Y+63, 140), (FOOTER_Y+63, OUT_H, 65)):
+            rows = np.flatnonzero((frame[top:end, 45:OUT_W-45].max(axis=2) > threshold).sum(axis=1) > 6)
+            if not len(rows):
+                raise ValueError(f"Missing encoded footer text at {t:.2f}s")
+            lines.append(top + int(rows[0]))
+        positions.append(lines)
+    if np.ptp(positions, axis=0).max() > 1:
+        raise ValueError(f"Footer text moved between commentary cards: {positions}")
+    return positions
+
+
 def render(row, work, dest):
     work.mkdir(parents=True, exist_ok=True)
     plan_path, movie = Path(row["plan"]), Path(row["movie"])
@@ -122,8 +150,9 @@ def render(row, work, dest):
     # Normal production uses the same enrichment function. Keep the published title and cue times.
     add_kc_commentary(plan)
     comment = clip["kc_commentary"]
-    if comment.get("status") != "ready" or not comment.get("cards"):
-        raise ValueError("Fresh commentary could not cover the published clip")
+    problem = editorial_problem(clip)
+    if problem:
+        raise ValueError(f"Fresh commentary could not cover the published clip: {problem}")
     acquire_source(row["identity"], clip["start"], clip["end"], work)
     duration = clip["end"] - clip["start"]
     checks = verify_audio(movie, work / "source.mp4", duration)
@@ -134,11 +163,12 @@ def render(row, work, dest):
                     "--threads", "2"], check=True)
     result = work / "out" / output_name(1, clip)
     validate_video(result, duration)
+    footer_positions = verify_comment_frames(result, comment["cards"])
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(result, dest / "clip.mp4")
     write_json(dest / "commentary.json", comment)
     write_json(dest / "receipt.json", dict(**row, original_mp4=digest(movie), original_plan=digest(plan_path),
-                                          new_mp4=digest(result), audio_checks=checks,
+                                          new_mp4=digest(result), audio_checks=checks, footer_positions=footer_positions,
                                           cards=len(comment["cards"])))
 
 
