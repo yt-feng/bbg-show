@@ -269,28 +269,21 @@
       ],
       "kc_commentary": {
         "status": "ready",
-        "version": 4,
+        "version": 5,
         "search_provider": "deepseek",
         "search_status": "retrieved",
         "queries": [
-          "site:coreweave.com CoreWeave $4.3 billion chip loan Meta",
-          "CoreWeave $4.3 billion chip loan Meta",
-          "site:sec.gov CoreWeave credit facility chip-backed loan"
+          "site:coreweave.com CoreWeave $4.3 billion loan chips Meta",
+          "CoreWeave $4.3 billion loan chips Meta",
+          "site:sec.gov CoreWeave 10-Q revenue customer concentration"
         ],
-        "retrieved_at": "2026-11-30T17:22:34.551897+00:00",
+        "retrieved_at": "2026-12-01T02:09:02.941310+00:00",
         "review_model": "deepseek-v4-pro",
         "pages_reviewed": 6,
-        "facts_used": 3,
+        "facts_used": 1,
         "sources": [
           {
             "id": "S1",
-            "title": "Watch CoreWeave Launches $4.3 Billion Chip Loan for Meta - Bloomberg",
-            "url": "https://www.bloomberg.com/news/videos/2026-11-30/coreweave-launches-4-3-billion-chip-loan-for-meta-video",
-            "date": "2026-11-29T16:00:00+00:00",
-            "scope": "subject"
-          },
-          {
-            "id": "S2",
             "title": "CoreWeave Kicks Off Sale of $4.3 Billion Chip Loan Tied to Meta",
             "url": "https://www.bloomberg.com/news/articles/2026-11-30/coreweave-kicks-off-sale-of-4-3-billion-chip-loan-tied-to-meta?srnd=homepage-asia",
             "date": "2026-11-29T16:00:00+00:00",
@@ -300,60 +293,52 @@
         "cards": [
           {
             "start": 0.0,
-            "end": 30.0,
-            "comment": "该贷款以Meta合同下部署的AI芯片作抵押，利率为基准加3.25个百分点。这笔43亿美元贷款的定价是基准加3.25个百分点，并按面值98.5到99美分折价发行，抵押物是部署在Meta合同下的AI芯片。我会看分销结束时实际成交规模与最终定价：若贴近99美分、规模足额，说明抵押结构被接受；若折价加深或缩量，融资成本上升会先压到下一笔芯片采购。",
+            "end": 29.0,
+            "comment": "CoreWeave启动43亿美元贷款出售，用于购买芯片，为Meta提供AI算力。这笔贷款以芯片资产和Meta算力合同为支撑，而非依赖企业自身现金流。相比超大规模企业直接发债，CoreWeave作为算力中间商，其债务成本更高，但能快速锁定芯片供应并绑定大客户需求。贷款定价与认购情况将反映市场对AI算力资产抵押价值的认可度。",
             "comment_highlights": [
-              "基准加3.25个百分点",
-              "部署在Meta合同下",
-              "规模足额"
+              "贷款出售",
+              "债务成本",
+              "资产抵押"
             ],
-            "evidence": [
-              {
-                "source_id": "S2",
-                "quote": "The secured loan — which is being offered at an interest rate of 3.25 percentage points above a benchmark rate and at a discounted price of between 98.50 and 99 cents on the dollar — is backed by AI chips deployed under a contract with Meta Platforms Inc.",
-                "claim": "该贷款以Meta合同下部署的AI芯片作抵押，利率为基准加3.25个百分点"
-              }
-            ],
-            "copy_stage": "reviewed"
+            "evidence": [],
+            "spoken_anchor": "CoreWeave 启动43亿美元贷款出售，用于购买芯片，为 Meta 提供 AI 算力。",
+            "copy_stage": "transcript_recovery"
           },
           {
-            "start": 30.0,
+            "start": 29.0,
             "end": 58.0,
-            "comment": "摩根士丹利与三菱日联开始分销43亿美元贷款，供垃圾级CoreWeave融资。股价反弹不能直接说明债务担忧缓解。真正决定债券需求的是认购者是否相信Meta合同能覆盖利息与本金，而股东看的是订单增长。可对照同一周债券认购倍数与股价走势：若债券热、股票冷，压力集中在股权估值；若两者同冷，问题就落到合同执行。",
+            "comment": "嘉宾把CoreWeave与Meta合作、以芯片为支撑视为积极信号，但强调这是对整体AI交易的考验。旧做法是单纯依赖债务扩张采购芯片，收入与偿债能力存疑。这更像一次信用结构测试而非需求反转。若贷款顺利定价且后续同类交易增多，说明市场接受以算力合约为信用支撑；若利差走阔或发行缩量，则反映对云厂商收入可持续性的疑虑未消。",
             "comment_highlights": [
-              "摩根士丹利",
-              "债务",
-              "债券认购倍数"
+              "Meta",
+              "信用结构测试而非需求反转",
+              "可持续性"
             ],
-            "evidence": [
-              {
-                "source_id": "S2",
-                "quote": "began syndicating a $4.3 billion loan that will allow junk-rated CoreWeave Inc.",
-                "claim": "摩根士丹利与三菱日联开始分销43亿美元贷款，供垃圾级CoreWeave融资"
-              }
-            ],
-            "copy_stage": "reviewed"
+            "evidence": [],
+            "spoken_anchor": "他们与 Meta 这样合作，并以这些芯片为支撑，可能是积极信号。",
+            "copy_stage": "transcript_recovery"
           },
           {
             "start": 58.0,
             "end": 87.0,
-            "comment": "该债券被视为处于困境区间。债券被归入困境区间，意味着买家要求的收益率已接近对偿债能力存疑的定价。经营现金流转好能缓解短期付息，但改变不了合同集中度：收入越依赖Meta一家，债券价格就越跟着这份合同的续签与扩容走。我会看这笔债券发行后的二级市场报价与Meta合同披露：报价回升且合同扩容，说明担忧在退；报价继续走弱，则经营现金流的改善不足以支撑再融资。",
+            "comment": "该担保贷款利率为基准利率加3.25个百分点，折价98.50至99美分发行。这个定价更像是对芯片残值和 Meta 合同执行风险的补偿，而不是对 CoreWeave 偿债能力的惩罚。若后续同一发行人的新债加点继续抬升、折价加深，说明压力来自板块融资环境而非单笔交易结构；反之若加点收窄，则这笔贷款可视为一次成功的定价测试。",
             "comment_highlights": [
-              "困境区间",
-              "合同集中度",
-              "二级市场报价"
+              "基准利率加3.25个百分点",
+              "新债加点",
+              "成功的定价测试"
             ],
             "evidence": [
               {
                 "source_id": "S1",
-                "quote": "in distressed territory.",
-                "claim": "该债券被视为处于困境区间"
+                "quote": "The secured loan — which is being offered at an interest rate of 3.25 percentage points above a benchmark rate and at a discounted price of between 98.50 and 99 cents on the dollar — is backed by AI chips deployed under a contract with Meta Platforms Inc.",
+                "claim": "该担保贷款利率为基准利率加3.25个百分点，折价98.50至99美分发行"
               }
             ],
-            "copy_stage": "reviewed"
+            "spoken_anchor": "So it is sort of bouncing off a low hit earlier this month, but still a stock that's been under a lot of pressure lately",
+            "copy_stage": "single_repair"
           }
         ]
-      }
+      },
+      "kc_editorial_required": true
     }
   ],
   "title_refine": {
