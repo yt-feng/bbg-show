@@ -15,6 +15,9 @@ on:
       top_source_run:
         description: Original Top Videos run ID for archives without asset IDs
         type: string
+      retry_from_run:
+        description: Previous rebuild run for this collection and date (reuse its successful clips)
+        type: string
 
 permissions:
   contents: read
@@ -48,6 +51,7 @@ jobs:
           SOURCE_DATE: ${{ inputs.source_date }}
           KIND: ${{ inputs.kind }}
           TOP_RUN: ${{ inputs.top_source_run }}
+          RETRY_RUN: ${{ inputs.retry_from_run }}
           GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$SOURCE_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
@@ -58,6 +62,9 @@ jobs:
           esac
           git sparse-checkout add -- "$directory"
           args=()
+          if [[ -n "$RETRY_RUN" ]]; then
+            args+=(--retry-from-run "$RETRY_RUN" --repo "$GITHUB_REPOSITORY")
+          fi
           if [[ "$KIND" == top-videos && -n "$TOP_RUN" ]]; then
             [[ "$TOP_RUN" =~ ^[0-9]+$ ]]
             test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TOP_RUN" --jq .path)" = ".github/workflows/daily-top-videos.yml"
@@ -65,16 +72,19 @@ jobs:
             args+=(--top-log "$RUNNER_TEMP/source.log")
           fi
           python -m pip install Pillow requests jieba==0.42.1
-          clips=$(python tools/rerender_published_clips.py inventory "$KIND" "$SOURCE_DATE" "${args[@]}" --out inventory.json)
+          clips=$(python tools/rerender_published_clips.py inventory "$KIND" "$SOURCE_DATE" "${args[@]}" --out inventory.json --reused-out reused.json)
           echo "directory=$directory" >> "$GITHUB_OUTPUT"
           echo "clips=$clips" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
         with:
           name: kc-selection
-          path: inventory.json
+          path: |
+            inventory.json
+            reused.json
 
   render:
     needs: selection
+    if: needs.selection.outputs.clips != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -115,6 +125,7 @@ jobs:
 
   publish:
     needs: [selection, render]
+    if: ${{ !cancelled() && needs.selection.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -135,15 +146,18 @@ jobs:
           name: kc-selection
           path: work
       - uses: actions/download-artifact@v5
+        if: needs.selection.outputs.clips != '[]'
         with:
           pattern: kc-render-*
           path: work/results
       - name: Publish checked MP4s and commentary at the original paths
         env:
           DIRECTORY: ${{ needs.selection.outputs.directory }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git sparse-checkout set -- tools "$DIRECTORY"
           python -m pip install Pillow requests jieba==0.42.1
+          python tools/rerender_published_clips.py download-reused work/reused.json --artifacts work/results --repo "$GITHUB_REPOSITORY"
           python tools/rerender_published_clips.py collect work/inventory.json --artifacts work/results
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -165,4 +179,9 @@ jobs:
           JIANGUOYUN_WEBDAV_URL: ${{ secrets.JIANGUOYUN_WEBDAV_URL }}
           JIANGUOYUN_WEBDAV_USERNAME: ${{ secrets.JIANGUOYUN_WEBDAV_USERNAME }}
           JIANGUOYUN_WEBDAV_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
-        run: python tools/sync_rendered_clips_to_jianguoyun.py --kind "$KIND" --date "$SOURCE_DATE" --source-dir "$DIRECTORY"
+        run: |
+          # Last addition to this collection identifies the published batch
+          # before any in-place rebuilds (including a previous sync retry).
+          original_ref=$(git log -1 --first-parent --diff-filter=A --format=%H HEAD -- "$DIRECTORY/*.mp4")
+          [[ "$original_ref" =~ ^[0-9a-f]{40}$ ]]
+          python tools/sync_rendered_clips_to_jianguoyun.py --kind "$KIND" --date "$SOURCE_DATE" --source-dir "$DIRECTORY" --overwrite-existing --original-ref "$original_ref"

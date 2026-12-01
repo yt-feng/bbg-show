@@ -11,6 +11,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from urllib.parse import quote
 
 from render_show_preview import acquire_source, rebase_plan, write_json
 from render_clips_linux import output_name, validate_video
@@ -46,7 +48,7 @@ def top_assets(log):
     return {i: (values.pop(), urls[i]) for i, values in ids.items() if len(values) == 1}
 
 
-def inventory(root, kind, date, log=None):
+def inventory(root, kind, date, log=None, prior_assets=None):
     base = root / ("rendered-clips" if kind == "show" else "rendered-clips/top-videos") / date
     if kind == "show":
         identity = read(base / "source_identity.json")
@@ -61,7 +63,7 @@ def inventory(root, kind, date, log=None):
             if meta["source"] != "bloomberg":
                 raise ValueError("This replay requires a published Bloomberg source")
             url = meta["url"]
-            asset_id = meta.get("asset_id")
+            asset_id = meta.get("asset_id") or (prior_assets or {}).get(url)
             if not asset_id:
                 asset_id, urls = assets[int(meta["index"])]
                 if url not in urls:
@@ -82,6 +84,70 @@ def inventory(root, kind, date, log=None):
     if not items or {item["movie"] for item in items} != {str(p.relative_to(root)) for p in base.rglob("*.mp4")}:
         raise ValueError("The archived plans must account for every published MP4")
     return items
+
+
+def gh(*args):
+    return subprocess.check_output(["gh", *args], text=True).strip()
+
+
+def prior_run(repo, run_id, kind, date):
+    if not re.fullmatch(r"[1-9][0-9]*", str(run_id)):
+        raise ValueError("Retry requires a numeric GitHub Actions run ID")
+    data = json.loads(gh("api", f"repos/{repo}/actions/runs/{run_id}"))
+    if not (data["repository"]["full_name"] == data["head_repository"]["full_name"] == repo
+            and data["event"] == "workflow_dispatch" and data["head_branch"] == "main"
+            and data["status"] == "completed"
+            and data["path"] == ".github/workflows/rerender-published-clips.yml"
+            and data["display_title"] == f"Rerender {kind} for {date}"):
+        raise ValueError("Previous run does not match the requested repository, workflow, collection and date")
+    with tempfile.TemporaryDirectory() as tmp:
+        gh("run", "download", str(run_id), "-R", repo, "-n", "kc-selection", "-D", tmp)
+        old = read(Path(tmp) / "inventory.json")
+        lineage = Path(tmp) / "reused.json"
+        reused = read(lineage) if lineage.is_file() else {}
+    names = gh("api", "--paginate", f"repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100",
+               "--jq", ".artifacts[] | select(.expired == false) | .name").splitlines()
+    available = {i for i in range(1, len(old) + 1) if f"kc-render-{i}" in names}
+    return old, reused, available, data["head_sha"]
+
+
+def verify_retry_input(root, repo, sha, items, previous):
+    if previous != items:
+        raise ValueError("Prior selection differs from the original paths, clip indices or source identities")
+    for name in sorted({row["plan"] for row in items}):
+        # A lightweight contents lookup returns Git's blob ID. Even clips never
+        # successfully rendered in the old run must still use the same input plan.
+        old_hash = gh("api", f"repos/{repo}/contents/{quote(name)}?ref={sha}", "--jq", ".sha")
+        current = subprocess.check_output(["git", "hash-object", "--", str(root / name)], text=True).strip()
+        if current != old_hash:
+            raise ValueError(f"Published input plan changed since the original selection: {name}")
+
+
+def retry_selection(root, repo, run_id, kind, date, log=None):
+    old, inherited, direct, sha = prior_run(repo, run_id, kind, date)
+    assets = {r["identity"]["canonical_url"]: r["identity"]["asset_id"] for r in old}
+    items = inventory(root, kind, date, log, prior_assets=assets if not log else None)
+    verify_retry_input(root, repo, sha, items, old)
+    sources = {str(i): str(run_id) for i in direct}
+    # If a retry itself failed, reuse still-available results directly from
+    # the earlier validated runs. Expired results go back onto the matrix.
+    for origin in sorted(set(inherited.values())):
+        prior, _, available, head = prior_run(repo, origin, kind, date)
+        verify_retry_input(root, repo, head, items, prior)
+        for i in available:
+            if inherited.get(str(i)) == origin:
+                sources.setdefault(str(i), origin)
+    return items, sources
+
+
+def download_reused(mapping, directory, repo):
+    for key, origin in mapping.items():
+        if not all(re.fullmatch(r"[1-9][0-9]*", str(n)) for n in (key, origin)):
+            raise ValueError("Invalid reused artifact reference")
+        destination = directory / f"kc-render-{key}"
+        if destination.exists():
+            raise ValueError(f"Duplicate render artifact: {destination.name}")
+        gh("run", "download", str(origin), "-R", repo, "-n", destination.name, "-D", str(destination))
 
 
 def verify_audio(movie, source, duration):
@@ -210,6 +276,13 @@ def main():
     make.add_argument("date")
     make.add_argument("--top-log", type=Path)
     make.add_argument("--out", required=True, type=Path)
+    make.add_argument("--retry-from-run")
+    make.add_argument("--repo")
+    make.add_argument("--reused-out", type=Path)
+    reuse = sub.add_parser("download-reused")
+    reuse.add_argument("mapping", type=Path)
+    reuse.add_argument("--artifacts", type=Path, required=True)
+    reuse.add_argument("--repo", required=True)
     job = sub.add_parser("render")
     job.add_argument("inventory", type=Path)
     job.add_argument("number", type=int)
@@ -221,9 +294,19 @@ def main():
     args = parser.parse_args()
     if args.stage == "inventory":
         date = parse_show_date(args.date, context="source date")
-        items = inventory(Path("."), args.kind, date, args.top_log)
+        reused = {}
+        if args.retry_from_run:
+            if not args.repo or not args.reused_out:
+                parser.error("--retry-from-run requires --repo and --reused-out")
+            items, reused = retry_selection(Path("."), args.repo, args.retry_from_run, args.kind, date, args.top_log)
+        else:
+            items = inventory(Path("."), args.kind, date, args.top_log)
         write_json(args.out, items)
-        print(json.dumps(list(range(1, len(items) + 1))))
+        if args.reused_out:
+            write_json(args.reused_out, reused)
+        print(json.dumps([n for n in range(1, len(items) + 1) if str(n) not in reused]))
+    elif args.stage == "download-reused":
+        download_reused(read(args.mapping), args.artifacts, args.repo)
     elif args.stage == "render":
         items = read(args.inventory)
         if not 1 <= args.number <= len(items):

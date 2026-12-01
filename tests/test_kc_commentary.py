@@ -309,6 +309,58 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(error.exception.units, len(intro + "。" + reason + ending))
         self.assertIn("请减约", str(error.exception))
 
+    def test_four_failed_cloud_window_budgets_are_packed_from_complete_arguments(self):
+        # Representative copy, with the four failing intervals from the published runs.
+        opening = "企业已在海外安排生产、分销和售后，收入增长要面对新的当地成本。"
+        reason = "海外建厂以后，即使订单数量相同，也要分摊生产线折旧，并为当地经销商备货；只有毛利能够覆盖这部分固定支出，收入增长才可能改善利润。"
+        payoff = "要区分降价换订单和本地服务带动复购，可以对照同一市场已有客户的订单、维修费用与毛利率，观察收入增加时利润是否跟上。"
+        detailed = "在订单旺季和淡季之间产量有落差、仓库却必须照常运作时，"
+        long_reason = reason.replace("也要分摊", detailed + "也要分摊")
+        long_payoff = payoff.replace("可以对照", "需要从企业披露的海外分部收入中分清销量变化和产品价格的变化，还应排除收购带来的新增销售，然后才可以对照")
+        anchor = "we need local factories and distribution"
+        fact = {"window_index": 1, "source_id": "S2", "quote": "The company has local facilities.", "claim": opening[:-1]}
+        seed = {"index": 1, "observation": opening[:-1], "analysis": long_reason + "当地还得承担设备维护。",
+                "follow_through": long_payoff, "spoken_anchor": anchor, "comment_highlights": ["当地成本", "维修费用"]}
+        response = {"analysis_options": [reason, long_reason], "follow_through_options": [payoff]}
+        for label, duration in (("China 01",32.93), ("China 08",35.24), ("China 09",33.80), ("Top 03",30.24)):
+            low, target, high = kc.reading_budget(duration)
+            window = {"index": 1, "start": 0, "end": duration, "reading_target": target, "dialogue": anchor, "require_anchor":True}
+            with self.subTest(label=label):
+                with self.assertRaises(kc.CardLengthError):
+                    kc.validate_cards({"cards":[seed]}, [window], [fact])
+                card = kc.choose_shorter_card(response, seed, window, [fact], final_repair=False)
+                self.assertIsNotNone(card)
+                self.assertTrue(low <= kc.character_units(card["comment"]) <= high)
+                self.assertLessEqual(len(card["comment"]), 190)
+                self.assertTrue(card["comment"].startswith(opening))
+                self.assertTrue(card["comment"].endswith(payoff))
+                self.assertIn("才可能改善利润", card["comment"])
+                self.assertEqual(card["spoken_anchor"], anchor)
+                self.assertEqual(card["evidence"][0]["source_id"], "S2")
+                self.assertTrue(all(h in card["comment"] for h in card["comment_highlights"]))
+                self.assertGreaterEqual(len(card["comment_highlights"]),2)
+        invalid = {"analysis_options":["这项业务只要扩张100倍，平台利润肯定就能大幅改善。"],
+                   "follow_through_options":["值得继续关注这件事情以后出现任何形式的各种新信号。"]}
+        self.assertIsNone(kc.choose_shorter_card(invalid, seed, window, [fact], final_repair=False))
+
+    def test_recovery_preserves_source_and_uses_different_length_options_instead_of_repeating_the_essay(self):
+        clip = {"title":"海外经营成本","start":0,"end":32.93,"subtitles":[
+                {"start":0,"end":32.93,"zh":"海外经销商必须建立当地维修服务和备件仓库。"}]}
+        first = {"index":1, "quote_index":1, "observation":"企业要把维修与分销网络一起搬到本地，才能服务当地的老客户。",
+                 "analysis":"公司先要承担固定成本，" + "订单不多时每个仓库也得备好当地可能换用的零件，售后人员同样需要提前安排，" * 3 + "所以收入增加也可能暂时压低利润。",
+                 "follow_through":"要判断本地服务是否值得，可以看同一批客户的复购变化，同时对照维修费用的支出，避免把同期涨价所带来的利润增加全算到服务改善头上。"}
+        options = {"analysis_options":["公司要预先租仓并储备零件，即使客户没有来维修，租金和工资也要照付，收入增长也可能暂时压低利润。",
+                                         "当地仓库需要预先储备零件，公司还得安排能诊断复杂故障的工程师，即使没有客户来要求维修，仓库的租金和人员工资也要照付，所以收入增长也可能暂时压低利润。"],
+                   "follow_through_options":["可以同时比较同一批客户的复购率和企业的维修开支，还要把因涨价增加的收入单独列出。"]}
+        with patch.object(kc, "request_deepseek_json", side_effect=[first,options]) as api:
+            output = kc.recover_transcript_windows("abc", clip, {"cards":[],"status":"unavailable"})
+        self.assertEqual(output["status"],"ready")
+        self.assertEqual(api.call_count,2)
+        self.assertIn("analysis_options",api.call_args.args[2])
+        self.assertEqual(output["cards"][0]["spoken_anchor"],clip["subtitles"][0]["zh"])
+        self.assertIn("可能",output["cards"][0]["comment"])
+        self.assertTrue(output["cards"][0]["comment"].endswith("。"))
+
     def test_second_repair_uses_the_rewritten_paragraph_and_accepts_a_complete_near_floor_column(self):
         clip = {"title": "电影档期", "start": 0, "end": 32.12,
                 "subtitles": [{"start": 0, "end": 32.12, "en": "The football film may appeal to existing fans."}]}

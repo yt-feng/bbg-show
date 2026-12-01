@@ -12,6 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from difflib import SequenceMatcher
+from itertools import product
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -411,6 +412,32 @@ class CardLengthError(ValueError):
                          f"请{action}约{difference}字。")
 
 
+def concise_field_options(value: str, *, keep_ending: bool) -> list[str]:
+    """Remove editorial padding and optional complete sentences, never slice a clause."""
+    if not value:
+        return [""]
+    options = [value]
+    lean = re.sub(r"(^|[。！？；;])(?:换句话说|换言之|从这个角度来看|从这个角度看|"
+                  r"具体来说|具体而言|举个例子来说|值得注意的是|需要说明的是|我们可以看到)[，,]", r"\1", value)
+    lean = lean.replace("与此同时，", "同时，").replace("举例来说，", "例如，").replace("之所以会出现这种情况，是因为", "原因是")
+    if lean != value:
+        options.append(lean)
+    sentences = list(dict.fromkeys(s for s in re.split(r"(?<=[。！？])", lean) if s))
+    if "".join(sentences) != lean:
+        options.append("".join(sentences))
+    # Keep the initial argument and the concluding check. Never discard a
+    # condition/qualification or isolate a sentence that refers to a lost antecedent.
+    for n in range(len(sentences)):
+        removed = sentences[n]
+        if ((keep_ending and n == len(sentences)-1) or (not keep_ending and n == 0)
+                or re.search(r"不|未|仅|只|但|反之|除非|如果|倘若|若|或许|可能|前提|仍须|还需|未必|条件", removed)):
+            continue
+        remaining = sentences[:n] + sentences[n+1:]
+        if remaining and (n >= len(remaining) or not re.match(r"这|其|它|前者|后者|因此|所以|上述|反过来", remaining[n])):
+            options.append("".join(remaining))
+    return list(dict.fromkeys(options))
+
+
 def fit_card(window: dict, observation: str, analysis: str, follow_through: str, *, final_repair: bool = False) -> str:
     seconds = window["end"] - window["start"]
     minimum, target, maximum = reading_budget(seconds)
@@ -425,23 +452,81 @@ def fit_card(window: dict, observation: str, analysis: str, follow_through: str,
             and character_units(follow_through) >= 16):
         return text
     if units >= minimum:
-        # Try removing complete trailing sentences only. Keep the opening,
-        # at least one sentence of reasoning, and at least one of the payoff.
-        reasons = [s for s in re.split(r"(?<=[。！？])", analysis) if s]
-        payoffs = [s for s in re.split(r"(?<=[。！？])", follow_through) if s] or [""]
         candidates = []
-        for n in range(1, len(reasons) + 1):
-            for m in range(1, len(payoffs) + 1):
-                candidate = observation + "。" + "".join(reasons[:n] + payoffs[:m])
-                size = character_units(candidate)
-                if minimum <= size <= maximum and len(candidate) <= MAX_COMMENT_CHARS:
-                    candidates.append((abs(size - target), candidate))
+        for reason, payoff in product(concise_field_options(analysis, keep_ending=False),
+                                      concise_field_options(follow_through, keep_ending=True)):
+            candidate = observation + "。" + reason + payoff
+            size = character_units(candidate)
+            if minimum <= size <= maximum and len(candidate) <= MAX_COMMENT_CHARS:
+                candidates.append((abs(size - target), candidate))
         if candidates:
             return min(candidates, key=lambda pair: pair[0])[1]
     # Report the actual submitted draft. A discarded trial cut may have
     # undershot the minimum even though the author really needs to shorten it.
     raise CardLengthError(window, text, minimum, target, maximum,
                           {"observation": observation, "analysis": analysis, "follow_through": follow_through})
+
+
+def shorter_versions_prompt(window: dict, seed: dict) -> str:
+    """Give the editor independent budgets, including spare space for Latin names."""
+    opening = compact(seed["observation"]).rstrip("。！？")
+    budget = min(window["reading_target"] - character_units(opening) - 1,
+                 MAX_COMMENT_CHARS - len(opening) - 1)
+    prompt = """保留原始首句与原话来源。仅改写原稿的两项，分别给三种长度的完整中文句子，按短、中、长排列。
+每个 analysis 都表达同一具体判断及其因果，每个 follow_through 都给同一后果、限制或检验方法；两组可自由搭配，无需引用“前者”等代词。
+保持原稿的主体、数值、单位、时间、否定和不确定性。不要添加新事实、数字或引用。spoken_anchor 沿用原锚点，缺失则逐字摘录当前窗口的一句。不要输出整张卡、计数字段或半句。仅返回
+{"spoken_anchor":"当段原话","analysis_options":["短版","中版","长版"],"follow_through_options":["短版","中版","长版"]}。
+"""
+    return prompt + json.dumps({"window": window, "draft": seed, "fixed_opening": opening,
+                                "analysis_lengths": [max(20, round(budget * f)) for f in (.35, .52, .64)],
+                                "follow_through_lengths": [max(15, round(budget * f)) for f in (.24, .36, .48)]},
+                               ensure_ascii=False)
+
+
+def choose_shorter_card(raw: dict, seed: dict, window: dict, facts: list, *, final_repair: bool) -> dict | None:
+    fields = []
+    for name in ("analysis", "follow_through"):
+        original = compact(seed.get(name))
+        choices = raw.get(name + "_options")
+        if not isinstance(choices, list):
+            return None
+        options = [original]
+        numbers = set(re.findall(r"\d+(?:[.,]\d+)*%?", original))
+        for option in choices[:3]:
+            if not isinstance(option, str):
+                continue
+            text = compact(option)
+            if (not 12 <= len(text) < len(original) or not text.endswith(("。", "？", "！"))
+                    or placeholder_comment(text) or re.search(r"^(?:值得|需要|应当)(?:继续|持续)?关注.{0,22}(?:信号|变化|动向)[。！？]$", text)):
+                continue
+            if not set(re.findall(r"\d+(?:[.,]\d+)*%?", text)).issubset(numbers):
+                continue
+            if SequenceMatcher(None, original, text, autojunk=False).find_longest_match().size < 4:
+                continue
+            # A shortened, conditional premise must not become an affirmative
+            # claim, even when it is the closest fit numerically.
+            if any(re.search(group, original) and not re.search(group, text) for group in
+                   (r"不能|不足以|无法|未必|不一定|并非|不等于", r"如果|若|倘若|除非|只有|假如",
+                    r"可能|或许|未必|不一定|有望|或可")):
+                continue
+            if text not in options:
+                options.append(text)
+        fields.append(options)
+    candidates = []
+    for reason, payoff in product(*fields):
+        text = compact(seed["observation"]).rstrip("。！？") + "。" + reason + payoff
+        if not reason or not payoff or len(text) > MAX_COMMENT_CHARS:
+            continue
+        candidates.append((abs(character_units(text) - window["reading_target"]), reason, payoff))
+    for _, reason, payoff in sorted(candidates):
+        item = dict(seed, index=window["index"], analysis=reason, follow_through=payoff,
+                    spoken_anchor=seed.get("spoken_anchor") or raw.get("spoken_anchor"),
+                    comment_highlights=combined_highlights(raw, seed))
+        try:
+            return validate_cards({"cards": [item]}, [window], facts, final_repair=final_repair)[0]
+        except ValueError:
+            continue
+    return None
 
 
 def validate_cards(raw: dict, windows: list[dict], facts: list[dict], *, final_repair: bool = False) -> list[dict]:
@@ -783,7 +868,10 @@ current dialogue 是本段的原话。previous_dialogue 是上一整段访谈，
                                     if fact else "本窗口没有外部 fact，必须用本窗口对话写出非空的 observation。")
                 try:
                     instruction += "\n每次完整重写必须在 JSON 中加 spoken_anchor，逐字摘取当前 window.dialogue 中6–120个连续字符。仅补写/缩稿可沿用原锚点。"
-                    fixed = request_deepseek_json(api_key, EDITOR, instruction + "\n" + json.dumps(data, ensure_ascii=False),
+                    repair_prompt = instruction + "\n" + json.dumps(data, ensure_ascii=False)
+                    if category == "too_long" and attempt == 1:
+                        repair_prompt = shorter_versions_prompt(window, seed)
+                    fixed = request_deepseek_json(api_key, EDITOR, repair_prompt,
                                                  temperature=0.25, timeout=100, attempts=2, model=review_model)
                 except DeepSeekAPIError:
                     print(f"KC review stage=single_repair window={idx} result=model_unavailable", flush=True)
@@ -797,6 +885,11 @@ current dialogue 是本段的原话。previous_dialogue 是上一整段访谈，
                                             spoken_anchor=fixed.get("spoken_anchor") or seed.get("spoken_anchor"),
                                             comment_highlights=combined_highlights(fixed, seed))]}
                 if category == "too_long":
+                    if card := choose_shorter_card(fixed, seed, window, facts, final_repair=attempt == 1):
+                        accepted[idx] = dict(card, copy_stage="single_repair")
+                        del pending[idx]
+                        print(f"KC review window={idx} result=accepted_field_options chars={len(card['comment'])}", flush=True)
+                        break
                     fields = fixed.get("cards", [fixed])
                     if isinstance(fields, list) and len(fields) == 1 and isinstance(fields[0], dict):
                         revision = {k: fields[0][k] for k in ("analysis", "follow_through")
@@ -959,18 +1052,26 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
 目标是 reading_target 个含标点汉字，四个内容字段中只有 observation、analysis、follow_through 上屏，合计必须在 reading_min 到 reading_max 之间。约30秒的窗口按“20–30字前提 + 70–85字判断 + 45–55字后果”写，不要三段各写近百字。spoken_anchor 只是10–35个原文字符，不计入长度。
 从 quote_options 选出你实际解释的那句，quote_index 只填它的整数编号。返回 {"index":1,"quote_index":1,"observation":"依据所选原话的具体前提","analysis":"独立判断和原因","follow_through":"具体后果或限制","comment_highlights":["正文前部实词组","后半实词组"]}。
 """ + json.dumps({"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
+            long_seed = None
             for attempt in range(3):
                 try:
                     raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=.25, timeout=100, attempts=2,
                                                model=os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL)
+                    card = choose_shorter_card(raw, long_seed, window, [], final_repair=attempt == 2) if long_seed else None
+                    if long_seed and not card and "analysis_options" in raw:
+                        counts = {key: [len(v) for v in raw[key] if isinstance(v, str)][:3]
+                                  for key in ("analysis_options", "follow_through_options") if isinstance(raw.get(key), list)}
+                        prompt = shorter_versions_prompt(window, long_seed) + "\n上组候选均未通过，实际字段长度：" + str(counts) + "。请重新写出三个明显不同长度且可互相衔接的版本。"
+                        continue
                     selected = raw.get("quote_index")
                     if str(selected).isdigit() and int(selected) in window["quote_options"]:
                         raw["spoken_anchor"] = window["quote_options"][int(selected)]
                     elif window.get("retained_anchor"):
                         raw["spoken_anchor"] = window["retained_anchor"]
-                    if not transcript_anchor(window, raw.get("spoken_anchor")):
-                        raise ValueError("spoken_anchor must be a verbatim phrase from the current dialogue")
-                    card = validate_cards({"cards": [dict(raw, index=1)]}, [window], [], final_repair=attempt == 2)[0]
+                    if card is None:
+                        if not transcript_anchor(window, raw.get("spoken_anchor")):
+                            raise ValueError("spoken_anchor must be a verbatim phrase from the current dialogue")
+                        card = validate_cards({"cards": [dict(raw, index=1)]}, [window], [], final_repair=attempt == 2)[0]
                     issue = card_problem(card, timed)
                     if issue:
                         raise ValueError(issue)
@@ -981,6 +1082,11 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                 except (ValueError, KeyError, TypeError) as exc:
                     print(f"KC transcript recovery {a}–{b}s attempt={attempt+1}: {exc}", flush=True)
                     if isinstance(exc, CardLengthError):
+                        if exc.category == "too_long":
+                            long_seed = dict(raw, **exc.fields, spoken_anchor=transcript_anchor(window, raw.get("spoken_anchor")))
+                            window["retained_anchor"] = long_seed["spoken_anchor"]
+                            prompt = shorter_versions_prompt(window, long_seed)
+                            continue
                         # Switch from self-counting a whole essay to three
                         # short fields. Keep the verified anchor from this draft.
                         expected = window["reading_target"]
