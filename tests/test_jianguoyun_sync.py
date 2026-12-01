@@ -320,7 +320,10 @@ class JianguoyunWebDavTests(unittest.TestCase):
     def test_long_duplicate_names_keep_their_hash_suffixes(self) -> None:
         first_payload = b"first clip"
         second_payload = b"second clip"
-        long_name = f"{'非常长的标题' * 30}.mp4"
+        long_name = f"{'非常长的标题' * 13}.mp4"
+        local_name_bytes = len(long_name.encode("utf-8"))
+        self.assertGreater(local_name_bytes, sync.MAX_REMOTE_FILENAME_BYTES)
+        self.assertLessEqual(local_name_bytes, 255)  # Linux filename component limit
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             first = root / "one" / long_name

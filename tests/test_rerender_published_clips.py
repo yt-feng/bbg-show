@@ -1,4 +1,8 @@
 from pathlib import Path
+import json
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,6 +13,29 @@ import rerender_published_clips as rebuild
 
 
 class PublishedRebuildTests(unittest.TestCase):
+    def test_reviewed_show_commentary_is_bound_to_source_and_subtitle_clock(self):
+        row = {"identity": {"asset_id": "asset", "show_date": "2026-11-30", "show_type": "china"},
+               "index": 8, "plan": "rendered-clips/2026-11-30/highlight_plan.json"}
+        clip = {"start": 10, "end": 40, "subtitles": [{"start": 10, "end": 20, "en": "original wording"}]}
+        with tempfile.TemporaryDirectory() as temp, patch.object(rebuild, "TOOLS", Path(temp)):
+            self.assertIsNone(rebuild.reviewed_show_commentary(row, clip))
+            corrections = Path(temp) / "editorial_overrides"
+            corrections.mkdir()
+            encoded = b'[[0.0,10.0,"original wording"]]'
+            commentary = {"status": "ready", "cards": []}
+            record = dict(plan=row["plan"], index=8, start=10, end=40, source_date="2026-11-30",
+                          asset_id="asset", transcript_sha256=rebuild.hashlib.sha256(encoded).hexdigest(),
+                          kc_commentary=commentary)
+            rebuild.write_json(corrections / "2026-11-30-show-08.json", record)
+            with self.assertRaisesRegex(ValueError, "editorial checks"):
+                rebuild.reviewed_show_commentary(row, clip)
+            with patch.object(rebuild, "editorial_problem", return_value="") as check:
+                self.assertEqual(rebuild.reviewed_show_commentary(row, clip), commentary)
+                check.assert_called_once_with(clip, commentary)
+                clip["subtitles"][0]["start"] += 0.1
+                with self.assertRaisesRegex(ValueError, "does not match"):
+                    rebuild.reviewed_show_commentary(row, clip)
+
     def test_retry_uses_only_live_artifacts_and_preserves_the_original_top_source(self):
         items = [{"identity": {"canonical_url": "https://example.org/one", "asset_id": "original"}}] * 6
         source = (items, {"1": "111", "2": "111"}, {4, 5, 6}, "oldhead")
@@ -92,3 +119,31 @@ class PublishedRebuildTests(unittest.TestCase):
             self.assertTrue(all(c["kc_editorial_required"] for c in clips))
             rebuild.collect(items, root)  # rerun the publish job after a cloud sync error
             self.assertEqual(rebuild.read(path)["clips"], clips)
+
+    @unittest.skipUnless(shutil.which("jq"), "the GitHub runner uses jq to build its artifact map")
+    def test_publish_downloads_every_receipt_under_its_clip_number(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/rerender-published-clips.yml"
+        map_command = next(line.strip() for line in workflow.read_text().splitlines()
+                           if line.rstrip().endswith("> work/artifact-runs.json"))
+        for current in ([], [3], [1, 3, 6], list(range(1, 7))):
+            with self.subTest(current=current), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                work = root / "work"
+                work.mkdir()
+                # A zero-render retry can inherit clips from different earlier runs.
+                prior = {str(i): ("222" if i == 3 else "111") for i in range(1, 7) if i not in current}
+                rebuild.write_json(work / "reused.json", prior)
+                subprocess.run(["bash", "-ec", map_command], cwd=root, check=True,
+                               env={**os.environ, "GITHUB_RUN_ID": "333", "RENDERED_CLIPS": json.dumps(current)})
+                def extract(command, action, run, repo_flag, repo, name_flag, name, dest_flag, dest):
+                    self.assertEqual((command, action, repo_flag, repo, name_flag, dest_flag),
+                                     ("run", "download", "-R", "org/repo", "-n", "-D"))
+                    self.assertEqual(Path(dest).name, name)
+                    Path(dest).mkdir(parents=True)
+                    (Path(dest) / "receipt.json").write_text(run)
+
+                with patch.object(rebuild, "gh", side_effect=extract):
+                    rebuild.download_reused(rebuild.read(work / "artifact-runs.json"), work / "results", "org/repo")
+                for i in range(1, 7):
+                    receipt = work / "results" / f"kc-render-{i}" / "receipt.json"
+                    self.assertEqual(receipt.read_text(), "333" if i in current else prior[str(i)])

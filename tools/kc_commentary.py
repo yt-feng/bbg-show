@@ -1046,23 +1046,23 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                       "quote_options": dict(enumerate(options, 1))}
             if not window["dialogue"]:
                 continue
-            prompt = """你是中文财经专栏编辑。只据本段实际讲话，自行写一个无外部引文的观点段。先逐字选取当段原话作 spoken_anchor。previous_dialogue 供你弄清“这次/不同/它”的具体对照与主体，逐字字幕已在屏上。
+            transcript_prompt = """你是中文财经专栏编辑。只据本段实际讲话，自行写一个无外部引文的观点段。先逐字选取当段原话作 spoken_anchor。previous_dialogue 供你弄清“这次/不同/它”的具体对照与主体，逐字字幕已在屏上。
 解释本段讲话中的做法和上一段所说的旧做法具体差在哪里。嘉宾若列出多个相连动作，写清它们怎会改变成本、收入或选择；不要只摘一个动作当作本段全部内容。正文不出现“锚点”“本屏”等编排词。
 说出选择、代价或一个能区分两种解释的观察；不能只说“关注/盯住/信号”。节目嘉宾和嘉宾雇主不是被采访行业的事实证据。没有材料支持的具体交易、经营惯例和目的不要写，讨论推演必须标清条件。
 目标是 reading_target 个含标点汉字，四个内容字段中只有 observation、analysis、follow_through 上屏，合计必须在 reading_min 到 reading_max 之间。约30秒的窗口按“20–30字前提 + 70–85字判断 + 45–55字后果”写，不要三段各写近百字。spoken_anchor 只是10–35个原文字符，不计入长度。
 从 quote_options 选出你实际解释的那句，quote_index 只填它的整数编号。返回 {"index":1,"quote_index":1,"observation":"依据所选原话的具体前提","analysis":"独立判断和原因","follow_through":"具体后果或限制","comment_highlights":["正文前部实词组","后半实词组"]}。
 """ + json.dumps({"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
+            prompt = transcript_prompt
             long_seed = None
             for attempt in range(3):
                 try:
                     raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=.25, timeout=100, attempts=2,
                                                model=os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL)
                     card = choose_shorter_card(raw, long_seed, window, [], final_repair=attempt == 2) if long_seed else None
-                    if long_seed and not card and "analysis_options" in raw:
+                    if long_seed and not card and ("analysis_options" in raw or "follow_through_options" in raw):
                         counts = {key: [len(v) for v in raw[key] if isinstance(v, str)][:3]
                                   for key in ("analysis_options", "follow_through_options") if isinstance(raw.get(key), list)}
-                        prompt = shorter_versions_prompt(window, long_seed) + "\n上组候选均未通过，实际字段长度：" + str(counts) + "。请重新写出三个明显不同长度且可互相衔接的版本。"
-                        continue
+                        raise ValueError(f"no valid combination with the fixed opening; option lengths: {counts}")
                     selected = raw.get("quote_index")
                     if str(selected).isdigit() and int(selected) in window["quote_options"]:
                         raw["spoken_anchor"] = window["quote_options"][int(selected)]
@@ -1081,6 +1081,17 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                     break
                 except (ValueError, KeyError, TypeError) as exc:
                     print(f"KC transcript recovery {a}–{b}s attempt={attempt+1}: {exc}", flush=True)
+                    if attempt == 1 and (long_seed or isinstance(exc, CardLengthError) and exc.category == "too_long"):
+                        # Spend the last existing attempt on a fresh, anchored paragraph.
+                        # Keeping a long opening can leave no room for a complete argument.
+                        long_seed = None
+                        window.pop("retained_anchor", None)
+                        prompt = (transcript_prompt + "\n上一稿未通过字数或内容校验。重新选取能支撑判断的当段原话，"
+                                  "用一句更短的前提完整重写三项正文。不要沿用旧首句或返回候选列表。"
+                                  f"前提约{round(target * .14)}字，分析约{round(target * .50)}字，"
+                                  f"收束约{round(target * .36)}字，合计以{target}字为目标。"
+                                  "保留原话中的主体、限制和不确定性，不得引入新的数字、日期或引文。")
+                        continue
                     if isinstance(exc, CardLengthError):
                         if exc.category == "too_long":
                             long_seed = dict(raw, **exc.fields, spoken_anchor=transcript_anchor(window, raw.get("spoken_anchor")))

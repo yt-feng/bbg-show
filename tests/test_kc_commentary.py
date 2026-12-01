@@ -361,6 +361,44 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertIn("可能",output["cards"][0]["comment"])
         self.assertTrue(output["cards"][0]["comment"].endswith("。"))
 
+    def test_final_recovery_releases_unusable_opening_and_requires_current_quote(self):
+        previous = "过去公司只把产品卖给海外经销商。"
+        current = "现在他们准备在当地设厂和储备维修配件。"
+        current_end = "客户不用等零件从国内发货。"
+        clip = {"title": "海外经营", "start": 0, "end": 48, "subtitles": [
+            {"start": 0, "end": 16, "zh": previous},
+            {"start": 16, "end": 30, "zh": current},
+            {"start": 30, "end": 48, "zh": current_end}]}
+        earlier = {"start": 0, "end": 16, "spoken_anchor": previous,
+                   "comment": "经销商买下产品后，原厂确认了一笔出口收入。海外客户愿不愿意复购，还要看经销商能否解决使用中的问题。",
+                   "comment_highlights": ["出口收入", "复购"], "evidence": []}
+        final = {"quote_index": 2, "observation": "嘉宾提到在当地储备维修配件。",
+                 "analysis": "把产品发到海外便能确认一笔出口，但当地工厂要承担固定成本，经销商需要备货，维修也要配件和人员，售后开支往往在销售之后才兑现。",
+                 "follow_through": "如果同一批海外客户愿意复购，维修响应也能留住经销商，才有理由把这部分增长看作经营能力的变化；核验时可以对照海外收入和售后费用，而不是只数出货量。",
+                 "comment_highlights": ["固定成本", "售后费用"]}
+        opening = "企业同时在海外建立分销网络、备件仓库及本地的服务中心，" * 4
+        overlong = dict(final, observation=opening, quote_index=1)
+        rejected = {"analysis_options": [], "follow_through_options": []}
+        for response, expected in ((final, "ready"), (dict(final, quote_index=0, spoken_anchor=previous), "partial")):
+            with self.subTest(expected=expected), patch.object(kc, "request_deepseek_json",
+                    side_effect=[dict(overlong), rejected, dict(response)]) as api:
+                result = kc.recover_transcript_windows("abc", clip, {"cards": [earlier]})
+            self.assertEqual(api.call_count, 3)
+            self.assertIn("fixed_opening", api.call_args_list[1].args[2])
+            final_prompt = api.call_args.args[2]
+            for text in (previous, current, current_end, "quote_options", "用一句更短的前提"):
+                self.assertIn(text, final_prompt)
+            self.assertNotIn(opening, final_prompt)
+            self.assertEqual(result["status"], expected)
+            self.assertEqual(result["cards"][0], earlier)
+            if expected == "ready":
+                card = result["cards"][1]
+                self.assertEqual(card["spoken_anchor"], current_end)
+                self.assertTrue(card["comment"].startswith(final["observation"]))
+                self.assertEqual(kc.editorial_problem(clip, result), "")
+            else:
+                self.assertEqual(result["cards"], [earlier])
+
     def test_second_repair_uses_the_rewritten_paragraph_and_accepts_a_complete_near_floor_column(self):
         clip = {"title": "电影档期", "start": 0, "end": 32.12,
                 "subtitles": [{"start": 0, "end": 32.12, "en": "The football film may appeal to existing fans."}]}

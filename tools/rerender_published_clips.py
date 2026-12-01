@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 from render_show_preview import acquire_source, rebase_plan, write_json
 from render_clips_linux import output_name, validate_video
-from kc_commentary import add_kc_commentary, editorial_problem
+from kc_commentary import add_kc_commentary, editorial_problem, subtitle_timeline
 from kc_layout import COMMENT_Y, FOOTER_Y, OUT_W, OUT_H
 from show_source_guard import parse_show_date, UUID_RE
 
@@ -204,6 +204,29 @@ def verify_comment_frames(movie, cards):
     return positions
 
 
+def reviewed_show_commentary(row, clip):
+    """Use an archived editorial correction only for the exact interview and cue clock it reviewed."""
+    identity = row["identity"]
+    if identity["show_type"] not in ("china", "weekend"):
+        return None
+    date = identity["show_date"]
+    path = TOOLS / "editorial_overrides" / f"{date}-show-{row['index']:02d}.json"
+    if not path.is_file():
+        return None
+    reviewed = read(path)
+    timeline = json.dumps(subtitle_timeline(clip), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    expected = dict(plan=row["plan"], index=row["index"], asset_id=identity["asset_id"],
+                    source_date=date, start=clip["start"], end=clip["end"],
+                    transcript_sha256=hashlib.sha256(timeline).hexdigest())
+    if any(reviewed.get(key) != value for key, value in expected.items()):
+        raise ValueError(f"Reviewed commentary does not match the archived interview: {path.name}")
+    commentary = reviewed["kc_commentary"]
+    problem = editorial_problem(clip, commentary)
+    if problem:
+        raise ValueError(f"Reviewed commentary failed editorial checks: {problem}")
+    return commentary
+
+
 def render(row, work, dest):
     work.mkdir(parents=True, exist_ok=True)
     plan_path, movie = Path(row["plan"]), Path(row["movie"])
@@ -213,8 +236,12 @@ def render(row, work, dest):
     plan.setdefault("source_url", row["identity"]["canonical_url"])
     plan.setdefault("show_date", row["identity"]["show_date"])
     clip["kc_editorial_required"] = True
-    # Normal production uses the same enrichment function. Keep the published title and cue times.
-    add_kc_commentary(plan)
+    reviewed = reviewed_show_commentary(row, clip)
+    if reviewed is None:
+        add_kc_commentary(plan)
+    else:
+        clip["kc_commentary"] = reviewed
+        print(f"Applied reviewed commentary for {row['movie']}", flush=True)
     comment = clip["kc_commentary"]
     problem = editorial_problem(clip)
     if problem:
