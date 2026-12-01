@@ -421,6 +421,11 @@ def process_one(
         "youtube_id": str(item.get("youtube_id", "")),
     }
     archive_source_path = work_dir / "transcript_archive_source.json"
+    download_plan = work_dir / "download" / "download_plan.json"
+    if download_plan.is_file():
+        asset_id = json.loads(download_plan.read_text(encoding="utf-8")).get("asset_id")
+        if asset_id:
+            metadata["asset_id"] = asset_id
     archive_source_path.write_text(
         json.dumps(archive_source, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
