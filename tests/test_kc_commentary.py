@@ -11,6 +11,60 @@ from render_clips_linux import commentary_gaps
 
 
 class KCCommentaryTests(unittest.TestCase):
+    def test_final_overseas_distribution_window_recovers_its_antecedent_and_local_evidence(self):
+        previous = "今年亚洲上市公司海外收入和利润的差别，不同于过去靠降价卖出更多产品。"
+        action = "这次不同，不再是单纯的出口故事，而是设立工厂"
+        distribution = "建立分销网络，甚至常常建立售后服务"
+        clip = {"title":"中国企业出海，这次有何不同？", "speaker":"Jain Huang", "start":1656, "end":1773.1,
+                "subtitles": [{"relative_start":0, "relative_end":58.55, "zh":"当初出口热潮时利润并未同比例增长。"},
+                              {"relative_start":58.55, "relative_end":88.16, "zh":previous},
+                              {"relative_start":88.16, "relative_end":96.5, "zh":action},
+                              {"relative_start":96.5, "relative_end":104.5, "zh":distribution},
+                              {"relative_start":104.5, "relative_end":117.1, "zh":"在全球市场，也进入许多全球南方国家。"}]}
+        raw = {"index":1,"observation":"黄洁谈到在海外设厂，还要建设分销网络和售后服务。",
+               "analysis":"把产品发到海外便能确认一笔出口，但当地工厂要承担固定成本，分销商需要备货，维修也要配件和人员，售后开支往往在销售之后才兑现。",
+               "follow_through":"如果同一批海外客户愿意复购，维修响应也能留住经销商，才有理由把这部分增长看作经营能力的变化；核验时可以对照海外收入和售后费用，而不是只数出货量。",
+               "quote_index":2, "comment_highlights":["当地工厂","售后费用"]}
+        old_card = {"start":0,"end":29.275,"comment":raw["observation"]+raw["analysis"]+raw["follow_through"],
+                    "comment_highlights":raw["comment_highlights"],"evidence":[]}
+        old = [dict(old_card,start=a,end=b,spoken_anchor=anchor)
+               for a,b,anchor in ((0,29.275,"出口热潮时利润并未同比例增长"),(29.275,58.55,"当初出口热潮时"),
+                                  (58.55,88.16,"收入和利润的差别"))]
+        for i,lead in enumerate(("出口规模与利润未必同步，主持人问两者的落差。","境内需求和价格一起变化，出口额未必反映盈利。","亚洲企业海外收入和利润占比，不能当成同一种口径。")):
+            old[i]["comment"] = lead + raw["analysis"] + raw["follow_through"]
+        clip["kc_commentary"] = {"version":kc.COMMENTARY_VERSION,"status":"partial","cards":old}
+        with patch.dict(kc.os.environ,{"DEEPSEEK_API_KEY":"test"}), patch.object(kc,"write_commentary") as full, patch.object(
+                kc,"request_deepseek_json",return_value=raw) as single:
+            kc.add_kc_commentary({"clips":[clip]})
+        full.assert_not_called()
+        self.assertEqual(single.call_count,1)
+        payload = json.loads(single.call_args.args[2].rsplit("\n",1)[1])
+        self.assertIn(previous,payload["window"]["previous_dialogue"])
+        self.assertIn(distribution,payload["window"]["dialogue"])
+        self.assertEqual(payload["speaker"],"Jain Huang")
+        self.assertEqual(kc.editorial_problem(clip),"")
+        cards = clip["kc_commentary"]["cards"]
+        self.assertEqual([c["comment"] for c in cards[:-1]], [c["comment"] for c in old])
+        self.assertEqual((cards[-1]["start"],cards[-1]["end"],cards[-1]["spoken_anchor"]),(88.16,117.1,distribution))
+
+    def test_strict_renderer_rejects_a_partial_or_falsely_ready_plan_and_no_template_can_fill_it(self):
+        from render_clips_linux import subtitle_comment_for_overlay, subtitle_comment_map
+        clip = {"start":0,"end":30,"subtitles":[{"start":0,"end":30,"zh":"这次不同，是因为公司在海外设厂。","zh_highlights":["这次不同"]}],
+                "subtitle_comments":[{"subtitle_index":1,"comment":"KC评论：盯住这次不同这个信号"}]}
+        self.assertEqual(subtitle_comment_for_overlay(clip,clip["subtitles"][0],1,subtitle_comment_map(clip)),("",[]))
+        sharp = {"start":0,"end":30,"comment":"KC评论：盯住这次不同这个信号","spoken_anchor":"因为公司在海外设厂","comment_highlights":["这次不同","信号"]}
+        self.assertTrue(kc.editorial_problem(clip,{"status":"ready","cards":[sharp]}))
+        self.assertTrue(kc.editorial_problem(clip,{"status":"partial","cards":[sharp]}))
+        no_end = dict(sharp,start=2)
+        self.assertIn("gap",kc.editorial_problem(clip,{"status":"ready","cards":[no_end]}))
+
+    def test_anchor_comes_from_current_cue_despite_asr_punctuation(self):
+        local = "This time it’s different: they set up factories, distribution and after-sales service."
+        saved = kc.transcript_anchor({"dialogue":local}, "they set up factories distribution and after sales service")
+        self.assertIn(saved, local)
+        self.assertIn("factories", saved)
+        self.assertEqual(kc.transcript_anchor({"dialogue":local}, "the lender sold its securities business"), "")
+
     def test_alignment_with_absolute_and_relative_subtitle_times(self):
         clip = {"start": 90, "end": 127, "subtitles": [
             {"start": 90, "end": 110, "en": "first"},
