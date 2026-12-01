@@ -8,10 +8,12 @@ import base64
 import hashlib
 import os
 import re
+import subprocess
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable, Mapping
 from datetime import datetime, timedelta
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, BinaryIO
 from urllib.error import HTTPError, URLError
@@ -99,19 +101,55 @@ def clean_remote_filename(name: str, *, digest: str = "") -> str:
     return f"{stem}{digest_suffix}{suffix}"
 
 
-def assign_remote_names(files: list[Path]) -> dict[Path, str]:
+def published_blob_ids(source_dir: Path, original_ref: str, files: list[Path]) -> dict[Path, str]:
+    """Read the published names and Git blob IDs without fetching any MP4 content."""
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", original_ref):
+        raise JianguoyunSyncError("--original-ref must be the full SHA of the original published revision")
+    try:
+        tree = subprocess.check_output(
+            ["git", "-C", str(source_dir), "ls-tree", "-rz", original_ref, "--", "."],
+            stderr=subprocess.PIPE,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise JianguoyunSyncError("Cannot read the original published Git tree for this directory") from exc
+    blobs = {}
+    for entry in tree.split(b"\0"):
+        if entry:
+            meta, raw_path = entry.split(b"\t", 1)
+            path = source_dir / os.fsdecode(raw_path)
+            if path.suffix.lower() == ".mp4":
+                blobs[path] = meta.split()[2].decode("ascii")
+    if set(blobs) != set(files):
+        raise JianguoyunSyncError("Local MP4 paths differ from the original published directory")
+    return blobs
+
+
+def assign_remote_names(files: list[Path], *, overwrite_existing: bool = False,
+                        original_blobs: Mapping[Path, str] | None = None) -> dict[Path, str]:
     cleaned_names = {path: clean_remote_filename(path.name) for path in files}
     counts: dict[str, int] = {}
     for name in cleaned_names.values():
         key = name.casefold()
         counts[key] = counts.get(key, 0) + 1
-    return {
-        path: clean_remote_filename(
-            path.name,
-            digest=git_blob_sha(path) if counts[cleaned_names[path].casefold()] > 1 else "",
-        )
-        for path in files
-    }
+
+    names = {}
+    for path, name in cleaned_names.items():
+        if counts[name.casefold()] > 1:
+            if overwrite_existing and (not original_blobs or path not in original_blobs):
+                raise JianguoyunSyncError("Colliding remote filenames require --original-ref to preserve their published names")
+            digest = original_blobs[path] if original_blobs else git_blob_sha(path)
+            name = clean_remote_filename(path.name, digest=digest)
+        names[path] = name
+    if overwrite_existing and len(set(n.casefold() for n in names.values())) != len(names):
+        raise JianguoyunSyncError("The original files share a single remote name; cannot overwrite them independently")
+    return names
+
+
+def sha256_bytes(stream: BinaryIO) -> bytes:
+    digest = hashlib.sha256()
+    while chunk := stream.read(1024 * 1024):
+        digest.update(chunk)
+    return digest.digest()
 
 
 def _status_of(response: Any) -> int:
@@ -161,6 +199,7 @@ class WebDavTarget:
         data_factory: Callable[[], bytes | BinaryIO | None] | None = None,
         timeout: int = 60,
         attempts: int = 4,
+        digest_body: bool = False,
     ) -> tuple[int, Mapping[str, str], bytes]:
         max_attempts = max(1, attempts)
         display_path = "/".join(parts)
@@ -180,7 +219,7 @@ class WebDavTarget:
                 with self.opener(request, timeout=timeout) as response:
                     status = _status_of(response)
                     response_headers = response.headers
-                    response_body = response.read()
+                    response_body = sha256_bytes(response) if digest_body and status == 200 else response.read()
                 if status in accepted:
                     return status, response_headers, response_body
                 last_error = f"HTTP {status}"
@@ -196,7 +235,7 @@ class WebDavTarget:
                     return status, response_headers, response_body
                 last_error = f"HTTP {status}"
                 retryable = status in TRANSIENT_HTTP_STATUSES
-            except (URLError, TimeoutError, OSError) as exc:
+            except (HTTPException, URLError, TimeoutError, OSError) as exc:
                 last_error = type(exc).__name__
             finally:
                 if data is not None and hasattr(data, "close"):
@@ -262,6 +301,14 @@ class WebDavTarget:
                 f"Invalid PROPFIND response for {'/'.join(relative_parts)}"
             ) from exc
 
+    def remote_sha256(self, relative_parts: list[str]) -> bytes | None:
+        status, _, digest = self._request(
+            "GET", [*self.root_parts, *relative_parts], accepted={200, 404},
+            headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"},
+            digest_body=True, timeout=900,
+        )
+        return digest if status == 200 else None
+
     def upload(self, local_path: Path, relative_parts: list[str]) -> None:
         size = local_path.stat().st_size
         self._request(
@@ -280,9 +327,11 @@ def sync_files(
     files: list[Path],
     kind: str,
     remote_date: str,
+    overwrite_existing: bool = False,
+    original_blobs: Mapping[Path, str] | None = None,
 ) -> tuple[int, int, int]:
     category = KIND_CATEGORIES[kind]
-    names = assign_remote_names(files)
+    names = assign_remote_names(files, overwrite_existing=overwrite_existing, original_blobs=original_blobs)
     target.ensure_collection([remote_date, category])
     uploaded = 0
     skipped = 0
@@ -295,7 +344,7 @@ def sync_files(
                 remote_parts,
                 expected_size=size,
             )
-            if existing_size == size:
+            if not overwrite_existing and existing_size == size:
                 skipped += 1
                 print(
                     f"JIANGUOYUN_SKIP {index}/{len(files)} {'/'.join(remote_parts)}",
@@ -313,21 +362,23 @@ def sync_files(
                     flush=True,
                 )
             target.upload(path, remote_parts)
-            verified_size: int | None = None
+            if overwrite_existing:
+                with path.open("rb") as stream:
+                    expected = sha256_bytes(stream)
             for verify_attempt in range(4):
-                verified_size = target.remote_size(
-                    remote_parts,
-                    expected_size=size,
-                )
-                if verified_size == size:
+                if overwrite_existing:
+                    verified = target.remote_sha256(remote_parts) == expected
+                else:
+                    verified = target.remote_size(remote_parts, expected_size=size) == size
+                if verified:
                     break
                 if verify_attempt < 3:
                     target.sleeper(min(2**verify_attempt, 4))
-            if verified_size != size:
-                raise JianguoyunSyncError(
-                    f"Uploaded size verification failed for {'/'.join(remote_parts)} "
-                    f"(expected={size}, remote={verified_size})"
-                )
+            if not verified:
+                check = "SHA-256" if overwrite_existing else "size"
+                raise JianguoyunSyncError(f"Uploaded {check} verification failed for {'/'.join(remote_parts)}")
+            if overwrite_existing:
+                print(f"JIANGUOYUN_VERIFIED_SHA256 {expected.hex()} {'/'.join(remote_parts)}", flush=True)
             uploaded += 1
             print(
                 f"JIANGUOYUN_UPLOADED {index}/{len(files)} {'/'.join(remote_parts)}",
@@ -366,11 +417,14 @@ def run(args: argparse.Namespace) -> int:
         require_env("JIANGUOYUN_WEBDAV_PASSWORD"),
         args.remote_root,
     )
+    original_blobs = published_blob_ids(source_dir, args.original_ref, files) if args.original_ref else None
     uploaded, skipped, failed = sync_files(
         target,
         files=files,
         kind=args.kind,
         remote_date=remote_date,
+        overwrite_existing=args.overwrite_existing,
+        original_blobs=original_blobs,
     )
     print(
         f"JIANGUOYUN_SYNC_COMPLETE uploaded={uploaded} skipped={skipped} failed={failed}",
@@ -390,6 +444,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--source-dir", required=True, help="Directory recursively containing MP4 files.")
     parser.add_argument("--remote-root", default=DEFAULT_REMOTE_ROOT)
     parser.add_argument("--allow-empty", action="store_true")
+    parser.add_argument("--overwrite-existing", action="store_true",
+                        help="Replace files even at equal size, then read back and verify their SHA-256.")
+    parser.add_argument("--original-ref", help="Published commit used to reproduce the original remote filenames.")
     return parser
 
 

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -43,7 +44,7 @@ class FakeResponse:
     ) -> None:
         self.status = status
         self.headers = dict(headers or {})
-        self.body = body
+        self.body = io.BytesIO(body)
 
     def __enter__(self) -> "FakeResponse":
         return self
@@ -54,8 +55,8 @@ class FakeResponse:
     def getcode(self) -> int:
         return self.status
 
-    def read(self) -> bytes:
-        return self.body
+    def read(self, size: int = -1) -> bytes:
+        return self.body.read(size)
 
 
 class RecordingOpener:
@@ -198,6 +199,61 @@ class JianguoyunWebDavTests(unittest.TestCase):
         self.assertEqual((uploaded, skipped, failed), (0, 1, 0))
         self.assertEqual([call.method for call in opener.calls].count("HEAD"), 1)
         self.assertNotIn("PUT", [call.method for call in opener.calls])
+
+    def test_overwrite_equal_size_requires_verified_new_remote_bytes(self) -> None:
+        for eventually_updated in (True, False):
+            reads = 0
+            def handler(call: RecordedRequest) -> FakeResponse:
+                nonlocal reads
+                if call.method == "MKCOL":
+                    return FakeResponse(405)
+                if call.method == "HEAD":
+                    return FakeResponse(200, headers={"Content-Length": "3"})
+                if call.method == "PUT":
+                    self.assertEqual(call.body, b"new")
+                    return FakeResponse(204)
+                self.assertEqual(call.method, "GET")
+                self.assertEqual(call.headers["cache-control"], "no-cache")
+                reads += 1
+                return FakeResponse(200, body=b"new" if eventually_updated and reads > 1 else b"old")
+
+            with self.subTest(updated=eventually_updated), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "clip.mp4"
+                path.write_bytes(b"new")
+                opener = RecordingOpener(handler)
+                result = sync.sync_files(self.target(opener), files=[path], kind="show",
+                                         remote_date="2026-12-01", overwrite_existing=True)
+                self.assertEqual(result, (1, 0, 0) if eventually_updated else (0, 0, 1))
+                self.assertEqual(reads, 2 if eventually_updated else 4)
+                self.assertEqual([c.method for c in opener.calls].count("PUT"), 1)
+
+    def test_overwrite_collisions_keep_original_blob_suffixes_even_after_local_files_change(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "nested"
+            files = [source / loc / "title?.mp4" for loc in ("one", "two")]
+            for index, path in enumerate(files):
+                path.parent.mkdir(parents=True)
+                path.write_bytes(f"old {index}".encode())
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                            "-c", "commit.gpgsign=false", "commit", "-qm", "original"], check=True)
+            ref = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+            names = sync.assign_remote_names(files)
+            for index, path in enumerate(files):
+                path.write_bytes(f"new {index}".encode())
+            blobs = sync.published_blob_ids(source, ref, files)
+            self.assertEqual(sync.assign_remote_names(files, original_blobs=blobs, overwrite_existing=True), names)
+            self.assertNotEqual(sync.assign_remote_names(files), names)
+            mock_target = mock.Mock()
+            with self.assertRaisesRegex(sync.JianguoyunSyncError, "require --original-ref"):
+                sync.sync_files(mock_target, files=files, kind="show", remote_date="2026-12-01", overwrite_existing=True)
+            mock_target.ensure_collection.assert_not_called()
+            with self.assertRaisesRegex(sync.JianguoyunSyncError, "paths differ"):
+                sync.published_blob_ids(source, ref, files[:1])
+            with self.assertRaisesRegex(sync.JianguoyunSyncError, "share a single remote name"):
+                sync.assign_remote_names(files, original_blobs=dict.fromkeys(files, "1" * 40), overwrite_existing=True)
 
     def test_missing_file_is_put_then_verified_with_a_second_head(self) -> None:
         payload = b"new rendered clip"
