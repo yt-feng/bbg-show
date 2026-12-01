@@ -145,19 +145,16 @@ jobs:
         with:
           name: kc-selection
           path: work
-      - uses: actions/download-artifact@v5
-        if: needs.selection.outputs.clips != '[]'
-        with:
-          pattern: kc-render-*
-          path: work/results
       - name: Publish checked MP4s and commentary at the original paths
         env:
           DIRECTORY: ${{ needs.selection.outputs.directory }}
+          RENDERED_CLIPS: ${{ needs.selection.outputs.clips }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git sparse-checkout set -- tools "$DIRECTORY"
           python -m pip install Pillow requests jieba==0.42.1
-          python tools/rerender_published_clips.py download-reused work/reused.json --artifacts work/results --repo "$GITHUB_REPOSITORY"
+          jq --arg run "$GITHUB_RUN_ID" --argjson clips "$RENDERED_CLIPS" 'reduce $clips[] as $n (. ; .[$n|tostring] = $run)' work/reused.json > work/artifact-runs.json
+          python tools/rerender_published_clips.py download-reused work/artifact-runs.json --artifacts work/results --repo "$GITHUB_REPOSITORY"
           python tools/rerender_published_clips.py collect work/inventory.json --artifacts work/results
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
