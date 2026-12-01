@@ -40,8 +40,20 @@ class KCLayoutTests(unittest.TestCase):
                          ("", "票房回升了吗？"))
         self.assertEqual(overlays.cover_titles("彭博调查显示票房回升", []), ("", "彭博调查显示票房回升"))
         self.assertEqual(overlays.cover_titles(title, [title], "CNN记者张明"), ("CNN记者张明", title))
+        self.assertEqual(overlays.cover_titles("铜价11月承压", ["铜市场", "11月铜价承压"], "Bloomberg"),
+                         ("", "铜价11月承压"))
         for name in ("迈克尔·彭博", "迈克尔 · 彭博"):
             self.assertEqual(overlays.cover_titles(title, [name, title]), ("迈克尔·彭博", title))
+
+    def test_cover_prefers_two_short_verbatim_highlights_as_in_the_reference(self):
+        reference = "华泰证券黄洁：中国企业出海，这次有何不同？"
+        self.assertEqual(overlays.cover_highlights(reference, ["出海", "不同"]), ["出海", "不同"])
+        title = "多数押注失效：瑞银却说AI需求没变，资本开支耐久性疑问何解？"
+        accents = overlays.cover_highlights(title, ["多数押注失效", "AI需求没变", "资本开支耐久性疑问何解？"])
+        self.assertGreaterEqual(len(accents), 1)
+        self.assertLessEqual(len(accents), 2)
+        self.assertTrue(all(a in title for a in accents))
+        self.assertLessEqual(sum(title.count(a) * len(a) for a in accents), len(title) * 0.32)
 
     def test_title_hook_keeps_the_guest_and_both_render_paths_use_the_same_safe_area(self):
         title = "台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？"
@@ -57,6 +69,8 @@ class KCLayoutTests(unittest.TestCase):
     def test_title_safe_area_and_ink_centering_for_each_line_and_guest(self):
         for title, guest, min_size, line_count in (
             ("资金从哪里来？", "Julian", 84, 1),
+            ("华泰证券黄洁：中国企业出海，这次有何不同？", "Jain Huang", 88, 2),
+            ("外部限制加码：芯片国产替代反成亮点，舒畅点出科技支撑", "Chang Shu", 78, 2),
             ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 84, 2),
             ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 74, 2),
             ("国际市场的资金流向何处，现在企业又是如何应对变化，个人客户接下来最关心什么？",
@@ -125,30 +139,24 @@ class KCLayoutTests(unittest.TestCase):
         self.assertEqual(jobs[0]["referenceDomains"], ["research.example.org"])
         self.assertNotIn("sourceLabel", jobs[1])
         self.assertNotIn("research.example.org", str(jobs[1]))
-        self.assertTrue(jobs[1]["followWithFooter"])
+        self.assertNotIn("followWithFooter", jobs[1])
 
-    def test_card_footer_follows_last_visible_line_and_covers_static_footer(self):
-        static = overlays.render_static_overlay({"width": layout.OUT_W, "height": layout.OUT_H,
-                                                 "referenceDomains": ["example.edu"]})
-        footer = static.crop((0, layout.FOOTER_Y, layout.OUT_W, layout.OUT_H))
-        footer_ink = footer.convert("L")
-        for repetitions in (7, 10):
-            job = {"width": layout.COMMENT_W, "height": layout.COMMENT_H,
-                   "comment": "等候时间会改变家庭观影的决定。" * repetitions, "commentHighlights": ["等候时间"]}
-            plain = overlays.render_comment_overlay(job)
-            composite = overlays.render_comment_overlay(job, footer)
-            body_end = plain.convert("L").getbbox()[3]
-            self.assertIsNone(ImageChops.difference(plain.crop((0, 0, plain.width, body_end)).convert("RGB"),
-                                                     composite.crop((0, 0, plain.width, body_end)).convert("RGB")).getbbox())
-            lower = composite.convert("L").crop((0, body_end, composite.width, composite.height))
-            gap = lower.getbbox()[1]
-            self.assertIn(gap, range(50, 86))
-            footer_y = body_end + gap - footer_ink.getbbox()[1]
-            self.assertEqual(composite.height + layout.COMMENT_Y, layout.OUT_H)
-            actual = composite.crop((0, footer_y, composite.width, footer_y + footer.height)).convert("L")
-            self.assertIsNone(ImageChops.difference(footer_ink, actual).getbbox())
-            self.assertIsNone(composite.convert("L").crop((0, footer_y + footer.height,
-                                                           composite.width, composite.height)).getbbox())
+    def test_static_footer_pixels_do_not_move_with_comments_or_disappear_in_a_gap(self):
+        for domains in ([], ["research-publisher-{}.example.org".format(i) for i in range(8)]):
+            static = overlays.render_static_overlay({"width": layout.OUT_W, "height": layout.OUT_H, "cta": "",
+                                                     "referenceDomains": domains})
+            region = (0, layout.FOOTER_Y, static.width, static.height)
+            footer = static.crop(region).convert("RGB")
+            self.assertIsNotNone(footer.getbbox())
+            for text, height in (("", layout.COMMENT_H), ("这是一句旧评论。", 196),
+                                 ("不同市场的需求会影响长期增长。" * 15, layout.COMMENT_H),
+                                 ("这份计划来自旧版渲染。", layout.OUT_H - layout.COMMENT_Y)):
+                frame = static.copy()
+                card = overlays.render_comment_overlay({"width": layout.COMMENT_W, "height": height,
+                                                       "comment": text, "followWithFooter": True})
+                self.assertLessEqual(card.height, layout.COMMENT_H)
+                frame.alpha_composite(card, (0, layout.COMMENT_Y))
+                self.assertIsNone(ImageChops.difference(footer, frame.crop(region).convert("RGB")).getbbox())
 
     def test_source_credit_uses_only_verified_publisher_domains(self):
         for url, expected in [
