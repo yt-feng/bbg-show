@@ -509,9 +509,43 @@ def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, 
         headline = " ".join(filter(None, (remove_credit(line) for line in lines[1:]))) or byline
     if headline == byline:
         byline = ""
+    if speaker and not remove_credit(speaker):
+        # A publisher placeholder in a short news item does not identify a guest.
+        byline = ""
     byline = byline or remove_credit(speaker)
     byline = re.sub(r"(?<=[\u3400-\u9fff])\s*·\s*(?=[\u3400-\u9fff])", "·", byline)
     return byline, headline or (remove_credit(lines[0]) if lines else "")
+
+
+def cover_highlights(title: str, proposed: list[str]) -> list[str]:
+    """Keep the headline predominantly white, with one or two verbatim accents."""
+    from jieba.analyse import extract_tags
+    from kc_highlights import noun_phrases
+
+    limit = max(4, min(9, round(len(title) * 0.30)))
+    selected = []
+    for phrase in [*proposed, title]:
+        if not isinstance(phrase, str) or not phrase or phrase not in title:
+            continue
+        terms = [phrase] if 2 <= len(phrase) <= 5 and not re.search(r"[，。：；！？,.?!]", phrase) else []
+        nouns = noun_phrases(phrase)
+        if phrase == title:
+            terms.extend(nouns)
+        terms += re.findall(r"\d+(?:[.–-]\d+)?(?:%|％|亿美元|亿元|万人|年)", phrase)
+        terms += re.findall(r"(?:没|未|不等于)[^，。！？；、：\s]{2,4}$", phrase)
+        terms += nouns
+        terms += extract_tags(phrase, topK=5, allowPOS=("v", "a", "i"))
+        for term in terms:
+            if (not 2 <= len(term) <= 6 or term not in title or term.isdigit()
+                    or any(term in old or old in term for old in selected)):
+                continue
+            colored = sum(len(word) * title.count(word) for word in (*selected, term))
+            if colored <= limit:
+                selected.append(term)
+                break
+        if len(selected) == 2:
+            break
+    return selected
 
 
 def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list[str]) -> None:
@@ -577,22 +611,82 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
     else:
         font, lines, height = chosen
 
-    def centered_x(line, face):
+    # A long highlighted phrase or an uneven clause can force an otherwise
+    # short headline into three small lines. Try a balanced two-line setting
+    # before accepting that drop. Keep the reference headline's 88px design
+    # untouched and limit horizontal condensation to ten percent.
+    from jieba import tokenize
+    word_ends = {end for word, _, end in tokenize(title) if word not in {"不", "仅", "没", "与", "或", "和"}}
+    for number in re.finditer(r"\d+(?:\.\d+)?(?:[%％]|万亿|亿元|万人|年|月|日|亿|万)", title):
+        word_ends.difference_update(range(number.start() + 1, number.end()))
+    horizontal_scale = 1.0
+    split_word = any(line[0][1] not in word_ends for line in lines[1:])
+    if font.size < 86 or split_word:
+        tokens = tokenize_for_wrap(title)
+        full = [ch for token in tokens for ch in token]
+        breaks = [token[0][1] for token in tokens[1:] if token[0][1] in word_ends]
+        floor = font.size - 2 if split_word else font.size + 2
+        for size in range(88, floor - 1, -2):
+            face = get_font(size)
+            if text_width(draw, title, face) > 2 * column / 0.90:
+                continue
+            candidates = []
+            for cut in breaks:
+                pair = [trim_line(full[:cut]), trim_line(full[cut:])]
+                if not all(pair):
+                    continue
+                widths = [line_width(draw, line, face) for line in pair]
+                scale = min(1.0, column / max(widths))
+                block = measured_block_height(draw, pair, face, line_gap)
+                if scale < 0.90 or block > title_room:
+                    continue
+                breaks_term = any(left < cut < right for left, right in ranges)
+                at_clause = pair[0][-1][0] in "，、：。？；！,:;!?"
+                rank = (breaks_term, not at_clause, abs(widths[0] - widths[1]))
+                candidates.append((rank, pair, scale, block))
+            if candidates:
+                _, lines, horizontal_scale, height = min(candidates, key=lambda entry: entry[0])
+                font = face
+                break
+
+    if len(lines) == 3 and by_lines:
+        # A three-line headline shares the fixed header with a smaller guest
+        # line. Keep the full title and leave the interview window untouched.
+        by_font, by_lines = fitting_layout(byline, column, 36, 21, 13, False, 2, max_lines=2)
+        by_height = measured_block_height(draw, by_lines, by_font, 2)
+        guest_gap, line_gap = 4, 1
+        title_room = MAIN_Y - TITLE_SAFE_TOP - 6 - guest_gap - by_height
+        for size in range(font.size + 2, 89, 2):
+            face = get_font(size)
+            block = measured_block_height(draw, lines, face, line_gap)
+            if block > title_room or any(line_width(draw, line, face) > column for line in lines):
+                break
+            font = face
+        height = measured_block_height(draw, lines, font, line_gap)
+
+    canvas = img
+    if horizontal_scale < 1:
+        canvas = Image.new("RGBA", (round(img.width / horizontal_scale), MAIN_Y))
+    title_draw = ImageDraw.Draw(canvas)
+    def centered_x(line, face, width):
         # Include side bearings and the unused half of full-width punctuation.
         # Centering glyph advances alone makes a question line lean left.
         mask, (offset, _) = face.getmask2(line_text(line), mode="L")
         bounds = mask.getbbox()
         if bounds is None:
-            return img.width / 2
-        return (img.width - bounds[0] - bounds[2]) / 2 - offset
+            return width / 2
+        return (width - bounds[0] - bounds[2]) / 2 - offset
 
+    accents = highlighted_ranges(title, cover_highlights(title, highlights))
     y = TITLE_SAFE_TOP + (title_room - height) // 2
     for line in lines:
-        draw_line_segments(draw, line, centered_x(line, font), y, font, WHITE, ranges, YELLOW)
+        draw_line_segments(title_draw, line, centered_x(line, font, canvas.width), y, font, WHITE, accents, YELLOW)
         y += measured_line_height(draw, line_text(line), font) + line_gap
+    if canvas is not img:
+        img.alpha_composite(canvas.resize((img.width, MAIN_Y), Image.Resampling.LANCZOS))
     y += guest_gap - line_gap
     for line in by_lines:
-        draw_line_segments(draw, line, centered_x(line, by_font), y, by_font, SOFT_WHITE, [], SOFT_WHITE)
+        draw_line_segments(draw, line, centered_x(line, by_font, img.width), y, by_font, SOFT_WHITE, [], SOFT_WHITE)
         y += measured_line_height(draw, line_text(line), by_font) + 2
 
 
@@ -605,7 +699,7 @@ def render_static_overlay(job: dict) -> Image.Image:
     byline, title = cover_titles(job.get("title", ""), job.get("titleLines") or [], job.get("speaker") or "")
     draw_cover_title(img, title, byline, job.get("titleHighlights") or [])
     draw_wrapped_text_with_highlights(
-        img, job.get("cta", "关注「KC桌面」，追踪国际热点"), x, FOOTER_Y + 1,
+        img, job.get("cta") or "关注「KC桌面」，追踪国际热点", x, FOOTER_Y + 1,
         width - 2 * x, 54, 50, 30, color=SOFT_WHITE, max_lines=1, valign="center", centered=True,
     )
     disclaimer = job.get("disclaimer") or DEFAULT_DISCLAIMER
@@ -624,8 +718,11 @@ def render_static_overlay(job: dict) -> Image.Image:
     return img
 
 
-def render_comment_overlay(job: dict, footer: Optional[Image.Image] = None) -> Image.Image:
-    width, height = job["width"], job["height"]
+def render_comment_overlay(job: dict) -> Image.Image:
+    width = job["width"]
+    # Archived batches may still request a full-height comment with a following footer.
+    # The static layer now owns all pixels below the comment band, even between cards.
+    height = min(job["height"], round((FOOTER_Y - COMMENT_Y) * width / 1080))
     img = Image.new("RGBA", (width, height), BLACK)
     body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
     if not body:
@@ -673,18 +770,6 @@ def render_comment_overlay(job: dict, footer: Optional[Image.Image] = None) -> I
         draw_line_segments(draw, line, x, baseline + box[1], font, WHITE, ranges, YELLOW)
         baseline += pitch
 
-    if footer is not None:
-        # Move the exact static CTA and legal text together. The full-height
-        # opaque card covers their fallback position for its entire interval.
-        last_ink = baseline - pitch + boxes[-1][3]
-        step = max(1, round(16 * scale))
-        minimum = round(height * 0.53)  # keep brief archived cards in the lower half
-        target = max(minimum, last_ink + round(56 * scale))
-        footer_y = min(height, ((target + step - 1) // step) * step)
-        card = Image.new("RGBA", (width, height + footer.height), BLACK)
-        card.paste(img, (0, 0))
-        card.paste(footer, (0, footer_y))
-        return card
     return img
 
 
@@ -721,7 +806,6 @@ def main() -> None:
     data = json.loads(batch_path.read_text(encoding="utf-8"))
     jobs = data.get("jobs", [])
 
-    footer = None
     for job in jobs:
         kind = job.get("kind", "")
         output_path = Path(job["output"])
@@ -729,11 +813,10 @@ def main() -> None:
 
         if kind == "static":
             img = render_static_overlay(job)
-            footer = img.crop((0, FOOTER_Y, img.width, img.height)) if img.height > FOOTER_Y else None
         elif kind == "subtitle":
             img = render_subtitle_overlay(job)
         elif kind == "comment":
-            img = render_comment_overlay(job, footer if job.get("followWithFooter") else None)
+            img = render_comment_overlay(job)
         else:
             print(f"Unknown job kind: {kind}", file=sys.stderr)
             continue

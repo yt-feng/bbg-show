@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_highlights import choose_comment_highlights
+from kc_commentary import editorial_problem, editorial_required, placeholder_comment
 from kc_layout import (  # noqa: E402
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
@@ -194,6 +195,11 @@ def main() -> None:
             skipped_sensitive_topic += 1
             print(f"[{one_based}/{len(clips)}] Skipping sensitive-topic clip: {clip.get('title', '')}", flush=True)
             continue
+        if editorial_required(clip):
+            problem = editorial_problem(clip)
+            if problem:
+                raise RenderError(f"Clip {one_based} needs complete KC commentary: {problem}. "
+                                  f"Repair the plan with tools/kc_commentary.py --plan {args.plan}")
         output = args.out_dir / output_name(one_based, clip)
         if output.exists() and not args.force:
             try:
@@ -348,7 +354,6 @@ def render_overlay_images(
                 "output": str(comment_png),
                 "width": COMMENT_W,
                 "height": COMMENT_H,
-                "followWithFooter": True,
                 "comment": comment,
                 "commentHighlights": choose_comment_highlights(comment, comment_highlights, zh_highlights),
             })
@@ -364,7 +369,7 @@ def render_overlay_images(
         png = clip_dir / f"kc_{number:03d}.png"
         jobs.append({
             "kind": "comment", "output": str(png),
-            "width": COMMENT_W, "height": COMMENT_H, "comment": body, "followWithFooter": True,
+            "width": COMMENT_W, "height": COMMENT_H, "comment": body,
             "commentHighlights": choose_comment_highlights(body, highlights, hints),
         })
         timed_overlays.append((png, float(card["start"]), float(card["end"]), COMMENT_Y))
@@ -418,7 +423,7 @@ def subtitle_comment_map(clip: dict[str, Any]) -> dict[int, tuple[str, list[str]
         except (TypeError, ValueError):
             continue
         comment = normalize_kc_comment(str(item.get("comment", "")), body_max_chars=110)
-        if not comment:
+        if not comment or placeholder_comment(comment):
             continue
         highlights = item.get("comment_highlights", item.get("highlights", []))
         if not isinstance(highlights, list):
@@ -443,22 +448,10 @@ def subtitle_comment_for_overlay(
         return comment_by_index[index]
 
     clip_comment = normalize_kc_comment(str(clip.get("comment", "")), body_max_chars=110)
-    if clip_comment:
+    if clip_comment and not placeholder_comment(clip_comment):
         body = clip_comment.removeprefix("KC评论：")
         return clip_comment, [body[:8]] if body else []
 
-    raw_highlights = subtitle.get("zh_highlights")
-    if isinstance(raw_highlights, list):
-        for raw in raw_highlights:
-            key = safe_zh_text(str(raw))[:10].strip()
-            if key:
-                return normalize_kc_comment(f"KC评论：盯住{key}这个信号", 34), [key]
-
-    zh = safe_zh_text(str(subtitle.get("zh_filtered") or subtitle.get("zh") or ""))
-    if zh:
-        phrase = zh[:12].rstrip(" ，,。；;、")
-        if phrase:
-            return normalize_kc_comment(f"KC评论：{phrase}是关键信号", 34), [phrase[:8]]
     return "", []
 
 

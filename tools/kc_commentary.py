@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
 import re
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -23,7 +26,7 @@ from wording_guard import WORDING_GUARD_PROMPT, sanitize_zh_wording
 
 SEARCH_URL = "https://api.deepseek.com/v1/tools/search"
 MAX_COMMENT_CHARS = 190
-COMMENTARY_VERSION = 4
+COMMENTARY_VERSION = 5
 REVIEW_MODEL = "deepseek-v4-pro"
 
 
@@ -55,11 +58,15 @@ def subtitle_timeline(clip: dict) -> list[tuple[float, float, str]]:
         original = compact(sub.get("en"))
         chinese = compact(sub.get("zh_filtered") or sub.get("zh"))
         dialogue = original or chinese
-        if reviewed and original and chinese and original != chinese:
-            dialogue = f"{original} 【校对译文】{chinese}"
-        if end > start and dialogue:
+        if original and chinese and original != chinese and (reviewed or clip.get("kc_editorial_required")):
+            dialogue = f"{original} 【{'校对译文' if reviewed else '字幕译文'}】{chinese}"
+        if math.isfinite(start) and math.isfinite(end) and end > start and dialogue:
             timed.append((round(start, 3), round(end, 3), dialogue))
     return sorted(timed)
+
+
+def window_dialogue(timed: list, start: float, end: float) -> str:
+    return " ".join(line for a, b, line in timed if a < end and b > start)[:6000]
 
 
 def commentary_windows(clip: dict, section_starts: list | None = None) -> list[dict]:
@@ -91,7 +98,8 @@ def commentary_windows(clip: dict, section_starts: list | None = None) -> list[d
         minimum, target, maximum = reading_budget(end - start)
         windows.append({"index": index, "start": start, "end": end, "reading_min": minimum,
                         "reading_target": target, "reading_max": maximum,
-                        "dialogue": " ".join(line for a, b, line in timed if a < end and b > start)[:2400]})
+                        "dialogue": window_dialogue(timed, start, end),
+                        "previous_dialogue": windows[-1]["dialogue"] if windows else ""})
     return windows
 
 
@@ -186,6 +194,7 @@ def verified_facts(api_key: str, topic: str, windows: list[dict], sources: list[
     prompt = """找与本期核心讨论直接相关的外部事实，宁缺毋滥。最多选三条、每段最多一条，只选真正增加解释力的。
 优先选能改变读者判断的一手证据，例如原公告的限制条件、用哪个口径统计、成本由谁承担。选择不同用途的来源，避免几段重复一个发布日期。source_catalog 提供出处和发表时间。优先采用对这件事有直接知识的机构。
 聚合转载、影迷对媒体的转述、未标日期的历史计划，不足以确认最终的营业情况或档期，不要选作事实。
+节目嘉宾的雇主并非访谈对象；讨论行业或其客户时，不能引用嘉宾雇主自身营收、并购、出售资产或股价来充作行业依据。
 scope 为 context 的一般背景最多用一处：必须能解释此刻说话人正在讨论的机制。不能用另一个企业的旧做法替代片中主角的事实。
 历史案例在正文明确年份或“当时”；若资料只描述当年情况，不能用“如今”“现已”等描述今天。不要把原文的预测写成定论。有冲突的日期只作为注明出处的早期安排；无法区分时换用别的事实。
 不要因为出现相同人名就选一段履历、历史成就或花絮。讨论商业模式时，只有能具体解释该机制的事实才值得引入。
@@ -341,6 +350,34 @@ def character_units(text: str) -> float:
     return sum(0.55 if c.isascii() else 1 for c in text)
 
 
+def placeholder_comment(text: str) -> bool:
+    return bool(re.search(r"盯住.{0,24}(?:这个|这一)?信号|(?:^|KC评论：)盯住.{0,12}$|"
+                          r".{0,18}(?:是关键信号|这里有新信号|背后有新信号)$|"
+                          r"这条线索值得继续跟踪|这句是判断关键", text.rstrip("。！？")))
+
+
+def transcript_anchor(window: dict, proposed: str) -> str:
+    """Store an actual source span, tolerating punctuation stripped by the writer."""
+    proposed = compact(proposed)[:1000]
+    dialogue = window.get("dialogue", "")
+    if len(proposed) < 6:
+        return ""
+    if proposed in dialogue:
+        return proposed[:120].strip()
+    # The writer may join caption rows, strip punctuation, or quote a full
+    # paragraph. Recover a sufficiently long *consecutive* matching span from
+    # the actual local dialogue, never a generated translation or neighbouring cue.
+    positions = [idx for idx, char in enumerate(dialogue) if char.isalnum()]
+    source = "".join(dialogue[idx].lower() for idx in positions)
+    normalized = "".join(char.lower() for char in proposed if char.isalnum())
+    match = SequenceMatcher(None, source, normalized, autojunk=False).find_longest_match()
+    threshold = 6 if re.search(r"[\u3400-\u9fff]", normalized) else 18
+    if match.size < threshold or match.size < min(len(normalized) * .80, 35):
+        return ""
+    first, last = positions[match.a], positions[match.a + match.size - 1]
+    return dialogue[first:min(last + 1, first + 120)].strip()
+
+
 def combined_highlights(*versions: dict) -> list[str]:
     phrases = []
     for version in versions:
@@ -458,7 +495,7 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict], *, final_r
         if not analysis:
             raise ValueError(f"window {window['index']} needs an original analysis after its opening fact")
         authored_text = ("" if fact else observation + "。") + analysis + follow_through
-        if re.search(r"承接.{0,20}(?:这个|这一|这句|上文|上一|数字)|(?:依照|按)提示词|这一屏|这张卡片", authored_text):
+        if re.search(r"承接.{0,20}(?:这个|这一|这句|上文|上一|数字)|(?:依照|按)提示词|这一屏|这张卡片|为锚点|原话锚点", authored_text):
             raise ValueError(f"window {window['index']} contains editing instructions; write directly to the viewer")
         # The fact card establishes an event, not a private business motive.
         if re.search(r"压根(?:儿)?(?:没|不)|真正(?:的)?目的(?:是|在于)|要的就是|它要的是|唯一目的", authored_text):
@@ -470,6 +507,8 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict], *, final_r
         if follow_through and not follow_through.endswith(("。", "！", "？")):
             follow_through = follow_through.rstrip(" ，,；;：:") + "。"
         text = fit_card(window, observation, analysis, follow_through, final_repair=final_repair)
+        if placeholder_comment(text):
+            raise ValueError("generic signal placeholder; explain a concrete mechanism or competing interpretation")
         if re.search(r"https?://|\[[FS]\d+\]", text) or text in {c["comment"] for c in cards}:
             raise ValueError("remove inline links, source identifiers, or duplicate commentary")
         # Catch factual leads copied again mid-paragraph, even if the writer
@@ -486,6 +525,11 @@ def validate_cards(raw: dict, windows: list[dict], facts: list[dict], *, final_r
             "comment_highlights": final_highlights(text, item),
             "evidence": [{k: fact[k] for k in ("source_id", "quote", "claim")}] if fact else [],
         }
+        anchor = transcript_anchor(window, item.get("spoken_anchor"))
+        if window.get("require_anchor") and not anchor:
+            raise ValueError("spoken_anchor must quote 6–120 consecutive characters from this window's dialogue")
+        if anchor:
+            card["spoken_anchor"] = anchor
         if isinstance(pair, dict):
             left, right = compact(pair.get("left")), compact(pair.get("right"))
             relation = pair.get("relation")
@@ -504,7 +548,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
     windows = commentary_windows(clip)
     if not windows:
         return {"status": "no_dialogue", "version": COMMENTARY_VERSION, "cards": []}
-    title = compact(clip.get("source_title") or plan.get("source_title") or clip.get("title"))
+    title = compact(clip.get("title") or clip.get("source_title") or plan.get("source_title"))
     sample = "\n".join(w["dialogue"][:500] for w in windows[::max(1, len(windows) // 5)][:6])
     query = title[:128] or sample[:128]
     secondary_query = ""
@@ -539,6 +583,8 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
             windows = commentary_windows(clip, proposal["section_starts"])
     except DeepSeekAPIError:
         pass
+    for window in windows:
+        window["require_anchor"] = editorial_required(clip)
     planned_queries = [(query, "subject")]
     if secondary_query and secondary_query.casefold() != query.casefold():
         planned_queries.append((secondary_query, "context"))
@@ -582,6 +628,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                    "broadcast_date": broadcast_date, "windows": group,
                    "preceding_comment": cards[-1]["comment"] if cards else "", "facts": facts}
         prompt = """你在为中国观众编写财经视频的 KC 专栏。按每个窗口的实际谈话写一屏判断，前后不要重复。
+current dialogue 是本段的原话。previous_dialogue 是上一整段访谈，只用于说明“这次/不同/它”与什么相比。遇到指代必须写明当事人、前后的做法及差别。回到本段具体动作，不能用字幕关键词生成“盯住某信号”。spoken_anchor 逐字摘录本段6–100字的关键原话，用于追溯，不上屏。
 先把整组看作一篇能顺着读下去的专栏，各屏各推进一步。同一观点不要换词重说。
 按每个窗口 reading_target 写够一段能单独读懂的专栏，reading_min / reading_max 是三项合计的硬范围。停留约30秒时，写约160–175个字（含标点），短段依该窗口目标收紧。
 这段文字由 observation、analysis、follow_through 接续成篇，读者看不到字段名。长段先交代具体争点，用两三句推演选择和代价，再用实例、反例或一项能分清不同解释的指标把话说完；每句加新信息，避免重复同一理由、凭空补背景，或三屏都用“我会看”结尾。
@@ -715,7 +762,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                 _, seed, issue, category = repairs.get(idx, (0, {}, "没有收到完整稿件", "missing_card"))
                 data = {"topic": title, "date": broadcast_date, "window": window, "fact": fact,
                         "rejected_draft": seed, "required_fix": issue}
-                instruction = """只负责给定这一屏，不写相邻屏。按阅读时长、实际差额和 reading_target 修订。事实、因果和具体后果需连贯，句句增加信息。
+                instruction = """只负责给定这一屏。previous_dialogue 是前一观点窗台词，先找清楚“这次”“它”和对比关系，回到 dialogue 的具体主体、动作与后果；不要只复述上一段。按阅读时长、实际差额和 reading_target 修订。事实、因果和具体后果需连贯，句句增加信息。
 原始引文与对话是依据，初稿不能作证。不能仅凭浏览、播放或票房证明开户、新会员归属、观众动机或经营目的。引用只在原文直接支持此段时使用；不能加入未证实的时间、交易周期或数字。
 数据口径不够时，说明还有哪种解释，或什么额外证据才能回答。保持主体、时间和动作一致。不得重复开头事实或用同义句凑字。
 """
@@ -735,6 +782,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                     instruction += ("材料有 fact，可采用该事实作首句；弃用须设置 use_fact=false 并写明 observation。"
                                     if fact else "本窗口没有外部 fact，必须用本窗口对话写出非空的 observation。")
                 try:
+                    instruction += "\n每次完整重写必须在 JSON 中加 spoken_anchor，逐字摘取当前 window.dialogue 中6–120个连续字符。仅补写/缩稿可沿用原锚点。"
                     fixed = request_deepseek_json(api_key, EDITOR, instruction + "\n" + json.dumps(data, ensure_ascii=False),
                                                  temperature=0.25, timeout=100, attempts=2, model=review_model)
                 except DeepSeekAPIError:
@@ -746,6 +794,7 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                         ending += "。"
                     addition = compact(fixed["append"])
                     fixed = {"cards": [dict(seed, follow_through=ending + addition,
+                                            spoken_anchor=fixed.get("spoken_anchor") or seed.get("spoken_anchor"),
                                             comment_highlights=combined_highlights(fixed, seed))]}
                 if category == "too_long":
                     fields = fixed.get("cards", [fixed])
@@ -762,14 +811,14 @@ def write_commentary(api_key: str, plan: dict, clip: dict) -> dict:
                             if len(sentences) >= 2:
                                 revision = {"analysis": "".join(sentences[:-1]), "follow_through": sentences[-1]}
                         revision["comment_highlights"] = combined_highlights(fields[0], seed)
+                        revision["spoken_anchor"] = fields[0].get("spoken_anchor") or seed.get("spoken_anchor")
                         fixed = {"cards": [dict(seed, **revision)]}
                 collect(fixed, "single_repair", {idx}, final_repair=attempt == 1)
                 if idx not in pending:
                     break
         if pending:
             print(f"KC review result=incomplete accepted={sorted(accepted)} missing={sorted(pending)}", flush=True)
-        # Leave gaps to the renderer's existing subtitle-specific comments. A
-        # single malformed model item must not discard its accepted neighbours.
+        # Keep accepted windows for the transcript-based recovery pass.
         cards.extend(accepted[idx] for idx in sorted(accepted))
     cited_ids = {ref["source_id"] for card in cards for ref in card["evidence"]}
     return {
@@ -795,25 +844,201 @@ def fill_saved_comment_highlights(plan: dict) -> None:
                 card["comment_highlights"] = final_highlights(card["comment"], card, cue_terms)
 
 
+def editorial_required(clip: dict) -> bool:
+    return bool(clip.get("kc_editorial_required")) or os.environ.get("KC_REQUIRE_EDITORIAL", "").lower() in ("1", "yes", "true", "on")
+
+
+def card_problem(card: dict, timed: list) -> str:
+    text = compact(card.get("comment"))
+    start, end = card["start"], card["end"]
+    seconds = end - start
+    local = window_dialogue(timed, start, end)
+    anchor = compact(card.get("spoken_anchor"))
+    if not (6 <= len(anchor) <= 120 and anchor in local):
+        return "missing verbatim interview anchor"
+    minimum, _, maximum = reading_budget(seconds)
+    floor = max(135, minimum * 0.88) if seconds >= 28 else minimum
+    if not floor <= character_units(text) <= maximum or len(text) > MAX_COMMENT_CHARS:
+        return "reading length outside window budget"
+    if placeholder_comment(text) or re.search(r"为锚点|原话锚点", text) or len([s for s in re.split(r"[。！？]", text) if s.strip()]) < 2:
+        return "unfinished or generic commentary"
+    if any(not isinstance(e, dict) or not e.get("source_id") or not e.get("quote") or not e.get("claim")
+           or e["claim"] not in text for e in card.get("evidence", [])):
+        return "unsupported attribution"
+    try:
+        review_inferences(text, local + "\n" + "\n".join(e["quote"] for e in card.get("evidence", [])))
+    except ValueError as exc:
+        return str(exc)
+    highlights = card.get("comment_highlights") or []
+    if len({h for h in highlights if isinstance(h, str) and h and h in text}) < 2:
+        return "missing distinct on-screen emphasis"
+    return ""
+
+
+def editorial_problem(clip: dict, commentary: dict | None = None) -> str:
+    commentary = commentary if commentary is not None else clip.get("kc_commentary") or {}
+    duration = float(clip["end"]) - float(clip["start"])
+    timed = subtitle_timeline(clip)
+    if not timed or duration <= 0:
+        return "no usable interview transcript"
+    if commentary.get("status") != "ready" or not commentary.get("cards"):
+        return "commentary incomplete"
+    cursor = 0.0
+    used_text = set()
+    sources = {s.get("id") for s in commentary.get("sources", []) if isinstance(s, dict) and s.get("url")}
+    for card in commentary["cards"]:
+        if not isinstance(card, dict) or any(type(card.get(k)) not in (float, int) or not math.isfinite(card[k]) for k in ("start", "end")):
+            return "invalid commentary clock"
+        if abs(card["start"] - cursor) > .001 or not cursor < card["end"] <= duration + .001:
+            return f"gap or overlap at {cursor:.3f}s"
+        issue = card_problem(card, timed)
+        if issue:
+            return f"{card['start']:.3f}–{card['end']:.3f}s: {issue}"
+        if card["comment"] in used_text:
+            return "repeated full commentary in separate windows"
+        used_text.add(card["comment"])
+        if any(e.get("source_id") not in sources for e in card.get("evidence", [])):
+            return "source missing for cited evidence"
+        cursor = card["end"]
+    return "" if abs(cursor - duration) <= .001 else f"uncovered ending from {cursor:.3f}s"
+
+
+def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
+    """Keep sound new cards and write only the uncovered speech from the transcript."""
+    duration = round(float(clip["end"]) - float(clip["start"]), 3)
+    timed = subtitle_timeline(clip)
+    if not timed or duration <= 0:
+        return result
+    accepted = []
+    for card in result.get("cards", []):
+        if (not isinstance(card, dict) or any(type(card.get(k)) not in (float, int) for k in ("start", "end"))
+                or not 0 <= card["start"] < card["end"] <= duration + .001 or card_problem(card, timed)):
+            continue
+        accepted.append(card)
+    accepted.sort(key=lambda c: c["start"])
+    # Fold a very short uncovered intro, interjection or ending into the next
+    # writing pass alongside actual neighbouring speech.
+    merged = set()
+    for idx, card in enumerate(accepted):
+        previous_end = accepted[idx - 1]["end"] if idx else 0.0
+        if .001 < card["start"] - previous_end < 14:
+            merged.add(idx - 1 if idx else idx)
+    if accepted and .001 < duration - accepted[-1]["end"] < 14:
+        merged.add(len(accepted) - 1)
+    accepted = [card for idx, card in enumerate(accepted) if idx not in merged]
+    gaps = []
+    cursor = 0.0
+    for card in [*accepted, {"start": duration, "end": duration}]:
+        if card["start"] < cursor - .001:
+            return result
+        if card["start"] > cursor + .001:
+            gaps.append((cursor, card["start"]))
+        cursor = card["end"]
+    for start, end in gaps:
+        count = max(1, math.ceil((end - start) / 36), round((end - start) / 31))
+        for i in range(count):
+            a, b = (round(start + (end - start) * n / count, 3) for n in (i, i + 1))
+            low, target, high = reading_budget(b - a)
+            options = []
+            for cue_start, cue_end, line in timed:
+                if cue_start >= b or cue_end <= a:
+                    continue
+                for part in re.split(r"【(?:校对|字幕)译文】", line):
+                    quote = part.strip()[:100].strip()
+                    if len(quote) >= 6 and quote not in options:
+                        options.append(quote)
+            window = {"index": 1, "start": a, "end": b, "reading_min": low, "reading_target": target,
+                      "reading_max": high, "dialogue": window_dialogue(timed, a, b),
+                      "previous_dialogue": window_dialogue(timed, max(0, a - 36), a),
+                      "quote_options": dict(enumerate(options, 1))}
+            if not window["dialogue"]:
+                continue
+            prompt = """你是中文财经专栏编辑。只据本段实际讲话，自行写一个无外部引文的观点段。先逐字选取当段原话作 spoken_anchor。previous_dialogue 供你弄清“这次/不同/它”的具体对照与主体，逐字字幕已在屏上。
+解释本段讲话中的做法和上一段所说的旧做法具体差在哪里。嘉宾若列出多个相连动作，写清它们怎会改变成本、收入或选择；不要只摘一个动作当作本段全部内容。正文不出现“锚点”“本屏”等编排词。
+说出选择、代价或一个能区分两种解释的观察；不能只说“关注/盯住/信号”。节目嘉宾和嘉宾雇主不是被采访行业的事实证据。没有材料支持的具体交易、经营惯例和目的不要写，讨论推演必须标清条件。
+目标是 reading_target 个含标点汉字，四个内容字段中只有 observation、analysis、follow_through 上屏，合计必须在 reading_min 到 reading_max 之间。约30秒的窗口按“20–30字前提 + 70–85字判断 + 45–55字后果”写，不要三段各写近百字。spoken_anchor 只是10–35个原文字符，不计入长度。
+从 quote_options 选出你实际解释的那句，quote_index 只填它的整数编号。返回 {"index":1,"quote_index":1,"observation":"依据所选原话的具体前提","analysis":"独立判断和原因","follow_through":"具体后果或限制","comment_highlights":["正文前部实词组","后半实词组"]}。
+""" + json.dumps({"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
+            for attempt in range(3):
+                try:
+                    raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=.25, timeout=100, attempts=2,
+                                               model=os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL)
+                    selected = raw.get("quote_index")
+                    if str(selected).isdigit() and int(selected) in window["quote_options"]:
+                        raw["spoken_anchor"] = window["quote_options"][int(selected)]
+                    elif window.get("retained_anchor"):
+                        raw["spoken_anchor"] = window["retained_anchor"]
+                    if not transcript_anchor(window, raw.get("spoken_anchor")):
+                        raise ValueError("spoken_anchor must be a verbatim phrase from the current dialogue")
+                    card = validate_cards({"cards": [dict(raw, index=1)]}, [window], [], final_repair=attempt == 2)[0]
+                    issue = card_problem(card, timed)
+                    if issue:
+                        raise ValueError(issue)
+                    accepted.append(dict(card, copy_stage="transcript_recovery"))
+                    break
+                except DeepSeekAPIError:
+                    break
+                except (ValueError, KeyError, TypeError) as exc:
+                    print(f"KC transcript recovery {a}–{b}s attempt={attempt+1}: {exc}", flush=True)
+                    if isinstance(exc, CardLengthError):
+                        # Switch from self-counting a whole essay to three
+                        # short fields. Keep the verified anchor from this draft.
+                        expected = window["reading_target"]
+                        prompt = ("把上稿压缩或扩写为三句独立完整的中文正文。每项只写一句，避免复述。"
+                                  f"observation 约{round(expected*.16)}字、analysis 约{round(expected*.49)}字、"
+                                  f"follow_through 约{round(expected*.35)}字。合计{expected}字。"
+                                  "沿用给定的锚点。不得新加数字、日期、引文，优先保留本段说话人的主体与关键动作。"
+                                  '只输出 {"observation":"一句前提","analysis":"一句具体判断及理由",'
+                                  '"follow_through":"一句后果或核验方法","comment_highlights":["前段实词","后段实词"]}。\n'
+                                  + json.dumps({"previous_dialogue":window["previous_dialogue"], "dialogue":window["dialogue"],
+                                                "spoken_anchor":raw["spoken_anchor"], "draft":exc.fields,
+                                                "issue":str(exc)}, ensure_ascii=False))
+                        window["retained_anchor"] = transcript_anchor(window, raw["spoken_anchor"])
+                    else:
+                        prompt += ("\n上一稿未通过：" + str(exc) +
+                                   "。避开被退回的论证，从另一个具体角度完整重写。单个占比只能描述样本，"
+                                   "不能确认背后的动机或排除其他原因；可以比较两个条件不同、结果可能相同的例子。"
+                                   "用平实的短句写给观众。不要复用上一版本句式。")
+    repaired = dict(result, version=COMMENTARY_VERSION, cards=sorted(accepted, key=lambda c: c["start"]), status="ready")
+    if editorial_problem(clip, repaired):
+        repaired["status"] = "partial" if accepted else "unavailable"
+    used = {e["source_id"] for card in accepted for e in card.get("evidence", [])}
+    repaired["sources"] = [s for s in result.get("sources", []) if s.get("id") in used]
+    repaired["facts_used"] = sum(len(c.get("evidence", [])) for c in accepted)
+    return repaired
+
+
 def add_kc_commentary(plan: dict) -> None:
+    for clip in plan.get("clips", []):
+        if "start" in clip and "end" in clip:
+            clip["kc_editorial_required"] = True
     fill_saved_comment_highlights(plan)
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         return
     pending = [clip for clip in plan.get("clips", [])
                if ((clip.get("kc_commentary") or {}).get("status") != "ready"
-                   or (clip.get("kc_commentary") or {}).get("version") != COMMENTARY_VERSION)]
+                   or (clip.get("kc_commentary") or {}).get("version") != COMMENTARY_VERSION
+                   or (clip.get("kc_editorial_required") and editorial_problem(clip)))]
     if not pending:
         return
 
     def enrich(clip: dict) -> None:
-        try:
-            result = write_commentary(api_key, plan, clip)
-        except (DeepSeekAPIError, ValueError, KeyError, TypeError) as exc:
-            print(f"::warning::KC commentary unavailable ({exc}); keeping existing comments", flush=True)
-            result = {"status": "unavailable", "cards": []}
         existing = clip.get("kc_commentary") or {}
-        if result["status"] != "ready" and existing.get("status") == "ready":
+        if clip.get("kc_editorial_required") and existing.get("version") == COMMENTARY_VERSION and existing.get("cards"):
+            result = existing
+        else:
+            try:
+                result = write_commentary(api_key, plan, clip)
+            except (DeepSeekAPIError, ValueError, KeyError, TypeError) as exc:
+                print(f"::warning::KC commentary unavailable ({type(exc).__name__}); recovering from transcript", flush=True)
+                result = {"status": "unavailable", "cards": []}
+        if clip.get("kc_editorial_required") and editorial_problem(clip, result):
+            # Recover only missing intervals, including failed requests on a rerun.
+            # A previously accepted V5 card is tied to the same local cue clock.
+            result = recover_transcript_windows(api_key, clip, result)
+        if (result["status"] != "ready" and existing.get("status") == "ready"
+                and (not clip.get("kc_editorial_required") or not editorial_problem(clip, existing))):
             print("KC commentary refresh incomplete; retaining the existing complete cards", flush=True)
             return
         clip["kc_commentary"] = result
@@ -823,3 +1048,23 @@ def add_kc_commentary(plan: dict) -> None:
     # Each clip is independent; bound simultaneous calls on multi-speaker shows.
     with ThreadPoolExecutor(max_workers=min(3, len(pending))) as executor:
         list(executor.map(enrich, pending))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Repair and verify complete KC commentary for an archived daily plan.")
+    parser.add_argument("--plan", type=Path, required=True)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    add_kc_commentary(plan)
+    # Persist partial progress for a retry even when an upstream request failed.
+    with tempfile.NamedTemporaryFile("w", dir=args.plan.parent, encoding="utf-8", delete=False) as out:
+        json.dump(plan, out, ensure_ascii=False, indent=2)
+        out.write("\n")
+    os.replace(out.name, args.plan)
+    issues = [(i, problem) for i, clip in enumerate(plan.get("clips", []), 1) if (problem := editorial_problem(clip))]
+    if issues or not plan.get("clips"):
+        raise SystemExit(f"Incomplete KC commentary: {issues or 'empty clip list'}")
+
+
+if __name__ == "__main__":
+    main()

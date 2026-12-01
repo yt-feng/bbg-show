@@ -156,9 +156,12 @@ def encode_excerpt(source, target, offset, duration, *, remote=False, expected_h
     media = probe(target)
     video = next((s for s in media["streams"] if s["codec_type"] == "video"), {})
     audio = next((s for s in media["streams"] if s["codec_type"] == "audio"), {})
-    expected_width = 1920 if expected_height == 1080 else 1280
-    if (video.get("width"), video.get("height")) != (expected_width, expected_height) or not audio:
-        raise SourceError(f"Official rendition must contain {expected_height}p video and an audio track")
+    if not audio or not video.get("width") or not video.get("height"):
+        raise SourceError("Official rendition must contain both video and audio")
+    if expected_height is not None:
+        expected_width = 1920 if expected_height == 1080 else 1280
+        if (video["width"], video["height"]) != (expected_width, expected_height):
+            raise SourceError(f"Official rendition must contain {expected_height}p video and an audio track")
     if any(abs(float(s["duration"]) - duration) > 0.35 for s in (video, audio)):
         raise SourceError("The decoded original does not cover the whole archived interval")
     return media
@@ -238,7 +241,10 @@ def acquire_source(identity, start, end, work):
             if not isinstance(media_url, str) or urlsplit(media_url).scheme != "https":
                 continue
             try:
-                info = encode_excerpt(media_url, work / "source.mp4", start, end - start, remote=True, expected_height=height)
+                # Top Videos also publishes native portrait footage. Keep its original
+                # geometry; the full-length studio shows use the archived HD framing.
+                expected = None if identity["show_type"] == "top-videos" else height
+                info = encode_excerpt(media_url, work / "source.mp4", start, end - start, remote=True, expected_height=expected)
                 return {"transport": "official_mp4", "cdn_host": urlsplit(media_url).hostname,
                         "excerpt_probe": info}
             except SourceError as exc:

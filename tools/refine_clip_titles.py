@@ -2265,12 +2265,10 @@ def normalize_comment(
     entity_guide: dict[str, Any],
     clip_index: int | None,
 ) -> tuple[str, list[str]]:
-    title = compact_title(str(clip.get("title", "")))
-    fallback = f"KC评论：这条线索值得继续跟踪" if not title else f"KC评论：{title[:14]}背后有新信号"
     return normalize_comment_payload(
         raw.get("comment", ""),
         raw.get("comment_highlights"),
-        fallback,
+        "",
         entity_guide,
         body_max_chars=34,
         clip_index=clip_index,
@@ -2282,24 +2280,6 @@ def subtitle_index(subtitle: dict[str, Any], fallback: int) -> int:
         return int(subtitle.get("index", fallback))
     except (TypeError, ValueError):
         return fallback
-
-
-def fallback_subtitle_comment(clip: dict[str, Any], subtitle: dict[str, Any]) -> str:
-    raw_highlights = subtitle.get("zh_highlights")
-    if isinstance(raw_highlights, list):
-        for raw in raw_highlights:
-            key = compact_text(str(raw), 10)
-            if key:
-                return f"KC评论：盯住{key}这个信号"
-
-    zh = clean_text(str(subtitle.get("zh_filtered") or subtitle.get("zh") or ""))
-    if zh:
-        phrase = compact_text(zh, 12)
-        if phrase:
-            return f"KC评论：{phrase}是关键信号"
-
-    title = compact_title(str(clip.get("title", "")))
-    return f"KC评论：{title[:12]}这里有新信号" if title else "KC评论：这句是判断关键"
 
 
 def normalize_subtitle_comments(
@@ -2335,11 +2315,13 @@ def normalize_subtitle_comments(
         comment, highlights = normalize_comment_payload(
             item.get("comment", ""),
             item.get("comment_highlights", item.get("highlights")),
-            fallback_subtitle_comment(clip, by_index[idx]),
+            "",
             entity_guide,
             body_max_chars=34,
             clip_index=clip_index,
         )
+        if not comment:
+            continue
         normalized.append({
             "subtitle_index": idx,
             "comment": comment,
