@@ -11,19 +11,21 @@ from render_clips_linux import commentary_gaps
 
 
 class KCCommentaryTests(unittest.TestCase):
-    def test_partial_recovery_retries_with_the_cards_already_validated(self):
-        clip = {"start": 0, "end": 60, "subtitles": []}
+    def test_incomplete_recovery_retries_once_with_the_cards_already_validated(self):
         unavailable = {"status": "unavailable", "cards": []}
-        first = {"status": "partial", "cards": [{"start": 0, "end": 30}]}
-        with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": "test"}), patch.object(
-                kc, "write_commentary", return_value=unavailable) as write, patch.object(
-                kc, "recover_transcript_windows", side_effect=[first, first]) as recover:
-            kc.add_kc_commentary({"clips": [clip]})
-        write.assert_called_once()
-        self.assertEqual(recover.call_count, 2)
-        self.assertIs(recover.call_args_list[0].args[2], unavailable)
-        self.assertIs(recover.call_args_list[1].args[2], first)
-        self.assertIs(clip["kc_commentary"], first)
+        partial = {"status": "partial", "cards": [{"start": 0, "end": 30}]}
+        for first in (partial, unavailable):
+            with self.subTest(status=first["status"]):
+                clip = {"start": 0, "end": 60, "subtitles": []}
+                with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": "test"}), patch.object(
+                        kc, "write_commentary", return_value=unavailable) as write, patch.object(
+                        kc, "recover_transcript_windows", side_effect=[first, first]) as recover:
+                    kc.add_kc_commentary({"clips": [clip]})
+                write.assert_called_once()
+                self.assertEqual(recover.call_count, 2)
+                self.assertIs(recover.call_args_list[0].args[2], unavailable)
+                self.assertIs(recover.call_args_list[1].args[2], first)
+                self.assertIs(clip["kc_commentary"], first)
 
     def test_final_overseas_distribution_window_recovers_its_antecedent_and_local_evidence(self):
         previous = "今年亚洲上市公司海外收入和利润的差别，不同于过去靠降价卖出更多产品。"
@@ -374,6 +376,15 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(output["cards"][0]["spoken_anchor"],clip["subtitles"][0]["zh"])
         self.assertIn("可能",output["cards"][0]["comment"])
         self.assertTrue(output["cards"][0]["comment"].endswith("。"))
+
+    def test_short_transcript_window_uses_its_own_budgets(self):
+        clip = {"start": 0, "end": 21, "subtitles": [
+            {"start": 0, "end": 21, "zh": "海外经销商要建立当地维修点和配件仓库。"}]}
+        with patch.object(kc, "request_deepseek_json", side_effect=ValueError("sample")) as api:
+            kc.recover_transcript_windows("abc", clip, {"status": "unavailable", "cards": []})
+        prompt = api.call_args_list[0].args[2]
+        self.assertIn("前提约19字、分析约57字、后果约41字", prompt)
+        self.assertIn("79至126字", prompt)
 
     def test_final_recovery_releases_unusable_opening_and_requires_current_quote(self):
         previous = "过去公司只把产品卖给海外经销商。"
