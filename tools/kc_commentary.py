@@ -1046,12 +1046,17 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                       "quote_options": dict(enumerate(options, 1))}
             if not window["dialogue"]:
                 continue
+            opening_target = round(target * .16)
+            analysis_target = round(target * .49)
+            payoff_target = target - opening_target - analysis_target
             transcript_prompt = """你是中文财经专栏编辑。只据本段实际讲话，自行写一个无外部引文的观点段。先逐字选取当段原话作 spoken_anchor。previous_dialogue 供你弄清“这次/不同/它”的具体对照与主体，逐字字幕已在屏上。
 解释本段讲话中的做法和上一段所说的旧做法具体差在哪里。嘉宾若列出多个相连动作，写清它们怎会改变成本、收入或选择；不要只摘一个动作当作本段全部内容。正文不出现“锚点”“本屏”等编排词。
 说出选择、代价或一个能区分两种解释的观察；不能只说“关注/盯住/信号”。节目嘉宾和嘉宾雇主不是被采访行业的事实证据。没有材料支持的具体交易、经营惯例和目的不要写，讨论推演必须标清条件。
-目标是 reading_target 个含标点汉字，四个内容字段中只有 observation、analysis、follow_through 上屏，合计必须在 reading_min 到 reading_max 之间。约30秒的窗口按“20–30字前提 + 70–85字判断 + 45–55字后果”写，不要三段各写近百字。spoken_anchor 只是10–35个原文字符，不计入长度。
+只有 observation、analysis、follow_through 上屏，按本段实际时长写。前提写一句，分析写一到两句，后果写一句。spoken_anchor 只取10–35个原文字符，单独计数。
 从 quote_options 选出你实际解释的那句，quote_index 只填它的整数编号。返回 {"index":1,"quote_index":1,"observation":"依据所选原话的具体前提","analysis":"独立判断和原因","follow_through":"具体后果或限制","comment_highlights":["正文前部实词组","后半实词组"]}。
-""" + json.dumps({"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
+""" + (f"本段前提约{opening_target}字、分析约{analysis_target}字、后果约{payoff_target}字。"
+       f"三部分合计以{target}字为目标，含标点的篇幅必须在{low}至{high}字以内。\n") + json.dumps(
+                {"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
             prompt = transcript_prompt
             long_seed = None
             for attempt in range(3):
@@ -1154,6 +1159,9 @@ def add_kc_commentary(plan: dict) -> None:
             # Recover only missing intervals, including failed requests on a rerun.
             # A previously accepted V5 card is tied to the same local cue clock.
             result = recover_transcript_windows(api_key, clip, result)
+            if result["status"] != "ready":
+                # Retry the remaining windows once with the validated cards in place.
+                result = recover_transcript_windows(api_key, clip, result)
         if (result["status"] != "ready" and existing.get("status") == "ready"
                 and (not clip.get("kc_editorial_required") or not editorial_problem(clip, existing))):
             print("KC commentary refresh incomplete; retaining the existing complete cards", flush=True)

@@ -157,6 +157,20 @@ class RenderRecoveryTests(unittest.TestCase):
         render.assert_called_once()
         self.assertEqual(self.output.read_bytes(), b"replacement")
 
+    def test_missing_commentary_for_later_clip_blocks_the_batch_before_rendering(self) -> None:
+        argv = self.main_arguments()
+        later = {**self.clip, "title": "Later clip", "kc_editorial_required": True,
+                 "subtitles": [{"start": 0, "end": 60, "zh": "嘉宾介绍了当地工厂的情况。"}]}
+        (self.root / "plan.json").write_text(json.dumps({"clips": [self.clip, later]}), encoding="utf-8")
+
+        with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video") as probe, patch.object(
+                renderer, "render_overlay_images") as overlays:
+            with self.assertRaisesRegex(renderer.RenderError, "Clip 2 needs complete KC commentary"):
+                renderer.main()
+        probe.assert_not_called()
+        overlays.assert_not_called()
+        self.assertEqual(self.output.read_bytes(), b"old-file")
+
     def test_probe_timeout_preserves_existing_video_and_does_not_rerender(self) -> None:
         argv = self.main_arguments()
         with patch.object(sys, "argv", argv), patch.object(
