@@ -1154,6 +1154,9 @@ def add_kc_commentary(plan: dict) -> None:
             # Recover only missing intervals, including failed requests on a rerun.
             # A previously accepted V5 card is tied to the same local cue clock.
             result = recover_transcript_windows(api_key, clip, result)
+            if result["status"] == "partial":
+                # Retry the remaining windows once with the validated cards in place.
+                result = recover_transcript_windows(api_key, clip, result)
         if (result["status"] != "ready" and existing.get("status") == "ready"
                 and (not clip.get("kc_editorial_required") or not editorial_problem(clip, existing))):
             print("KC commentary refresh incomplete; retaining the existing complete cards", flush=True)

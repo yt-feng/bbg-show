@@ -184,7 +184,7 @@ def main() -> None:
         raise SystemExit(f"Pillow renderer not found: {renderer}")
 
     plan_publisher = payload.get("source_publisher") or source_publisher(payload.get("source_url"))
-    rendered_count = 0
+    renderable = []
     skipped_sensitive_topic = 0
     for one_based in selected:
         clip = clips[one_based - 1]
@@ -200,6 +200,10 @@ def main() -> None:
             if problem:
                 raise RenderError(f"Clip {one_based} needs complete KC commentary: {problem}. "
                                   f"Repair the plan with tools/kc_commentary.py --plan {args.plan}")
+        renderable.append((one_based, clip))
+
+    rendered_count = 0
+    for one_based, clip in renderable:
         output = args.out_dir / output_name(one_based, clip)
         if output.exists() and not args.force:
             try:

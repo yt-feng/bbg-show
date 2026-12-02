@@ -11,6 +11,20 @@ from render_clips_linux import commentary_gaps
 
 
 class KCCommentaryTests(unittest.TestCase):
+    def test_partial_recovery_retries_with_the_cards_already_validated(self):
+        clip = {"start": 0, "end": 60, "subtitles": []}
+        unavailable = {"status": "unavailable", "cards": []}
+        first = {"status": "partial", "cards": [{"start": 0, "end": 30}]}
+        with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": "test"}), patch.object(
+                kc, "write_commentary", return_value=unavailable) as write, patch.object(
+                kc, "recover_transcript_windows", side_effect=[first, first]) as recover:
+            kc.add_kc_commentary({"clips": [clip]})
+        write.assert_called_once()
+        self.assertEqual(recover.call_count, 2)
+        self.assertIs(recover.call_args_list[0].args[2], unavailable)
+        self.assertIs(recover.call_args_list[1].args[2], first)
+        self.assertIs(clip["kc_commentary"], first)
+
     def test_final_overseas_distribution_window_recovers_its_antecedent_and_local_evidence(self):
         previous = "今年亚洲上市公司海外收入和利润的差别，不同于过去靠降价卖出更多产品。"
         action = "这次不同，不再是单纯的出口故事，而是设立工厂"
