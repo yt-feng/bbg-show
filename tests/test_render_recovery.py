@@ -174,6 +174,25 @@ class RenderRecoveryTests(unittest.TestCase):
             renderer.main()
             self.assertEqual(render.call_count, 3)
 
+    def test_plain_clip_also_requires_current_layout_even_with_matching_plan_and_movie(self) -> None:
+        argv = self.main_arguments()
+        path = self.root / "work" / "clip_01" / "rendered-commentary.json"
+        with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video"), patch.object(
+                renderer, "render_overlay_images", return_value=(self.root / "static.png", [])), patch.object(
+                renderer, "render_clip", side_effect=lambda **args: args["output"].write_bytes(b"new")) as render:
+            renderer.main()
+            receipt = json.loads(path.read_text())
+            self.assertEqual(receipt.pop("layout_version"), renderer.LAYOUT_VERSION)
+            for old in (receipt, dict(receipt, layout_version="older")):
+                path.write_text(json.dumps(old))
+                renderer.main()
+                self.assertEqual(json.loads(path.read_text())["layout_version"], renderer.LAYOUT_VERSION)
+            renderer.main()
+            self.assertEqual(render.call_count, 3)
+            with patch.object(renderer, "framing_mode", return_value="changed"):
+                renderer.main()
+            self.assertEqual(render.call_count, 4)
+
     def test_missing_commentary_for_later_clip_blocks_the_batch_before_rendering(self) -> None:
         argv = self.main_arguments()
         later = {**self.clip, "title": "Later clip", "kc_editorial_required": True,

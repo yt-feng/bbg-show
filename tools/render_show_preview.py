@@ -20,12 +20,10 @@ import time
 from urllib.parse import urljoin, urlsplit
 
 import requests
-from PIL import Image, ImageChops, ImageStat
 
 from download_bloomberg_video import BROWSER_UA, hls_urls_from_manifest, parse_playlist_variants
 from kc_commentary import COMMENTARY_VERSION, add_kc_commentary, fill_saved_comment_highlights
-from kc_cutaways import ASSET_DIR, photo_panel, scheduled_cutaways
-from kc_layout import MAIN_H, MAIN_Y, OUT_W
+from kc_layout import LAYOUT_VERSION, MAIN_H, OUT_W
 from subtitle_review import official_captions, review_show_subtitles
 from render_clips_linux import output_name, relative_times, validate_video
 from show_source_guard import UUID_RE, canonical_url, parse_show_date, validate_manifest
@@ -263,34 +261,6 @@ def rebase_plan(plan):
     return local
 
 
-def audit_cutaways(movie, render_dir, clip):
-    passages = [(*relative_times(clip, sub), sub) for sub in clip.get("subtitles", [])]
-    slots = scheduled_cutaways(clip["end"] - clip["start"], passages, [])
-    photos = {hashlib.sha256(photo_panel(path).tobytes()).digest(): path.name for path in ASSET_DIR.glob("*.jpg")}
-    results = []
-    for number, (start, end, _) in enumerate(slots, 1):
-        path = render_dir / f"cutaway_{number:04d}.png"
-        if not path.exists():
-            continue
-        with Image.open(path) as overlay:
-            overlay = overlay.convert("RGB")
-            filename = photos.get(hashlib.sha256(overlay.tobytes()).digest())
-            expected = overlay.resize((90, 24), Image.Resampling.BOX)
-        frame = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{(start+end)/2:.3f}",
-                                "-i", str(movie), "-frames:v", "1", "-vf", f"crop={OUT_W}:{MAIN_H}:0:{MAIN_Y}",
-                                "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], check=True, capture_output=True, timeout=45)
-        actual = Image.frombytes("RGB", (OUT_W, MAIN_H), frame.stdout).resize(expected.size, Image.Resampling.BOX)
-        difference = sum(ImageStat.Stat(ImageChops.difference(actual, expected)).mean) / 3
-        if difference > 10:
-            raise ValueError(f"Cutaway {number} differs from its encoded midpoint (mean error {difference:.2f}/255)")
-        entry = {"start": start, "end": end, "type": "original_image" if filename else "commentary_graphic",
-                 "rendered_frame_mean_absolute_error_0_255": round(difference, 2)}
-        if filename:
-            entry["asset"] = filename
-        results.append(entry)
-    return results
-
-
 def reuse_reviewed_copy(plan, identity, directory, index):
     """Keep the approved clip and clock fixed while testing a new layout."""
     receipt = json.loads((directory / "receipt.json").read_text(encoding="utf-8"))
@@ -352,8 +322,8 @@ def run(args):
                         "--threads", str(args.threads)], check=True)
         movie = video_dir / output_name(1, clip)
         validate_video(movie, clip["end"] - clip["start"])
-        cutaways = audit_cutaways(movie, render_dir / "clip_01", local["clips"][0])
-        receipt = {"show_date": date, "show_type": args.show_type, "archive_clip_index": args.clip_index,
+        receipt = {"layout_version": LAYOUT_VERSION, "show_date": date, "show_type": args.show_type,
+                   "archive_clip_index": args.clip_index,
                    "archive_plan_sha256": hashlib.sha256((metadata / "highlight_plan.json").read_bytes()).hexdigest(),
                    "code_sha": os.environ.get("GITHUB_SHA"), "archive_sha": os.environ.get("PREVIEW_ARCHIVE_SHA"),
                    "headline_override": bool(args.headline.strip()), "title": clip["title"], "speaker": clip.get("speaker"),
@@ -363,13 +333,13 @@ def run(args):
                    "subtitle_review": subtitle_review, "replayed_preview_sha256": previous_fingerprint,
                    "commentary_version": commentary.get("version"), "pages_reviewed": commentary.get("pages_reviewed", 0),
                    "facts_used": commentary.get("facts_used", 0),
-                   "commentary_cards": len(commentary["cards"]), "cutaways": cutaways, "output_probe": probe(movie),
+                   "commentary_cards": len(commentary["cards"]), "cutaways": [], "source_window": [OUT_W, MAIN_H], "output_probe": probe(movie),
                    "rendered_mp4_sha256": hashlib.sha256(movie.read_bytes()).hexdigest()}
         args.out_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(movie, args.out_dir / "preview.mp4")
         write_json(args.out_dir / "highlight_plan.json", plan)
         write_json(args.out_dir / "receipt.json", receipt)
-        print(f"Verified {len(cutaways)} composited cutaways in {args.out_dir / 'preview.mp4'}", flush=True)
+        print(f"Rendered {args.out_dir / 'preview.mp4'}", flush=True)
 
 
 def main():

@@ -37,7 +37,8 @@ class PublishedRebuildTests(unittest.TestCase):
                     rebuild.reviewed_show_commentary(row, clip)
 
     def test_retry_uses_only_live_artifacts_and_preserves_the_original_top_source(self):
-        items = [{"identity": {"canonical_url": "https://example.org/one", "asset_id": "original"}}] * 6
+        items = [{"layout_version": rebuild.LAYOUT_VERSION,
+                  "identity": {"canonical_url": "https://example.org/one", "asset_id": "original"}}] * 6
         source = (items, {"1": "111", "2": "111"}, {4, 5, 6}, "oldhead")
         with (patch.object(rebuild, "prior_run", side_effect=[source, (items, {}, {2}, "firsthead")]),
               patch.object(rebuild, "inventory", return_value=items) as inventory,
@@ -48,6 +49,21 @@ class PublishedRebuildTests(unittest.TestCase):
         self.assertEqual([i for i in range(1, 7) if str(i) not in reused], [1, 3])
         self.assertEqual(inventory.call_args.kwargs["prior_assets"], {"https://example.org/one": "original"})
         self.assertEqual(verify.call_count, 2)
+
+    def test_direct_and_inherited_legacy_frames_are_rebuilt_from_the_original_selection(self):
+        identity = {"canonical_url": "show", "asset_id": "original"}
+        old = [dict(plan="plan.json", index=i, identity=identity) for i in (1, 2)]
+        earlier = [dict(row, layout_version="previous") for row in old]
+        current = [dict(row, layout_version=rebuild.LAYOUT_VERSION) for row in old]
+        with (patch.object(rebuild, "prior_run", side_effect=[
+                  (old, {"2": "111"}, {1}, "oldhead"), (earlier, {}, {2}, "firsthead")]),
+              patch.object(rebuild, "inventory", return_value=current),
+              patch.object(rebuild, "gh", return_value="same-plan"),
+              patch.object(subprocess, "check_output", return_value="same-plan")):
+            self.assertEqual(rebuild.retry_selection(Path("."), "org/repo", "222", "show", "2026-11-29"),
+                             (current, {}))
+        with self.assertRaisesRegex(ValueError, "layout"):
+            rebuild.render(old[0], None, None)
 
     def test_partial_show_rebuild_preserves_published_indices(self):
         items = [{"index": index, "movie": f"{index}.mp4"} for index in range(1, 16)]
@@ -79,7 +95,7 @@ class PublishedRebuildTests(unittest.TestCase):
 
     def test_retry_after_publication_only_accepts_selected_receipted_commentary(self):
         original = {"clips": [{"title": "unselected"}, {"title": "selected", "start": 15}]}
-        rows = [{"plan": "plan.json", "index": 2, "identity": {"canonical_url": "show", "asset_id": "a"}}]
+        rows = [{"plan": "plan.json", "index": 2, "layout_version": rebuild.LAYOUT_VERSION, "identity": {"canonical_url": "show", "asset_id": "a"}}]
         published = dict(original["clips"][1], kc_editorial_required=True, kc_commentary={"status": "ready"})
         current = {"clips": [original["clips"][0], published]}
         with tempfile.TemporaryDirectory() as temp:
@@ -144,7 +160,7 @@ class PublishedRebuildTests(unittest.TestCase):
             for i in (1, 2):
                 movie = root / f"{i}.mp4"
                 movie.write_bytes(b"old")
-                row = dict(plan=str(path), movie=str(movie), index=i)
+                row = dict(plan=str(path), movie=str(movie), index=i, layout_version=rebuild.LAYOUT_VERSION)
                 items.append(row)
                 out = root / f"kc-render-{i}"
                 out.mkdir()
@@ -158,6 +174,17 @@ class PublishedRebuildTests(unittest.TestCase):
             self.assertEqual((root/"1.mp4").read_bytes(), b"old")
             self.assertEqual(rebuild.read(path), plan)
             (root/"2.mp4").write_bytes(b"old")
+            receipt_path = root / "kc-render-2" / "receipt.json"
+            receipt = rebuild.read(receipt_path)
+            stale = dict(receipt)
+            del stale["layout_version"]
+            for old in (stale, dict(stale, layout_version="previous")):
+                rebuild.write_json(receipt_path, old)
+                with self.assertRaisesRegex(ValueError, "layout"):
+                    rebuild.collect(items, root)
+                self.assertEqual((root/"1.mp4").read_bytes(), b"old")
+                self.assertEqual(rebuild.read(path), plan)
+            rebuild.write_json(receipt_path, receipt)
             commentary_path = root / "kc-render-2" / "commentary.json"
             original = rebuild.read(commentary_path)
             bad = dict(card, comment="收益率上行会让旧券卖价下降。接下来看美债市场这个信号。")

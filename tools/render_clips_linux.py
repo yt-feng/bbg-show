@@ -21,7 +21,9 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_highlights import choose_comment_highlights
 from kc_commentary import editorial_problem, editorial_required
+from kc_framing import analyse, framing_filter, framing_mode
 from kc_layout import (  # noqa: E402
+    LAYOUT_VERSION,
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
@@ -164,6 +166,7 @@ def main() -> None:
     parser.add_argument("--only", help="Render specific clip indexes (e.g. 1,2 or 1-3)")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--append-after", type=Path, help="Preserve the published prefix of a speaker repair plan")
     args = parser.parse_args()
 
     if not args.source.exists():
@@ -177,6 +180,16 @@ def main() -> None:
         raise SystemExit("No clips in plan")
 
     selected = parse_only(args.only, len(clips))
+    if args.append_after:
+        previous = json.loads(args.append_after.read_text(encoding="utf-8"))["clips"]
+        if args.only or args.force or not previous or clips[:len(previous)] != previous:
+            raise RenderError("Speaker repair must append to the exact published plan")
+        for index, retained in enumerate(previous, 1):
+            validate_video(args.out_dir / output_name(index, retained), duration_of(retained))
+        selected = [index for index in selected if index > len(previous)]
+        if not selected:
+            print("Speaker repair retained all published clips and added no new clips.")
+            return
     args.out_dir.mkdir(parents=True, exist_ok=True)
     args.work_dir.mkdir(parents=True, exist_ok=True)
 
@@ -203,6 +216,7 @@ def main() -> None:
                                   f"Repair the plan with tools/kc_commentary.py --plan {args.plan}")
         renderable.append((one_based, clip))
 
+    mode = framing_mode()
     rendered_count = 0
     for one_based, clip in renderable:
         output = args.out_dir / output_name(one_based, clip)
@@ -219,20 +233,17 @@ def main() -> None:
                 print(f"[{one_based}/{len(clips)}] Removing incomplete output before rendering: {output} ({exc})", flush=True)
                 output.unlink()
             else:
-                if not any(clip.get(key) for key in ("subtitles", "comment", "subtitle_comments", "kc_commentary")):
-                    rendered_count += 1
-                    continue
-                # A playable MP4 may still contain commentary from an earlier plan.
-                # Retain it only if this renderer recorded the same plan and bytes.
+                # Even clips without captions contain layout-dependent frames.
                 try:
                     prior = json.loads(receipt.read_text())
                 except (FileNotFoundError, ValueError):
                     prior = {}
-                if isinstance(prior, dict) and prior.get("plan_sha256") == plan_sha:
+                if (isinstance(prior, dict) and prior.get("layout_version") == LAYOUT_VERSION
+                        and prior.get("framing_mode") == mode and prior.get("plan_sha256") == plan_sha):
                     with output.open("rb") as stream:
                         matches = hashlib.file_digest(stream, "sha256").hexdigest() == prior.get("mp4_sha256")
                     if matches:
-                        print(f"[{one_based}/{len(clips)}] Reusing verified commentary render: {output}", flush=True)
+                        print(f"[{one_based}/{len(clips)}] Reusing verified render: {output}", flush=True)
                         rendered_count += 1
                         continue
 
@@ -244,10 +255,9 @@ def main() -> None:
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
         comment_count = sum(1 for item in timed_overlays if item[3] == COMMENT_Y)
-        cutaway_count = sum(1 for item in timed_overlays if item[3] == MAIN_Y)
         print(
             f"[{one_based}/{len(clips)}] Rendering: {clip.get('title', '')} "
-            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments, {cutaway_count} cutaways)",
+            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments)",
             flush=True,
         )
 
@@ -262,7 +272,8 @@ def main() -> None:
         )
         with output.open("rb") as stream:
             movie_sha = hashlib.file_digest(stream, "sha256").hexdigest()
-        receipt.write_text(json.dumps({"plan_sha256": plan_sha, "mp4_sha256": movie_sha}))
+        receipt.write_text(json.dumps({"layout_version": LAYOUT_VERSION, "framing_mode": mode,
+                                       "plan_sha256": plan_sha, "mp4_sha256": movie_sha}))
         print(f"[{one_based}/{len(clips)}] Wrote: {output}", flush=True)
         rendered_count += 1
 
@@ -400,8 +411,7 @@ def render_overlay_images(
         outputs=tuple(Path(job["output"]) for job in jobs),
         timeout=max(120, math.ceil(duration_of(clip) * 2)),
     )
-    from kc_cutaways import render_cutaways
-    timed_overlays.extend(render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text))
+    # Keep the source visible through every cue, including archived cutaway slots.
     return static_png, timed_overlays
 
 
@@ -513,12 +523,16 @@ def _render_clip_to_file(
     output: Path,
     threads: int,
 ) -> None:
+    # Decide once on the original clip clock, independent of subtitle boundaries.
+    shots = analyse(source, float(clip["start"]), float(clip["end"]), aspect=OUT_W / MAIN_H,
+                    retained_height=0.68 if is_bloomberg_source(clip) else 0.75)
     if len(timed_overlays) > CHUNKED_SUBTITLE_THRESHOLD:
         print(
             f"  Using chunked renderer for {len(timed_overlays)} timed overlays",
             flush=True,
         )
         render_clip_chunked(
+            shots=shots,
             source=source,
             clip=clip,
             static_png=static_png,
@@ -529,6 +543,7 @@ def _render_clip_to_file(
         return
 
     command = build_ffmpeg_command(
+        shots=shots,
         source=source,
         clip=clip,
         static_png=static_png,
@@ -549,6 +564,7 @@ def render_clip_chunked(
     timed_overlays: list[TimedOverlay],
     output: Path,
     threads: int,
+    shots=(),
 ) -> None:
     duration = duration_of(clip)
     piece_dir = static_png.parent / "pieces"
@@ -562,6 +578,7 @@ def render_clip_chunked(
             continue
         segment_path = piece_dir / f"part_{idx:04d}.mp4"
         command = build_video_piece_command(
+            shots=shots,
             source=source,
             clip=clip,
             static_png=static_png,
@@ -651,7 +668,7 @@ def build_render_pieces(
         else:
             intervals.append((start, end))
 
-    # Commentary and cutaways can span several subtitle groups. Each piece must
+    # Commentary can span several subtitle groups. Each piece must
     # keep every layer visible there, even when its input started in an earlier group.
     return [
         (start, end, [overlay for overlay in overlays if overlay[1] < end and overlay[2] > start])
@@ -669,6 +686,7 @@ def build_video_piece_command(
     piece_duration: float,
     output: Path,
     threads: int,
+    shots=(),
 ) -> list[str]:
     image_inputs = [
         "-loop", "1", "-framerate", "30000/1001",
@@ -693,7 +711,7 @@ def build_video_piece_command(
             piece_start=piece_start,
             piece_duration=piece_duration,
             timed_overlays=timed_overlays,
-            bloomberg_source=is_bloomberg_source(clip),
+            bloomberg_source=is_bloomberg_source(clip), shots=shots,
         ),
         "-map", "[vout]",
         "-an",
@@ -709,25 +727,22 @@ def is_bloomberg_source(clip: dict[str, Any]) -> bool:
     return publisher in ("彭博社", "Bloomberg")
 
 
-def base_video_filter(*, bloomberg_source: bool = False) -> str:
+def base_video_filter(*, bloomberg_source: bool = False, shots=(), offset=0.0, duration=None) -> str:
     # Fill the interview window with widescreen footage, removing the TV
     # chyron from the bottom. Keep more of the person in narrower sources.
     crop_height = (
         f"if(gte(iw/ih\\,1.6)\\,min(ih*0.75\\,iw*{MAIN_H}/{OUT_W})\\,ih*0.75)"
     )
-    # Use the same safe area for studio panels, webcams and charts. Fit the
-    # surviving image into the window so faces keep their original proportions.
     if bloomberg_source:
-        crop_height = "if(gte(iw/ih\\,1.6)\\,ih*0.72\\,ih*0.75)"
+        crop_height = "if(gte(iw/ih\\,1.6)\\,ih*0.68\\,ih*0.75)"
     # The widescreen Bloomberg corner bug ends at row 114 on its 1080p feed.
     # Round upward to a chroma-aligned row for other copies of that format.
     top = "if(gte(iw/ih\\,1.6)\\,2*ceil(ih*116/1080/2)\\,0)" if bloomberg_source else "0"
     return (
         "[0:v]setpts=PTS-STARTPTS,"
         f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:{top},"
-        f"scale={OUT_W}:{MAIN_H}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
-        f"setsar=1,{MAIN_DEDUPE_FILTER},"
-        f"pad={OUT_W}:{OUT_H}:(ow-iw)/2:{MAIN_Y}+({MAIN_H}-ih)/2:color=black[base];"
+        f"{framing_filter(shots, OUT_W, MAIN_H, offset=offset, duration=duration)},"
+        f"{MAIN_DEDUPE_FILTER},pad={OUT_W}:{OUT_H}:0:{MAIN_Y}:color=black[base];"
         "[base][1:v]overlay=0:0:format=auto[v1]"
     )
 
@@ -737,9 +752,10 @@ def build_video_piece_filter(
     piece_start: float,
     piece_duration: float,
     timed_overlays: list[TimedOverlay],
-    bloomberg_source: bool = False,
+    bloomberg_source: bool = False, shots=(),
 ) -> str:
-    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source, shots=shots,
+                               offset=piece_start, duration=piece_duration)]
 
     previous = "v1"
     for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
@@ -764,6 +780,7 @@ def build_ffmpeg_command(
     timed_overlays: list[TimedOverlay],
     output: Path,
     threads: int,
+    shots=(),
 ) -> list[str]:
     duration = duration_of(clip)
     image_inputs: list[str] = []
@@ -771,7 +788,7 @@ def build_ffmpeg_command(
         image_inputs.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}", "-i", str(png)])
 
     filter_complex = build_filter_complex(
-        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip),
+        duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip), shots=shots,
     )
     return [
         "ffmpeg",
@@ -795,9 +812,9 @@ def build_ffmpeg_command(
 
 
 def build_filter_complex(
-    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False,
+    duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False, shots=(),
 ) -> str:
-    parts = [base_video_filter(bloomberg_source=bloomberg_source)]
+    parts = [base_video_filter(bloomberg_source=bloomberg_source, shots=shots, duration=duration)]
 
     previous = "v1"
     for idx, (_, start, end, y) in enumerate(timed_overlays, start=2):

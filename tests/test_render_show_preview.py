@@ -95,13 +95,14 @@ class ShowPreviewTests(unittest.TestCase):
               patch.object(preview, "review_show_subtitles") as review,
               patch.object(preview, "add_kc_commentary") as generate,
               patch.object(preview.subprocess, "run", side_effect=render) as renderer,
-              patch.object(preview, "validate_video"), patch.object(preview, "audit_cutaways", return_value=[]),
+              patch.object(preview, "validate_video"),
               patch.object(preview, "probe", return_value={})):
             preview.run(args)
         review.assert_not_called()
         generate.assert_not_called()
         renderer.assert_called_once()
         receipt = json.loads((args.out_dir / "receipt.json").read_text())
+        self.assertEqual(receipt["layout_version"], preview.LAYOUT_VERSION)
         self.assertEqual(receipt["commentary_version"], old_version)
         self.assertEqual(receipt["replayed_preview_sha256"], "previous-render")
 

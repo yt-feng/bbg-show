@@ -97,32 +97,17 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. Bilingual subtitles and KC commentary occupy 1,284 pixels of the
-height, including 976 pixels for the commentary. The black-and-gold layout
-centers the headline below an 84-pixel black top margin and keeps the guest
-in a separate byline. Each commentary card uses a single regular-weight paragraph
-at 48 pixels on the 1080p canvas with two or three phrases highlighted in gold. The centered KC slogan follows the last commentary line and sits above the gray
-footer, which credits the footage and cited research alongside the
-disclaimer and production note. Both China Show and Bloomberg Weekend use the
-same crop for widescreen Bloomberg footage. At 1080p it starts 116 pixels
-below the top and keeps 72% of the source height. The remaining image fits
-inside the interview window with its original proportions. Each commentary card stays
-on screen across several lines of dialogue. The planner uses
-`DEEPSEEK_API_KEY` to search for background material and stores the source
-URL and supporting excerpt with each cited card in `highlight_plan.json`.
+layout. The source video fills a 1080 × 768 window throughout the clip,
+including intervals that older plans reserved for illustrations. The renderer
+uses local face positions to frame each shot. When two speakers are too far
+apart for one crop, it places them side by side. The headline
+uses up to three lines at up to 138 pixels, with a separate guest byline.
+Bilingual subtitles sit below the video. KC commentary keeps the full text
+of each card, with regular type up to 36 pixels and gold highlights. The
+footer credits footage and cited research alongside the disclaimer.
 
-The first line and the closing seconds stay on the speaker. Between them,
-the renderer looks for subtitle boundaries roughly five to six seconds apart
-for 2.6–3-second cutaways. It selects a matching original illustration or
-composes a figure from the passage’s comparisons, amounts and questions.
-An image or figure can reappear after at least a minute. The footer identifies
-AI-generated material. [Original image library](tools/assets/kc_cutaways/SOURCES.md)
-
-To choose the image for a cutaway, add an entry such as
-`{"slot": 1, "path": "art/cinema.jpg"}` to the clip's `cutaway_images` array.
-Slot numbers start at one, and paths are relative to the plan.
-Existing entries with a numeric `start` keep that exact time when the full
-cutaway fits between the opening and closing shots.
+The planner stores each cited source URL and supporting excerpt with the
+corresponding card in `highlight_plan.json`.
 
 To replay one published clip on GitHub Actions, open **Test China Show Overlay**,
 select the branch containing the layout, and enter `published_plan_date`,
@@ -133,7 +118,7 @@ archive for both China Show and Bloomberg Weekend. An optional
 the archived daily title is used. For a layout-only comparison, enter a successful
 preview ID in `reviewed_run` to reuse its Chinese subtitles and KC copy. Both paths keep the original programme audio,
 English dialogue and cue timings. They check Chinese subtitles in context, using the official timed English captions
-when available. They then research and write the KC cards and select the cutaways. The artifact holds the MP4, editorial
+when available. They then research and write the KC cards. The artifact holds the MP4, editorial
 plan, and receipt for 14 days. Web results and generated commentary can change
 between runs. Pin both the code commit and the archive commit when comparing
 revisions.

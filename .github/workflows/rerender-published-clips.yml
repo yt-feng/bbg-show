@@ -19,7 +19,7 @@ on:
         description: Original Top Videos run ID for archives without asset IDs
         type: string
       retry_from_run:
-        description: Previous rebuild run for this collection and date (reuse its successful clips)
+        description: Previous rebuild run for this collection and date (reuse only successful clips with the current layout)
         type: string
 
 permissions:
@@ -109,7 +109,7 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
-          python -m pip install Pillow requests numpy jieba==0.42.1
+          python -m pip install Pillow requests numpy jieba==0.42.1 'opencv-python-headless>=4.10,<5'
       - uses: actions/download-artifact@v5
         with:
           name: kc-selection
@@ -165,9 +165,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$DIRECTORY"
           if ! git diff --staged --quiet; then
-            git commit -m "Rebuild published KC clips in $DIRECTORY"
+            layout=$(jq -er '.[0].layout_version' work/inventory.json)
+            git commit -m "Rebuild published KC clips in $DIRECTORY" -m "Layout $layout, Actions run $GITHUB_RUN_ID"
             for attempt in 1 2 3; do
               git pull --rebase origin main
+              # A new layout may have landed between collection and the push.
+              test "$layout" = "$(python -c 'from tools.kc_layout import LAYOUT_VERSION; print(LAYOUT_VERSION)')"
               if git push origin HEAD:main; then break; fi
               test "$attempt" -lt 3
               sleep "$attempt"

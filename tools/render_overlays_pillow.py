@@ -19,7 +19,7 @@ from typing import List, Optional, Sequence, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
 from wording_guard import placeholder_comment
-from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP
+from kc_layout import CAPTION_Y, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP
 
 # Colors
 WHITE = (255, 255, 255, 255)
@@ -549,121 +549,74 @@ def cover_highlights(title: str, proposed: list[str]) -> list[str]:
     return selected
 
 
+def headline_layout(draw, title, highlights, column, room, gap):
+    """Fit one to three balanced lines, keeping names, figures and clauses together."""
+    from itertools import combinations
+    from jieba import tokenize
+
+    chars = [(ch, i) for i, ch in enumerate(title)]
+    boundaries = {end for word, _, end in tokenize(title) if word not in {"不", "仅", "没", "与", "或", "和"}}
+    for number in re.finditer(r"\d+(?:\.\d+)?(?:[%％]|万亿|亿元|万人|年|月|日|亿|万)", title):
+        boundaries.difference_update(range(number.start() + 1, number.end()))
+    breaks = [token[0][1] for token in tokenize_for_wrap(title)[1:]
+              if token[0][1] in boundaries and title[token[0][1] - 1] not in "“‘（《"]
+    ranges = highlighted_ranges(title, highlights)
+    reference = get_font(100)
+    widths = [0.0]
+    for char in title:
+        widths.append(widths[-1] + text_width(draw, char, reference))
+
+    def penalty(cuts):
+        points = (0, *cuts, len(title))
+        lengths = [widths[b] - widths[a] for a, b in zip(points, points[1:])]
+        split_terms = sum(any(a < cut < b for a, b in ranges) for cut in cuts)
+        awkward = sum(title[cut - 1] not in "，、：。？；！,:;!?" for cut in cuts)
+        return max(lengths) + 0.25 * (max(lengths) - min(lengths)) + 85 * split_terms + 110 * awkward
+
+    choices = []
+    for count in (1, 2, 3):
+        cuts = min(combinations(breaks, count - 1), key=penalty, default=None)
+        if cuts is None:
+            continue
+        points = (0, *cuts, len(title))
+        lines = [trim_line(chars[a:b]) for a, b in zip(points, points[1:])]
+        if not all(lines):
+            continue
+        # Measure actual ink at the chosen size. A small horizontal adjustment
+        # keeps a complete phrase on one line without sacrificing headline height.
+        longest = max(line_width(draw, line, reference) for line in lines)
+        block = measured_block_height(draw, lines, reference, 0)
+        size = min(138, int(100 * column / (0.90 * longest)) + 2,
+                   int(100 * (room - gap * (count - 1)) / block) + 3)
+        while size >= 12:
+            face = get_font(size)
+            height = measured_block_height(draw, lines, face, gap)
+            scale = min(1.0, column / max(line_width(draw, line, face) for line in lines))
+            if height <= room and scale >= 0.90:
+                clause_breaks = sum(title[cut - 1] in "，：。？；！,:;!?" for cut in cuts)
+                score = size * scale ** 0.5 - 5 * (count - 1) + 3 * clause_breaks
+                choices.append((score, face, lines, height, scale))
+                break
+            size -= 1
+    if choices:
+        return max(choices, key=lambda choice: choice[0])[1:]
+    face, lines = fitting_layout(title, column, room, 36, 8, True, gap)
+    return face, lines, measured_block_height(draw, lines, face, gap), 1.0
+
+
 def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list[str]) -> None:
     """Center the headline and guest beneath the phone's camera cutout."""
-    if not title:
+    if not title.strip():
         return
     column = img.width - 72
     draw = ImageDraw.Draw(img)
-    by_font, by_lines = fitting_layout(byline, column, 40, 25, 13, False, 2, max_lines=2)
+    by_font, by_lines = fitting_layout(byline, column, 54, 29, 15, False, 2, max_lines=2)
     by_height = measured_block_height(draw, by_lines, by_font, 2)
-    guest_gap = 6 if by_lines else 0
-    title_room = MAIN_Y - TITLE_SAFE_TOP - 6 - guest_gap - by_height
-    line_gap = 3
-
-    # Keep a highlighted term or an English word together when a clause
-    # cannot fit. Punctuation marks the preferred headline breaks.
-    ranges = highlighted_ranges(title, highlights)
-    words = []
-    clauses = []
-    for token in tokenize_for_wrap(title):
-        start = token[0][1]
-        if words and any(left < start < right for left, right in ranges):
-            words[-1].extend(token)
-        else:
-            words.append(token.copy())
-        if not clauses or clauses[-1][-1][0] in "，、：。？；！,:;!?":
-            clauses.append([])
-        clauses[-1].extend(token)
-
-    def wrap_units(units, face):
-        lines = []
-        line = []
-        for unit in units:
-            line = append_wrapped_token(lines, line, unit, draw, face, column)
-        tail = trim_line(line)
-        if tail:
-            lines.append(tail)
-        return lines
-
-    chosen = None
-    for size in range(88, 19, -2):
-        face = get_font(size)
-        if text_width(draw, title, face) > 3 * column:
-            continue
-        # Prefer a complete clause when it fits within four pixels of the
-        # largest readable layout.
-        if all(line_width(draw, clause, face) <= column for clause in clauses):
-            natural = wrap_units(clauses, face)
-            block = measured_block_height(draw, natural, face, line_gap)
-            if len(natural) <= 3 and block <= title_room:
-                chosen = (face, natural, block)
-                break
-        if chosen is None:
-            wrapped = wrap_units(words, face)
-            block = measured_block_height(draw, wrapped, face, line_gap)
-            if len(wrapped) <= 3 and block <= title_room:
-                chosen = (face, wrapped, block)
-        if chosen is not None and size <= chosen[0].size - 4:
-            break
-    if chosen is None:
-        font, lines = fitting_layout(title, column, title_room, 20, 8, True, line_gap, max_lines=3)
-        height = measured_block_height(draw, lines, font, line_gap)
-    else:
-        font, lines, height = chosen
-
-    # A long highlighted phrase or an uneven clause can force an otherwise
-    # short headline into three small lines. Try a balanced two-line setting
-    # before accepting that drop. Keep the reference headline's 88px design
-    # untouched and limit horizontal condensation to ten percent.
-    from jieba import tokenize
-    word_ends = {end for word, _, end in tokenize(title) if word not in {"不", "仅", "没", "与", "或", "和"}}
-    for number in re.finditer(r"\d+(?:\.\d+)?(?:[%％]|万亿|亿元|万人|年|月|日|亿|万)", title):
-        word_ends.difference_update(range(number.start() + 1, number.end()))
-    horizontal_scale = 1.0
-    split_word = any(line[0][1] not in word_ends for line in lines[1:])
-    if font.size < 86 or split_word:
-        tokens = tokenize_for_wrap(title)
-        full = [ch for token in tokens for ch in token]
-        breaks = [token[0][1] for token in tokens[1:] if token[0][1] in word_ends]
-        floor = font.size - 2 if split_word else font.size + 2
-        for size in range(88, floor - 1, -2):
-            face = get_font(size)
-            if text_width(draw, title, face) > 2 * column / 0.90:
-                continue
-            candidates = []
-            for cut in breaks:
-                pair = [trim_line(full[:cut]), trim_line(full[cut:])]
-                if not all(pair):
-                    continue
-                widths = [line_width(draw, line, face) for line in pair]
-                scale = min(1.0, column / max(widths))
-                block = measured_block_height(draw, pair, face, line_gap)
-                if scale < 0.90 or block > title_room:
-                    continue
-                breaks_term = any(left < cut < right for left, right in ranges)
-                at_clause = pair[0][-1][0] in "，、：。？；！,:;!?"
-                rank = (breaks_term, not at_clause, abs(widths[0] - widths[1]))
-                candidates.append((rank, pair, scale, block))
-            if candidates:
-                _, lines, horizontal_scale, height = min(candidates, key=lambda entry: entry[0])
-                font = face
-                break
-
-    if len(lines) == 3 and by_lines:
-        # A three-line headline shares the fixed header with a smaller guest
-        # line. Keep the full title and leave the interview window untouched.
-        by_font, by_lines = fitting_layout(byline, column, 36, 21, 13, False, 2, max_lines=2)
-        by_height = measured_block_height(draw, by_lines, by_font, 2)
-        guest_gap, line_gap = 4, 1
-        title_room = MAIN_Y - TITLE_SAFE_TOP - 6 - guest_gap - by_height
-        for size in range(font.size + 2, 89, 2):
-            face = get_font(size)
-            block = measured_block_height(draw, lines, face, line_gap)
-            if block > title_room or any(line_width(draw, line, face) > column for line in lines):
-                break
-            font = face
-        height = measured_block_height(draw, lines, font, line_gap)
+    guest_gap = 12 if by_lines else 0
+    title_room = MAIN_Y - TITLE_SAFE_TOP - 10 - guest_gap - by_height
+    line_gap = 5
+    accents = cover_highlights(title, highlights)
+    font, lines, height, horizontal_scale = headline_layout(draw, title, accents, column, title_room, line_gap)
 
     canvas = img
     if horizontal_scale < 1:
@@ -678,7 +631,7 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
             return width / 2
         return (width - bounds[0] - bounds[2]) / 2 - offset
 
-    accents = highlighted_ranges(title, cover_highlights(title, highlights))
+    accents = highlighted_ranges(title, accents)
     y = TITLE_SAFE_TOP + (title_room - height) // 2
     for line in lines:
         draw_line_segments(title_draw, line, centered_x(line, font, canvas.width), y, font, WHITE, accents, YELLOW)
@@ -698,6 +651,7 @@ def render_static_overlay(job: dict) -> Image.Image:
     draw.rectangle((0, MAIN_Y, width, CAPTION_Y - 1), fill=(0, 0, 0, 0))
     x = 60
     byline, title = cover_titles(job.get("title", ""), job.get("titleLines") or [], job.get("speaker") or "")
+    title = re.sub(r"([？！?!])[:：]", r"\1", title)
     draw_cover_title(img, title, byline, job.get("titleHighlights") or [])
     draw_wrapped_text_with_highlights(
         img, job.get("cta") or "关注「KC桌面」，追踪国际热点", x, FOOTER_Y + 1,
@@ -737,7 +691,7 @@ def render_comment_overlay(job: dict) -> Image.Image:
     body = re.sub(r"\s*[\r\n]+\s*", "", body)
     draw = ImageDraw.Draw(img)
     scale = width / 1080
-    x = round(92 * scale)
+    x = round(62 * scale)
     column = width - 2 * x
     if height < 250 * scale:
         # Older render jobs allowed only a narrow strip for commentary.
@@ -746,9 +700,9 @@ def render_comment_overlay(job: dict) -> Image.Image:
     else:
         draw.line((x, round(8 * scale), width - x, round(8 * scale)),
                   fill=(95, 95, 95, 255), width=max(1, round(2 * scale)))
-        draw.text((x, round(39 * scale)), "KC 评论", fill=YELLOW,
-                  font=get_font(max(1, round(36 * scale)), bold=False), anchor="lt")
-        top, bottom, size = round(123 * scale), height - round(62 * scale), round(48 * scale)
+        draw.text((x, round(24 * scale)), "KC 评论", fill=YELLOW,
+                  font=get_font(max(1, round(30 * scale)), bold=False), anchor="lt")
+        top, bottom, size = round(COMMENT_BODY_TOP * scale), height - round(18 * scale), round(36 * scale)
 
     # A short card keeps the same type as a full card. Historical overlength
     # copy shrinks as a whole, retaining every line and its emphasis.
@@ -761,7 +715,7 @@ def render_comment_overlay(job: dict) -> Image.Image:
         boxes = [draw.textbbox((0, 0), line_text(line), font=font, anchor="ls") for line in lines]
         ascent = -min(box[1] for box in boxes)
         ink_height = ascent + max(box[3] for box in boxes)
-        pitch = ink_height + round(size * 20 / 48)
+        pitch = ink_height + round(size * 0.29)
         block_height = (len(lines) - 1) * pitch + ink_height
         if block_height <= available_height or size <= 1:
             break
