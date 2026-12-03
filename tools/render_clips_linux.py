@@ -7,6 +7,7 @@ Uses render_overlays_pillow.py instead of Swift, libx264 instead of VideoToolbox
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -19,13 +20,13 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_highlights import choose_comment_highlights
-from kc_commentary import editorial_problem, editorial_required, placeholder_comment
+from kc_commentary import editorial_problem, editorial_required
 from kc_layout import (  # noqa: E402
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
 from trump_filter import is_trump_related  # noqa: E402
-from wording_guard import sanitize_zh_wording  # noqa: E402
+from wording_guard import placeholder_comment, sanitize_zh_wording  # noqa: E402
 
 
 MAIN_DEDUPE_FILTER = "eq=brightness=0.006:contrast=1.018:saturation=1.012:gamma=1.002,unsharp=5:5:0.12"
@@ -195,7 +196,7 @@ def main() -> None:
             skipped_sensitive_topic += 1
             print(f"[{one_based}/{len(clips)}] Skipping sensitive-topic clip: {clip.get('title', '')}", flush=True)
             continue
-        if editorial_required(clip):
+        if editorial_required(clip) or clip.get("kc_commentary"):
             problem = editorial_problem(clip)
             if problem:
                 raise RenderError(f"Clip {one_based} needs complete KC commentary: {problem}. "
@@ -205,6 +206,9 @@ def main() -> None:
     rendered_count = 0
     for one_based, clip in renderable:
         output = args.out_dir / output_name(one_based, clip)
+        clip_dir = args.work_dir / f"clip_{one_based:02d}"
+        receipt = clip_dir / "rendered-commentary.json"
+        plan_sha = hashlib.sha256(json.dumps(clip, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         if output.exists() and not args.force:
             try:
                 validate_video(output, duration_of(clip))
@@ -215,11 +219,23 @@ def main() -> None:
                 print(f"[{one_based}/{len(clips)}] Removing incomplete output before rendering: {output} ({exc})", flush=True)
                 output.unlink()
             else:
-                print(f"[{one_based}/{len(clips)}] Validated existing video, skipping: {output}", flush=True)
-                rendered_count += 1
-                continue
+                if not any(clip.get(key) for key in ("subtitles", "comment", "subtitle_comments", "kc_commentary")):
+                    rendered_count += 1
+                    continue
+                # A playable MP4 may still contain commentary from an earlier plan.
+                # Retain it only if this renderer recorded the same plan and bytes.
+                try:
+                    prior = json.loads(receipt.read_text())
+                except (FileNotFoundError, ValueError):
+                    prior = {}
+                if isinstance(prior, dict) and prior.get("plan_sha256") == plan_sha:
+                    with output.open("rb") as stream:
+                        matches = hashlib.file_digest(stream, "sha256").hexdigest() == prior.get("mp4_sha256")
+                    if matches:
+                        print(f"[{one_based}/{len(clips)}] Reusing verified commentary render: {output}", flush=True)
+                        rendered_count += 1
+                        continue
 
-        clip_dir = args.work_dir / f"clip_{one_based:02d}"
         clip_dir.mkdir(parents=True, exist_ok=True)
 
         # Generate overlay PNGs
@@ -244,6 +260,9 @@ def main() -> None:
             output=output,
             threads=args.threads,
         )
+        with output.open("rb") as stream:
+            movie_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+        receipt.write_text(json.dumps({"plan_sha256": plan_sha, "mp4_sha256": movie_sha}))
         print(f"[{one_based}/{len(clips)}] Wrote: {output}", flush=True)
         rendered_count += 1
 
@@ -316,9 +335,9 @@ def render_overlay_images(
 
     timed_overlays: list[TimedOverlay] = []
     passages = []
-    # For a partial editorial plan, retain the old commentary just in its gaps.
-    full_commentary = cards and commentary.get("status") == "ready"
-    comment_by_index = {} if full_commentary else subtitle_comment_map(clip)
+    # Legacy caption-only plans can carry explicitly authored per-cue notes.
+    # Never use those notes to patch a gap in an editorial plan.
+    comment_by_index = {} if commentary or editorial_required(clip) else subtitle_comment_map(clip)
     for fallback_index, subtitle in enumerate(clip.get("subtitles", []), start=1):
         start, end = relative_times(clip, subtitle)
         if end <= start:
@@ -345,13 +364,8 @@ def render_overlay_images(
         })
         timed_overlays.append((png, start, end, CAPTION_Y))
 
-        if full_commentary:
-            continue
-        fallback_times = commentary_gaps(start, end, cards)
-        if not fallback_times:
-            continue
-        comment, comment_highlights = subtitle_comment_for_overlay(clip, subtitle, index, comment_by_index)
-        if comment:
+        if index in comment_by_index:
+            comment, comment_highlights = comment_by_index[index]
             comment_png = clip_dir / f"comment_{index:03d}.png"
             jobs.append({
                 "kind": "comment",
@@ -361,7 +375,7 @@ def render_overlay_images(
                 "comment": comment,
                 "commentHighlights": choose_comment_highlights(comment, comment_highlights, zh_highlights),
             })
-            timed_overlays.extend((comment_png, a, b, COMMENT_Y) for a, b in fallback_times)
+            timed_overlays.append((comment_png, start, end, COMMENT_Y))
 
     for number, card in enumerate(cards, 1):
         body = safe_zh_text(str(card["comment"]))
@@ -391,21 +405,6 @@ def render_overlay_images(
     return static_png, timed_overlays
 
 
-def commentary_gaps(start: float, end: float, cards: list[dict]) -> list[tuple[float, float]]:
-    """Find portions of this subtitle without an accepted editorial card."""
-    cursor = start
-    gaps = []
-    for card in cards:  # The plan stores cards in chronological order.
-        if card["start"] >= end:
-            break
-        if card["start"] > cursor:
-            gaps.append((cursor, card["start"]))
-        cursor = max(cursor, card["end"])
-    if cursor < end:
-        gaps.append((cursor, end))
-    return gaps
-
-
 def subtitle_index(subtitle: dict[str, Any], fallback: int) -> int:
     try:
         return int(subtitle.get("index", fallback))
@@ -426,7 +425,10 @@ def subtitle_comment_map(clip: dict[str, Any]) -> dict[int, tuple[str, list[str]
             idx = int(item.get("subtitle_index", item.get("index", 0)))
         except (TypeError, ValueError):
             continue
-        comment = normalize_kc_comment(str(item.get("comment", "")), body_max_chars=110)
+        source = str(item.get("comment") or "")
+        if placeholder_comment(source):
+            continue
+        comment = normalize_kc_comment(source, body_max_chars=110)
         if not comment or placeholder_comment(comment):
             continue
         highlights = item.get("comment_highlights", item.get("highlights", []))
@@ -440,23 +442,6 @@ def subtitle_comment_map(clip: dict[str, Any]) -> dict[int, tuple[str, list[str]
         ]
         mapped[idx] = (safe_comment, safe_highlights)
     return mapped
-
-
-def subtitle_comment_for_overlay(
-    clip: dict[str, Any],
-    subtitle: dict[str, Any],
-    index: int,
-    comment_by_index: dict[int, tuple[str, list[str]]],
-) -> tuple[str, list[str]]:
-    if index in comment_by_index:
-        return comment_by_index[index]
-
-    clip_comment = normalize_kc_comment(str(clip.get("comment", "")), body_max_chars=110)
-    if clip_comment and not placeholder_comment(clip_comment):
-        body = clip_comment.removeprefix("KC评论：")
-        return clip_comment, [body[:8]] if body else []
-
-    return "", []
 
 
 def normalize_kc_comment(comment: str, body_max_chars: int) -> str:

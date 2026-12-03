@@ -7,6 +7,26 @@ import re
 from typing import Any
 
 
+# Match a stock call to watch for a signal, not an explanation of what a
+# measured signal means. End at a clause boundary so quoted speech and the
+# following sentence cannot accidentally complete the pattern.
+SIGNAL_FILLER = re.compile(
+    r"(?:关注|盯住|盯紧|紧盯|留意|留心|观察|跟踪|追踪|看好|看)"
+    r"[^，,。！？!?；;：:]{0,55}?(?:这个|这一|这条|这个关键|这一关键|这个重要|这一重要)信号"
+    r"|(?:盯住|盯紧|紧盯)[^，,。！？!?；;：:]{0,24}信号(?=[，,。！？!?；;：:]|$)"
+    r"|(?:值得|需要|应当)(?:继续|持续)?关注[^，,。！？!?；;：:]{0,22}(?:信号|动向)(?=[。！？!?；;]|$)"
+    r"|(?:是关键信号|这里有新信号|背后有新信号)(?=[。！？!?；;]|$)"
+    r"|这条线索值得继续跟踪|这句是判断关键|这句话把[^。！？!?；;]{1,14}落到具体变量"
+)
+COMMENT_SCRIPT = str.maketrans("關註緊盯這個條鍵號訊蹤動應裡後變", "关注紧盯这个条键号讯踪动应里后变")
+
+
+def placeholder_comment(text: str) -> bool:
+    normalized = re.sub(r"\s+", "", text.translate(COMMENT_SCRIPT)).replace("讯号", "信号")
+    normalized = re.sub(r"^KC(?:评论|評論|点评|點評)[:：]", "", normalized)
+    return bool(SIGNAL_FILLER.search(normalized) or re.fullmatch(r"盯住.{0,12}[。！？]?", normalized))
+
+
 CHINA_CONTEXT_RE = re.compile(
     r"(中国|中资|中企|中概|内地|国内|人民币|楼市|房价|房地产|地产|A股|港股|"
     r"China|Chinese|Hong Kong|renminbi|yuan|property|housing|real estate)",

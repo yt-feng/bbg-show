@@ -82,11 +82,11 @@ class CutawayTests(unittest.TestCase):
         self.assertNotIn("交货期才会延长", excerpts)
         self.assertNotIn("观众比较的不再是“早看还是晚看”", excerpts)
         with patch.object(inserts, "metric_panel", wraps=inserts.metric_panel) as metric:
-            inserts.analysis_panel({}, {"comment": "如果运力不足，交货会延长两周。"}, [], str, 1, {}, 10)
+            inserts.analysis_panel({"comment": "如果运力不足，交货会延长两周。"}, [], str, 1, {}, 10)
             metric.assert_not_called()
         card = {"comment": "本场嘉宾谈到影院。票房另有报道。", "comment_highlights": ["影院", "票房"],
                 "visual_pair": {"left": "影院", "right": "票房", "relation": "观察"}}
-        self.assertIsNone(inserts.analysis_panel({}, card, [], str, 1, {}, 10))
+        self.assertIsNone(inserts.analysis_panel(card, [], str, 1, {}, 10))
 
     def test_photo_rich_passages_still_get_text_graphics_every_two_or_three_inserts(self):
         subjects = ["原油", "芯片", "航运", "楼市", "超市", "电网", "生产线", "数据中心", "主权基金"]
@@ -125,10 +125,10 @@ class CutawayTests(unittest.TestCase):
             {"claim": reported, "quote": "Reported by multiple outlets.", "source_id": "S1"},
         ]}
         with patch.object(inserts, "excerpt_panel", wraps=inserts.excerpt_panel) as excerpt:
-            inserts.analysis_panel({}, card, [], str, 0, {}, 10)
+            inserts.analysis_panel(card, [], str, 0, {}, 10)
         excerpt.assert_called_once_with(reported, "事件背景", 0)
         with patch.object(inserts, "metric_panel", wraps=inserts.metric_panel) as metric:
-            inserts.analysis_panel({}, {}, [{"zh": "影片先在院线上映，一周后才在线上推出。"}], str, 1, {}, 10)
+            inserts.analysis_panel({}, [{"zh": "影片先在院线上映，一周后才在线上推出。"}], str, 1, {}, 10)
         metric.assert_called_once_with("一周", "影片先在院线上映，一周后才在线上推出", "发言中的数字")
 
     def test_fact_rich_interview_uses_fresh_graphics_in_successive_windows(self):

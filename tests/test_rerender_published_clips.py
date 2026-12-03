@@ -49,6 +49,16 @@ class PublishedRebuildTests(unittest.TestCase):
         self.assertEqual(inventory.call_args.kwargs["prior_assets"], {"https://example.org/one": "original"})
         self.assertEqual(verify.call_count, 2)
 
+    def test_partial_show_rebuild_preserves_published_indices(self):
+        items = [{"index": index, "movie": f"{index}.mp4"} for index in range(1, 16)]
+        selected = rebuild.select_show_clips(items, "show", "1,10,11,12,13,14,15")
+        self.assertEqual([row["movie"] for row in selected], [f"{n}.mp4" for n in [1,10,11,12,13,14,15]])
+        for value in ["1,1", "0", "16", "2,"]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                rebuild.select_show_clips(items, "show", value)
+        with self.assertRaises(ValueError):
+            rebuild.select_show_clips(items, "top-videos", "1")
+
     def test_retry_blocks_foreign_workflow_and_changed_input_plan(self):
         run = {"repository": {"full_name": "org/repo"}, "head_repository": {"full_name": "org/repo"},
                "status": "completed", "path": ".github/workflows/different.yml", "head_branch": "main",
@@ -92,7 +102,12 @@ class PublishedRebuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             path = root / "highlight_plan.json"
-            plan = {"clips": [{"title": "a"}, {"title": "b"}]}
+            spoken = "票息收入不能抵消所有价格损失。"
+            body = "收益率走高时，旧券的卖出价格会下跌。持有至到期和提前卖出得到的回报可能不同。"
+            plan = {"clips": [{"title": name, "start": 0, "end": 7,
+                               "subtitles": [{"start": 0, "end": 7, "zh": spoken}]} for name in ("a", "b")]}
+            card = {"start": 0, "end": 7, "comment": body, "spoken_anchor": spoken,
+                    "comment_highlights": ["收益率", "旧券"]}
             rebuild.write_json(path, plan)
             items = []
             for i in (1, 2):
@@ -103,7 +118,7 @@ class PublishedRebuildTests(unittest.TestCase):
                 out = root / f"kc-render-{i}"
                 out.mkdir()
                 (out/"clip.mp4").write_bytes(b"new")
-                rebuild.write_json(out/"commentary.json", {"status": "ready", "cards": [i]})
+                rebuild.write_json(out/"commentary.json", {"status": "ready", "cards": [card]})
                 rebuild.write_json(out/"receipt.json", dict(**row, original_mp4=rebuild.digest(movie),
                                    original_plan=rebuild.digest(path), new_mp4=rebuild.digest(out/"clip.mp4")))
             (root/"2.mp4").write_bytes(b"late change")
@@ -112,10 +127,18 @@ class PublishedRebuildTests(unittest.TestCase):
             self.assertEqual((root/"1.mp4").read_bytes(), b"old")
             self.assertEqual(rebuild.read(path), plan)
             (root/"2.mp4").write_bytes(b"old")
+            commentary_path = root / "kc-render-2" / "commentary.json"
+            original = rebuild.read(commentary_path)
+            bad = dict(card, comment="收益率上行会让旧券卖价下降。接下来看美债市场这个信号。")
+            rebuild.write_json(commentary_path, {"status": "ready", "cards": [bad]})
+            with self.assertRaisesRegex(ValueError, "Archived commentary needs repair"):
+                rebuild.collect(items, root)
+            self.assertEqual((root/"1.mp4").read_bytes(), b"old")
+            rebuild.write_json(commentary_path, original)
             rebuild.collect(items, root)
             self.assertEqual((root/"1.mp4").read_bytes(), b"new")
             clips = rebuild.read(path)["clips"]
-            self.assertEqual([x["kc_commentary"]["cards"] for x in clips], [[1], [2]])
+            self.assertEqual([x["kc_commentary"]["cards"] for x in clips], [[card], [card]])
             self.assertTrue(all(c["kc_editorial_required"] for c in clips))
             rebuild.collect(items, root)  # rerun the publish job after a cloud sync error
             self.assertEqual(rebuild.read(path)["clips"], clips)

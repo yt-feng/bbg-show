@@ -157,6 +157,23 @@ class RenderRecoveryTests(unittest.TestCase):
         render.assert_called_once()
         self.assertEqual(self.output.read_bytes(), b"replacement")
 
+    def test_existing_movie_requires_same_commentary_plan_and_identical_render_bytes(self) -> None:
+        self.clip["subtitles"] = [{"start": 0, "end": 60, "zh": "市场的票息收入。"}]
+        argv = self.main_arguments()
+        with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video"), patch.object(
+                renderer, "render_overlay_images", return_value=(self.root / "static.png", [])), patch.object(
+                renderer, "render_clip", side_effect=lambda **args: args["output"].write_bytes(b"new")) as render:
+            renderer.main()
+            renderer.main()
+            self.assertEqual(render.call_count, 1)
+            self.output.write_bytes(b"another playable video")
+            renderer.main()
+            self.assertEqual(render.call_count, 2)
+            self.clip["subtitle_comments"] = [{"subtitle_index": 1, "comment": "已重写的逐句评论。"}]
+            (self.root / "plan.json").write_text(json.dumps({"clips": [self.clip]}))
+            renderer.main()
+            self.assertEqual(render.call_count, 3)
+
     def test_missing_commentary_for_later_clip_blocks_the_batch_before_rendering(self) -> None:
         argv = self.main_arguments()
         later = {**self.clip, "title": "Later clip", "kc_editorial_required": True,

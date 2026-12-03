@@ -22,7 +22,7 @@ from deepseek_api import get_deepseek_model  # noqa: E402
 from plan_speaker_full import clean_text, normalize_highlights, safe_zh  # noqa: E402
 from plan_speaker_highlights import ask_deepseek  # noqa: E402
 from trump_filter import remove_trump_clips_from_plan  # noqa: E402
-from wording_guard import WORDING_GUARD_PROMPT, sanitize_plan_wording, sanitize_zh_wording  # noqa: E402
+from wording_guard import WORDING_GUARD_PROMPT, placeholder_comment, sanitize_plan_wording, sanitize_zh_wording  # noqa: E402
 
 
 TITLE_LINE_LIMITS = (10, 12, 14)
@@ -2094,7 +2094,7 @@ Return JSON:
         "passes_china_frame": true,
         "passes_wording_guard": true
       }},
-      "comment": "KC评论：一句话解释为什么值得关注",
+      "comment": "KC评论：点明原话中哪个动作改变了谁的成本、收益或选择",
       "comment_highlights": ["关键词1"],
       "subtitle_comments": [
         {{
@@ -2225,6 +2225,8 @@ def normalize_comment_payload(
         comment = "KC评论：" + comment.removeprefix("KC评论:").removeprefix("KC点评：").removeprefix("点评：")
     if not comment:
         comment = fallback_comment
+    if placeholder_comment(comment):
+        return "", []
     if comment and not comment.startswith("KC评论："):
         comment = "KC评论：" + comment.removeprefix("KC评论:").removeprefix("KC点评：").removeprefix("点评：")
 
@@ -2232,6 +2234,8 @@ def normalize_comment_payload(
     if len(comment) > len(prefix) + body_max_chars:
         body = comment[len(prefix):] if comment.startswith(prefix) else comment
         comment = prefix + truncate_comment_body(body, body_max_chars)
+        if placeholder_comment(comment):
+            return "", []
 
     if isinstance(raw_highlights, list):
         raw_highlights = [

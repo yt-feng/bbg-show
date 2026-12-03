@@ -11,6 +11,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageOps
 
+from wording_guard import placeholder_comment
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
 from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font, tokenize_for_wrap
 
@@ -229,8 +230,8 @@ def editorial_excerpts(body):
                     yield part, "KC 观察"
 
 
-def analysis_panel(clip, card, subtitles, clean_text, index, shown, start):
-    body = clean_text(card.get("comment", "") or clip.get("comment", "")).removeprefix("KC评论：")
+def analysis_panel(card, subtitles, clean_text, index, shown, start):
+    body = clean_text(card.get("comment", "")).removeprefix("KC评论：")
     pair = card.get("visual_pair") or {}
     left, right = (clean_text(str(pair.get(key, ""))) for key in ("left", "right"))
     relation = pair.get("relation")
@@ -337,8 +338,8 @@ def render_cutaways(
     legacy_comments = {
         str(item.get("subtitle_index", item.get("index"))): item
         for item in clip.get("subtitle_comments", [])
-        if isinstance(item, dict)
-    }
+        if isinstance(item, dict) and not placeholder_comment(str(item.get("comment") or ""))
+    } if not commentary and not clip.get("kc_editorial_required") else {}
     last_shown = {}
     overlays = []
     seen_graphics = {}
@@ -403,9 +404,9 @@ def render_cutaways(
             # consecutive numeric or editorial graphics.
             if not topic or photos_since_graphic >= (2 if graphics_count % 2 == 0 else 1):
                 if local_matches:
-                    panel = analysis_panel({}, {}, [primary], clean_text, index, seen_graphics, start)
+                    panel = analysis_panel({}, [primary], clean_text, index, seen_graphics, start)
                 if panel is None:
-                    panel = analysis_panel(clip, card, subtitles, clean_text, index, seen_graphics, start)
+                    panel = analysis_panel(card, subtitles, clean_text, index, seen_graphics, start)
             if panel is not None:
                 photos_since_graphic = 0
                 graphics_count += 1

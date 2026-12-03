@@ -250,6 +250,12 @@ class JianguoyunWebDavTests(unittest.TestCase):
             with self.assertRaisesRegex(sync.JianguoyunSyncError, "require --original-ref"):
                 sync.sync_files(mock_target, files=files, kind="show", remote_date="2026-12-01", overwrite_existing=True)
             mock_target.ensure_collection.assert_not_called()
+            mock_target.remote_size.return_value = None
+            mock_target.remote_sha256.return_value = hashlib.sha256(files[1].read_bytes()).digest()
+            mock_target.remote_size.side_effect = [None, files[1].stat().st_size]
+            self.assertEqual(sync.sync_files(mock_target, files=files, kind="show", remote_date="2026-11-30",
+                             overwrite_existing=True, original_blobs=blobs, selected_files={files[1]}), (1, 0, 0))
+            mock_target.upload.assert_called_once_with(files[1], ["2026-11-30", "BBG Show", names[files[1]]])
             with self.assertRaisesRegex(sync.JianguoyunSyncError, "paths differ"):
                 sync.published_blob_ids(source, ref, files[:1])
             with self.assertRaisesRegex(sync.JianguoyunSyncError, "share a single remote name"):

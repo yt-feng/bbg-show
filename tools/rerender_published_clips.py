@@ -123,10 +123,23 @@ def verify_retry_input(root, repo, sha, items, previous):
             raise ValueError(f"Published input plan changed since the original selection: {name}")
 
 
-def retry_selection(root, repo, run_id, kind, date, log=None):
+def select_show_clips(items, kind, specification):
+    if not specification:
+        return items
+    if kind != "show" or not re.fullmatch(r"[1-9][0-9]*(?:,[1-9][0-9]*)*", specification):
+        raise ValueError("Use comma-separated positive clip numbers from the published show")
+    numbers = [int(value) for value in specification.split(",")]
+    selected = [row for row in items if row["index"] in numbers]
+    if len(set(numbers)) != len(numbers) or sorted(row["index"] for row in selected) != sorted(numbers):
+        raise ValueError("Missing, ambiguous or duplicate published clip number")
+    return selected
+
+
+def retry_selection(root, repo, run_id, kind, date, log=None, show_clips=None):
     old, inherited, direct, sha = prior_run(repo, run_id, kind, date)
     assets = {r["identity"]["canonical_url"]: r["identity"]["asset_id"] for r in old}
     items = inventory(root, kind, date, log, prior_assets=assets if not log else None)
+    items = select_show_clips(items, kind, show_clips)
     verify_retry_input(root, repo, sha, items, old)
     sources = {str(i): str(run_id) for i in direct}
     # If a retry itself failed, reuse still-available results directly from
@@ -281,6 +294,10 @@ def collect(items, source):
             original_hashes[plan_path] = digest(plan_path)
         clip = plans[plan_path]["clips"][row["index"] - 1]
         commentary = read(artifact / "commentary.json")
+        # Retried batches may contain artifacts made by an older renderer.
+        problem = editorial_problem(dict(clip, kc_editorial_required=True), commentary)
+        if problem:
+            raise ValueError(f"Archived commentary needs repair for {movie}: {problem}")
         actual = digest(movie)
         if actual == receipt["new_mp4"] and clip.get("kc_editorial_required") and clip.get("kc_commentary") == commentary:
             continue  # Retry after publication succeeded but delivery was interrupted.
@@ -303,6 +320,7 @@ def main():
     make.add_argument("date")
     make.add_argument("--top-log", type=Path)
     make.add_argument("--out", required=True, type=Path)
+    make.add_argument("--show-clips")
     make.add_argument("--retry-from-run")
     make.add_argument("--repo")
     make.add_argument("--reused-out", type=Path)
@@ -325,9 +343,9 @@ def main():
         if args.retry_from_run:
             if not args.repo or not args.reused_out:
                 parser.error("--retry-from-run requires --repo and --reused-out")
-            items, reused = retry_selection(Path("."), args.repo, args.retry_from_run, args.kind, date, args.top_log)
+            items, reused = retry_selection(Path("."), args.repo, args.retry_from_run, args.kind, date, args.top_log, args.show_clips)
         else:
-            items = inventory(Path("."), args.kind, date, args.top_log)
+            items = select_show_clips(inventory(Path("."), args.kind, date, args.top_log), args.kind, args.show_clips)
         write_json(args.out, items)
         if args.reused_out:
             write_json(args.reused_out, reused)

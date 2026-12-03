@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import kc_commentary as kc
-from render_clips_linux import commentary_gaps
+from tempfile import TemporaryDirectory
+import render_clips_linux as renderer
 
 
 class KCCommentaryTests(unittest.TestCase):
@@ -64,10 +65,9 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual((cards[-1]["start"],cards[-1]["end"],cards[-1]["spoken_anchor"]),(88.16,117.1,distribution))
 
     def test_strict_renderer_rejects_a_partial_or_falsely_ready_plan_and_no_template_can_fill_it(self):
-        from render_clips_linux import subtitle_comment_for_overlay, subtitle_comment_map
         clip = {"start":0,"end":30,"subtitles":[{"start":0,"end":30,"zh":"这次不同，是因为公司在海外设厂。","zh_highlights":["这次不同"]}],
                 "subtitle_comments":[{"subtitle_index":1,"comment":"KC评论：盯住这次不同这个信号"}]}
-        self.assertEqual(subtitle_comment_for_overlay(clip,clip["subtitles"][0],1,subtitle_comment_map(clip)),("",[]))
+        self.assertEqual(renderer.subtitle_comment_map(clip), {})
         sharp = {"start":0,"end":30,"comment":"KC评论：盯住这次不同这个信号","spoken_anchor":"因为公司在海外设厂","comment_highlights":["这次不同","信号"]}
         self.assertTrue(kc.editorial_problem(clip,{"status":"ready","cards":[sharp]}))
         self.assertTrue(kc.editorial_problem(clip,{"status":"partial","cards":[sharp]}))
@@ -269,11 +269,33 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(kc.dated_source_claim(claim, "2026-11-29"), "按当时公布的安排，《马登》于11月18日上线")
         self.assertEqual(kc.dated_source_claim(claim, "2026-11-01"), claim)
 
-    def test_partial_plan_only_fills_uncovered_subtitle_times(self):
-        cards = [{"start": 0, "end": 17}, {"start": 34, "end": 51}]
-        self.assertEqual(commentary_gaps(15, 39, cards), [(17, 34)])
-        self.assertEqual(commentary_gaps(4, 9, cards), [])
-        self.assertEqual(commentary_gaps(55, 60, cards), [(55, 60)])
+    def test_editorial_gaps_do_not_inherit_legacy_or_highlight_text(self):
+        clip = {"start": 0, "end": 10, "title": "美债回报", "comment": "KC评论：关注美债市场这个信号",
+                "subtitles": [{"index": i, "start": (i-1)*5, "end": i*5, "zh": "收益率仍在上行。"}
+                              for i in (1, 2)],
+                "subtitle_comments": [{"subtitle_index": 1, "comment": "票息先计入持有收益。"}]}
+        with TemporaryDirectory() as tmp, patch.object(renderer, "run_render_command"), patch(
+                "kc_cutaways.render_cutaways", return_value=[]):
+            directory = Path(tmp)
+            for editorial in (False, True):
+                clip["kc_editorial_required"] = editorial
+                renderer.render_overlay_images(directory / "renderer", directory, clip)
+                jobs = json.loads((directory / "overlay_batch.json").read_text())["jobs"]
+                self.assertEqual([j["comment"] for j in jobs if j["kind"] == "comment"],
+                                 [] if editorial else ["KC评论：票息先计入持有收益"])
+                self.assertEqual(len([j for j in jobs if j["kind"] == "subtitle"]), 2)
+
+    def test_filler_rejected_in_finished_cards_and_archived_overlay_batches(self):
+        from render_overlays_pillow import render_comment_overlay
+        for filler in ("盯住美债市场这个信号", "关注美债市场这个信号。",
+                       "接下来，请留意库存回升这一信号！", "持有期回报需另算。關注美元這個訊號。",
+                       "资金面是关键信号。还要看实际期限。"):
+            with self.subTest(filler=filler):
+                self.assertTrue(kc.placeholder_comment(filler))
+                with self.assertRaisesRegex(ValueError, "signal placeholder"):
+                    render_comment_overlay({"width": 1080, "height": 300, "comment": filler})
+        self.assertFalse(kc.placeholder_comment("收益率上升会压低旧券价格。关注持有期限，才能区分票息收入和卖出亏损。"))
+        self.assertFalse(kc.placeholder_comment("铁路信号灯的订单从本季起计入交付。"))
 
     def test_repair_preserves_accepted_cards_and_reuses_valid_draft(self):
         clip = {"title": "影院", "start": 0, "end": 35, "subtitles": [
