@@ -432,6 +432,32 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertIn("可能",output["cards"][0]["comment"])
         self.assertTrue(output["cards"][0]["comment"].endswith("。"))
 
+    def test_recovery_can_fit_a_shorter_uncited_opening_without_another_model_call(self):
+        quote = "我们计划在当地建三个零件仓库，目前还没有全部建好。"
+        short = "公司还没有在海外建立全部3个售后维修备件仓库。"
+        clip = {"start": 0, "end": 32.93, "subtitles": [{"start": 0, "end": 32.93, "zh": quote}]}
+        seed = {"index": 1, "quote_index": 1, "spoken_anchor": quote,
+                "observation": "公司原本打算把配件放在离海外经销商更近的地方，方便当地售后人员随时取货，但目前还没有在海外建立全部3个备件仓库",
+                "analysis": "把备件放到当地，客户等待维修的时间有机会缩短，但公司也得提前租仓并储备零件，即使没有客户来要求维修，仓库租金和人员工资也要照付，所以收入增长也可能暂时压低利润。",
+                "follow_through": "要判断本地服务是否值得，可以看同一批客户的复购变化，同时对照维修费用的支出，避免把同期涨价所带来的利润增加全算到服务改善头上。",
+                "comment_highlights": ["提前租仓", "维修费用"]}
+        options = {"observation_options": [short], "analysis_options": [], "follow_through_options": []}
+        with patch.object(kc, "request_deepseek_json", side_effect=[dict(seed), options]) as api:
+            result = kc.recover_transcript_windows("abc", clip, {"cards": []})
+        self.assertEqual(api.call_count, 2)
+        self.assertIn("observation_lengths", api.call_args.args[2])
+        self.assertEqual(result["status"], "ready")
+        card = result["cards"][0]
+        self.assertEqual(card["comment"], short + seed["analysis"] + seed["follow_through"])
+        self.assertEqual(card["spoken_anchor"], quote)
+        window = {"index": 1, "start": 0, "end": 32.93, "reading_target": 180, "dialogue": quote}
+        for bad in (short.replace("3", "4"), short.replace("还没有", "已经"), short.replace("3", "")):
+            self.assertIsNone(kc.choose_shorter_card(dict(options, observation_options=[bad]), seed,
+                                                     window, [], final_repair=False))
+        fact = {"window_index": 1, "claim": seed["observation"], "source_id": "S1", "quote": quote}
+        self.assertIsNone(kc.choose_shorter_card(options, seed, window, [fact], final_repair=False))
+        self.assertNotIn("observation_options", kc.shorter_versions_prompt(window, seed, cited=True))
+
     def test_short_transcript_window_uses_its_own_budgets(self):
         clip = {"start": 0, "end": 21, "subtitles": [
             {"start": 0, "end": 21, "zh": "海外经销商要建立当地维修点和配件仓库。"}]}
@@ -464,7 +490,7 @@ class KCCommentaryTests(unittest.TestCase):
                     side_effect=[dict(overlong), rejected, dict(response)]) as api:
                 result = kc.recover_transcript_windows("abc", clip, {"cards": [earlier]})
             self.assertEqual(api.call_count, 3)
-            self.assertIn("fixed_opening", api.call_args_list[1].args[2])
+            self.assertIn("observation_options", api.call_args_list[1].args[2])
             final_prompt = api.call_args.args[2]
             for text in (previous, current, current_end, "quote_options", "用一句更短的前提"):
                 self.assertIn(text, final_prompt)

@@ -461,31 +461,44 @@ def fit_card(window: dict, observation: str, analysis: str, follow_through: str,
                           {"observation": observation, "analysis": analysis, "follow_through": follow_through})
 
 
-def shorter_versions_prompt(window: dict, seed: dict) -> str:
+def shorter_versions_prompt(window: dict, seed: dict, *, cited: bool = False) -> str:
     """Give the editor independent budgets, including spare space for Latin names."""
     opening = compact(seed["observation"]).rstrip("。！？")
-    budget = min(window["reading_target"] - character_units(opening) - 1,
-                 MAX_COMMENT_CHARS - len(opening) - 1)
-    prompt = """保留原始首句与原话来源。仅改写原稿的两项，分别给三种长度的完整中文句子，按短、中、长排列。
+    data = {"window": window, "draft": seed}
+    if cited:
+        data["fixed_opening"] = opening
+        budget = min(window["reading_target"] - character_units(opening) - 1,
+                     MAX_COMMENT_CHARS - len(opening) - 1)
+        instruction = "保留外部引文首句，原样使用 fixed_opening。"
+    else:
+        opening_target = min(len(opening), max(12, round(window["reading_target"] * .16)))
+        data["observation_lengths"] = [opening_target, round(opening_target * 1.3)]
+        budget = window["reading_target"] - opening_target - 1
+        instruction = ("另在返回的 JSON 中增加 observation_options 数组，按 observation_lengths 给两种更短的完整首句，"
+                       "只依据当段原话，保留主体、动作、数字、条件和否定。短首句也要能与后两项自由搭配。")
+    prompt = instruction + """保留原话来源。分析与后果分别给三种长度的完整中文句子，按短、中、长排列。
 每个 analysis 都表达同一具体判断及其因果，每个 follow_through 都给同一后果、限制或检验方法；两组可自由搭配，无需引用“前者”等代词。
-保持原稿的主体、数值、单位、时间、否定和不确定性。不要添加新事实、数字或引用。spoken_anchor 沿用原锚点，缺失则逐字摘录当前窗口的一句。不要输出整张卡、计数字段或半句。仅返回
+保持原稿的主体、数值、单位、时间、否定和不确定性。不要添加新事实、数字或引用。spoken_anchor 沿用原锚点，缺失则逐字摘录当前窗口的一句。不要输出整张卡、计数字段或半句。按上述要求返回 JSON，基本字段如下
 {"spoken_anchor":"当段原话","analysis_options":["短版","中版","长版"],"follow_through_options":["短版","中版","长版"]}。
 """
-    return prompt + json.dumps({"window": window, "draft": seed, "fixed_opening": opening,
-                                "analysis_lengths": [max(20, round(budget * f)) for f in (.35, .52, .64)],
-                                "follow_through_lengths": [max(15, round(budget * f)) for f in (.24, .36, .48)]},
-                               ensure_ascii=False)
+    data["analysis_lengths"] = [max(20, round(budget * f)) for f in (.35, .52, .64)]
+    data["follow_through_lengths"] = [max(15, round(budget * f)) for f in (.24, .36, .48)]
+    return prompt + json.dumps(data, ensure_ascii=False)
 
 
 def choose_shorter_card(raw: dict, seed: dict, window: dict, facts: list, *, final_repair: bool) -> dict | None:
     fields = []
-    for name in ("analysis", "follow_through"):
+    cited = seed.get("use_fact", True) is not False and any(f["window_index"] == window["index"] for f in facts)
+    for name in ("observation", "analysis", "follow_through"):
         original = compact(seed.get(name))
-        choices = raw.get(name + "_options")
+        choices = raw.get(name + "_options", [])
+        if name == "observation" and cited:
+            choices = []
         if not isinstance(choices, list):
             return None
         options = [original]
-        numbers = set(re.findall(r"\d+(?:[.,]\d+)*%?", original))
+        number = r"\d+(?:[.,]\d+)*(?:[%％]|[万亿千百]+|美元|元|年|月|日|倍|成|个基点)?"
+        numbers = set(re.findall(number, original))
         for option in choices[:3]:
             if not isinstance(option, str):
                 continue
@@ -493,7 +506,8 @@ def choose_shorter_card(raw: dict, seed: dict, window: dict, facts: list, *, fin
             if (not 12 <= len(text) < len(original) or not text.endswith(("。", "？", "！"))
                     or placeholder_comment(text) or re.search(r"^(?:值得|需要|应当)(?:继续|持续)?关注.{0,22}(?:信号|变化|动向)[。！？]$", text)):
                 continue
-            if not set(re.findall(r"\d+(?:[.,]\d+)*%?", text)).issubset(numbers):
+            revised_numbers = set(re.findall(number, text))
+            if not revised_numbers.issubset(numbers) or (name == "observation" and revised_numbers != numbers):
                 continue
             if SequenceMatcher(None, original, text, autojunk=False).find_longest_match().size < 4:
                 continue
@@ -501,19 +515,22 @@ def choose_shorter_card(raw: dict, seed: dict, window: dict, facts: list, *, fin
             # claim, even when it is the closest fit numerically.
             if any(re.search(group, original) and not re.search(group, text) for group in
                    (r"不能|不足以|无法|未必|不一定|并非|不等于", r"如果|若|倘若|除非|只有|假如",
+                    r"没有|尚未|仍未|并未|不会|不再|未能|不排除",
                     r"可能|或许|未必|不一定|有望|或可")):
                 continue
+            if name == "observation":
+                text = text.rstrip("。！？")
             if text not in options:
                 options.append(text)
         fields.append(options)
     candidates = []
-    for reason, payoff in product(*fields):
-        text = compact(seed["observation"]).rstrip("。！？") + "。" + reason + payoff
+    for opening, reason, payoff in product(*fields):
+        text = opening.rstrip("。！？") + "。" + reason + payoff
         if not reason or not payoff or len(text) > MAX_COMMENT_CHARS:
             continue
-        candidates.append((abs(character_units(text) - window["reading_target"]), reason, payoff))
-    for _, reason, payoff in sorted(candidates):
-        item = dict(seed, index=window["index"], analysis=reason, follow_through=payoff,
+        candidates.append((abs(character_units(text) - window["reading_target"]), opening, reason, payoff))
+    for _, opening, reason, payoff in sorted(candidates):
+        item = dict(seed, index=window["index"], observation=opening, analysis=reason, follow_through=payoff,
                     spoken_anchor=seed.get("spoken_anchor") or raw.get("spoken_anchor"),
                     comment_highlights=combined_highlights(raw, seed))
         try:
@@ -865,7 +882,8 @@ current dialogue 是本段的原话。previous_dialogue 是上一整段访谈，
                     instruction += "\n每次完整重写必须在 JSON 中加 spoken_anchor，逐字摘取当前 window.dialogue 中6–120个连续字符。仅补写/缩稿可沿用原锚点。"
                     repair_prompt = instruction + "\n" + json.dumps(data, ensure_ascii=False)
                     if category == "too_long" and attempt == 1:
-                        repair_prompt = shorter_versions_prompt(window, seed)
+                        repair_prompt = shorter_versions_prompt(
+                            window, seed, cited=bool(fact) and seed.get("use_fact", True) is not False)
                     fixed = request_deepseek_json(api_key, EDITOR, repair_prompt,
                                                  temperature=0.25, timeout=100, attempts=2, model=review_model)
                 except DeepSeekAPIError:
@@ -1072,10 +1090,11 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                     raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=.25, timeout=100, attempts=2,
                                                model=os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL)
                     card = choose_shorter_card(raw, long_seed, window, [], final_repair=attempt == 2) if long_seed else None
-                    if long_seed and not card and ("analysis_options" in raw or "follow_through_options" in raw):
+                    option_keys = ("observation_options", "analysis_options", "follow_through_options")
+                    if long_seed and not card and any(key in raw for key in option_keys):
                         counts = {key: [len(v) for v in raw[key] if isinstance(v, str)][:3]
-                                  for key in ("analysis_options", "follow_through_options") if isinstance(raw.get(key), list)}
-                        raise ValueError(f"no valid combination with the fixed opening; option lengths: {counts}")
+                                  for key in option_keys if isinstance(raw.get(key), list)}
+                        raise ValueError(f"no valid combination within the window; option lengths: {counts}")
                     selected = raw.get("quote_index")
                     if str(selected).isdigit() and int(selected) in window["quote_options"]:
                         raw["spoken_anchor"] = window["quote_options"][int(selected)]
