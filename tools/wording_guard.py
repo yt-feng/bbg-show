@@ -7,24 +7,29 @@ import re
 from typing import Any
 
 
-# Match a stock call to watch for a signal, not an explanation of what a
-# measured signal means. End at a clause boundary so quoted speech and the
-# following sentence cannot accidentally complete the pattern.
+# Keep a clause boundary unless the following clause is itself a stock appeal.
 SIGNAL_FILLER = re.compile(
     r"(?:关注|盯住|盯紧|紧盯|留意|留心|观察|跟踪|追踪|看好|看)"
-    r"[^，,。！？!?；;：:]{0,55}?(?:这个|这一|这条|这个关键|这一关键|这个重要|这一重要)信号"
-    r"|(?:盯住|盯紧|紧盯)[^，,。！？!?；;：:]{0,24}信号(?=[，,。！？!?；;：:]|$)"
+    r"[^，,。！？!?；;：:]{0,55}?[，,：:]?(?:这(?:个|一|条|一项|项|一种|一个)(?:关键|重要)?)信号(?!灯)"
+    r"|(?:关注|留意|盯住|盯紧|紧盯)[^，,。！？!?；;：:]{0,24}信号(?=[。！？!?；;]|$)"
+    r"|(?:盯住|盯紧|紧盯)[^，,。！？!?；;：:]{0,24}信号(?=[，,])"
     r"|(?:值得|需要|应当)(?:继续|持续)?关注[^，,。！？!?；;：:]{0,22}(?:信号|动向)(?=[。！？!?；;]|$)"
     r"|(?:是关键信号|这里有新信号|背后有新信号)(?=[。！？!?；;]|$)"
     r"|这条线索值得继续跟踪|这句是判断关键|这句话把[^。！？!?；;]{1,14}落到具体变量"
 )
-COMMENT_SCRIPT = str.maketrans("關註緊盯這個條鍵號訊蹤動應裡後變", "关注紧盯这个条键号讯踪动应里后变")
+# Older vertical packages generated these entire sentences from short keywords.
+LEGACY_FILLER = re.compile(
+    r"(?:^|[。！？!?；;])(?:盯住.{0,12}|[^。！？!?；;]{1,8}背后是[^。！？!?；;]{1,8}的再定价"
+    r"|这里的重点不是数字[，,]而是[^。！？!?；;]{1,8}|[^。！？!?；;]{1,8}说明压力已经传到微观层面)"
+    r"(?=[。！？!?；;]|$)"
+)
+COMMENT_SCRIPT = str.maketrans("關註緊盯這個條鍵號訊蹤動應裡後變項種", "关注紧盯这个条键号讯踪动应里后变项种")
 
 
 def placeholder_comment(text: str) -> bool:
-    normalized = re.sub(r"\s+", "", text.translate(COMMENT_SCRIPT)).replace("讯号", "信号")
+    normalized = re.sub(r"[\s\u200b\ufeff]+", "", text.translate(COMMENT_SCRIPT)).replace("讯号", "信号")
     normalized = re.sub(r"^KC(?:评论|評論|点评|點評)[:：]", "", normalized)
-    return bool(SIGNAL_FILLER.search(normalized) or re.fullmatch(r"盯住.{0,12}[。！？]?", normalized))
+    return bool(SIGNAL_FILLER.search(normalized) or LEGACY_FILLER.search(normalized))
 
 
 CHINA_CONTEXT_RE = re.compile(

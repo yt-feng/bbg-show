@@ -289,13 +289,46 @@ class KCCommentaryTests(unittest.TestCase):
         from render_overlays_pillow import render_comment_overlay
         for filler in ("盯住美债市场这个信号", "关注美债市场这个信号。",
                        "接下来，请留意库存回升这一信号！", "持有期回报需另算。關注美元這個訊號。",
-                       "资金面是关键信号。还要看实际期限。"):
+                       "资金面是关键信号。还要看实际期限。",
+                       "关注开发成本，这个信号值得跟踪。", "关注美债市场这一项信号",
+                       "關注美元，這項訊號值得追蹤。", "这里的重点不是数字，而是美债市场",
+                       "毛利率说明压力已经传到微观层面", "运费背后是利润的再定价"):
             with self.subTest(filler=filler):
                 self.assertTrue(kc.placeholder_comment(filler))
                 with self.assertRaisesRegex(ValueError, "signal placeholder"):
                     render_comment_overlay({"width": 1080, "height": 300, "comment": filler})
         self.assertFalse(kc.placeholder_comment("收益率上升会压低旧券价格。关注持有期限，才能区分票息收入和卖出亏损。"))
         self.assertFalse(kc.placeholder_comment("铁路信号灯的订单从本季起计入交付。"))
+
+    def test_overlapping_saved_cards_are_reconciled_before_rewriting(self):
+        spoken = "收益率上行时，同一笔票息的吸引力下降。"
+        clip = {"start": 0, "end": 7, "subtitles": [{"start": 0, "end": 7, "zh": spoken}]}
+        card = {"start": 0, "end": 7, "spoken_anchor": spoken,
+                "comment": "收益率上升时旧券价格下降。到期持有和中途卖出的回报需要分开算。",
+                "comment_highlights": ["收益率", "旧券"]}
+        duplicate = dict(card, end=6.9)
+        clip["kc_commentary"] = {"status": "ready", "version": kc.COMMENTARY_VERSION,
+                                 "cards": [duplicate, card, dict(card)]}
+        with patch.dict(kc.os.environ, {"DEEPSEEK_API_KEY": "test"}), patch.object(
+                kc, "request_deepseek_json") as request:
+            kc.add_kc_commentary({"clips": [clip]})
+        self.assertEqual(kc.editorial_problem(clip), "")
+        self.assertEqual(len(clip["kc_commentary"]["cards"]), 1)
+        self.assertEqual(clip["kc_commentary"]["cards"][0]["end"], 7)
+        request.assert_not_called()
+
+    def test_missing_source_is_reopened_instead_of_reusing_an_invalid_complete_card(self):
+        spoken = "收益率上行时，同一笔票息的吸引力下降。"
+        clip = {"start": 0, "end": 7, "subtitles": [{"start": 0, "end": 7, "zh": spoken}]}
+        card = {"start": 0, "end": 7, "spoken_anchor": spoken,
+                "comment": "收益率上升时旧券价格下降。到期持有和中途卖出的回报需要分开算。",
+                "comment_highlights": ["收益率", "旧券"],
+                "evidence": [{"source_id": "missing", "quote": spoken, "claim": "旧券价格下降"}]}
+        with patch.object(kc, "request_deepseek_json", side_effect=ValueError("unavailable")) as request:
+            result = kc.recover_transcript_windows("test", clip, {"status": "ready", "cards": [card]})
+        self.assertTrue(request.called)
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["cards"], [])
 
     def test_repair_preserves_accepted_cards_and_reuses_valid_draft(self):
         clip = {"title": "影院", "start": 0, "end": 35, "subtitles": [

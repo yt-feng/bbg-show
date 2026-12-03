@@ -77,6 +77,37 @@ class PublishedRebuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "selection differs"):
                     rebuild.verify_retry_input(root, "org/repo", "archivedsha", items, [])
 
+    def test_retry_after_publication_only_accepts_selected_receipted_commentary(self):
+        original = {"clips": [{"title": "unselected"}, {"title": "selected", "start": 15}]}
+        rows = [{"plan": "plan.json", "index": 2, "identity": {"canonical_url": "show", "asset_id": "a"}}]
+        published = dict(original["clips"][1], kc_editorial_required=True, kc_commentary={"status": "ready"})
+        current = {"clips": [original["clips"][0], published]}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            rebuild.write_json(root / "plan.json", current)
+            # The newest retry inherited the original rendering from an earlier run.
+            latest = (rows, {"1": "111"}, set(), "after")
+            earlier = (rows, {}, {1}, "before")
+            with (patch.object(rebuild, "prior_run", side_effect=[latest, earlier]),
+                  patch.object(rebuild, "inventory", return_value=rows),
+                  patch.object(rebuild, "gh", side_effect=["new", "old", json.dumps(original)]),
+                  patch.object(subprocess, "check_output", return_value="new")):
+                items, reused = rebuild.retry_selection(root, "owner/repo", "222", "show", "2026-11-29")
+            self.assertEqual(items, rows)
+            self.assertEqual(reused, {"1": "111"})
+            with patch.object(rebuild, "gh", return_value="different"):
+                with self.assertRaisesRegex(ValueError, "input plan changed"):
+                    rebuild.verify_retry_input(root, "owner/repo", "before", rows, rows, {})
+            for changed in (
+                {"clips": [{"title": "changed"}, published]},
+                {"clips": [original["clips"][0], dict(published, start=17)]},
+                dict(current, speaker="new speaker"),
+            ):
+                rebuild.write_json(root / "plan.json", changed)
+                with patch.object(rebuild, "gh", side_effect=["old", json.dumps(original)]):
+                    with self.assertRaisesRegex(ValueError, "input plan changed"):
+                        rebuild.verify_retry_input(root, "owner/repo", "before", rows, rows, {"1": "111"})
+
     def test_reused_artifact_does_not_override_current_render(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(rebuild, "gh") as gh:
             base = Path(tmp)
@@ -140,7 +171,14 @@ class PublishedRebuildTests(unittest.TestCase):
             clips = rebuild.read(path)["clips"]
             self.assertEqual([x["kc_commentary"]["cards"] for x in clips], [[card], [card]])
             self.assertTrue(all(c["kc_editorial_required"] for c in clips))
-            rebuild.collect(items, root)  # rerun the publish job after a cloud sync error
+            with patch.object(subprocess, "check_output", return_value=json.dumps(plan)):
+                rebuild.collect(items, root, selection_ref="original")
+                changed = rebuild.read(path)
+                changed["clips"][0]["title"] = "edited after selection"
+                rebuild.write_json(path, changed)
+                with self.assertRaisesRegex(ValueError, "input plan changed"):
+                    rebuild.collect(items, root, selection_ref="original")
+                rebuild.write_json(path, dict(plan, clips=clips))
             self.assertEqual(rebuild.read(path)["clips"], clips)
 
     @unittest.skipUnless(shutil.which("jq"), "the GitHub runner uses jq to build its artifact map")

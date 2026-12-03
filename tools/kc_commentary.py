@@ -997,13 +997,28 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
     timed = subtitle_timeline(clip)
     if not timed or duration <= 0:
         return result
-    accepted = []
+    sources = {source.get("id") for source in result.get("sources", [])
+               if isinstance(source, dict) and source.get("url")}
+    candidates = []
     for card in result.get("cards", []):
         if (not isinstance(card, dict) or any(type(card.get(k)) not in (float, int) for k in ("start", "end"))
                 or not 0 <= card["start"] < card["end"] <= duration + .001 or card_problem(card, timed)):
             continue
+        if any(e.get("source_id") not in sources for e in card.get("evidence", [])):
+            continue
+        candidates.append(card)
+
+    # Keep one complete card per interval. Never trim an overlapping card:
+    # its quote and reading budget belong to its original window.
+    accepted = []
+    seen = set()
+    for card in sorted(candidates, key=lambda c: (c["start"], -c["end"])):
+        if accepted and card["start"] < accepted[-1]["end"] - .001:
+            continue
+        if card["comment"] in seen:
+            continue
         accepted.append(card)
-    accepted.sort(key=lambda c: c["start"])
+        seen.add(card["comment"])
     # Fold a very short uncovered intro, interjection or ending into the next
     # writing pass alongside actual neighbouring speech.
     merged = set()
@@ -1017,8 +1032,6 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
     gaps = []
     cursor = 0.0
     for card in [*accepted, {"start": duration, "end": duration}]:
-        if card["start"] < cursor - .001:
-            return result
         if card["start"] > cursor + .001:
             gaps.append((cursor, card["start"]))
         cursor = card["end"]
