@@ -111,16 +111,37 @@ def prior_run(repo, run_id, kind, date):
     return old, reused, available, data["head_sha"]
 
 
-def verify_retry_input(root, repo, sha, items, previous):
+def check_published_plan(original, current, indices, name):
+    # Only the two fields written by collect may differ. The publication step
+    # verifies the exact commentary and MP4 against each reused receipt.
+    expected = dict(original, clips=list(original.get("clips", [])))
+    for index in indices:
+        if not 1 <= index <= min(len(expected["clips"]), len(current.get("clips", []))):
+            raise ValueError(f"Published input plan changed since the original selection: {name}")
+        clip = current["clips"][index - 1]
+        if clip.get("kc_editorial_required") is True and clip.get("kc_commentary"):
+            expected["clips"][index - 1] = dict(
+                expected["clips"][index - 1], kc_editorial_required=True, kc_commentary=clip["kc_commentary"]
+            )
+    if expected != current:
+        raise ValueError(f"Published input plan changed since the original selection: {name}")
+
+
+def verify_retry_input(root, repo, sha, items, previous, reused=()):
     if previous != items:
         raise ValueError("Prior selection differs from the original paths, clip indices or source identities")
     for name in sorted({row["plan"] for row in items}):
-        # A lightweight contents lookup returns Git's blob ID. Even clips never
-        # successfully rendered in the old run must still use the same input plan.
-        old_hash = gh("api", f"repos/{repo}/contents/{quote(name)}?ref={sha}", "--jq", ".sha")
+        endpoint = f"repos/{repo}/contents/{quote(name)}?ref={sha}"
+        old_hash = gh("api", endpoint, "--jq", ".sha")
         current = subprocess.check_output(["git", "hash-object", "--", str(root / name)], text=True).strip()
-        if current != old_hash:
+        if current == old_hash:
+            continue
+        indices = [row["index"] for n, row in enumerate(items, 1)
+                   if row["plan"] == name and str(n) in reused]
+        if not indices:
             raise ValueError(f"Published input plan changed since the original selection: {name}")
+        original = json.loads(gh("api", endpoint, "-H", "Accept: application/vnd.github.raw+json"))
+        check_published_plan(original, read(root / name), indices, name)
 
 
 def select_show_clips(items, kind, specification):
@@ -140,16 +161,18 @@ def retry_selection(root, repo, run_id, kind, date, log=None, show_clips=None):
     assets = {r["identity"]["canonical_url"]: r["identity"]["asset_id"] for r in old}
     items = inventory(root, kind, date, log, prior_assets=assets if not log else None)
     items = select_show_clips(items, kind, show_clips)
-    verify_retry_input(root, repo, sha, items, old)
+    selections = [(sha, old)]
     sources = {str(i): str(run_id) for i in direct}
     # If a retry itself failed, reuse still-available results directly from
     # the earlier validated runs. Expired results go back onto the matrix.
     for origin in sorted(set(inherited.values())):
         prior, _, available, head = prior_run(repo, origin, kind, date)
-        verify_retry_input(root, repo, head, items, prior)
+        selections.append((head, prior))
         for i in available:
             if inherited.get(str(i)) == origin:
                 sources.setdefault(str(i), origin)
+    for head, previous in selections:
+        verify_retry_input(root, repo, head, items, previous, sources)
     return items, sources
 
 
@@ -278,7 +301,7 @@ def render(row, work, dest):
                                           cards=len(comment["cards"])))
 
 
-def collect(items, source):
+def collect(items, source, selection_ref=None):
     # All jobs must succeed and still correspond to these exact published files.
     plans = {}
     moves = []
@@ -292,6 +315,12 @@ def collect(items, source):
         if plan_path not in plans:
             plans[plan_path] = read(plan_path)
             original_hashes[plan_path] = digest(plan_path)
+            if selection_ref:
+                selected_plan = json.loads(subprocess.check_output(
+                    ["git", "show", f"{selection_ref}:{plan_path}"]
+                ))
+                indices = [item["index"] for item in items if item["plan"] == row["plan"]]
+                check_published_plan(selected_plan, plans[plan_path], indices, plan_path)
         clip = plans[plan_path]["clips"][row["index"] - 1]
         commentary = read(artifact / "commentary.json")
         # Retried batches may contain artifacts made by an older renderer.
@@ -335,6 +364,7 @@ def main():
     job.add_argument("--out", type=Path, required=True)
     commit = sub.add_parser("collect")
     commit.add_argument("inventory", type=Path)
+    commit.add_argument("--selection-ref")
     commit.add_argument("--artifacts", type=Path, required=True)
     args = parser.parse_args()
     if args.stage == "inventory":
@@ -358,7 +388,7 @@ def main():
             raise ValueError("Clip index is outside the archived batch")
         render(items[args.number-1], args.work, args.out)
     else:
-        collect(read(args.inventory), args.artifacts)
+        collect(read(args.inventory), args.artifacts, args.selection_ref)
 
 
 if __name__ == "__main__":
