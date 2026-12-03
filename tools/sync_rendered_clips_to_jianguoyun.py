@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -329,9 +330,14 @@ def sync_files(
     remote_date: str,
     overwrite_existing: bool = False,
     original_blobs: Mapping[Path, str] | None = None,
+    selected_files: set[Path] | None = None,
 ) -> tuple[int, int, int]:
     category = KIND_CATEGORIES[kind]
     names = assign_remote_names(files, overwrite_existing=overwrite_existing, original_blobs=original_blobs)
+    if selected_files is not None:
+        if not selected_files or not selected_files.issubset(files):
+            raise JianguoyunSyncError("Selected movies must belong to the original delivery folder")
+        files = [path for path in files if path in selected_files]
     target.ensure_collection([remote_date, category])
     uploaded = 0
     skipped = 0
@@ -407,8 +413,17 @@ def run(args: argparse.Namespace) -> int:
             return 0
         raise JianguoyunSyncError(f"No MP4 files found under {source_dir}")
 
+    selected = None
+    if args.selection_manifest:
+        manifest = json.loads(Path(args.selection_manifest).read_text())
+        if not isinstance(manifest, list) or not all(isinstance(row, dict) and
+                isinstance(row.get("movie"), str) for row in manifest):
+            raise JianguoyunSyncError("Invalid rebuild selection")
+        selected = {Path(row["movie"]) for row in manifest}
+        if not selected or len(selected) != len(manifest) or not selected.issubset(files):
+            raise JianguoyunSyncError("Rebuild selection differs from the published folder")
     print(
-        f"JIANGUOYUN_SYNC_START kind={args.kind} date={remote_date} files={len(files)}",
+        f"JIANGUOYUN_SYNC_START kind={args.kind} date={remote_date} files={len(selected) if selected is not None else len(files)}",
         flush=True,
     )
     target = WebDavTarget(
@@ -425,6 +440,7 @@ def run(args: argparse.Namespace) -> int:
         remote_date=remote_date,
         overwrite_existing=args.overwrite_existing,
         original_blobs=original_blobs,
+        selected_files=selected,
     )
     print(
         f"JIANGUOYUN_SYNC_COMPLETE uploaded={uploaded} skipped={skipped} failed={failed}",
@@ -446,6 +462,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-empty", action="store_true")
     parser.add_argument("--overwrite-existing", action="store_true",
                         help="Replace files even at equal size, then read back and verify their SHA-256.")
+    parser.add_argument("--selection-manifest", help="Upload only the movies in this rebuild inventory.")
     parser.add_argument("--original-ref", help="Published commit used to reproduce the original remote filenames.")
     return parser
 

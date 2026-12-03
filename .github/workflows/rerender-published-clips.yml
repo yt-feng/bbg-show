@@ -12,6 +12,9 @@ on:
         description: Date of the published folder (YYYY-MM-DD)
         required: true
         type: string
+      show_clips:
+        description: Optional original show clip numbers, comma-separated (repeat the same selection on retry)
+        type: string
       top_source_run:
         description: Original Top Videos run ID for archives without asset IDs
         type: string
@@ -50,6 +53,7 @@ jobs:
         env:
           SOURCE_DATE: ${{ inputs.source_date }}
           KIND: ${{ inputs.kind }}
+          SHOW_CLIPS: ${{ inputs.show_clips }}
           TOP_RUN: ${{ inputs.top_source_run }}
           RETRY_RUN: ${{ inputs.retry_from_run }}
           GH_TOKEN: ${{ github.token }}
@@ -62,6 +66,7 @@ jobs:
           esac
           git sparse-checkout add -- "$directory"
           args=()
+          if [[ -n "$SHOW_CLIPS" ]]; then args+=(--show-clips "$SHOW_CLIPS"); fi
           if [[ -n "$RETRY_RUN" ]]; then
             args+=(--retry-from-run "$RETRY_RUN" --repo "$GITHUB_REPOSITORY")
           fi
@@ -181,4 +186,4 @@ jobs:
           # before any in-place rebuilds (including a previous sync retry).
           original_ref=$(git log -1 --first-parent --diff-filter=A --format=%H HEAD -- "$DIRECTORY/*.mp4")
           [[ "$original_ref" =~ ^[0-9a-f]{40}$ ]]
-          python tools/sync_rendered_clips_to_jianguoyun.py --kind "$KIND" --date "$SOURCE_DATE" --source-dir "$DIRECTORY" --overwrite-existing --original-ref "$original_ref"
+          python tools/sync_rendered_clips_to_jianguoyun.py --kind "$KIND" --date "$SOURCE_DATE" --source-dir "$DIRECTORY" --overwrite-existing --original-ref "$original_ref" --selection-manifest work/inventory.json

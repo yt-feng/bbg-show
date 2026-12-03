@@ -18,6 +18,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
+from wording_guard import placeholder_comment
 from kc_layout import CAPTION_Y, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP
 
 # Colors
@@ -727,6 +728,8 @@ def render_comment_overlay(job: dict) -> Image.Image:
     body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
     if not body:
         return img
+    if placeholder_comment(body):
+        raise ValueError("KC commentary contains a signal placeholder; repair this window from its transcript")
 
     # Join archived hard breaks into the paragraph. Preserve the word boundary
     # when an English name or phrase was split across two source lines.
