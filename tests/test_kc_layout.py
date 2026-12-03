@@ -24,8 +24,9 @@ class KCLayoutTests(unittest.TestCase):
         self.assertEqual(layout.CAPTION_W, layout.OUT_W)
         self.assertEqual(layout.CAPTION_Y + layout.CAPTION_H, layout.COMMENT_Y)
         self.assertEqual(layout.COMMENT_Y + layout.COMMENT_H, layout.FOOTER_Y)
-        self.assertGreaterEqual(layout.COMMENT_H * 2, layout.OUT_H)
-        self.assertGreater((layout.COMMENT_H + layout.CAPTION_H) * 3, 2 * layout.OUT_H)
+        self.assertGreaterEqual(layout.MAIN_H * 5, layout.OUT_H * 2)
+        static = overlays.render_static_overlay({"width": layout.OUT_W, "height": layout.OUT_H})
+        self.assertEqual(static.crop((0, layout.MAIN_Y, layout.OUT_W, layout.PANEL_Y)).getchannel("A").getextrema(), (0, 0))
 
     def test_cover_removes_show_labels_and_preserves_people_and_headlines(self):
         title = "新片很快就能在家看，谁还会买票？"
@@ -62,17 +63,17 @@ class KCLayoutTests(unittest.TestCase):
         for function, args in ((renderer.build_filter_complex, {"duration": 1}), (
                 renderer.build_video_piece_filter, {"piece_start": 0, "piece_duration": 1})):
             graph = function(**args, timed_overlays=[], bloomberg_source=True)
-            self.assertIn("ih*0.72", graph)
+            self.assertIn("ih*0.68", graph)
             self.assertIn("ih*116/1080", graph)
-            self.assertNotIn("ih*0.72", function(**args, timed_overlays=[]))
+            self.assertNotIn("ih*0.68", function(**args, timed_overlays=[]))
 
     def test_title_safe_area_and_ink_centering_for_each_line_and_guest(self):
         for title, guest, min_size, line_count in (
-            ("资金从哪里来？", "Julian", 84, 1),
-            ("华泰证券黄洁：中国企业出海，这次有何不同？", "Jain Huang", 88, 2),
-            ("外部限制加码：芯片国产替代反成亮点，舒畅点出科技支撑", "Chang Shu", 78, 2),
-            ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 84, 2),
-            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 74, 2),
+            ("资金从哪里来？", "Julian", 130, 1),
+            ("华泰证券黄洁：中国企业出海，这次有何不同？", "Jain Huang", 92, (2, 3)),
+            ("外部限制加码：芯片国产替代反成亮点，舒畅点出科技支撑", "Chang Shu", 90, 3),
+            ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 108, 2),
+            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 90, 3),
             ("国际市场的资金流向何处，现在企业又是如何应对变化，个人客户接下来最关心什么？",
              "Julian", 60, 3),
             ("这个故事在不同市场有不同版本，当地如何回应公众的问题？" * 4,
@@ -85,9 +86,9 @@ class KCLayoutTests(unittest.TestCase):
                 ink = image.convert("L")
                 self.assertIsNone(ink.crop((0, 0, image.width, layout.TITLE_SAFE_TOP)).getbbox())
                 headline = [c for c in draw.call_args_list if c.args[5] == overlays.WHITE]
-                self.assertEqual(len(headline), line_count)
+                self.assertIn(len(headline), line_count if isinstance(line_count, tuple) else (line_count,))
                 self.assertGreaterEqual(headline[0].args[4].size, min_size)
-                if line_count == 3 and title.count("，") == line_count - 1:
+                if title.startswith("国际市场"):
                     self.assertTrue(all(overlays.line_text(c.args[1]).endswith("，") for c in headline[:-1]))
                 by_color = {}
                 previous_bottom = 0
@@ -187,6 +188,10 @@ class KCLayoutTests(unittest.TestCase):
                 ), "-map", "[vout]", "-frames:v", "1", str(sample),
             ], check=True, timeout=20)
             with Image.open(sample) as image:
+                # Count actual source pixels at both edges, excluding any padded area.
+                for edge in (2, layout.OUT_W - 3):
+                    for y in (layout.MAIN_Y + 5, layout.PANEL_Y - 6):
+                        self.assertGreater(max(image.getpixel((edge, y))[:3]), 100)
                 x = layout.OUT_W // 2
                 r, g, b = image.convert("RGB").getpixel((x, layout.MAIN_Y + 5))
                 self.assertGreater(g, max(r, b) + 100)

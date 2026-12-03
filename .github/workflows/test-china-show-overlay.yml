@@ -121,7 +121,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-wqy-zenhei fonts-wqy-microhei
-          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1'
+          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1' 'opencv-python-headless>=4.10,<5'
       - name: Research, write and render with the daily pipeline
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

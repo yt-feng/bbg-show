@@ -362,7 +362,10 @@ jobs:
           PYTHONUNBUFFERED: "1"
           BBG_OVERLAY_FONT_PRESET: ${{ env.FONT_PRESET }}
         run: |
-          if [ "$REPAIR_FAILED_SPEAKERS" != "true" ]; then
+          render_args=()
+          if [ "$REPAIR_FAILED_SPEAKERS" = "true" ]; then
+            render_args+=(--append-after work/daily/previous_plan.json)
+          else
             rm -rf "$OUTPUT_DIR"
           fi
           mkdir -p "$OUTPUT_DIR"
@@ -371,7 +374,7 @@ jobs:
             --plan work/daily/highlight_plan.json \
             --out-dir "$OUTPUT_DIR" \
             --work-dir work/daily/render \
-            --threads 2
+            --threads 2 "${render_args[@]}"
 
       - name: Preserve show recovery files after rendering failure
         if: ${{ (failure() || cancelled()) && steps.render_clips.outcome != 'skipped' && steps.plan_highlights.outputs.has_clips == 'true' }}

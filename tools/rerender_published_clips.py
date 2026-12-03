@@ -17,7 +17,7 @@ from urllib.parse import quote
 from render_show_preview import acquire_source, rebase_plan, write_json
 from render_clips_linux import output_name, validate_video
 from kc_commentary import add_kc_commentary, editorial_problem, subtitle_timeline
-from kc_layout import COMMENT_Y, FOOTER_Y, OUT_W, OUT_H
+from kc_layout import LAYOUT_VERSION, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, OUT_W, OUT_H
 from show_source_guard import parse_show_date, UUID_RE
 
 TOOLS = Path(__file__).resolve().parent
@@ -80,7 +80,7 @@ def inventory(root, kind, date, log=None, prior_assets=None):
             if not movie.is_file():
                 raise ValueError(f"Published clip is missing: {name}")
             items.append(dict(plan=str(plan_path.relative_to(root)), movie=str(movie.relative_to(root)),
-                              index=idx, identity=identity))
+                              index=idx, identity=identity, layout_version=LAYOUT_VERSION))
     if not items or {item["movie"] for item in items} != {str(p.relative_to(root)) for p in base.rglob("*.mp4")}:
         raise ValueError("The archived plans must account for every published MP4")
     return items
@@ -128,7 +128,11 @@ def check_published_plan(original, current, indices, name):
 
 
 def verify_retry_input(root, repo, sha, items, previous, reused=()):
-    if previous != items:
+    # Historical inventories identify the source even when their frames are stale.
+    def selection(rows):
+        return [{k: v for k, v in row.items() if k != "layout_version"} for row in rows]
+
+    if selection(previous) != selection(items):
         raise ValueError("Prior selection differs from the original paths, clip indices or source identities")
     for name in sorted({row["plan"] for row in items}):
         endpoint = f"repos/{repo}/contents/{quote(name)}?ref={sha}"
@@ -139,7 +143,8 @@ def verify_retry_input(root, repo, sha, items, previous, reused=()):
         indices = [row["index"] for n, row in enumerate(items, 1)
                    if row["plan"] == name and str(n) in reused]
         if not indices:
-            raise ValueError(f"Published input plan changed since the original selection: {name}")
+            raise ValueError(f"Published input plan changed since the original selection: {name}. "
+                             "Start a fresh selection to rebuild from the current published plan.")
         original = json.loads(gh("api", endpoint, "-H", "Accept: application/vnd.github.raw+json"))
         check_published_plan(original, read(root / name), indices, name)
 
@@ -162,14 +167,14 @@ def retry_selection(root, repo, run_id, kind, date, log=None, show_clips=None):
     items = inventory(root, kind, date, log, prior_assets=assets if not log else None)
     items = select_show_clips(items, kind, show_clips)
     selections = [(sha, old)]
-    sources = {str(i): str(run_id) for i in direct}
+    sources = {str(i): str(run_id) for i in direct if old[i - 1].get("layout_version") == LAYOUT_VERSION}
     # If a retry itself failed, reuse still-available results directly from
     # the earlier validated runs. Expired results go back onto the matrix.
     for origin in sorted(set(inherited.values())):
         prior, _, available, head = prior_run(repo, origin, kind, date)
         selections.append((head, prior))
         for i in available:
-            if inherited.get(str(i)) == origin:
+            if inherited.get(str(i)) == origin and prior[i - 1].get("layout_version") == LAYOUT_VERSION:
                 sources.setdefault(str(i), origin)
     for head, previous in selections:
         verify_retry_input(root, repo, head, items, previous, sources)
@@ -224,7 +229,7 @@ def verify_comment_frames(movie, cards):
                                "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                               check=True, capture_output=True, timeout=60).stdout
         frame = np.frombuffer(data, dtype=np.uint8).reshape(OUT_H, OUT_W, 3)
-        body = frame[COMMENT_Y+110:FOOTER_Y, 60:OUT_W-60].astype(np.int16)
+        body = frame[COMMENT_Y + COMMENT_BODY_TOP:FOOTER_Y, 60:OUT_W-60].astype(np.int16)
         r, g, b = body.transpose(2, 0, 1)
         if np.count_nonzero((r > 145) & (g > 95) & (r-b > 82)) < 200:
             raise ValueError(f"Encoded KC body lacks highlighted text at {t:.2f}s")
@@ -263,7 +268,13 @@ def reviewed_show_commentary(row, clip):
     return commentary
 
 
+def require_current_layout(row):
+    if row.get("layout_version") != LAYOUT_VERSION:
+        raise ValueError("Stale or unversioned render layout. Start a new selection to rebuild the clip.")
+
+
 def render(row, work, dest):
+    require_current_layout(row)
     work.mkdir(parents=True, exist_ok=True)
     plan_path, movie = Path(row["plan"]), Path(row["movie"])
     plan = read(plan_path)
@@ -309,6 +320,8 @@ def collect(items, source, selection_ref=None):
     for number, row in enumerate(items, 1):
         artifact = source / f"kc-render-{number}"
         receipt = read(artifact / "receipt.json")
+        require_current_layout(row)
+        require_current_layout(receipt)
         plan_path, movie = Path(row["plan"]), Path(row["movie"])
         if any(receipt.get(k) != v for k, v in row.items()) or receipt["new_mp4"] != digest(artifact / "clip.mp4"):
             raise ValueError(f"Render artifact changed: {movie}")

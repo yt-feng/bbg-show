@@ -274,12 +274,13 @@ class KCCommentaryTests(unittest.TestCase):
                 "subtitles": [{"index": i, "start": (i-1)*5, "end": i*5, "zh": "收益率仍在上行。"}
                               for i in (1, 2)],
                 "subtitle_comments": [{"subtitle_index": 1, "comment": "票息先计入持有收益。"}]}
-        with TemporaryDirectory() as tmp, patch.object(renderer, "run_render_command"), patch(
-                "kc_cutaways.render_cutaways", return_value=[]):
+        clip["cutaway_images"] = [{"slot": 1, "path": "old-cover.png"}]
+        with TemporaryDirectory() as tmp, patch.object(renderer, "run_render_command"):
             directory = Path(tmp)
             for editorial in (False, True):
                 clip["kc_editorial_required"] = editorial
-                renderer.render_overlay_images(directory / "renderer", directory, clip)
+                _, overlays = renderer.render_overlay_images(directory / "renderer", directory, clip)
+                self.assertTrue(all(y >= renderer.CAPTION_Y for _, _, _, y in overlays))
                 jobs = json.loads((directory / "overlay_batch.json").read_text())["jobs"]
                 self.assertEqual([j["comment"] for j in jobs if j["kind"] == "comment"],
                                  [] if editorial else ["KC评论：票息先计入持有收益"])
