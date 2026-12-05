@@ -700,7 +700,7 @@ def render_comment_overlay(job: dict) -> Image.Image:
     else:
         draw.line((x, round(8 * scale), width - x, round(8 * scale)),
                   fill=(95, 95, 95, 255), width=max(1, round(2 * scale)))
-        draw.text((x, round(24 * scale)), "KC 评论", fill=YELLOW,
+        draw.text((x, round(17 * scale)), "KC 评论", fill=YELLOW,
                   font=get_font(max(1, round(30 * scale)), bold=False), anchor="lt")
         top, bottom, size = round(COMMENT_BODY_TOP * scale), height - round(18 * scale), round(36 * scale)
 
@@ -730,28 +730,91 @@ def render_comment_overlay(job: dict) -> Image.Image:
     return img
 
 
+def caption_layout(job, size):
+    """Share the available height according to actual ink in each language."""
+    draw = ImageDraw.Draw(Image.new("L", (1, 1)))
+    blocks = []
+    for key, points, color in (("zh", size, WHITE), ("en", round(size * 0.76), SOFT_WHITE)):
+        text = job.get(key, "").strip()
+        if not text:
+            continue
+        font = get_font(max(1, points), bold=True)
+        lines = wrap_text(text, font, job["width"] - 124, draw)
+        highlights = job.get(key + "Highlights")
+        ranges = highlighted_ranges(text, highlights)
+        if len(lines) == 2:
+            # Prefer a balanced clause break over stranding the last few characters.
+            cut = caption_break(text, highlights, key == "zh")
+            if cut:
+                chars = [(ch, i) for i, ch in enumerate(text)]
+                pair = [trim_line(chars[:cut]), trim_line(chars[cut:])]
+                if all(line_width(draw, line, font) <= job["width"] - 124 for line in pair):
+                    lines = pair
+        gap = max(1, round(points * 0.14))
+        blocks.append((font, lines, ranges, color, gap))
+    height = sum(measured_block_height(draw, lines, font, gap)
+                 for font, lines, _, _, gap in blocks) + 14 * max(0, len(blocks) - 1)
+    return blocks, height
+
+
+def caption_break(text, highlights, chinese, target=0.5):
+    """Prefer a clause near the middle. Keep words, numbers and highlights together."""
+    if not text:
+        return 0
+    if chinese:
+        from jieba import tokenize
+        cuts = [end for _, _, end in tokenize(text)]
+    else:
+        cuts = [m.start() for m in re.finditer(r"\s+", text)]
+    protected = highlighted_ranges(text, highlights)
+    protected.extend(m.span() for m in re.finditer(r"[A-Za-z0-9]+(?:[.,:/-][A-Za-z0-9]+)*[%％]?", text))
+    candidates = [i for i in cuts if 0.28 <= i / len(text) <= 0.72
+                  and text[i:].lstrip() and text[i:].lstrip()[0] not in "，。！？；：、）》」』】”’％,.;:!?"
+                  and text[:i].rstrip() and text[:i].rstrip()[-1] not in "（《「『“‘"
+                  and not any(a < i < b for a, b in protected)]
+    def score(i):
+        last = text[:i].rstrip()[-1]
+        bonus = 0.16 if last in "。！？.!?" else 0.11 if last in "，；：,;:" else 0
+        return abs(i / len(text) - target) - bonus
+    return min(candidates, key=score, default=0)
+
+
+def caption_pages(job, start, end):
+    """Keep the original cue clock. Page dense pairs only when both have a readable break."""
+    minimum = 1.7
+    if end - start >= 2 * minimum and caption_layout(job, 44)[1] > job["height"] - 20:
+        english = job.get("en", "")
+        cut = caption_break(english, job.get("enHighlights"), False)
+        fraction = cut / len(english) if cut else 0.5
+        cuts = {"en": cut, "zh": caption_break(job.get("zh", ""), job.get("zhHighlights"), True, fraction)}
+        if any(cuts.values()) and all(cuts[k] or not job.get(k) for k in cuts):
+            spoken = "en" if cuts["en"] else "zh"
+            change = start + (end - start) * cuts[spoken] / len(job[spoken])
+            change = max(start + minimum, min(end - minimum, change))
+            left = {k: job.get(k, "")[:i].strip() for k, i in cuts.items()}
+            right = {k: job.get(k, "")[i:].strip() for k, i in cuts.items()}
+            yield from caption_pages({**job, **left}, start, change)
+            yield from caption_pages({**job, **right}, change, end)
+            return
+    yield job, start, end
+
+
 def render_subtitle_overlay(job: dict) -> Image.Image:
     width, height = job["width"], job["height"]
     img = Image.new("RGBA", (width, height), BLACK)
-    x, column = 62, width - 124
-    zh, en = job.get("zh", ""), job.get("en", "")
-    if zh and en:
-        # Anchor around a common separator so short translations stay paired.
-        split = height // 2
-        draw_wrapped_text_with_highlights(
-            img, zh, x, 9, column, split - 23, 44, 20, valign="bottom",
-            line_spacing=6, highlights=job.get("zhHighlights"),
-        )
-        ImageDraw.Draw(img).rectangle((x, split - 2, x + 55, split + 1), fill=MUTED)
-        draw_wrapped_text_with_highlights(
-            img, en, x, split + 12, column, height - split - 23, 36, 18,
-            color=SOFT_WHITE, bold=False, line_spacing=5, highlights=job.get("enHighlights"),
-        )
-    else:
-        draw_wrapped_text_with_highlights(
-            img, zh or en, x, 26, column, height - 52, 46 if zh else 38, 20,
-            highlights=job.get("zhHighlights" if zh else "enHighlights"), valign="center",
-        )
+    draw = ImageDraw.Draw(img)
+    for size in range(50, 0, -1):
+        blocks, used = caption_layout(job, size)
+        if used <= height - 20:
+            break
+    y = (height - used) // 2
+    for index, (font, lines, ranges, color, gap) in enumerate(blocks):
+        if index:
+            y += 14
+        for line in lines:
+            draw_line_segments(draw, line, 62, y, font, color, ranges, YELLOW)
+            y += measured_line_height(draw, line_text(line), font) + gap
+        y -= gap
     return img
 
 

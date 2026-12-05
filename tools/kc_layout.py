@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 # Bump when a layout change requires rebuilding previously rendered frames.
-LAYOUT_VERSION = "kc-2026-12-03"
+LAYOUT_VERSION = "kc-2026-12-06"
 
 OUT_W = 1080
 OUT_H = 1920
@@ -11,8 +11,8 @@ TITLE_SAFE_TOP = 64
 MAIN_Y = 420
 PANEL_Y = MAIN_Y + 768
 CAPTION_Y = PANEL_Y
-COMMENT_Y = 1362
-COMMENT_BODY_TOP = 72
+COMMENT_Y = 1406
+COMMENT_BODY_TOP = 58
 FOOTER_Y = 1798
 
 MAIN_H = PANEL_Y - MAIN_Y
