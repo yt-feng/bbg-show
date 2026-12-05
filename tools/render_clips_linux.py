@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_highlights import choose_comment_highlights
+from render_overlays_pillow import caption_pages
 from kc_commentary import editorial_problem, editorial_required
 from kc_framing import analyse, framing_filter, framing_mode
 from kc_layout import (  # noqa: E402
@@ -362,18 +363,20 @@ def render_overlay_images(
             for item in subtitle.get("zh_highlights", [])
             if (highlight := safe_zh_text(str(item))) and highlight in zh
         ]
-        png = clip_dir / f"sub_{index:03d}.png"
-        jobs.append({
+        cue = {
             "kind": "subtitle",
-            "output": str(png),
             "width": CAPTION_W,
             "height": CAPTION_H,
             "zh": zh,
             "en": clean_display_text(str(subtitle.get("en", ""))),
             "zhHighlights": zh_highlights,
             "enHighlights": subtitle.get("en_highlights", []),
-        })
-        timed_overlays.append((png, start, end, CAPTION_Y))
+        }
+        for page, (job, a, b) in enumerate(caption_pages(cue, start, end), 1):
+            suffix = f"_{page}" if page > 1 else ""
+            png = clip_dir / f"sub_{index:03d}{suffix}.png"
+            jobs.append({**job, "output": str(png)})
+            timed_overlays.append((png, a, b, CAPTION_Y))
 
         if index in comment_by_index:
             comment, comment_highlights = comment_by_index[index]
