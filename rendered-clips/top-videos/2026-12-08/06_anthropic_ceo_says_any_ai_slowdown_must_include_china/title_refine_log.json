@@ -1,0 +1,910 @@
+{
+  "timestamp_utc": "2026-12-07T18:09:47.692855+00:00",
+  "plan_path": "work/top-videos/06_anthropic_ceo_says_any_ai_slowdown_must_include_china/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 4,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Anthropic",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Anthropic PBC",
+        "preferred_en": "Anthropic PBC",
+        "official_zh": "安特罗匹克公司",
+        "common_zh": "Anthropic",
+        "title_label": "Anthropic",
+        "preferred_zh": "Anthropic",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://zh.wikipedia.org/zh-cn/Anthropic#1",
+          "https://baike.baidu.com/item/Anthropic/62639515",
+          "https://www.cna.com.tw/news/aopl/202612070182.aspx"
+        ],
+        "evidence": "Wikipedia notes mainland official media renders it 安特罗匹克公司; CNA, RTI, HK01 and Baidu Baike all keep 'Anthropic' as the display form, so the English name is the safe title label."
+      },
+      {
+        "source_text": "Dario Amodei",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Dario Amodei",
+        "preferred_en": "Dario Amodei",
+        "official_zh": "达里奥·阿莫迪",
+        "common_zh": "阿莫迪",
+        "title_label": "阿莫迪",
+        "preferred_zh": "阿莫迪",
+        "aliases": [
+          "阿莫戴",
+          "阿莫代伊"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Wikipedia gives 达里奥·阿莫迪; HK01, TechNews and Mirror Media use 阿莫迪 as the short form. 阿莫戴/阿莫代伊 are variant transliterations, not accepted short names."
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格"
+        ],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/Bloomberg/7482108",
+          "https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573",
+          "http://economy.big5.enorth.com.cn/system/2003/12/23/000699427.shtml"
+        ],
+        "evidence": "Baidu Baike and older Chinese media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company alias."
+      },
+      {
+        "source_text": "OpenAI",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "OpenAI",
+        "preferred_en": "OpenAI",
+        "official_zh": "",
+        "common_zh": "OpenAI",
+        "title_label": "OpenAI",
+        "preferred_zh": "OpenAI",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://www.cna.com.tw/news/aopl/202612070182.aspx",
+          "https://global.hk01.com/%E5%8D%B3%E6%97%B6%E5%9B%BD%E9%99%85/60419151/anthropic-ceo%E9%98%BF%E8%8E%AB%E8%BF%AA-%E8%8B%A5%E4%B8%AD%E5%9B%BD%E5%8F%82%E4%B8%8E-%E6%84%BF%E6%8E%A8%E5%8A%A8%E5%85%A8%E7%90%83%E6%80%A7ai%E6%9A%82%E5%81%9C%E5%8F%91%E5%B1%95"
+        ],
+        "evidence": "Chinese media keep the English name 'OpenAI' with no established Chinese transliteration."
+      },
+      {
+        "source_text": "China",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "China",
+        "preferred_en": "China",
+        "official_zh": "中华人民共和国",
+        "common_zh": "中国",
+        "title_label": "中国",
+        "preferred_zh": "中国",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Standard Simplified form 中国 used across CNA, HK01 and RTI coverage."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "global AI slowdown / pause",
+        "clip_indexes": [],
+        "context": "Amodei backs a verifiable global pause in frontier AI development if China participates",
+        "sense": "coordinated, verifiable halt or slowdown of frontier AI model development",
+        "preferred_zh": "全球AI暂停（放缓）",
+        "title_label": "全球AI暂停",
+        "avoid_zh": [
+          "AI停止"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "advanced chips",
+        "clip_indexes": [],
+        "context": "Less demand for the next wave of advanced chips if training slows",
+        "sense": "leading-edge AI accelerators/semiconductors",
+        "preferred_zh": "先进芯片",
+        "title_label": "先进芯片",
+        "avoid_zh": [
+          "高级芯片"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "model distillation",
+        "clip_indexes": [],
+        "context": "Amodei cites cracking down on model distillation as a lever to slow China",
+        "sense": "training a model on another model's outputs to replicate capabilities",
+        "preferred_zh": "模型蒸馏",
+        "title_label": "模型蒸馏",
+        "avoid_zh": [
+          "模型提炼"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Anthropic CEO has backed a global pause in the AI industry if, crucially, China is included.",
+        "public_baseline": "Bloomberg and Chinese wire coverage confirm Amodei said the AI industry, including Anthropic, should not unilaterally pause unless there is a truly global, verifiable pause that includes China, while calling the odds very low.",
+        "surprise_gap": "The headline framing ('must include China') reads as a demand on China, but Amodei's actual position is conditional: no unilateral US pause, and a global pause only if China is verifiably included.",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "outsider_candor",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Speaker says Amodei backed a global pause if China is included and that a slowdown would reduce demand for advanced chips."
+          },
+          {
+            "kind": "public",
+            "query": "Bloomberg Slowdown Must Include China established Chinese name title official",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-07/anthropic-ceo-says-us-shouldn-t-pause-ai-unless-china-joins",
+            "fact": "Amodei: industry should not unilaterally pause unless there is a verifiable global slowdown including China; odds very low but 'we should try'."
+          },
+          {
+            "kind": "public",
+            "query": "Anthropic CEO Dario Amodei 中文名",
+            "url": "https://www.cna.com.tw/news/aopl/202612070182.aspx",
+            "fact": "CNA reports Amodei supports a truly global, verifiable AI pause if China participates; also cites chip export controls and model distillation."
+          }
+        ],
+        "forbidden_claims": [
+          "That Amodei called for China alone to halt AI development",
+          "That Anthropic has actually paused or slowed model training as a result of this statement",
+          "That China has agreed to or is expected to join a global AI pause",
+          "That Anthropic's stock fell because of this statement (the 3% figure appears in wire copy but is not in this clip)"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [],
+    "research_queries": [
+      {
+        "query": "Anthropic CEO Dario Amodei 中文名 达里奥·阿莫代伊",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for Anthropic CEO Dario Amodei and the Chinese name for Anthropic (安思罗匹克/人类学公司)."
+      },
+      {
+        "query": "Dario Amodei global AI pause China included proposal",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the exact claim that Amodei backed a global AI industry pause conditional on China's inclusion, and the date/venue of the statement."
+      },
+      {
+        "query": "Anthropic CEO AI slowdown China must be part of any global agreement",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Independently phrased check of the same stance to confirm wording and whether it was a new or reiterated position."
+      },
+      {
+        "query": "Dario Amodei previous statements AI pause moratorium 2023 Senate testimony",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish Amodei's prior public position on AI pauses/slowdowns to test the Bloomberg line that he has 'been on that side of the argument for quite some time.'"
+      },
+      {
+        "query": "Anthropic export controls China chips policy statement",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check Anthropic's official position on China and export controls to see whether the pause proposal is consistent with or a shift from company policy."
+      },
+      {
+        "query": "OpenAI Anthropic slow down training new models chip demand impact",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the analyst claim that slower frontier-model training at Anthropic/OpenAI would reduce demand for advanced chips and AI trade momentum."
+      },
+      {
+        "query": "中国 是否 愿意 全球 AI 暂停 协议 立场",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish China's public stance on a global AI pause or slowdown agreement to test the claim that Chinese participation is 'incredibly unlikely.'"
+      },
+      {
+        "query": "China AI global governance initiative 全球人工智能治理倡议 暂停",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify China's official AI governance proposals and whether they include any pause or slowdown commitments, for factual contrast."
+      },
+      {
+        "query": "Anthropic 中文名 公司 名称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Confirm the standard Chinese-language name for Anthropic used by established media."
+      },
+      {
+        "query": "Dario Amodei AI pause China unlikely difficult to implement quote",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the transcript claim that Amodei acknowledged the proposal would be very difficult to implement but the world should try."
+      },
+      {
+        "query": "Bloomberg Slowdown Must Include China established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 8,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 4
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "反转不是要中国停AI：全球一起停才停，芯片需求或降温",
+      "title_lines": [
+        "反转不是要中国停AI",
+        "全球一起停才停",
+        "芯片需求或降温"
+      ],
+      "formula_id": "surprise_reversal",
+      "angle_id": "surprise_reversal",
+      "emotion_pole": "意外",
+      "viewer_reaction": "原来不是要中国单方面停AI，而是全球一起停才停",
+      "evidence_basis": [
+        "Transcript: Anthropic CEO backed a global pause in the AI industry if China is included.",
+        "Public: Amodei said the industry should not unilaterally pause unless there is a verifiable global slowdown including China.",
+        "Transcript: a slowdown would suggest less demand for the next wave of advanced chips and compound concerns that AI momentum will slow."
+      ],
+      "runner_up_titles": [
+        "Anthropic掌门说透 单边暂停没意义",
+        "AI若真放缓 先进芯片需求先降温"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 8,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 8
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:surprise_reversal",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded",
+          "china_positive_resonance"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 8
+        }
+      },
+      "comment": "KC评论：他给暂停设了前提，全球可核查纳入中国才谈，单边不动"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-07T18:09:46.975181+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 60.6,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China",
+          "source_title": "Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China",
+          "show_date": "",
+          "current_title": "Anthropic掌门提议全球AI放缓须纳入中国",
+          "current_title_lines": [
+            "Anthropic掌门发声",
+            "全球AI放缓须纳入中国",
+            "芯片需求与AI热度或降温"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "Anthropic首席执行官支持全球AI行业暂停，但关键前提是中国也参与。",
+              "en": "Anthropic CEO has backed a global pause in the AI industry if, crucially, if China is included.",
+              "relative_start": 0.0,
+              "relative_end": 7.1
+            },
+            {
+              "index": 2,
+              "zh": "我的意思是，这样的言论会产生什么影响？",
+              "en": "I mean, what impact could, could comments like that have?",
+              "relative_start": 7.1,
+              "relative_end": 10.2
+            },
+            {
+              "index": 3,
+              "zh": "他长期以来一直持这种观点，不是吗？",
+              "en": "He's been somebody who's been on that side of the argument for quite some time, isn't he?",
+              "relative_start": 10.2,
+              "relative_end": 13.7
+            },
+            {
+              "index": 4,
+              "zh": "有没有预期中国准备在AI全球竞赛中呼吁某种真相？",
+              "en": "And is there any expectation that China is prepared to sort of call some sort of truth here in this AI global buildout race?",
+              "relative_start": 13.7,
+              "relative_end": 21.8
+            },
+            {
+              "index": 5,
+              "zh": "我认为这很可能极不可能，而且Anthropic首席执行官也承认这个提议可能非常",
+              "en": "I think, I think that's probably incredibly unlikely, and I think the Anthropic CEO kind of acknowledged that this proposal was probably going to be very",
+              "relative_start": 21.8,
+              "relative_end": 30.3
+            },
+            {
+              "index": 6,
+              "zh": "难以实施，但世界应该尝试。所以我认为，这肯定会给AI业务的发展速度增添摩擦感，并且在一定程度上",
+              "en": "difficult to implement, but the world should try. So I think, you know, it's definitely again going to add a sense of friction to the pace of development for the AI business, and to the extent",
+              "relative_start": 30.3,
+              "relative_end": 43.0
+            },
+            {
+              "index": 7,
+              "zh": "像Anthropic和OpenAI这样的公司放缓新模型的训练，这将表明对下一波先进芯片的需求减少或消费减少。所以再次，",
+              "en": "that the likes fanthropic and open AI slow down the training of new models, that's going to suggest that there's less demand for the next wave of advanced chips or less consumption. And so again,",
+              "relative_start": 43.0,
+              "relative_end": 54.4
+            },
+            {
+              "index": 8,
+              "zh": "这将加剧这些担忧，即AI交易背后的势头将会放缓。",
+              "en": "that's going to compound these concerns that actually the momentum behind the AI trade is going to slow.",
+              "relative_start": 54.4,
+              "relative_end": 60.6
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 60.6,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"source_title\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"show_date\": \"\",\n    \"current_title\": \"Anthropic掌门提议全球AI放缓须纳入中国\",\n    \"current_title_lines\": [\n      \"Anthropic掌门发声\",\n      \"全球AI放缓须纳入中国\",\n      \"芯片需求与AI热度或降温\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Anthropic首席执行官支持全球AI行业暂停，但关键前提是中国也参与。\",\n        \"en\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, if China is included.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.1\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我的意思是，这样的言论会产生什么影响？\",\n        \"en\": \"I mean, what impact could, could comments like that have?\",\n        \"relative_start\": 7.1,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"他长期以来一直持这种观点，不是吗？\",\n        \"en\": \"He's been somebody who's been on that side of the argument for quite some time, isn't he?\",\n        \"relative_start\": 10.2,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"有没有预期中国准备在AI全球竞赛中呼吁某种真相？\",\n        \"en\": \"And is there any expectation that China is prepared to sort of call some sort of truth here in this AI global buildout race?\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 21.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"我认为这很可能极不可能，而且Anthropic首席执行官也承认这个提议可能非常\",\n        \"en\": \"I think, I think that's probably incredibly unlikely, and I think the Anthropic CEO kind of acknowledged that this proposal was probably going to be very\",\n        \"relative_start\": 21.8,\n        \"relative_end\": 30.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"难以实施，但世界应该尝试。所以我认为，这肯定会给AI业务的发展速度增添摩擦感，并且在一定程度上\",\n        \"en\": \"difficult to implement, but the world should try. So I think, you know, it's definitely again going to add a sense of friction to the pace of development for the AI business, and to the extent\",\n        \"relative_start\": 30.3,\n        \"relative_end\": 43.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"像Anthropic和OpenAI这样的公司放缓新模型的训练，这将表明对下一波先进芯片的需求减少或消费减少。所以再次，\",\n        \"en\": \"that the likes fanthropic and open AI slow down the training of new models, that's going to suggest that there's less demand for the next wave of advanced chips or less consumption. And so again,\",\n        \"relative_start\": 43.0,\n        \"relative_end\": 54.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"这将加剧这些担忧，即AI交易背后的势头将会放缓。\",\n        \"en\": \"that's going to compound these concerns that actually the momentum behind the AI trade is going to slow.\",\n        \"relative_start\": 54.4,\n        \"relative_end\": 60.6\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Anthropic\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Anthropic PBC\",\n      \"preferred_en\": \"Anthropic PBC\",\n      \"official_zh\": \"安特罗匹克公司\",\n      \"common_zh\": \"Anthropic\",\n      \"title_label\": \"Anthropic\",\n      \"preferred_zh\": \"Anthropic\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/zh-cn/Anthropic#1\",\n        \"https://baike.baidu.com/item/Anthropic/62639515\",\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\"\n      ],\n      \"evidence\": \"Wikipedia notes mainland official media renders it 安特罗匹克公司; CNA, RTI, HK01 and Baidu Baike all keep 'Anthropic' as the display form, so the English name is the safe title label.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\",\n        \"http://economy.big5.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Baidu Baike and older Chinese media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company alias.\"\n    },\n    {\n      \"source_text\": \"OpenAI\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"OpenAI\",\n      \"preferred_en\": \"OpenAI\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"OpenAI\",\n      \"title_label\": \"OpenAI\",\n      \"preferred_zh\": \"OpenAI\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n        \"https://global.hk01.com/%E5%8D%B3%E6%97%B6%E5%9B%BD%E9%99%85/60419151/anthropic-ceo%E9%98%BF%E8%8E%AB%E8%BF%AA-%E8%8B%A5%E4%B8%AD%E5%9B%BD%E5%8F%82%E4%B8%8E-%E6%84%BF%E6%8E%A8%E5%8A%A8%E5%85%A8%E7%90%83%E6%80%A7ai%E6%9A%82%E5%81%9C%E5%8F%91%E5%B1%95\"\n      ],\n      \"evidence\": \"Chinese media keep the English name 'OpenAI' with no established Chinese transliteration.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, China is included.\",\n      \"public_baseline\": \"Bloomberg and Chinese wire coverage confirm Amodei said the AI industry, including Anthropic, should not unilaterally pause unless there is a truly global, verifiable pause that includes China, while calling the odds very low.\",\n      \"surprise_gap\": \"The headline framing ('must include China') reads as a demand on China, but Amodei's actual position is conditional: no unilateral US pause, and a global pause only if China is verifiably included.\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says Amodei backed a global pause if China is included and that a slowdown would reduce demand for advanced chips.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Slowdown Must Include China established Chinese name title official\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-07/anthropic-ceo-says-us-shouldn-t-pause-ai-unless-china-joins\",\n          \"fact\": \"Amodei: industry should not unilaterally pause unless there is a verifiable global slowdown including China; odds very low but 'we should try'.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Anthropic CEO Dario Amodei 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n          \"fact\": \"CNA reports Amodei supports a truly global, verifiable AI pause if China participates; also cites chip export controls and model distillation.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"That Amodei called for China alone to halt AI development\",\n        \"That Anthropic has actually paused or slowed model training as a result of this statement\",\n        \"That China has agreed to or is expected to join a global AI pause\",\n        \"That Anthropic's stock fell because of this statement (the 3% figure appears in wire copy but is not in this clip)\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": []\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "Anthropic CEO backs a global AI pause only if China is verifiably included, calls odds very low, and says a slowdown would reduce demand for advanced chips and add friction to AI momentum.",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "不是要中国停AI 而是全球一起停才停",
+                "title_lines": [
+                  "不是要中国停AI",
+                  "全球一起停才停",
+                  "芯片需求或降温"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "Transcript: Anthropic CEO backed a global pause if China is included.",
+                  "Public: Amodei said industry should not unilaterally pause unless there is a verifiable global slowdown including China.",
+                  "Transcript: slowdown suggests less demand for next wave of advanced chips."
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 7
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "Anthropic掌门说透 单边暂停没意义",
+                "title_lines": [
+                  "Anthropic掌门说透",
+                  "单边暂停没意义",
+                  "全球纳入中国才谈"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "Transcript: CEO supports global pause if China included.",
+                  "Public: Amodei said US should not pause AI unless China joins a verifiable global slowdown."
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 7,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 7
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "AI若真放缓 先进芯片需求先降温",
+                "title_lines": [
+                  "AI若真放缓",
+                  "先进芯片需求先降温",
+                  "AI热度还能撑多久"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "Transcript: if Anthropic and OpenAI slow training, less demand for next wave of advanced chips.",
+                  "Transcript: compounds concerns that momentum behind AI trade will slow."
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "Anthropic掌门承认 这提议极难落地",
+                "title_lines": [
+                  "Anthropic掌门承认",
+                  "这提议极难落地",
+                  "但世界应该试试"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "Transcript: CEO acknowledged proposal probably very difficult to implement, but world should try.",
+                  "Transcript: adds friction to pace of AI business development."
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 60.6,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"source_title\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"show_date\": \"\",\n    \"current_title\": \"Anthropic掌门提议全球AI放缓须纳入中国\",\n    \"current_title_lines\": [\n      \"Anthropic掌门发声\",\n      \"全球AI放缓须纳入中国\",\n      \"芯片需求与AI热度或降温\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Anthropic首席执行官支持全球AI行业暂停，但关键前提是中国也参与。\",\n        \"en\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, if China is included.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.1\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我的意思是，这样的言论会产生什么影响？\",\n        \"en\": \"I mean, what impact could, could comments like that have?\",\n        \"relative_start\": 7.1,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"他长期以来一直持这种观点，不是吗？\",\n        \"en\": \"He's been somebody who's been on that side of the argument for quite some time, isn't he?\",\n        \"relative_start\": 10.2,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"有没有预期中国准备在AI全球竞赛中呼吁某种真相？\",\n        \"en\": \"And is there any expectation that China is prepared to sort of call some sort of truth here in this AI global buildout race?\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 21.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"我认为这很可能极不可能，而且Anthropic首席执行官也承认这个提议可能非常\",\n        \"en\": \"I think, I think that's probably incredibly unlikely, and I think the Anthropic CEO kind of acknowledged that this proposal was probably going to be very\",\n        \"relative_start\": 21.8,\n        \"relative_end\": 30.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"难以实施，但世界应该尝试。所以我认为，这肯定会给AI业务的发展速度增添摩擦感，并且在一定程度上\",\n        \"en\": \"difficult to implement, but the world should try. So I think, you know, it's definitely again going to add a sense of friction to the pace of development for the AI business, and to the extent\",\n        \"relative_start\": 30.3,\n        \"relative_end\": 43.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"像Anthropic和OpenAI这样的公司放缓新模型的训练，这将表明对下一波先进芯片的需求减少或消费减少。所以再次，\",\n        \"en\": \"that the likes fanthropic and open AI slow down the training of new models, that's going to suggest that there's less demand for the next wave of advanced chips or less consumption. And so again,\",\n        \"relative_start\": 43.0,\n        \"relative_end\": 54.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"这将加剧这些担忧，即AI交易背后的势头将会放缓。\",\n        \"en\": \"that's going to compound these concerns that actually the momentum behind the AI trade is going to slow.\",\n        \"relative_start\": 54.4,\n        \"relative_end\": 60.6\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Anthropic\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Anthropic PBC\",\n      \"preferred_en\": \"Anthropic PBC\",\n      \"official_zh\": \"安特罗匹克公司\",\n      \"common_zh\": \"Anthropic\",\n      \"title_label\": \"Anthropic\",\n      \"preferred_zh\": \"Anthropic\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/zh-cn/Anthropic#1\",\n        \"https://baike.baidu.com/item/Anthropic/62639515\",\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\"\n      ],\n      \"evidence\": \"Wikipedia notes mainland official media renders it 安特罗匹克公司; CNA, RTI, HK01 and Baidu Baike all keep 'Anthropic' as the display form, so the English name is the safe title label.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\",\n        \"http://economy.big5.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Baidu Baike and older Chinese media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company alias.\"\n    },\n    {\n      \"source_text\": \"OpenAI\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"OpenAI\",\n      \"preferred_en\": \"OpenAI\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"OpenAI\",\n      \"title_label\": \"OpenAI\",\n      \"preferred_zh\": \"OpenAI\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n        \"https://global.hk01.com/%E5%8D%B3%E6%97%B6%E5%9B%BD%E9%99%85/60419151/anthropic-ceo%E9%98%BF%E8%8E%AB%E8%BF%AA-%E8%8B%A5%E4%B8%AD%E5%9B%BD%E5%8F%82%E4%B8%8E-%E6%84%BF%E6%8E%A8%E5%8A%A8%E5%85%A8%E7%90%83%E6%80%A7ai%E6%9A%82%E5%81%9C%E5%8F%91%E5%B1%95\"\n      ],\n      \"evidence\": \"Chinese media keep the English name 'OpenAI' with no established Chinese transliteration.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, China is included.\",\n      \"public_baseline\": \"Bloomberg and Chinese wire coverage confirm Amodei said the AI industry, including Anthropic, should not unilaterally pause unless there is a truly global, verifiable pause that includes China, while calling the odds very low.\",\n      \"surprise_gap\": \"The headline framing ('must include China') reads as a demand on China, but Amodei's actual position is conditional: no unilateral US pause, and a global pause only if China is verifiably included.\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says Amodei backed a global pause if China is included and that a slowdown would reduce demand for advanced chips.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Slowdown Must Include China established Chinese name title official\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-07/anthropic-ceo-says-us-shouldn-t-pause-ai-unless-china-joins\",\n          \"fact\": \"Amodei: industry should not unilaterally pause unless there is a verifiable global slowdown including China; odds very low but 'we should try'.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Anthropic CEO Dario Amodei 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n          \"fact\": \"CNA reports Amodei supports a truly global, verifiable AI pause if China participates; also cites chip export controls and model distillation.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"That Amodei called for China alone to halt AI development\",\n        \"That Anthropic has actually paused or slowed model training as a result of this statement\",\n        \"That China has agreed to or is expected to join a global AI pause\",\n        \"That Anthropic's stock fell because of this statement (the 3% figure appears in wire copy but is not in this clip)\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": []\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"Anthropic CEO backs a global AI pause only if China is verifiably included, calls odds very low, and says a slowdown would reduce demand for advanced chips and add friction to AI momentum.\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"不是要中国停AI 而是全球一起停才停\",\n          \"title_lines\": [\n            \"不是要中国停AI\",\n            \"全球一起停才停\",\n            \"芯片需求或降温\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: Anthropic CEO backed a global pause if China is included.\",\n            \"Public: Amodei said industry should not unilaterally pause unless there is a verifiable global slowdown including China.\",\n            \"Transcript: slowdown suggests less demand for next wave of advanced chips.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 7\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"Anthropic掌门说透 单边暂停没意义\",\n          \"title_lines\": [\n            \"Anthropic掌门说透\",\n            \"单边暂停没意义\",\n            \"全球纳入中国才谈\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: CEO supports global pause if China included.\",\n            \"Public: Amodei said US should not pause AI unless China joins a verifiable global slowdown.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 7,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 7\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"AI若真放缓 先进芯片需求先降温\",\n          \"title_lines\": [\n            \"AI若真放缓\",\n            \"先进芯片需求先降温\",\n            \"AI热度还能撑多久\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"Transcript: if Anthropic and OpenAI slow training, less demand for next wave of advanced chips.\",\n            \"Transcript: compounds concerns that momentum behind AI trade will slow.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"Anthropic掌门承认 这提议极难落地\",\n          \"title_lines\": [\n            \"Anthropic掌门承认\",\n            \"这提议极难落地\",\n            \"但世界应该试试\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: CEO acknowledged proposal probably very difficult to implement, but world should try.\",\n            \"Transcript: adds friction to pace of AI business development.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "surprise_reversal",
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "原来不是要中国单方面停AI，而是全球一起停才停",
+            "evidence_basis": [
+              "Transcript: Anthropic CEO backed a global pause in the AI industry if China is included.",
+              "Public: Amodei said the industry should not unilaterally pause unless there is a verifiable global slowdown including China.",
+              "Transcript: a slowdown would suggest less demand for the next wave of advanced chips and compound concerns that AI momentum will slow."
+            ],
+            "title": "不是要中国停AI 全球一起停才停",
+            "title_lines": [
+              "不是要中国停AI",
+              "全球一起停才停",
+              "芯片需求或降温"
+            ],
+            "title_highlights": [
+              "不是要中国停AI",
+              "全球一起停才停"
+            ],
+            "runner_up_titles": [
+              "Anthropic掌门说透 单边暂停没意义",
+              "AI若真放缓 先进芯片需求先降温"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 8
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：他给暂停设了前提，全球可核查纳入中国才谈，单边不动。",
+            "comment_highlights": [
+              "全球可核查纳入中国才谈"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：支持暂停但加了关键前提，中国须在框架内。",
+                "comment_highlights": [
+                  "中国须在框架内"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：主持人追问影响，焦点转向市场反应。",
+                "comment_highlights": [
+                  "焦点转向市场反应"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：他长期持这立场，并非临时起意。",
+                "comment_highlights": [
+                  "并非临时起意"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：中国是否愿加入全球AI竞赛的规则讨论，仍是未知。",
+                "comment_highlights": [
+                  "仍是未知"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：他本人也承认，这个提议落地概率很低。",
+                "comment_highlights": [
+                  "落地概率很低"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：难实施但值得试，给AI发展速度添摩擦。",
+                "comment_highlights": [
+                  "给AI发展速度添摩擦"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：若头部公司放缓训练，先进芯片需求将边际降温。",
+                "comment_highlights": [
+                  "先进芯片需求将边际降温"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：这会强化市场对AI热度放缓的担忧。",
+                "comment_highlights": [
+                  "AI热度放缓的担忧"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 60.6,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"source_title\": \"Duration: 1:00 Anthropic CEO Says Any Global AI Slowdown Must Include China\",\n    \"show_date\": \"\",\n    \"current_title\": \"Anthropic掌门提议全球AI放缓须纳入中国\",\n    \"current_title_lines\": [\n      \"Anthropic掌门发声\",\n      \"全球AI放缓须纳入中国\",\n      \"芯片需求与AI热度或降温\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Anthropic首席执行官支持全球AI行业暂停，但关键前提是中国也参与。\",\n        \"en\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, if China is included.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.1\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我的意思是，这样的言论会产生什么影响？\",\n        \"en\": \"I mean, what impact could, could comments like that have?\",\n        \"relative_start\": 7.1,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"他长期以来一直持这种观点，不是吗？\",\n        \"en\": \"He's been somebody who's been on that side of the argument for quite some time, isn't he?\",\n        \"relative_start\": 10.2,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"有没有预期中国准备在AI全球竞赛中呼吁某种真相？\",\n        \"en\": \"And is there any expectation that China is prepared to sort of call some sort of truth here in this AI global buildout race?\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 21.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"我认为这很可能极不可能，而且Anthropic首席执行官也承认这个提议可能非常\",\n        \"en\": \"I think, I think that's probably incredibly unlikely, and I think the Anthropic CEO kind of acknowledged that this proposal was probably going to be very\",\n        \"relative_start\": 21.8,\n        \"relative_end\": 30.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"难以实施，但世界应该尝试。所以我认为，这肯定会给AI业务的发展速度增添摩擦感，并且在一定程度上\",\n        \"en\": \"difficult to implement, but the world should try. So I think, you know, it's definitely again going to add a sense of friction to the pace of development for the AI business, and to the extent\",\n        \"relative_start\": 30.3,\n        \"relative_end\": 43.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"像Anthropic和OpenAI这样的公司放缓新模型的训练，这将表明对下一波先进芯片的需求减少或消费减少。所以再次，\",\n        \"en\": \"that the likes fanthropic and open AI slow down the training of new models, that's going to suggest that there's less demand for the next wave of advanced chips or less consumption. And so again,\",\n        \"relative_start\": 43.0,\n        \"relative_end\": 54.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"这将加剧这些担忧，即AI交易背后的势头将会放缓。\",\n        \"en\": \"that's going to compound these concerns that actually the momentum behind the AI trade is going to slow.\",\n        \"relative_start\": 54.4,\n        \"relative_end\": 60.6\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Anthropic\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Anthropic PBC\",\n      \"preferred_en\": \"Anthropic PBC\",\n      \"official_zh\": \"安特罗匹克公司\",\n      \"common_zh\": \"Anthropic\",\n      \"title_label\": \"Anthropic\",\n      \"preferred_zh\": \"Anthropic\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/zh-cn/Anthropic#1\",\n        \"https://baike.baidu.com/item/Anthropic/62639515\",\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\"\n      ],\n      \"evidence\": \"Wikipedia notes mainland official media renders it 安特罗匹克公司; CNA, RTI, HK01 and Baidu Baike all keep 'Anthropic' as the display form, so the English name is the safe title label.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\",\n        \"http://economy.big5.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Baidu Baike and older Chinese media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company alias.\"\n    },\n    {\n      \"source_text\": \"OpenAI\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"OpenAI\",\n      \"preferred_en\": \"OpenAI\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"OpenAI\",\n      \"title_label\": \"OpenAI\",\n      \"preferred_zh\": \"OpenAI\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n        \"https://global.hk01.com/%E5%8D%B3%E6%97%B6%E5%9B%BD%E9%99%85/60419151/anthropic-ceo%E9%98%BF%E8%8E%AB%E8%BF%AA-%E8%8B%A5%E4%B8%AD%E5%9B%BD%E5%8F%82%E4%B8%8E-%E6%84%BF%E6%8E%A8%E5%8A%A8%E5%85%A8%E7%90%83%E6%80%A7ai%E6%9A%82%E5%81%9C%E5%8F%91%E5%B1%95\"\n      ],\n      \"evidence\": \"Chinese media keep the English name 'OpenAI' with no established Chinese transliteration.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Anthropic CEO has backed a global pause in the AI industry if, crucially, China is included.\",\n      \"public_baseline\": \"Bloomberg and Chinese wire coverage confirm Amodei said the AI industry, including Anthropic, should not unilaterally pause unless there is a truly global, verifiable pause that includes China, while calling the odds very low.\",\n      \"surprise_gap\": \"The headline framing ('must include China') reads as a demand on China, but Amodei's actual position is conditional: no unilateral US pause, and a global pause only if China is verifiably included.\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says Amodei backed a global pause if China is included and that a slowdown would reduce demand for advanced chips.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Slowdown Must Include China established Chinese name title official\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-07/anthropic-ceo-says-us-shouldn-t-pause-ai-unless-china-joins\",\n          \"fact\": \"Amodei: industry should not unilaterally pause unless there is a verifiable global slowdown including China; odds very low but 'we should try'.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Anthropic CEO Dario Amodei 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202612070182.aspx\",\n          \"fact\": \"CNA reports Amodei supports a truly global, verifiable AI pause if China participates; also cites chip export controls and model distillation.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"That Amodei called for China alone to halt AI development\",\n        \"That Anthropic has actually paused or slowed model training as a result of this statement\",\n        \"That China has agreed to or is expected to join a global AI pause\",\n        \"That Anthropic's stock fell because of this statement (the 3% figure appears in wire copy but is not in this clip)\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": []\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"Anthropic CEO backs a global AI pause only if China is verifiably included, calls odds very low, and says a slowdown would reduce demand for advanced chips and add friction to AI momentum.\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"不是要中国停AI 而是全球一起停才停\",\n          \"title_lines\": [\n            \"不是要中国停AI\",\n            \"全球一起停才停\",\n            \"芯片需求或降温\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: Anthropic CEO backed a global pause if China is included.\",\n            \"Public: Amodei said industry should not unilaterally pause unless there is a verifiable global slowdown including China.\",\n            \"Transcript: slowdown suggests less demand for next wave of advanced chips.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 7\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"Anthropic掌门说透 单边暂停没意义\",\n          \"title_lines\": [\n            \"Anthropic掌门说透\",\n            \"单边暂停没意义\",\n            \"全球纳入中国才谈\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: CEO supports global pause if China included.\",\n            \"Public: Amodei said US should not pause AI unless China joins a verifiable global slowdown.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 7,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 7\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"AI若真放缓 先进芯片需求先降温\",\n          \"title_lines\": [\n            \"AI若真放缓\",\n            \"先进芯片需求先降温\",\n            \"AI热度还能撑多久\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"Transcript: if Anthropic and OpenAI slow training, less demand for next wave of advanced chips.\",\n            \"Transcript: compounds concerns that momentum behind AI trade will slow.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"Anthropic掌门承认 这提议极难落地\",\n          \"title_lines\": [\n            \"Anthropic掌门承认\",\n            \"这提议极难落地\",\n            \"但世界应该试试\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"Transcript: CEO acknowledged proposal probably very difficult to implement, but world should try.\",\n            \"Transcript: adds friction to pace of AI business development.\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"不是要中国停AI：全球一起停才停，芯片需求或降温\",\n      \"title_lines\": [\n        \"不是要中国停AI\",\n        \"全球一起停才停\",\n        \"芯片需求或降温\"\n      ],\n      \"title_highlights\": [\n        \"不是要中国停AI\",\n        \"全球一起停才停\"\n      ],\n      \"comment\": \"KC评论：他给暂停设了前提，全球可核查纳入中国才谈，单边不动\",\n      \"comment_highlights\": [\n        \"全球可核查纳入中国才谈\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：支持暂停但加了关键前提，中国须在框架内\",\n          \"comment_highlights\": [\n            \"中国须在框架内\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：主持人追问影响，焦点转向市场反应\",\n          \"comment_highlights\": [\n            \"焦点转向市场反应\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：他长期持这立场，并非临时起意\",\n          \"comment_highlights\": [\n            \"并非临时起意\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：中国是否愿加入全球AI竞赛的规则讨论，仍是未知\",\n          \"comment_highlights\": [\n            \"仍是未知\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：他本人也承认，这个提议落地概率很低\",\n          \"comment_highlights\": [\n            \"落地概率很低\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：难实施但值得试，给AI发展速度添摩擦\",\n          \"comment_highlights\": [\n            \"给AI发展速度添摩擦\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：若头部公司放缓训练，先进芯片需求将边际降温\",\n          \"comment_highlights\": [\n            \"先进芯片需求将边际降温\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：这会强化市场对AI热度放缓的担忧\",\n          \"comment_highlights\": [\n            \"AI热度放缓的担忧\"\n          ]\n        }\n      ],\n      \"formula_id\": \"surprise_reversal\",\n      \"angle_id\": \"surprise_reversal\",\n      \"emotion_pole\": \"意外\",\n      \"viewer_reaction\": \"原来不是要中国单方面停AI，而是全球一起停才停\",\n      \"evidence_basis\": [\n        \"Transcript: Anthropic CEO backed a global pause in the AI industry if China is included.\",\n        \"Public: Amodei said the industry should not unilaterally pause unless there is a verifiable global slowdown including China.\",\n        \"Transcript: a slowdown would suggest less demand for the next wave of advanced chips and compound concerns that AI momentum will slow.\"\n      ],\n      \"runner_up_titles\": [\n        \"Anthropic掌门说透 单边暂停没意义\",\n        \"AI若真放缓 先进芯片需求先降温\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 8,\n        \"curiosity_gap\": 8,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 100,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:surprise_reversal\",\n          \"emotion:意外\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\",\n          \"china_positive_resonance\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 8,\n          \"curiosity_gap\": 8,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 8\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "surprise_reversal",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "原来不是要中国单方面停AI，而是全球一起停才停",
+                "evidence_basis": [
+                  "Transcript: Anthropic CEO backed a global pause in the AI industry if China is included.",
+                  "Public: Amodei said the industry should not unilaterally pause unless there is a verifiable global slowdown including China.",
+                  "Transcript: a slowdown would suggest less demand for the next wave of advanced chips and compound concerns that AI momentum will slow."
+                ],
+                "title": "反转：不是要中国停AI，是全球一起停才停",
+                "title_lines": [
+                  "反转：不是要中国停AI",
+                  "全球一起停才停",
+                  "芯片需求或降温"
+                ],
+                "title_highlights": [
+                  "反转：不是要中国停AI",
+                  "全球一起停才停"
+                ],
+                "runner_up_titles": [
+                  "Anthropic掌门说透 单边暂停没意义",
+                  "AI若真放缓 先进芯片需求先降温"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 8
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：他给暂停设了前提，全球可核查纳入中国才谈，单边不动",
+                "comment_highlights": [
+                  "全球可核查纳入中国才谈"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：支持暂停但加了关键前提，中国须在框架内",
+                    "comment_highlights": [
+                      "中国须在框架内"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：主持人追问影响，焦点转向市场反应",
+                    "comment_highlights": [
+                      "焦点转向市场反应"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：他长期持这立场，并非临时起意",
+                    "comment_highlights": [
+                      "并非临时起意"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：中国是否愿加入全球AI竞赛的规则讨论，仍是未知",
+                    "comment_highlights": [
+                      "仍是未知"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：他本人也承认，这个提议落地概率很低",
+                    "comment_highlights": [
+                      "落地概率很低"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：难实施但值得试，给AI发展速度添摩擦",
+                    "comment_highlights": [
+                      "给AI发展速度添摩擦"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：若头部公司放缓训练，先进芯片需求将边际降温",
+                    "comment_highlights": [
+                      "先进芯片需求将边际降温"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：这会强化市场对AI热度放缓的担忧",
+                    "comment_highlights": [
+                      "AI热度放缓的担忧"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": []
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "反转不是要中国停AI：全球一起停才停，芯片需求或降温",
+          "title_lines": [
+            "反转不是要中国停AI",
+            "全球一起停才停",
+            "芯片需求或降温"
+          ],
+          "formula_id": "surprise_reversal",
+          "angle_id": "surprise_reversal",
+          "emotion_pole": "意外",
+          "viewer_reaction": "原来不是要中国单方面停AI，而是全球一起停才停",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 8
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:surprise_reversal",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded",
+              "china_positive_resonance"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 8
+            }
+          },
+          "comment": "KC评论：他给暂停设了前提，全球可核查纳入中国才谈，单边不动"
+        }
+      }
+    }
+  ]
+}
