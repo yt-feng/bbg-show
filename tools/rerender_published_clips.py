@@ -50,7 +50,19 @@ def top_assets(log):
     return {i: (values.pop(), urls[i]) for i, values in ids.items() if len(values) == 1}
 
 
-def inventory(root, kind, date, log=None, prior_assets=None):
+def batch_clip_numbers(specification):
+    if not specification:
+        return None
+    values = [value.strip() for value in specification.split(",")]
+    if any(not re.fullmatch(r"[1-9][0-9]*", value) for value in values):
+        raise ValueError("Use comma-separated positive inventory numbers for --clip-numbers")
+    numbers = {int(value) for value in values}
+    if len(numbers) != len(values):
+        raise ValueError("Duplicate inventory number in --clip-numbers")
+    return numbers
+
+
+def inventory(root, kind, date, log=None, prior_assets=None, clip_numbers=None):
     base = root / ("rendered-clips/top-videos" if kind == "top-videos" else "rendered-clips") / date
     if kind == "ark-invest":
         base /= "ark-invest"
@@ -59,12 +71,17 @@ def inventory(root, kind, date, log=None, prior_assets=None):
         if identity["show_date"] != date or identity["show_type"] not in ("china", "weekend"):
             raise ValueError("Published show identity and requested date differ")
     assets = top_assets(log.read_text()) if log else {}
+    numbers = batch_clip_numbers(clip_numbers)
     items = []
+    published_movies = set()
+    batch_number = 0
     # Show folders also contain separately published ARK videos on some dates.
     paths = base.glob if kind == "show" else base.rglob
     for plan_path in sorted(paths("highlight_plan.json")):
         plan = read(plan_path)
-        if kind == "top-videos":
+        plan_numbers = range(batch_number + 1, batch_number + len(plan["clips"]) + 1)
+        needed = numbers is None or not numbers.isdisjoint(plan_numbers)
+        if needed and kind == "top-videos":
             meta = read(plan_path.with_name("video.json"))
             if meta["source"] != "bloomberg":
                 raise ValueError("This replay requires a published Bloomberg source")
@@ -80,7 +97,7 @@ def inventory(root, kind, date, log=None, prior_assets=None):
             if not published_date:
                 raise ValueError("Archived Bloomberg URL does not identify a publication date")
             identity = dict(asset_id=asset_id, canonical_url=url, show_type=kind, show_date=published_date[1])
-        if kind == "ark-invest":
+        if needed and kind == "ark-invest":
             meta = read(plan_path.with_name("video.json"))
             url = meta["url"]
             media = meta["source_media_url"]
@@ -98,9 +115,17 @@ def inventory(root, kind, date, log=None, prior_assets=None):
             movie = plan_path.with_name(name)
             if not movie.is_file():
                 raise ValueError(f"Published clip is missing: {name}")
+            published_movies.add(movie)
+            batch_number += 1
+            if numbers is not None:
+                if batch_number not in numbers:
+                    continue
+                print(f"Selected original inventory #{batch_number}: {movie.relative_to(root)}", file=sys.stderr)
             items.append(dict(plan=str(plan_path.relative_to(root)), movie=str(movie.relative_to(root)),
                               index=idx, identity=identity, layout_version=LAYOUT_VERSION))
-    if not items or {item["movie"] for item in items} != {str(p.relative_to(root)) for p in paths("*.mp4")}:
+    if numbers is not None and len(items) != len(numbers):
+        raise ValueError(f"Clip number outside the published inventory of {batch_number} videos")
+    if not items or len(published_movies) != batch_number or published_movies != set(paths("*.mp4")):
         raise ValueError("The archived plans must account for every published MP4")
     return items
 
@@ -191,10 +216,10 @@ def select_show_clips(items, kind, specification):
     return selected
 
 
-def retry_selection(root, repo, run_id, kind, date, log=None, show_clips=None):
+def retry_selection(root, repo, run_id, kind, date, log=None, show_clips=None, clip_numbers=None):
     old, inherited, direct, sha = prior_run(repo, run_id, kind, date)
     assets = {r["identity"]["canonical_url"]: r["identity"]["asset_id"] for r in old}
-    items = inventory(root, kind, date, log, prior_assets=assets if not log else None)
+    items = inventory(root, kind, date, log, prior_assets=assets if not log else None, clip_numbers=clip_numbers)
     items = select_show_clips(items, kind, show_clips)
     selections = [(sha, old)]
     sources = {str(i): str(run_id) for i in direct if old[i - 1].get("layout_version") == LAYOUT_VERSION}
@@ -414,7 +439,9 @@ def main():
     make.add_argument("date")
     make.add_argument("--top-log", type=Path)
     make.add_argument("--out", required=True, type=Path)
-    make.add_argument("--show-clips")
+    selection = make.add_mutually_exclusive_group()
+    selection.add_argument("--show-clips")
+    selection.add_argument("--clip-numbers", help="Comma-separated 1-based positions in the full published inventory")
     make.add_argument("--retry-from-run")
     make.add_argument("--repo")
     make.add_argument("--reused-out", type=Path)
@@ -438,9 +465,10 @@ def main():
         if args.retry_from_run:
             if not args.repo or not args.reused_out:
                 parser.error("--retry-from-run requires --repo and --reused-out")
-            items, reused = retry_selection(Path("."), args.repo, args.retry_from_run, args.kind, date, args.top_log, args.show_clips)
+            items, reused = retry_selection(Path("."), args.repo, args.retry_from_run, args.kind, date, args.top_log, args.show_clips, args.clip_numbers)
         else:
-            items = select_show_clips(inventory(Path("."), args.kind, date, args.top_log), args.kind, args.show_clips)
+            items = inventory(Path("."), args.kind, date, args.top_log, clip_numbers=args.clip_numbers)
+            items = select_show_clips(items, args.kind, args.show_clips)
         write_json(args.out, items)
         if args.reused_out:
             write_json(args.reused_out, reused)

@@ -15,6 +15,9 @@ on:
       show_clips:
         description: Optional original show clip numbers, comma-separated (repeat the same selection on retry)
         type: string
+      clip_numbers:
+        description: Optional 1-based numbers in the full published inventory, comma-separated. Repeat on retry. Exclusive with show_clips.
+        type: string
       top_source_run:
         description: Original Top Videos run ID for archives without asset IDs
         type: string
@@ -54,6 +57,7 @@ jobs:
           SOURCE_DATE: ${{ inputs.source_date }}
           KIND: ${{ inputs.kind }}
           SHOW_CLIPS: ${{ inputs.show_clips }}
+          CLIP_NUMBERS: ${{ inputs.clip_numbers }}
           TOP_RUN: ${{ inputs.top_source_run }}
           RETRY_RUN: ${{ inputs.retry_from_run }}
           GH_TOKEN: ${{ github.token }}
@@ -67,6 +71,7 @@ jobs:
           esac
           git sparse-checkout add -- "$directory"
           args=()
+          if [[ -n "$CLIP_NUMBERS" ]]; then args+=(--clip-numbers "$CLIP_NUMBERS"); fi
           if [[ -n "$SHOW_CLIPS" ]]; then args+=(--show-clips "$SHOW_CLIPS"); fi
           if [[ -n "$RETRY_RUN" ]]; then
             args+=(--retry-from-run "$RETRY_RUN" --repo "$GITHUB_REPOSITORY")

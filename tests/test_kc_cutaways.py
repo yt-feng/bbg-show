@@ -106,6 +106,28 @@ class CutawayTests(unittest.TestCase):
             self.assertEqual(photos, ["energy.jpg", "chips.jpg", "housing.jpg", "grid.jpg",
                                       "factory.jpg", "markets.jpg"])
 
+    def test_multiple_conditions_stay_with_their_conclusion_on_the_card(self):
+        for claim in (
+            "若这些事件只增加短期情绪波动，不改变企业现金流或监管路径，则对配置的实质影响有限",
+            "若CFO三天前对收入确认的解释与后续证词出现口径差异，或公司调整确认政策，则需重估其增长质量",
+            "若后续他反复追问“你怎么走到这一步”，而非只确认作品名单，就说明方法在起作用",
+        ):
+            with self.subTest(claim=claim), patch.object(inserts, "excerpt_panel") as panel:
+                inserts.analysis_panel({"comment": claim + "。"}, [], str, 0, {}, 6)
+                panel.assert_called_once_with(claim, "KC 判断", 0)
+
+    def test_overlong_conditional_uses_the_next_complete_observation(self):
+        long_claim = ("若超大规模资本支出指引继续上调，而高负债AI公司的发债利率不降，"
+                      "说明资金正从举债扩张的一方流向现金流更稳的受益者")
+        alternative = "债务负担会影响供应商的融资成本"
+        with patch.object(inserts, "excerpt_panel") as panel:
+            inserts.analysis_panel({"comment": long_claim + "。" + alternative + "。"}, [], str, 0, {}, 6)
+            panel.assert_called_once_with(alternative, "KC 观察", 0)
+        # A new conditional starts its own branch. Do not borrow its conclusion.
+        excerpts = dict(inserts.editorial_excerpts("若需求回升，供应商会增加排班，若订单未到，则维持原有产能。"))
+        self.assertIn("若需求回升，供应商会增加排班", excerpts)
+        self.assertIn("若订单未到，则维持原有产能", excerpts)
+
     def test_natural_editorial_prose_yields_complete_contrasts_and_testable_questions(self):
         body = ("这个做法有个代价：数据好不代表有人愿意出门买票。"
                 "会员的点击可能来自顺手打开，和专门去影院是两种行为。"
