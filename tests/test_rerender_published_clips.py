@@ -13,6 +13,40 @@ import rerender_published_clips as rebuild
 
 
 class PublishedRebuildTests(unittest.TestCase):
+    def test_rebuild_uses_archived_ark_source_and_keeps_show_namespace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / "rendered-clips/2026-12-06"
+            ark = base / "ark-invest/01_program"
+            ark.mkdir(parents=True)
+            url = "https://www.ark-invest.com/videos/cathie-wood"
+            meta = dict(source="ark-invest", media_provider="wistia", url=url, wistia_id="6dth35ysyj",
+                        source_media_url="https://embed-ssl.wistia.com/deliveries/ab12.bin")
+            rebuild.write_json(ark / "video.json", meta)
+            rebuild.write_json(ark / "highlight_plan.json", {"source_url": url, "clips": [{"title": "ARK"}]})
+            (ark / "01_ARK.mp4").write_bytes(b"archive")
+            rebuild.write_json(base / "source_identity.json", dict(show_date="2026-12-06", show_type="weekend"))
+            rebuild.write_json(base / "highlight_plan.json", {"clips": [{"title": "show"}]})
+            (base / "01_show.mp4").write_bytes(b"archive")
+            self.assertEqual(len(rebuild.inventory(root, "show", "2026-12-06")), 1)
+            items = rebuild.inventory(root, "ark-invest", "2026-12-06")
+            self.assertEqual([item["identity"]["asset_id"] for item in items], ["6dth35ysyj"])
+            rebuild.write_json(ark / "video.json", dict(meta, source_media_url="https://other.example/clip"))
+            with self.assertRaisesRegex(ValueError, "Wistia source"):
+                rebuild.inventory(root, "ark-invest", "2026-12-06")
+
+    def test_source_name_correction_preserves_the_original_delivery_filename_on_retry(self):
+        original = {"clips": [{"title": "eBay 收购 D-Pop", "speaker": "eBay CEO",
+                               "subtitles": [{"en": "eBay acquired D-Pop for resale.", "zh": "eBay 收购 D-Pop。"}]}]}
+        updated = rebuild.publication_clip(original, 1)
+        self.assertIn("Depop", updated["title"])
+        self.assertEqual(updated["published_filename"], rebuild.output_name(1, original["clips"][0]))
+        self.assertIn("D-Pop", updated["subtitles"][0]["en"])
+        published = dict(updated, kc_editorial_required=True, kc_commentary={"status": "ready"})
+        rebuild.check_published_plan(original, {"clips": [published]}, [1], "plan")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            rebuild.check_published_plan(original, {"clips": [dict(published, title="unrelated")]}, [1], "plan")
+
     def test_reviewed_show_commentary_is_bound_to_source_and_subtitle_clock(self):
         row = {"identity": {"asset_id": "asset", "show_date": "2026-11-30", "show_type": "china"},
                "index": 8, "plan": "rendered-clips/2026-11-30/highlight_plan.json"}

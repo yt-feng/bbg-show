@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from editorial_names import apply_publication_names
 from kc_commentary import add_kc_commentary
 from kc_layout import source_publisher
 from subtitle_review import daily_captions, review_show_subtitles
@@ -435,6 +436,7 @@ def main() -> None:
         stage="post_title_refine" if not args.skip_title_refine else "final_validation",
     )
     review_show_subtitles(final_combined, daily_captions(args.transcript))
+    apply_publication_names(final_combined)
     add_kc_commentary(final_combined)
     final_count = len(final_combined.get("clips", [])) if isinstance(final_combined.get("clips", []), list) else 0
     final_combined["planning_status"] = "planned" if final_count else "no_eligible_clips"

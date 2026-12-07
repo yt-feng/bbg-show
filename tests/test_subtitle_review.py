@@ -9,9 +9,96 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import subtitle_review as review
+from editorial_names import ARK_DECEMBER_URL, reviewed_ark_captions, apply_publication_names
 
 
 class SubtitleReviewTests(unittest.TestCase):
+    def test_publisher_identity_corrects_the_ark_cover_and_intro_even_on_planner_fallback(self):
+        clip = {"speaker": "Cathie Wood", "title": "石头姐：如何看待AI？",
+                "title_lines": ["方舟观点聚焦市场担忧", "凯西·伍德解析情绪"], "title_highlights": ["石头姐"],
+                "subtitles": [{"start": 0, "end": 3, "en": "Greetings, everyone. My name is Kathy Wood.",
+                               "zh": "大家好，我是Kathy Wood。", "zh_filtered": "大家好，我是石头。", "zh_highlights": ["Kathy Wood"]},
+                              {"en": "We use wood and stone.", "zh": "我们使用木头和石头。"}]}
+        plan = {"source_title": "In The Know | Cathie Wood", "source_url": "https://www.ark-invest.com/videos/",
+                "clips": [clip]}
+        apply_publication_names(plan)
+        self.assertEqual((clip["title"], clip["title_lines"], clip["title_highlights"]),
+                         ("木头姐：如何看待AI？", ["木头姐｜方舟观点聚焦市场担忧", "木头姐解析情绪"], ["木头姐"]))
+        self.assertEqual(clip["speaker_display"], "木头姐")
+        self.assertEqual(clip["speaker"], "Cathie Wood")
+        intro, other = clip["subtitles"]
+        self.assertEqual(intro["en"], "Greetings, everyone. My name is Kathy Wood.")
+        self.assertEqual((intro["zh"], intro["zh_filtered"], intro["zh_highlights"]),
+                         ("大家好，我是凯茜·伍德。", "大家好，我是凯茜·伍德。", ["凯茜·伍德"]))
+        self.assertEqual(other["zh"], "我们使用木头和石头。")
+        saved = deepcopy(plan)
+        apply_publication_names(plan)
+        self.assertEqual(plan, saved)
+
+    def test_another_cathy_woods_or_ark_feed_default_speaker_cannot_establish_identity(self):
+        for clip in ({"speaker": "Cathy Woods", "title": "Cathy Woods做客",
+                      "subtitles": [{"en": "My name is Cathy Woods.", "zh": "我是Cathy Woods。"}]},
+                     {"speaker": "Cathie Wood", "title": "Frank谈AI",
+                      "subtitles": [{"en": "I'm Frank Downing.", "zh": "我是Frank Downing。"}]}):
+            plan = {"source_title": "Frank on technology", "source_url": "https://example.org/", "clips": [clip]}
+            original = deepcopy(plan)
+            apply_publication_names(plan)
+            self.assertEqual(plan, original)
+
+    def test_depop_is_scoped_to_ebays_marketplace_and_the_original_audio_is_preserved(self):
+        clip = {"speaker_context": "President and CEO of eBay", "title": "收购D-Pop",
+                "title_lines": ["eBay CEO", "收购D-Pop"], "title_highlights": ["D-Pop"],
+                "subtitles": [{"en": "We acquired D-Pop for its fashion community.", "zh": "我们收购了D-Pop。"}]}
+        plan = {"clips": [clip]}
+        other = deepcopy(clip)
+        other["speaker_context"] = "Music producer"
+        apply_publication_names(plan)
+        self.assertEqual(clip["title"], "收购Depop")
+        self.assertEqual(clip["title_lines"][1], "收购Depop")
+        self.assertEqual(clip["title_highlights"], ["Depop"])
+        self.assertEqual(clip["subtitles"][0]["zh"], "我们收购了Depop。")
+        self.assertIn("D-Pop", clip["subtitles"][0]["en"])
+        apply_publication_names({"clips": [other]})
+        self.assertIn("D-Pop", other["title"])
+
+    def test_reviewed_ark_idiom_requires_both_original_cues_at_the_exact_times_and_url(self):
+        opening = reviewed_ark_captions()["opening"]
+        rows = [dict(start=cue["start"], end=cue["end"], en=cue["en"], zh=z) for cue, z in
+                zip(opening, ["我们担忧之墙的砖块又多了几块。", "网络安全和加密生态系统。"])]
+        card = {"start": 0, "end": 32, "spoken_anchor": rows[0]["zh"], "comment": "独立判断。"}
+        plan = {"source_url": ARK_DECEMBER_URL, "clips": [{"start": 0, "subtitles": rows,
+                                                          "kc_commentary": {"cards": [card]}}]}
+        for field, value in (("start", 0.17), ("en", "Physical bricks support a wall.")):
+            altered = deepcopy(plan)
+            altered["clips"][0]["subtitles"][0][field] = value
+            before = deepcopy(altered)
+            apply_publication_names(altered)
+            self.assertEqual(altered, before)
+        other = dict(deepcopy(plan), source_url="https://www.ark-invest.com/another-episode")
+        original = deepcopy(other)
+        apply_publication_names(other)
+        self.assertEqual(other, original)
+        apply_publication_names(plan)
+        self.assertEqual(rows[0]["zh"], opening[0]["zh"])
+        self.assertEqual(rows[1]["zh"], opening[1]["zh"])
+        self.assertEqual(card["spoken_anchor"], rows[0]["zh"])
+        self.assertEqual(rows[0]["en"], opening[0]["en"])
+
+    def test_source_name_corrections_preserve_quoted_claim_and_english_anchor_on_existing_cards(self):
+        text = "官方引文沿用D-Pop。收购D-Pop使二手服装业务更受关注。"
+        evidence = [{"source_id": "S1", "quote": "The D-Pop name in the original.", "claim": "官方引文沿用D-Pop"}]
+        card = {"start": 0, "end": 20, "comment": text, "spoken_anchor": "We acquired D-Pop",
+                "comment_highlights": ["收购D-Pop", "二手服装"], "visual_pair": {"left": "收购D-Pop", "right": "二手服装"},
+                "evidence": deepcopy(evidence)}
+        clip = {"speaker_context": "CEO of eBay", "subtitles": [{"start": 0, "end": 20, "en": "We acquired D-Pop."}],
+                "kc_commentary": {"cards": [card]}}
+        apply_publication_names({"clips": [clip]})
+        self.assertEqual(card["comment"], "官方引文沿用D-Pop。收购Depop使二手服装业务更受关注。")
+        self.assertEqual(card["evidence"], evidence)
+        self.assertEqual(card["spoken_anchor"], "We acquired D-Pop")
+        self.assertEqual(card["comment_highlights"], ["收购Depop", "二手服装"])
+        self.assertEqual(card["visual_pair"]["left"], "收购Depop")
+
     def setUp(self):
         self.env = patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test"})
         self.env.start()

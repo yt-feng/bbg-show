@@ -19,6 +19,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kc_cutaways import render_cutaways, verify_cutaways
 from kc_highlights import choose_comment_highlights
 from render_overlays_pillow import caption_pages
 from kc_commentary import editorial_problem, editorial_required
@@ -256,14 +257,17 @@ def main() -> None:
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
         comment_count = sum(1 for item in timed_overlays if item[3] == COMMENT_Y)
+        cutaways = [item for item in timed_overlays if item[3] == MAIN_Y]
+        if duration >= 20 and (clip.get("kc_commentary") or {}).get("cards") and not cutaways:
+            raise RenderError("No editorial inserts were produced for the interview window")
         print(
             f"[{one_based}/{len(clips)}] Rendering: {clip.get('title', '')} "
-            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments)",
+            f"({duration:.1f}s, {subtitle_count} subtitles, {comment_count} comments, {len(cutaways)} cutaways)",
             flush=True,
         )
 
         # Composite with ffmpeg
-        render_clip(
+        verified = render_clip(
             source=args.source,
             clip=clip,
             static_png=static_png,
@@ -271,10 +275,13 @@ def main() -> None:
             output=output,
             threads=args.threads,
         )
+        if verified:
+            samples = [round((item["start"] + item["end"]) / 2, 2) for item in verified if "mean_error" in item]
+            print(f"Encoded interview cutaways matched at {samples} seconds", flush=True)
         with output.open("rb") as stream:
             movie_sha = hashlib.file_digest(stream, "sha256").hexdigest()
         receipt.write_text(json.dumps({"layout_version": LAYOUT_VERSION, "framing_mode": mode,
-                                       "plan_sha256": plan_sha, "mp4_sha256": movie_sha}))
+                                       "plan_sha256": plan_sha, "mp4_sha256": movie_sha, "cutaways": verified}))
         print(f"[{one_based}/{len(clips)}] Wrote: {output}", flush=True)
         rendered_count += 1
 
@@ -337,7 +344,7 @@ def render_overlay_images(
             "height": OUT_H,
             "title": title,
             "titleLines": title_lines,
-            "speaker": clean_display_text(str(clip.get("speaker") or "")),
+            "speaker": clean_display_text(str(clip.get("speaker_display") or clip.get("speaker") or "")),
             "sourceCredit": clip.get("source_publisher") or source_publisher(clip.get("source_url")),
             "referenceDomains": domains,
             "titleHighlights": title_highlights,
@@ -414,7 +421,10 @@ def render_overlay_images(
         outputs=tuple(Path(job["output"]) for job in jobs),
         timeout=max(120, math.ceil(duration_of(clip) * 2)),
     )
-    # Keep the source visible through every cue, including archived cutaway slots.
+    cutaways = render_cutaways(clip, clip_dir, plan_dir or clip_dir, passages, safe_zh_text)
+    if duration_of(clip) >= 20 and commentary.get("status") == "ready" and not cutaways:
+        raise RenderError("The finished commentary has no corresponding interview-window cutaways")
+    timed_overlays.extend(cutaways)
     return static_png, timed_overlays
 
 
@@ -503,7 +513,7 @@ def render_clip(
     timed_overlays: list[TimedOverlay],
     output: Path,
     threads: int,
-) -> None:
+) -> list[dict]:
     temporary_output = output.with_name(f".{output.stem}.rendering{output.suffix}")
     temporary_output.unlink(missing_ok=True)
     try:
@@ -512,7 +522,9 @@ def render_clip(
             timed_overlays=timed_overlays, output=temporary_output, threads=threads,
         )
         validate_video(temporary_output, duration_of(clip))
+        verified = verify_cutaways(temporary_output, [item for item in timed_overlays if item[3] == MAIN_Y])
         temporary_output.replace(output)
+        return verified
     finally:
         temporary_output.unlink(missing_ok=True)
 

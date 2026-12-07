@@ -97,9 +97,10 @@ Bloomberg Weekend for Saturday-Sunday show dates. The default font preset is
 `noto-serif-sc`.
 
 The daily Show, Top Videos and ARK workflows use the same 1080 × 1920
-layout. The source video fills a 1080 × 768 window throughout the clip,
-including intervals that older plans reserved for illustrations. The renderer
-uses local face positions to frame each shot. When two speakers are too far
+layout. The 1080 × 768 interview window alternates between the source footage
+and short KC observation cards or relevant original illustrations. Inserts last
+2.6–3 seconds and follow nearby subtitle cues about every 5–6 seconds. The
+renderer uses local face positions to frame each interview shot. When two speakers are too far
 apart for one crop, it places them side by side. The headline
 uses up to three lines at up to 138 pixels, with a separate guest byline.
 Bilingual subtitles sit below the video. KC commentary keeps the full text

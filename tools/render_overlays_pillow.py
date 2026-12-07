@@ -612,9 +612,9 @@ def draw_cover_title(img: Image.Image, title: str, byline: str, highlights: list
     draw = ImageDraw.Draw(img)
     by_font, by_lines = fitting_layout(byline, column, 54, 29, 15, False, 2, max_lines=2)
     by_height = measured_block_height(draw, by_lines, by_font, 2)
-    guest_gap = 12 if by_lines else 0
-    title_room = MAIN_Y - TITLE_SAFE_TOP - 10 - guest_gap - by_height
-    line_gap = 5
+    guest_gap = 6 if by_lines else 0
+    title_room = MAIN_Y - TITLE_SAFE_TOP - 8 - guest_gap - by_height
+    line_gap = 4
     accents = cover_highlights(title, highlights)
     font, lines, height, horizontal_scale = headline_layout(draw, title, accents, column, title_room, line_gap)
 

@@ -68,12 +68,16 @@ class KCLayoutTests(unittest.TestCase):
             self.assertNotIn("ih*0.68", function(**args, timed_overlays=[]))
 
     def test_title_safe_area_and_ink_centering_for_each_line_and_guest(self):
+        # A smaller configured margin must fail even if all text obeys it.
+        phone_clearance = 160
+        self.assertGreaterEqual(layout.TITLE_SAFE_TOP, phone_clearance)
         for title, guest, min_size, line_count in (
             ("资金从哪里来？", "Julian", 130, 1),
             ("华泰证券黄洁：中国企业出海，这次有何不同？", "Jain Huang", 92, (2, 3)),
-            ("外部限制加码：芯片国产替代反成亮点，舒畅点出科技支撑", "Chang Shu", 90, 3),
-            ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 108, 2),
-            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 90, 3),
+            ("外部限制加码：芯片国产替代反成亮点，舒畅点出科技支撑", "Chang Shu", 82, (2, 3)),
+            ("新片很快就能在家看，谁还会买票？", "Caleb Silver", 102, 2),
+            ("台湾50不只散户买：元大投信跑六地，主权产品能加仓吗？", "Julian", 82, (2, 3)),
+            ("eBay用AI防假货：已鉴定超2000万件，买家还会绕开平台私下交易吗？", "Jamie Iannone", 60, (2, 3)),
             ("国际市场的资金流向何处，现在企业又是如何应对变化，个人客户接下来最关心什么？",
              "Julian", 60, 3),
             ("这个故事在不同市场有不同版本，当地如何回应公众的问题？" * 4,

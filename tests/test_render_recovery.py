@@ -147,6 +147,7 @@ class RenderRecoveryTests(unittest.TestCase):
         def write_video(**kwargs):
             self.assertFalse(kwargs["output"].exists())
             kwargs["output"].write_bytes(b"replacement")
+            return []
 
         with patch.object(sys, "argv", argv), patch.object(
             renderer, "validate_video", side_effect=renderer.RenderError("truncated")
@@ -157,12 +158,27 @@ class RenderRecoveryTests(unittest.TestCase):
         render.assert_called_once()
         self.assertEqual(self.output.read_bytes(), b"replacement")
 
+    def test_missing_interview_inserts_stop_an_editorial_render(self):
+        self.clip["kc_commentary"] = {"cards": [{"comment": "已核对的访谈评论"}]}
+        argv = self.main_arguments()
+        self.output.unlink()
+        with patch.object(sys, "argv", argv), patch.object(renderer, "editorial_problem", return_value=""), patch.object(
+                renderer, "render_overlay_images", return_value=(self.root / "static.png", [])), patch.object(
+                renderer, "render_clip") as encode:
+            with self.assertRaisesRegex(renderer.RenderError, "No editorial inserts"):
+                renderer.main()
+        encode.assert_not_called()
+
+    def mock_render(self, **args):
+        args["output"].write_bytes(b"new")
+        return []
+
     def test_existing_movie_requires_same_commentary_plan_and_identical_render_bytes(self) -> None:
         self.clip["subtitles"] = [{"start": 0, "end": 60, "zh": "市场的票息收入。"}]
         argv = self.main_arguments()
         with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video"), patch.object(
                 renderer, "render_overlay_images", return_value=(self.root / "static.png", [])), patch.object(
-                renderer, "render_clip", side_effect=lambda **args: args["output"].write_bytes(b"new")) as render:
+                renderer, "render_clip", side_effect=self.mock_render) as render:
             renderer.main()
             renderer.main()
             self.assertEqual(render.call_count, 1)
@@ -179,7 +195,7 @@ class RenderRecoveryTests(unittest.TestCase):
         path = self.root / "work" / "clip_01" / "rendered-commentary.json"
         with patch.object(sys, "argv", argv), patch.object(renderer, "validate_video"), patch.object(
                 renderer, "render_overlay_images", return_value=(self.root / "static.png", [])), patch.object(
-                renderer, "render_clip", side_effect=lambda **args: args["output"].write_bytes(b"new")) as render:
+                renderer, "render_clip", side_effect=self.mock_render) as render:
             renderer.main()
             receipt = json.loads(path.read_text())
             self.assertEqual(receipt.pop("layout_version"), renderer.LAYOUT_VERSION)

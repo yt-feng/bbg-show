@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -12,12 +13,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
-from render_show_preview import acquire_source, rebase_plan, write_json
+from render_show_preview import acquire_source, encode_excerpt, rebase_plan, write_json
+from editorial_names import apply_publication_names
 from render_clips_linux import output_name, validate_video
 from kc_commentary import add_kc_commentary, editorial_problem, subtitle_timeline
-from kc_layout import LAYOUT_VERSION, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, OUT_W, OUT_H
+from kc_layout import LAYOUT_VERSION, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, MAIN_Y, OUT_W, OUT_H, TITLE_SAFE_TOP
 from show_source_guard import parse_show_date, UUID_RE
 
 TOOLS = Path(__file__).resolve().parent
@@ -49,14 +51,18 @@ def top_assets(log):
 
 
 def inventory(root, kind, date, log=None, prior_assets=None):
-    base = root / ("rendered-clips" if kind == "show" else "rendered-clips/top-videos") / date
+    base = root / ("rendered-clips/top-videos" if kind == "top-videos" else "rendered-clips") / date
+    if kind == "ark-invest":
+        base /= "ark-invest"
     if kind == "show":
         identity = read(base / "source_identity.json")
         if identity["show_date"] != date or identity["show_type"] not in ("china", "weekend"):
             raise ValueError("Published show identity and requested date differ")
     assets = top_assets(log.read_text()) if log else {}
     items = []
-    for plan_path in sorted(base.rglob("highlight_plan.json")):
+    # Show folders also contain separately published ARK videos on some dates.
+    paths = base.glob if kind == "show" else base.rglob
+    for plan_path in sorted(paths("highlight_plan.json")):
         plan = read(plan_path)
         if kind == "top-videos":
             meta = read(plan_path.with_name("video.json"))
@@ -74,14 +80,27 @@ def inventory(root, kind, date, log=None, prior_assets=None):
             if not published_date:
                 raise ValueError("Archived Bloomberg URL does not identify a publication date")
             identity = dict(asset_id=asset_id, canonical_url=url, show_type=kind, show_date=published_date[1])
+        if kind == "ark-invest":
+            meta = read(plan_path.with_name("video.json"))
+            url = meta["url"]
+            media = meta["source_media_url"]
+            media_id = meta["wistia_id"]
+            if (meta.get("source") != kind or meta.get("media_provider") != "wistia"
+                    or url != plan["source_url"] or urlsplit(url).hostname not in {"ark-invest.com", "www.ark-invest.com"}
+                    or not re.fullmatch(r"[a-z0-9]{10}", media_id)
+                    or not re.fullmatch(r"https://(?:[a-z0-9-]+\.)?wistia\.(?:com|net)/deliveries/[a-f0-9]+\.(?:bin|mp4)", media)):
+                raise ValueError("ARK archive does not contain a matching official Wistia source")
+            identity = dict(asset_id=media_id, canonical_url=url, media_url=media, show_type=kind, show_date=date)
         for idx, clip in enumerate(plan["clips"], 1):
-            name = output_name(idx, clip)
+            name = clip.get("published_filename") or output_name(idx, clip)
+            if Path(name).name != name or not name.endswith(".mp4"):
+                raise ValueError("Invalid archived delivery filename")
             movie = plan_path.with_name(name)
             if not movie.is_file():
                 raise ValueError(f"Published clip is missing: {name}")
             items.append(dict(plan=str(plan_path.relative_to(root)), movie=str(movie.relative_to(root)),
                               index=idx, identity=identity, layout_version=LAYOUT_VERSION))
-    if not items or {item["movie"] for item in items} != {str(p.relative_to(root)) for p in base.rglob("*.mp4")}:
+    if not items or {item["movie"] for item in items} != {str(p.relative_to(root)) for p in paths("*.mp4")}:
         raise ValueError("The archived plans must account for every published MP4")
     return items
 
@@ -111,9 +130,19 @@ def prior_run(repo, run_id, kind, date):
     return old, reused, available, data["head_sha"]
 
 
+def publication_clip(plan, index):
+    original = plan["clips"][index - 1]
+    single = dict(plan, clips=[deepcopy(original)])
+    apply_publication_names(single)
+    updated = single["clips"][0]
+    if output_name(index, original) != output_name(index, updated):
+        updated["published_filename"] = original.get("published_filename") or output_name(index, original)
+    return updated
+
+
 def check_published_plan(original, current, indices, name):
-    # Only the two fields written by collect may differ. The publication step
-    # verifies the exact commentary and MP4 against each reused receipt.
+    # Reproduce display-name corrections from the selected source. Other edits
+    # outside the published commentary invalidate this selection.
     expected = dict(original, clips=list(original.get("clips", [])))
     for index in indices:
         if not 1 <= index <= min(len(expected["clips"]), len(current.get("clips", []))):
@@ -121,7 +150,8 @@ def check_published_plan(original, current, indices, name):
         clip = current["clips"][index - 1]
         if clip.get("kc_editorial_required") is True and clip.get("kc_commentary"):
             expected["clips"][index - 1] = dict(
-                expected["clips"][index - 1], kc_editorial_required=True, kc_commentary=clip["kc_commentary"]
+                publication_clip(original, index) if clip != original["clips"][index - 1] else clip,
+                kc_editorial_required=True, kc_commentary=clip["kc_commentary"]
             )
     if expected != current:
         raise ValueError(f"Published input plan changed since the original selection: {name}")
@@ -219,16 +249,25 @@ def verify_audio(movie, source, duration):
 
 
 def verify_comment_frames(movie, cards):
-    """Check encoded body emphasis and the absolute positions of both footer lines on every card."""
+    """Check the phone title clearance, body emphasis, and both footer lines on each encoded card."""
     import numpy as np
 
     positions = []
+    title_rows = []
     for card in cards:
         t = (card["start"] + card["end"]) / 2
         data = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(movie),
                                "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                               check=True, capture_output=True, timeout=60).stdout
         frame = np.frombuffer(data, dtype=np.uint8).reshape(OUT_H, OUT_W, 3)
+        # Ignore faint codec ringing in black pixels, but reject any readable ink in the safe area.
+        if np.any(frame[:TITLE_SAFE_TOP] > 48):
+            raise ValueError(f"Encoded top margin is not clear at {t:.2f}s")
+        title = frame[TITLE_SAFE_TOP:MAIN_Y, :, :2].min(axis=2)
+        rows = np.flatnonzero((title > 128).sum(axis=1) >= 8)
+        if not len(rows):
+            raise ValueError(f"Missing encoded headline below the phone safe area at {t:.2f}s")
+        title_rows.append(TITLE_SAFE_TOP + int(rows[0]))
         body = frame[COMMENT_Y + COMMENT_BODY_TOP:FOOTER_Y, 60:OUT_W-60].astype(np.int16)
         r, g, b = body.transpose(2, 0, 1)
         if np.count_nonzero((r > 145) & (g > 95) & (r-b > 82)) < 200:
@@ -242,6 +281,8 @@ def verify_comment_frames(movie, cards):
         positions.append(lines)
     if np.ptp(positions, axis=0).max() > 1:
         raise ValueError(f"Footer text moved between commentary cards: {positions}")
+    print(f"KC_HEADLINE_VERIFIED safe_top={TITLE_SAFE_TOP} first_ink_y={min(title_rows)} frames={len(title_rows)}",
+          flush=True)
     return positions
 
 
@@ -278,7 +319,7 @@ def render(row, work, dest):
     work.mkdir(parents=True, exist_ok=True)
     plan_path, movie = Path(row["plan"]), Path(row["movie"])
     plan = read(plan_path)
-    clip = plan["clips"][row["index"] - 1]
+    clip = publication_clip(plan, row["index"])
     plan["clips"] = [clip]
     plan.setdefault("source_url", row["identity"]["canonical_url"])
     plan.setdefault("show_date", row["identity"]["show_date"])
@@ -293,8 +334,12 @@ def render(row, work, dest):
     problem = editorial_problem(clip)
     if problem:
         raise ValueError(f"Fresh commentary could not cover the published clip: {problem}")
-    acquire_source(row["identity"], clip["start"], clip["end"], work)
     duration = clip["end"] - clip["start"]
+    if row["identity"]["show_type"] == "ark-invest":
+        encode_excerpt(row["identity"]["media_url"], work / "source.mp4", clip["start"], duration,
+                       remote=True, expected_height=None)
+    else:
+        acquire_source(row["identity"], clip["start"], clip["end"], work)
     checks = verify_audio(movie, work / "source.mp4", duration)
     local_plan = work / "plan.json"
     write_json(local_plan, rebase_plan(plan))
@@ -306,10 +351,15 @@ def render(row, work, dest):
     footer_positions = verify_comment_frames(result, comment["cards"])
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(result, dest / "clip.mp4")
+    production = read(work / "overlays" / "clip_01" / "rendered-commentary.json")
+    cutaways = production["cutaways"]
+    cards_shown = sum(item["kind"] == "card" for item in cutaways)
+    print(f"Published cutaways: {len(cutaways)} in {duration:.2f}s "
+          f"cards={cards_shown} photos={len(cutaways) - cards_shown}", flush=True)
     write_json(dest / "commentary.json", comment)
     write_json(dest / "receipt.json", dict(**row, original_mp4=digest(movie), original_plan=digest(plan_path),
                                           new_mp4=digest(result), audio_checks=checks, footer_positions=footer_positions,
-                                          cards=len(comment["cards"])))
+                                          cards=len(comment["cards"]), cutaways=cutaways))
 
 
 def collect(items, source, selection_ref=None):
@@ -334,19 +384,21 @@ def collect(items, source, selection_ref=None):
                 ))
                 indices = [item["index"] for item in items if item["plan"] == row["plan"]]
                 check_published_plan(selected_plan, plans[plan_path], indices, plan_path)
-        clip = plans[plan_path]["clips"][row["index"] - 1]
+        archived = plans[plan_path]["clips"][row["index"] - 1]
+        clip = publication_clip(plans[plan_path], row["index"])
         commentary = read(artifact / "commentary.json")
         # Retried batches may contain artifacts made by an older renderer.
         problem = editorial_problem(dict(clip, kc_editorial_required=True), commentary)
         if problem:
             raise ValueError(f"Archived commentary needs repair for {movie}: {problem}")
         actual = digest(movie)
-        if actual == receipt["new_mp4"] and clip.get("kc_editorial_required") and clip.get("kc_commentary") == commentary:
+        if actual == receipt["new_mp4"] and archived == clip and clip.get("kc_editorial_required") and clip.get("kc_commentary") == commentary:
             continue  # Retry after publication succeeded but delivery was interrupted.
         if actual != receipt["original_mp4"] or original_hashes[plan_path] != receipt["original_plan"]:
             raise ValueError(f"Published selection changed: {movie}")
         clip["kc_editorial_required"] = True
         clip["kc_commentary"] = commentary
+        plans[plan_path]["clips"][row["index"] - 1] = clip
         moves.append((artifact / "clip.mp4", movie))
     for src, dst in moves:
         shutil.copyfile(src, dst)
@@ -358,7 +410,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="stage", required=True)
     make = sub.add_parser("inventory")
-    make.add_argument("kind", choices=["show", "top-videos"])
+    make.add_argument("kind", choices=["show", "top-videos", "ark-invest"])
     make.add_argument("date")
     make.add_argument("--top-log", type=Path)
     make.add_argument("--out", required=True, type=Path)

@@ -156,6 +156,23 @@ class TavilySearchTests(unittest.TestCase):
         self.assertEqual(results[0]["domain"], "example.com")
         self.assertEqual(metadata, {"provider": "tavily", "request_id": "request-123", "credits": 1})
 
+    def test_scoped_entity_lookup_uses_deepseek_pages_and_recovers_to_other_providers(self):
+        query = [{"query": "Cathie Wood 方舟 中文名", "purpose": "entity_name", "clip_indexes": [1]}]
+        page = {"title": "Cathie Wood 木头姐", "passage": "方舟投资", "url": "https://issuer.example/profile"}
+        with patch.object(titles, "search_deepseek_sources", return_value=[page]) as search, \
+             patch.object(titles, "search_tavily") as tavily:
+            results = titles.public_entity_lookup(query, deepseek_api_key="fake", results_per_query=2,
+                                                  tavily_api_key="fake", tavily_max_queries=1)
+            search.assert_called_once_with("fake", query[0]["query"])
+            tavily.assert_not_called()
+            self.assertEqual(results[0]["provider"], "deepseek")
+            self.assertEqual(results[0]["clip_indexes"], [1])
+            self.assertEqual(results[0]["results"][0]["snippet"], "方舟投资")
+        with patch.object(titles, "search_deepseek_sources", side_effect=TimeoutError), \
+             patch.object(titles, "search_public_web", return_value=[{"url": "https://example.com/alternate"}]):
+            results = titles.public_entity_lookup(query, deepseek_api_key="fake", results_per_query=1)
+            self.assertEqual(results[0]["provider"], "duckduckgo")
+
     def test_tavily_budget_prioritizes_entity_queries(self) -> None:
         selected = titles.tavily_query_indexes(
             [

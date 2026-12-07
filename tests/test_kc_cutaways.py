@@ -2,6 +2,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+import os
 from unittest.mock import patch
 
 from PIL import Image, ImageDraw
@@ -151,7 +152,7 @@ class CutawayTests(unittest.TestCase):
         # The next scheduled window has no distinct fact left to illustrate.
         self.assertEqual(len(list(inserts.insert_windows(34, passages))), 5)
 
-    def test_graphic_text_fits_the_197_pixel_band_without_truncation(self):
+    def test_graphics_fill_the_current_interview_window_and_show_the_whole_text(self):
         original = ImageDraw.ImageDraw.text
         painted = []
 
@@ -165,14 +166,15 @@ class CutawayTests(unittest.TestCase):
             (inserts.comparison_panel, ("零散份额交易", "定期定额", "对照")),
             (inserts.metric_panel, ("1.15万亿新台币", "0050资产规模达到1.15万亿新台币", "发言中的数字")),
         ]:
-            with self.subTest(panel=draw.__name__), patch.object(inserts, "MAIN_H", 197), patch.object(
+            with self.subTest(panel=draw.__name__), patch.object(
                     ImageDraw.ImageDraw, "text", record):
                 painted.clear()
-                self.assertEqual(draw(*args).size, (1080, 197))
+                self.assertEqual(draw(*args).size, (render.OUT_W, render.MAIN_H))
+                self.assertIn("KC 观察", painted[0][0])
                 shown = "".join(text for text, _, _ in painted[1:])
                 self.assertEqual(shown, args[0] if draw is inserts.excerpt_panel else args[0] + args[1])
                 for _, (x, y, right, bottom), size in painted[1:]:
-                    self.assertTrue(0 <= x < right <= 1080 and 52 <= y < bottom <= 192)
+                    self.assertTrue(0 <= x < right <= render.OUT_W and 52 <= y < bottom <= render.MAIN_H - 10)
                     self.assertGreaterEqual(size, 30)
 
     def test_old_subtitle_comments_still_supply_editorial_evidence(self):
@@ -245,6 +247,49 @@ class CutawayTests(unittest.TestCase):
                 with self.subTest(zh=zh, en=en, comment=comment), patch.object(inserts, "photo_panel", wraps=inserts.photo_panel) as photo:
                     inserts.render_cutaways(clip, folder, folder, [(0, 4, {}), (4, 9, {"zh": zh, "en": en})], str)
                     self.assertEqual(photo.call_args.args[0].name if photo.called else None, expected)
+
+    def test_daily_renderer_uses_reviewed_observations_even_with_a_long_first_cue(self):
+        # The enlarged source window must hand off to an opaque observation
+        # on the real renderer path, independently of the subtitle/footer layers.
+        remarks = ("老城区的商户正在重排送货时段。居民通常只能在傍晚开门收货。"
+                   "若商户在中午送货，居民可能需要重新预约。")
+        clip = {"start": 90, "end": 120, "subtitles": [{"start": 90, "end": 120, "zh": "社区访谈"}],
+                "kc_commentary": {"cards": [{"start": 0, "end": 30, "comment": remarks}]}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "run_render_command"):
+            _, layers = render.render_overlay_images(Path("renderer"), Path(tmp), clip)
+            cards = [(p, a, b) for p, a, b, y in layers if y == render.MAIN_Y]
+            self.assertGreaterEqual(len(cards), 3)
+            self.assertLessEqual(cards[0][1], 6)
+            for path, start, end in cards:
+                with Image.open(path) as image:
+                    self.assertEqual((image.size, image.mode), ((render.OUT_W, render.MAIN_H), "RGB"))
+                self.assertTrue(2.59 <= end - start <= 3.01)
+            self.assertTrue(all(b < c for (_, _, b), (_, c, _) in zip(cards, cards[1:])))
+            self.assertIn(render.CAPTION_Y, [layer[3] for layer in layers])
+            self.assertIn(render.COMMENT_Y, [layer[3] for layer in layers])
+
+    def test_encoded_check_samples_the_interview_and_rejects_a_blank_panel(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"KC_CUTAWAY_PREVIEW": "1"}):
+            directory = Path(tmp)
+            path = directory / "cutaway_0001_card.png"
+            panel = Image.new("RGB", (render.OUT_W, render.MAIN_H), "#25313d")
+            draw = ImageDraw.Draw(panel)
+            draw.rectangle((40, 220, 170, 310), fill="white")
+            panel.save(path)
+            pixels = panel.resize((135, 96), Image.Resampling.BOX).tobytes()
+            full = Image.new("RGB", (360, 640), "#848484").tobytes()
+            with patch.object(inserts.subprocess, "check_output", side_effect=[pixels, full, full]) as decoder:
+                receipt = inserts.verify_cutaways(Path("encoded.mp4"), [(path, 5.0, 8.0, render.MAIN_Y)])
+                self.assertEqual((receipt[0]["kind"], receipt[0]["detail_error"]), ("card", 0))
+                command = decoder.call_args_list[0].args[0]
+                self.assertIn(f"crop={render.OUT_W}:{render.MAIN_H}:0:{render.MAIN_Y}", command[command.index("-vf") + 1])
+                self.assertEqual(command[command.index("-ss") + 1], "6.500")
+                with Image.open(directory / "cutaway-preview.jpg") as image:
+                    self.assertEqual(image.size, (724, 640))
+            blank = Image.new("RGB", (135, 96), "#25313d").tobytes()
+            with patch.object(inserts.subprocess, "check_output", return_value=blank):
+                with self.assertRaisesRegex(ValueError, "Encoded cutaway differs"):
+                    inserts.verify_cutaways(Path("encoded.mp4"), [(path, 5.0, 8.0, render.MAIN_Y)])
 
     def test_layers_that_span_a_chunk_boundary_appear_on_both_sides(self):
         cutaway = (Path("insert.png"), 60, 63, render.MAIN_Y)
