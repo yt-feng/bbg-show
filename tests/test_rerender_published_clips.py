@@ -109,6 +109,56 @@ class PublishedRebuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rebuild.select_show_clips(items, "top-videos", "1")
 
+    def test_clip_numbers_use_ordered_original_top_paths_and_preserve_dense_matrix_on_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = "2026-12-07"
+            base = root / "rendered-clips" / "top-videos" / day
+            # Daily candidate numbers can have gaps and every independent plan starts at clip 1.
+            for candidate in (1, 3, 8, 9):
+                folder = base / f"{candidate:02d}_video"
+                folder.mkdir(parents=True)
+                url = f"https://www.bloomberg.com/videos/{day}/clip-{candidate}"
+                meta = dict(source="bloomberg", index=candidate, url=url, asset_id=f"01234567-1234-1234-1234-{candidate:012d}")
+                rebuild.write_json(folder / "video.json", meta)
+                clip = {"title": f"title {candidate}", "published_filename": f"01_original-{candidate}.mp4"}
+                rebuild.write_json(folder / "highlight_plan.json", {"source_url": url, "clips": [clip]})
+                (folder / clip["published_filename"]).write_bytes(bytes([candidate]))
+            original = rebuild.inventory(root, "top-videos", day)
+            selected = rebuild.inventory(root, "top-videos", day, clip_numbers="4, 2")
+            self.assertEqual(selected, [original[1], original[3]])
+            self.assertEqual([Path(r["movie"]).name for r in selected], ["01_original-3.mp4", "01_original-9.mp4"])
+            for invalid in ("5", "1, 2,2", "0", "2,", "x"):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    rebuild.inventory(root, "top-videos", day, clip_numbers=invalid)
+
+            # Legacy archives often only record asset IDs in the daily download log.
+            # A scoped retry receives prior IDs for its two clips, not for every other article.
+            for meta_file in base.glob("*/video.json"):
+                meta = rebuild.read(meta_file)
+                del meta["asset_id"]
+                rebuild.write_json(meta_file, meta)
+            with (patch.object(rebuild, "prior_run", return_value=(selected, {}, {2}, "head")),
+                  patch.object(rebuild, "gh", return_value="same"),
+                  patch.object(subprocess, "check_output", return_value="same")):
+                items, reused = rebuild.retry_selection(root, "org/repo", "123", "top-videos", day, clip_numbers="2,4")
+                self.assertEqual(items, selected)
+                self.assertEqual(reused, {"2": "123"})
+            # Even when the same artifact ordinals (1 and 2) exist, their source selection must match.
+            with (patch.object(rebuild, "prior_run", side_effect=[
+                    (selected, {"1": "100"}, set(), "head"), ([original[0], original[2]], {}, {1}, "older")]),
+                  patch.object(rebuild, "gh", return_value="same"),
+                  patch.object(subprocess, "check_output", return_value="same")):
+                with self.assertRaisesRegex(ValueError, "Prior selection differs"):
+                    rebuild.retry_selection(root, "org/repo", "123", "top-videos", day, clip_numbers="2,4")
+
+    def test_conflicting_workflow_clip_filters_are_rejected_before_opening_the_archive(self):
+        result = subprocess.run([sys.executable, str(Path(rebuild.__file__)), "inventory", "show", "2026-12-07",
+                                 "--out", "unused.json", "--clip-numbers", "1", "--show-clips", "1"],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("not allowed with argument", result.stderr)
+
     def test_retry_blocks_foreign_workflow_and_changed_input_plan(self):
         run = {"repository": {"full_name": "org/repo"}, "head_repository": {"full_name": "org/repo"},
                "status": "completed", "path": ".github/workflows/different.yml", "head_branch": "main",

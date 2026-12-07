@@ -195,7 +195,20 @@ def editorial_excerpts(body):
             if CONDITION.match(part) or explicit_contrast or following.startswith(("而是", "而不是", "而非", "意味着", "因此")):
                 if following and not CONDITION.match(following):
                     claim = part + "，" + following
-                    if 10 <= len(claim) <= 36:
+                    limit = 36
+                    if CONDITION.match(part):
+                        # A comma may separate two premises before the actual "then" clause.
+                        for end in range(i + 1, len(parts)):
+                            clause = parts[end].strip()
+                            if CONDITION.match(clause):
+                                break
+                            if re.match(r"^(?:则|那么|那[就更才这“「]|就(?:说明|意味着|会|能|得)|才(?:会|能)|"
+                                        r"这(?:就|才)(?:说明|意味着)|因此|所以|意味着|说明)", clause):
+                                if end > i + 1:
+                                    claim = "，".join(parts[i:end + 1])
+                                    limit = 48
+                                break
+                    if 10 <= len(claim) <= limit:
                         yield claim, "KC 判断"
             elif (not CONTINUATION.match(part) and not (i and CONDITION.match(parts[i - 1]))
                   and 9 <= len(part) <= 30):

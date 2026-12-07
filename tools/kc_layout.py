@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 # Bump when a layout change requires rebuilding previously rendered frames.
-LAYOUT_VERSION = "kc-2026-12-07"
+LAYOUT_VERSION = "kc-2026-12-07.2"
 
 OUT_W = 1080
 OUT_H = 1920
