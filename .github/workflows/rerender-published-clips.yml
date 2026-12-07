@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: Published Bloomberg collection
+        description: Published video collection
         type: choice
-        options: [show, top-videos]
+        options: [show, top-videos, ark-invest]
         required: true
       source_date:
         description: Date of the published folder (YYYY-MM-DD)
@@ -62,6 +62,7 @@ jobs:
           case "$KIND" in
             show) directory="rendered-clips/$SOURCE_DATE" ;;
             top-videos) directory="rendered-clips/top-videos/$SOURCE_DATE" ;;
+            ark-invest) directory="rendered-clips/$SOURCE_DATE/ark-invest" ;;
             *) exit 1 ;;
           esac
           git sparse-checkout add -- "$directory"
@@ -117,6 +118,7 @@ jobs:
       - name: Repair commentary and render the original selection
         env:
           CLIP: ${{ matrix.clip }}
+          KC_CUTAWAY_PREVIEW: "1"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: python tools/rerender_published_clips.py render work/inventory.json "$CLIP" --work work/render --out result
@@ -126,6 +128,12 @@ jobs:
           path: result
           if-no-files-found: error
           overwrite: true
+          retention-days: 7
+      - uses: actions/upload-artifact@v5
+        with:
+          name: kc-preview-${{ matrix.clip }}
+          path: work/render/overlays/clip_01/cutaway-preview.jpg
+          if-no-files-found: ignore
           retention-days: 7
 
   publish:
@@ -187,6 +195,11 @@ jobs:
         run: |
           # Last addition to this collection identifies the published batch
           # before any in-place rebuilds (including a previous sync retry).
+          # The daily Show sync delivers nested ARK files in the same dated folder.
+          if [[ "$KIND" == ark-invest ]]; then
+            KIND=show
+            DIRECTORY="rendered-clips/$SOURCE_DATE"
+          fi
           original_ref=$(git log -1 --first-parent --diff-filter=A --format=%H HEAD -- "$DIRECTORY/*.mp4")
           [[ "$original_ref" =~ ^[0-9a-f]{40}$ ]]
           python tools/sync_rendered_clips_to_jianguoyun.py --kind "$KIND" --date "$SOURCE_DATE" --source-dir "$DIRECTORY" --overwrite-existing --original-ref "$original_ref" --selection-manifest work/inventory.json

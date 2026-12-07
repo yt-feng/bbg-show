@@ -333,7 +333,8 @@ def run(args):
                    "subtitle_review": subtitle_review, "replayed_preview_sha256": previous_fingerprint,
                    "commentary_version": commentary.get("version"), "pages_reviewed": commentary.get("pages_reviewed", 0),
                    "facts_used": commentary.get("facts_used", 0),
-                   "commentary_cards": len(commentary["cards"]), "cutaways": [], "source_window": [OUT_W, MAIN_H], "output_probe": probe(movie),
+                   "commentary_cards": len(commentary["cards"]),
+                   "cutaways": json.loads((render_dir / "clip_01" / "rendered-commentary.json").read_text())["cutaways"], "source_window": [OUT_W, MAIN_H], "output_probe": probe(movie),
                    "rendered_mp4_sha256": hashlib.sha256(movie.read_bytes()).hexdigest()}
         args.out_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(movie, args.out_dir / "preview.mp4")

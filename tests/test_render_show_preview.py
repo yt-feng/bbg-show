@@ -89,6 +89,9 @@ class ShowPreviewTests(unittest.TestCase):
             destination = Path(command[command.index("--out-dir") + 1])
             destination.mkdir()
             (destination / preview.output_name(1, rendered)).write_bytes(b"rendered fixture")
+            metadata = Path(command[command.index("--work-dir") + 1]) / "clip_01" / "rendered-commentary.json"
+            metadata.parent.mkdir(parents=True)
+            preview.write_json(metadata, {"cutaways": [{"start": 4.5, "end": 7.3, "mean_error": 1.5}]})
 
         with (patch.dict(preview.os.environ, {"DEEPSEEK_API_KEY": ""}),
               patch.object(preview, "acquire_source", return_value={}),
@@ -105,6 +108,7 @@ class ShowPreviewTests(unittest.TestCase):
         self.assertEqual(receipt["layout_version"], preview.LAYOUT_VERSION)
         self.assertEqual(receipt["commentary_version"], old_version)
         self.assertEqual(receipt["replayed_preview_sha256"], "previous-render")
+        self.assertEqual(receipt["cutaways"], [{"start": 4.5, "end": 7.3, "mean_error": 1.5}])
 
     def test_render_time_rebase_preserves_source_times_in_the_delivered_plan(self):
         plan, _ = preview.read_selection(self.dir, self.date, "weekend", 1)

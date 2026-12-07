@@ -35,6 +35,27 @@ jobs:
       - name: Run title unit tests
         run: python tools/test_refine_clip_titles.py
 
+      - name: Verify DeepSeek entity search against the published ARK program
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          PYTHONPATH=tools python - <<'PYTHON'
+          import os
+          from urllib.parse import urlsplit
+          from refine_clip_titles import public_entity_lookup
+
+          query = {"query": "site:ark-invest.com Cathie Wood founder CEO CIO ARK Invest",
+                   "purpose": "entity_name", "clip_indexes": [1]}
+          searches = public_entity_lookup([query], results_per_query=5, deepseek_api_key=os.environ["DEEPSEEK_API_KEY"])
+          matches = [hit for search in searches for hit in search["results"]
+                     if hit.get("provider") == "deepseek"
+                     and (urlsplit(hit["url"]).hostname or "").removeprefix("www.") == "ark-invest.com"
+                     and "cathie wood" in (hit["title"] + " " + hit["snippet"]).lower()]
+          if not matches:
+              raise SystemExit("DeepSeek did not return an ARK source confirming Cathie Wood")
+          print("KC_NAME_SEARCH_VERIFIED Cathie Wood", matches[0]["url"])
+          PYTHON
+
       - name: Run DeepSeek title tournament
         env:
           PYTHONUNBUFFERED: "1"

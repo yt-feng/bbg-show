@@ -18,6 +18,7 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kc_commentary import search_sources as search_deepseek_sources  # noqa: E402
 from deepseek_api import get_deepseek_model  # noqa: E402
 from plan_speaker_full import clean_text, normalize_highlights, safe_zh  # noqa: E402
 from plan_speaker_highlights import ask_deepseek  # noqa: E402
@@ -34,7 +35,7 @@ DEFAULT_LOOKUP_RESULTS_PER_QUERY = 5
 DEFAULT_TAVILY_BATCH_QUERY_BUDGET = 6
 DEFAULT_TAVILY_SINGLE_CLIP_QUERY_BUDGET = 1
 TITLE_QUALITY_MIN_SCORE = 78
-TITLE_RESEARCH_VERSION = "tavily-entity-facts-v4"
+TITLE_RESEARCH_VERSION = "web-entity-facts-v5"
 TITLE_REFINEMENT_TECHNICAL_ERRORS = (
     SystemExit,
     TimeoutError,
@@ -1069,6 +1070,7 @@ def public_entity_lookup(
     query_plans: list[dict[str, Any]],
     *,
     results_per_query: int,
+    deepseek_api_key: str = "",
     tavily_api_key: str = "",
     tavily_max_queries: int = 0,
     usage: dict[str, int] | None = None,
@@ -1094,6 +1096,17 @@ def public_entity_lookup(
             "tavily_request_id": "",
             "tavily_credits": 0,
         }
+        if deepseek_api_key and query_plan.get("purpose") == "entity_name":
+            try:
+                pages = search_deepseek_sources(deepseek_api_key, query)
+                hits = [{"title": p["title"], "url": p["url"], "snippet": p["passage"][:1100],
+                         "provider": "deepseek", "domain": urlparse(p["url"]).netloc,
+                         "published_date": p.get("date") or ""} for p in pages[:results_per_query]]
+                if hits:
+                    metadata["provider"] = "deepseek"
+                    return query_plan, hits, metadata
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+                print(f"DeepSeek entity search unavailable ({type(exc).__name__}); trying other sources", flush=True)
         if index in tavily_indexes:
             metadata["tavily_attempted"] = True
             try:
@@ -1138,6 +1151,7 @@ def public_entity_lookup(
                 print(f"Public lookup failed for {query!r}: {exc}", flush=True)
                 continue
             if usage is not None:
+                usage["deepseek_result_queries"] = usage.get("deepseek_result_queries", 0) + int(metadata.get("provider") == "deepseek")
                 usage["tavily_queries"] = usage.get("tavily_queries", 0) + int(
                     bool(metadata.get("tavily_attempted"))
                 )
@@ -3241,6 +3255,7 @@ def main() -> None:
         lookup = public_entity_lookup(
             research_queries,
             results_per_query=args.lookup_results_per_query,
+            deepseek_api_key=api_key,
             tavily_api_key=tavily_api_key,
             tavily_max_queries=tavily_query_budget,
             usage=search_usage,

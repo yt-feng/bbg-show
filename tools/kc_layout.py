@@ -3,11 +3,12 @@
 from urllib.parse import urlsplit
 
 # Bump when a layout change requires rebuilding previously rendered frames.
-LAYOUT_VERSION = "kc-2026-12-06"
+LAYOUT_VERSION = "kc-2026-12-07"
 
 OUT_W = 1080
 OUT_H = 1920
-TITLE_SAFE_TOP = 64
+# Keep the top twelfth of the 9:16 frame black for phone camera cutouts.
+TITLE_SAFE_TOP = OUT_H // 12
 MAIN_Y = 420
 PANEL_Y = MAIN_Y + 768
 CAPTION_Y = PANEL_Y

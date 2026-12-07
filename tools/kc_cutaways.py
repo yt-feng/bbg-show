@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 import math
+import os
 import re
+import subprocess
 from bisect import bisect_left, bisect_right
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageOps, ImageStat
 
 from wording_guard import placeholder_comment
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
-from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font, tokenize_for_wrap
+from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font
 
 ASSET_DIR = Path(__file__).with_name("assets") / "kc_cutaways"
 CINEMA_TERMS = ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema", "movie theater")
@@ -74,7 +76,7 @@ def insert_windows(duration: float, passages=()) -> Iterator[tuple[float, float]
         candidates = boundaries[bisect_left(boundaries, earliest):bisect_right(boundaries, latest)]
         return min(candidates, key=lambda t: abs(t - target), default=target)
 
-    start = max(3.4, intervals[0][1]) if intervals and intervals[0][0] <= 2 else 4.5
+    start = min(6.0, max(3.4, intervals[0][1])) if intervals and intervals[0][0] <= 2 else 4.5
     lengths = (2.8, 2.6, 3.0)
     index = 0
     while start + 2.6 <= duration - 3.2:
@@ -108,50 +110,23 @@ def excerpt_panel(text: str, label: str, index: int) -> Image.Image:
     draw = ImageDraw.Draw(panel)
     for radius in range(95, 345, 26):
         draw.arc((OUT_W - radius, -radius, OUT_W + radius, radius), 90, 180, fill="#56656a", width=2)
-    draw.line((60, 32, 109, 32), fill="#ffcb75", width=3)
-    draw.text((127, 32), label, fill="#efca91", anchor="lm", font=get_font(24))
-    column = OUT_W - 120
-    font = get_font(55)
-    size = min(55, int(55 * column / max(1, draw.textlength(text, font=font))))
-    lines = [text]
-    if size < 41:
-        # Balance a long observation around a real clause boundary where
-        # possible, without breaking an English word or dropping qualifiers.
-        splits = [token[0][1] for token in tokenize_for_wrap(text)[1:]]
-        choices = []
-        for at in splits:
-            a, b = text[:at].strip(), text[at:].strip()
-            if not a or not b:
-                continue
-            widths = [draw.textlength(s, font=font) for s in (a, b)]
-            preferred = a[-1] in "，。：；、" and min(widths) >= max(widths) * 0.55
-            choices.append(((not preferred, max(widths)), [a, b]))
-        if choices:
-            lines = min(choices, key=lambda item: item[0])[1]
-            widest = max(draw.textlength(s, font=font) for s in lines)
-            size = min(55, int(55 * column / widest))
-    for size in range(max(1, size), 0, -1):
-        font = get_font(size)
-        heights = [draw.textbbox((0, 0), line, font=font, anchor="lt")[3] for line in lines]
-        total = sum(heights) + 7 * (len(lines) - 1)
-        if total <= MAIN_H - 72:
-            break
-    y = 56 + (MAIN_H - 72 - total) // 2
-    for line, height in zip(lines, heights):
-        draw.text((60, y), line, font=font, fill="#f9f5e9", anchor="lt")
-        y += height + 7
+    draw.line((60, 48, 109, 48), fill="#ffcb75", width=3)
+    heading = "KC 观察" if label == "KC 观察" else "KC 观察 · " + label.removeprefix("KC ")
+    draw.text((127, 48), heading, fill="#efca91", anchor="lm", font=get_font(34))
+    draw_wrapped_text_with_highlights(panel, text, 60, 86, OUT_W - 120, MAIN_H - 135,
+                                      76, 28, color="#f9f5e9", line_spacing=15, valign="center")
     return panel
 
 
 def comparison_panel(left: str, right: str, relation: str) -> Image.Image:
     panel = Image.new("RGB", (OUT_W, MAIN_H), "#193746")
     draw = ImageDraw.Draw(panel)
-    headings = {"对照": "KC 观点对照", "传导": "KC 传导分析", "观察": "KC 观察变量"}
-    draw.text((52, 30), headings[relation], anchor="lm", fill="#f6c77e", font=get_font(24))
-    draw.line((52, 55, OUT_W - 52, 55), fill="#71858b", width=1)
+    headings = {"对照": "KC 观察 · 观点对照", "传导": "KC 观察 · 传导分析", "观察": "KC 观察 · 变量"}
+    draw.text((52, 48), headings[relation], anchor="lm", fill="#f6c77e", font=get_font(34))
+    draw.line((52, 82, OUT_W - 52, 82), fill="#71858b", width=1)
     for x, term in ((52, left), (OUT_W // 2 + 55, right)):
-        draw_wrapped_text_with_highlights(panel, term, x, 65, OUT_W // 2 - 107, MAIN_H - 82,
-                                          60, 20, color="#faf3df", line_spacing=5, valign="center", centered=True)
+        draw_wrapped_text_with_highlights(panel, term, x, 100, OUT_W // 2 - 107, MAIN_H - 144,
+                                          70, 24, color="#faf3df", line_spacing=5, valign="center", centered=True)
     center = (OUT_W // 2, (MAIN_H + 46) // 2)
     if relation == "传导":
         x, y = center
@@ -174,11 +149,11 @@ METRIC = re.compile(
 def metric_panel(number: str, context: str, label: str) -> Image.Image:
     panel = Image.new("RGB", (OUT_W, MAIN_H), "#e9dfc6")
     draw = ImageDraw.Draw(panel)
-    draw.text((50, 30), label, font=get_font(24), fill="#6f5433", anchor="lm")
-    draw.line((50, 55, OUT_W - 50, 55), fill="#ad9974", width=1)
-    draw.line((400, 75, 400, MAIN_H - 25), fill="#ad9974", width=1)
-    for text, x, width, max_size in ((number, 40, 334, 76), (context, 425, 606, 44)):
-        draw_wrapped_text_with_highlights(panel, text, x, 65, width, MAIN_H - 82, max_size, 20,
+    draw.text((50, 48), "KC 观察 · " + label.removeprefix("KC 观察中的"), font=get_font(34), fill="#6f5433", anchor="lm")
+    draw.line((50, 82, OUT_W - 50, 82), fill="#ad9974", width=1)
+    draw.line((400, 112, 400, MAIN_H - 45), fill="#ad9974", width=1)
+    for text, x, width, max_size in ((number, 40, 334, 82), (context, 425, 606, 56)):
+        draw_wrapped_text_with_highlights(panel, text, x, 99, width, MAIN_H - 144, max_size, 24,
                                           color="#2b382f", line_spacing=5, valign="center", centered=True,
                                           max_lines=1 if text == number else None)
     return panel
@@ -230,7 +205,7 @@ def editorial_excerpts(body):
                     yield part, "KC 观察"
 
 
-def analysis_panel(card, subtitles, clean_text, index, shown, start):
+def analysis_panel(card, subtitles, clean_text, index, shown, start, *, full_sentences=True):
     body = clean_text(card.get("comment", "")).removeprefix("KC评论：")
     pair = card.get("visual_pair") or {}
     left, right = (clean_text(str(pair.get(key, ""))) for key in ("left", "right"))
@@ -295,6 +270,27 @@ def analysis_panel(card, subtitles, clean_text, index, shown, start):
         item[1] == "KC 提问", -abs(len(item[0]) - 17),
     ), reverse=True)
     choices.extend((excerpt_panel, item) for item in excerpts)
+    # Reviewed sentences keep their qualifications and can illustrate subjects
+    # outside the photo library. Do not synthesize claims from isolated keywords.
+    prose = [(body, "KC 观察")] + [(line, "访谈摘录") for line in spoken]
+    for source, label in (prose if full_sentences else []):
+        for phrase in re.findall(r"[^。！？!?；;]+[。！？!?]", source):
+            phrase = phrase.strip()
+            if (12 <= len(phrase) <= 48 and not CONTINUATION.match(phrase)
+                    and not placeholder_comment(phrase)
+                    and not (CONDITION.match(phrase) and "，" not in phrase)):
+                choices.append((excerpt_panel, (phrase, label)))
+    # A neutral keyword card names the subjects spoken together in one cue.
+    # Only use actual highlights from that same source. Do not imply causation.
+    if full_sentences:
+        highlighted = [(line, sub.get("zh_highlights") or []) for line, sub in zip(spoken, subtitles)]
+        highlighted.append((body, card.get("comment_highlights") or []))
+        for source, highlights in highlighted:
+            terms = list(dict.fromkeys(clean_text(term) for term in highlights if isinstance(term, str)))
+            for sentence in re.split(r"[。！？；!?;]", source):
+                local = [term for term in terms if 2 <= len(term) <= 12 and term in sentence]
+                if len(local) >= 2:
+                    choices.append((excerpt_panel, ("  ·  ".join(local[:2]), "本段关键词")))
     for draw, args in choices:
         content = args[1] if draw is metric_panel else "".join(args[:2]) if draw is comparison_panel else args[0]
         key = re.sub(r"[\W_]+", "", content).casefold()
@@ -345,6 +341,7 @@ def render_cutaways(
     seen_graphics = {}
     photos_since_graphic = graphics_count = 0
     for index, (start, end, explicit) in enumerate(scheduled):
+        kind = "image"
         if explicit:
             panel = photo_panel(plan_dir / explicit["path"], explicit.get("credit") or "")
             photos_since_graphic += 1
@@ -404,10 +401,11 @@ def render_cutaways(
             # consecutive numeric or editorial graphics.
             if not topic or photos_since_graphic >= (2 if graphics_count % 2 == 0 else 1):
                 if local_matches:
-                    panel = analysis_panel({}, [primary], clean_text, index, seen_graphics, start)
+                    panel = analysis_panel({}, [primary], clean_text, index, seen_graphics, start, full_sentences=False)
                 if panel is None:
                     panel = analysis_panel(card, subtitles, clean_text, index, seen_graphics, start)
             if panel is not None:
+                kind = "card"
                 photos_since_graphic = 0
                 graphics_count += 1
             elif topic:
@@ -416,7 +414,57 @@ def render_cutaways(
                 photos_since_graphic += 1
             else:
                 continue
-        path = clip_dir / f"cutaway_{index + 1:04d}.png"
+        path = clip_dir / f"cutaway_{index + 1:04d}_{kind}.png"
         panel.save(path)
         overlays.append((path, start, end, MAIN_Y))
     return overlays
+
+
+def verify_cutaways(movie: Path, layers: list[tuple[Path, float, float, int]]) -> list[dict]:
+    """Compare the encoded interview window to its planned panel at selected midpoints."""
+    entries = [{"start": start, "end": end, "kind": path.stem.split("_")[-1]} for path, start, end, _ in layers]
+    if not layers:
+        return entries
+    size = (135, 96)
+    for index in sorted({0, len(layers) // 2, len(layers) - 1}):
+        path, start, end, y = layers[index]
+        if y != MAIN_Y:
+            raise ValueError("Cutaway verification must sample the interview window")
+        with Image.open(path) as panel:
+            if panel.size != (OUT_W, MAIN_H):
+                raise ValueError(f"Cutaway {path.name} does not cover the full interview window")
+            expected = panel.convert("RGB").resize(size, Image.Resampling.BOX)
+        encoded = subprocess.check_output(
+            ["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{(start + end) / 2:.3f}", "-i", str(movie),
+             "-frames:v", "1", "-vf", f"crop={OUT_W}:{MAIN_H}:0:{MAIN_Y},scale={size[0]}:{size[1]}:flags=area",
+             "-threads", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], timeout=45,
+        )
+        actual = Image.frombytes("RGB", size, encoded)
+        diff = ImageChops.difference(actual, expected)
+        mean_error = sum(ImageStat.Stat(diff).mean) / 3
+        # On flat-colour topic cards the text occupies little of the frame.
+        # Measure contrasting details too, so a blank card cannot pass.
+        grey = expected.convert("L")
+        background = ImageStat.Stat(grey).median[0]
+        ink = grey.point(lambda value: 255 if abs(value - background) > 35 else 0)
+        if ink.histogram()[-1] >= 30:
+            detail_error = sum(ImageStat.Stat(diff, mask=ink).mean) / 3
+        else:
+            detail_error = mean_error
+        if mean_error > 11 or detail_error > 24:
+            raise ValueError(f"Encoded cutaway differs at {(start+end)/2:.2f}s ({mean_error:.1f}, detail {detail_error:.1f})")
+        entries[index].update(mean_error=round(mean_error, 2), detail_error=round(detail_error, 2))
+    if os.getenv("KC_CUTAWAY_PREVIEW") == "1":
+        chosen = next((item for item in entries if item["kind"] == "card"), entries[0])
+        times = (entries[0]["start"] / 2, (chosen["start"] + chosen["end"]) / 2)
+        width, height = 360, 640
+        preview = Image.new("RGB", (2 * width + 4, height), "#666666")
+        for column, timestamp in enumerate(times):
+            pixels = subprocess.check_output(
+                ["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{timestamp:.3f}", "-i", str(movie),
+                 "-frames:v", "1", "-vf", f"scale={width}:{height}:flags=area", "-threads", "1",
+                 "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], timeout=45,
+            )
+            preview.paste(Image.frombytes("RGB", (width, height), pixels), (column * (width + 4), 0))
+        preview.save(layers[0][0].parent / "cutaway-preview.jpg", quality=88)
+    return entries
