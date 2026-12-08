@@ -1,0 +1,832 @@
+{
+  "timestamp_utc": "2026-12-08T07:43:59.029241+00:00",
+  "plan_path": "work/top-videos/09_spacex_and_tesla_call_off_talks_for_blockbuster_merger/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 5,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "SpaceX",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "SpaceX",
+        "preferred_en": "SpaceX",
+        "official_zh": "太空探索技术公司",
+        "common_zh": "SpaceX",
+        "title_label": "SpaceX",
+        "preferred_zh": "SpaceX",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "CCTV and Xinhua use 太空探索技术公司 as the formal name; Chinese financial media commonly display SpaceX."
+      },
+      {
+        "source_text": "Tesla",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Tesla, Inc.",
+        "preferred_en": "Tesla, Inc.",
+        "official_zh": "特斯拉公司",
+        "common_zh": "特斯拉",
+        "title_label": "特斯拉",
+        "preferred_zh": "特斯拉",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Multiple Chinese outlets consistently use 特斯拉 for Tesla."
+      },
+      {
+        "source_text": "Elon Musk",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Elon Musk",
+        "preferred_en": "Elon Musk",
+        "official_zh": "埃隆·马斯克",
+        "common_zh": "马斯克",
+        "title_label": "马斯克",
+        "preferred_zh": "马斯克",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Xinhua and Chinese financial media use 埃隆·马斯克 formally and 马斯克 in headlines."
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/Bloomberg/7482108",
+          "https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573"
+        ],
+        "evidence": "Chinese references consistently use 彭博 for Bloomberg; 布隆伯格 is a demonstrably nonstandard variant for the company."
+      },
+      {
+        "source_text": "special committee",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "special committee (board-level)",
+        "preferred_en": "special committee (board-level)",
+        "official_zh": "特别委员会",
+        "common_zh": "特别委员会",
+        "title_label": "特别委员会",
+        "preferred_zh": "特别委员会",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese coverage of the SEC filings consistently renders board-level special committees as 特别委员会."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "blockbuster merger",
+        "clip_indexes": [],
+        "context": "Tesla-SpaceX deal described as potentially the largest corporate merger in history",
+        "sense": "very large, high-profile merger",
+        "preferred_zh": "世纪并购",
+        "title_label": "世纪并购",
+        "avoid_zh": [
+          "大片合并",
+          "重磅合并案"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "valuation",
+        "clip_indexes": [],
+        "context": "parties could not agree on what each company and the combination was worth",
+        "sense": "company valuation",
+        "preferred_zh": "估值",
+        "title_label": "估值",
+        "avoid_zh": [
+          "价值评估"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "all-stock merger",
+        "clip_indexes": [],
+        "context": "reports said the parties discussed an all-stock combination",
+        "sense": "merger paid entirely in stock",
+        "preferred_zh": "全股票合并",
+        "title_label": "全股票合并",
+        "avoid_zh": [
+          "全股份并购"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "exchange ratio",
+        "clip_indexes": [],
+        "context": "disagreement over share exchange terms in a stock deal",
+        "sense": "stock-for-stock exchange ratio",
+        "preferred_zh": "换股比例",
+        "title_label": "换股比例",
+        "avoid_zh": [
+          "交换比率"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "SEC filing",
+        "clip_indexes": [],
+        "context": "Tesla's filing with the U.S. Securities and Exchange Commission",
+        "sense": "regulatory disclosure filed with the SEC",
+        "preferred_zh": "美国证券交易委员会文件",
+        "title_label": "SEC文件",
+        "avoid_zh": [
+          "证监会文件"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Tesla and SpaceX called off merger talks because the two sides could not agree on what each company and the combination were worth; Tesla shares had surged almost 20% in the prior two weeks on deal bets, complicating negotiations.",
+        "public_baseline": "Public filings and Chinese coverage confirm the talks were terminated over valuation and other terms, that special committees were dissolved, and that Tesla shares had risen roughly 19% between Nov 20 and Dec 4 before falling sharply on the news.",
+        "surprise_gap": "The deal was widely expected to close before Christmas and would have been the largest corporate merger in history; the collapse came just days after Tesla's chairman said talks were progressing, and the stock rally itself helped kill the deal by narrowing the valuation gap.",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "surprise_reversal",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Tesla says the parties couldn't agree on valuation; SpaceX says price and other terms."
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Tesla shares had surged almost 20% over the prior couple of weeks as investors bet on a deal, pushing its valuation closer to SpaceX's."
+          },
+          {
+            "kind": "public",
+            "query": "SpaceX Tesla 合并谈判 终止 估值 分歧",
+            "url": "https://www.thepaper.cn/newsDetail_forward_34647719",
+            "fact": "Tesla's 8-K says special committees terminated discussions after failing to agree on terms including valuation; SpaceX said price was among the unresolved terms."
+          },
+          {
+            "kind": "public",
+            "query": "SpaceX Tesla 合并谈判 终止 估值 分歧",
+            "url": "https://finance.sina.cn/2026-12-08/detail-inkcktpu6217251.d.html?vt=4",
+            "fact": "Tesla shares rose about 19% from Nov 20 to Dec 4, then fell 10.36% to $368.12 on Dec 7; SpaceX fell 2.89%."
+          },
+          {
+            "kind": "public",
+            "query": "SpaceX Tesla 合并谈判 终止 估值 分歧",
+            "url": "https://www.mitrade.com/zh-au/insights/news/live-news/article-8-2302138-20261208",
+            "fact": "Before the collapse Tesla's market cap was about $1.62 trillion and SpaceX about $1.8 trillion; Tesla traded near 195x forward earnings versus about 32x for SpaceX."
+          }
+        ],
+        "forbidden_claims": [
+          "Do not claim the merger was blocked by regulators; no evidence shows regulation was the direct cause.",
+          "Do not claim Musk personally killed the deal; filings attribute it to failure to agree on terms.",
+          "Do not state a specific exchange ratio or premium as agreed; none was disclosed.",
+          "Do not claim the deal is permanently dead; analysts cited expect a possible restart in 2-5 years.",
+          "Do not attribute the 'question of when, not if' view to Bloomberg as its own editorial position."
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "SpaceX is treated as a public company in the snippets (ticker SPCX), consistent with the clip's reference to a stock reaction; this is public context, not a transcript fact.",
+      "The current Chinese title 马斯克旗下两家公司合并谈判终止 is accurate but generic; a title using 特斯拉与SpaceX终止合并谈判 matches the dominant Chinese media phrasing.",
+      "Bloomberg is the publisher/speaker context, not an opinion-holding actor; do not frame its anchors as taking a position."
+    ],
+    "research_queries": [
+      {
+        "query": "SpaceX Tesla 合并谈判 终止 估值 分歧",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "确认特斯拉与SpaceX合并谈判终止的中文标准表述及双方估值分歧的官方说法"
+      },
+      {
+        "query": "Tesla SpaceX merger talks called off valuation disagreement",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实彭博报道的核心事实：双方因估值和交易条款无法达成一致而终止合并谈判"
+      },
+      {
+        "query": "Tesla SpaceX special committee dissolved merger",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实两家公司解散董事会特别委员会这一具体动作是否属实"
+      },
+      {
+        "query": "Tesla shares surge 20 percent merger speculation SpaceX",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实特斯拉股价因合并预期上涨近20%并推高估值、复杂化谈判的说法"
+      },
+      {
+        "query": "Tesla SEC filing merger SpaceX investors",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "查找特斯拉官方文件中对合并谈判及投资者提示的原文表述"
+      },
+      {
+        "query": "SpaceX valuation 2025 Tesla market cap comparison",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实两家公司各自估值及合并后超三万亿美元规模的公开数据"
+      },
+      {
+        "query": "Elon Musk AI self-driving robotics data centers in space SpaceX Tesla collaboration",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实马斯克整合AI、自动驾驶、机器人与太空数据中心 ambition 及两家公司现有合作关系的公开表述"
+      },
+      {
+        "query": "马斯克 特斯拉 SpaceX 合并 分析师 评论",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "查找中文财经媒体对该合并谈判终止的报道与分析，确认中文语境下的机构名称与事件定性"
+      },
+      {
+        "query": "Bloomberg Spacex And Tesla Call Off Talks established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Spacex And Tesla Call Off Talks 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "For Blockbuster Merger Spacex And Tesla 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 7,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 5
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "3万亿美元合并告吹：特斯拉股价反成绊脚石，估值分歧如何收场",
+      "title_lines": [
+        "3万亿美元合并告吹",
+        "特斯拉股价反成绊脚石",
+        "估值分歧如何收场"
+      ],
+      "formula_id": "surprise_reversal",
+      "angle_id": "surprise_reversal",
+      "emotion_pole": "意外",
+      "viewer_reaction": "居然是这样",
+      "evidence_basis": [
+        "transcript: 合并谈判因估值分歧终止，特斯拉股价此前飙升近20%使估值接近SpaceX，增加谈判复杂性",
+        "public: 特斯拉股价11月20日至12月4日涨约19%，12月7日跌10.36%"
+      ],
+      "runner_up_titles": [
+        "马斯克两大巨头谈崩 3万亿美元合并差在哪",
+        "彭博：特斯拉与SpaceX合并谈判全面终止"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 9,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 5
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:surprise_reversal",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 5
+        }
+      },
+      "comment": "KC评论：特斯拉股价两周涨近20%，反而推高估值让谈判更难，市场押注落空"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-08T07:43:57.038029+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Spacex And Tesla Call Off Talks For Blockbuster Merger",
+          "source_title": "Spacex And Tesla Call Off Talks For Blockbuster Merger",
+          "show_date": "",
+          "current_title": "马斯克旗下两家公司合并谈判终止",
+          "current_title_lines": [
+            "马斯克旗下两家公司",
+            "合并谈判终止",
+            "估值分歧成关键"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "埃隆·马斯克的商业帝国出现惊人转折，特斯拉与SpaceX的合并谈判全面终止。",
+              "en": "A shock twist in Elon Musk's business empire talks to merge Tesla with SpaceX all off.",
+              "relative_start": 0.0,
+              "relative_end": 7.0
+            },
+            {
+              "index": 2,
+              "zh": "这本可能是史上最大的企业合并，总价值超过3万亿美元，为何破裂？双方未能就",
+              "en": "What could have been the biggest corporate merger in history worth combined more than three trillion dollars has fallen apart? Why? The two sides couldn't agree",
+              "relative_start": 7.0,
+              "relative_end": 17.5
+            },
+            {
+              "index": 3,
+              "zh": "各自公司的价值以及合并后的价值达成一致。声明非常简短，但措辞非常具体。特斯拉表示双方无法就估值达成一致，SpaceX则提到价格",
+              "en": "what each company was worth and what the combination was worth. Very short statements, but very specific language. So, Tesla says that the parties couldn't agree on valuation. SpaceX says price",
+              "relative_start": 17.5,
+              "relative_end": 29.8
+            },
+            {
+              "index": 4,
+              "zh": "和其他条款。转折在于，过去几周特斯拉股价飙升近20%，因市场参与者押注交易将达成。这使特斯拉的估值更接近",
+              "en": "and other terms. And here's the twist. Tesla shares had surged almost 20 percent over the last couple of weeks as investors bet that a deal would happen. That pushed Tesla's valuation closer",
+              "relative_start": 29.8,
+              "relative_end": 42.4
+            },
+            {
+              "index": 5,
+              "zh": "SpaceX，从而增加了谈判的复杂性。现在两家公司都已解散了负责谈判条款的董事会特别委员会。交易方面",
+              "en": "to SpaceX's, which complicated the negotiations. Now both companies have dissolved the special committees, the board level special committees, that were negotiating terms. And that trade on",
+              "relative_start": 42.4,
+              "relative_end": 54.2
+            },
+            {
+              "index": 6,
+              "zh": "也是如此，特斯拉股价大幅下跌，SpaceX小幅上涨，反映出所有需要逆转的影响。但这一切真的结束了吗？",
+              "en": "well too, you saw Tesla shares fall pretty sharply and SpaceX pushed a little bit higher, reflecting everything that needed to be undone. But is this really the end?",
+              "relative_start": 54.2,
+              "relative_end": 63.9
+            },
+            {
+              "index": 7,
+              "zh": "许多人仍相信，这两家公司最终能否合并只是时间问题，而非是否可能。",
+              "en": "Many still believe it's a question of when, not if, these companies eventually can buy.",
+              "relative_start": 63.9,
+              "relative_end": 68.9
+            },
+            {
+              "index": 8,
+              "zh": "回到更大的图景，马斯克希望整合他在人工智能、自动驾驶汽车、机器人甚至太空数据中心方面的雄心。两家公司已经合作非常紧密",
+              "en": "And you go back to the bigger picture here. Musk wants to bring together his ambitions in AI, self-driving cars, robotics, even data centers in space. The companies already work really closely",
+              "relative_start": 68.9,
+              "relative_end": 81.2
+            },
+            {
+              "index": 9,
+              "zh": "一直以来都是如此。分析师表示，他们可以在不合并的情况下继续保持这种合作。特斯拉自己的文件在这一点上很有意思，它提醒市场参与者",
+              "en": "together. Like that's always been the case. And analysts say they can keep doing that without the merger. Now, Tesla's own filing is really interesting on this point. It reminds investors that",
+              "relative_start": 81.2,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Spacex And Tesla Call Off Talks For Blockbuster Merger\",\n    \"source_title\": \"Spacex And Tesla Call Off Talks For Blockbuster Merger\",\n    \"show_date\": \"\",\n    \"current_title\": \"马斯克旗下两家公司合并谈判终止\",\n    \"current_title_lines\": [\n      \"马斯克旗下两家公司\",\n      \"合并谈判终止\",\n      \"估值分歧成关键\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"埃隆·马斯克的商业帝国出现惊人转折，特斯拉与SpaceX的合并谈判全面终止。\",\n        \"en\": \"A shock twist in Elon Musk's business empire talks to merge Tesla with SpaceX all off.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.0\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这本可能是史上最大的企业合并，总价值超过3万亿美元，为何破裂？双方未能就\",\n        \"en\": \"What could have been the biggest corporate merger in history worth combined more than three trillion dollars has fallen apart? Why? The two sides couldn't agree\",\n        \"relative_start\": 7.0,\n        \"relative_end\": 17.5\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"各自公司的价值以及合并后的价值达成一致。声明非常简短，但措辞非常具体。特斯拉表示双方无法就估值达成一致，SpaceX则提到价格\",\n        \"en\": \"what each company was worth and what the combination was worth. Very short statements, but very specific language. So, Tesla says that the parties couldn't agree on valuation. SpaceX says price\",\n        \"relative_start\": 17.5,\n        \"relative_end\": 29.8\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"和其他条款。转折在于，过去几周特斯拉股价飙升近20%，因市场参与者押注交易将达成。这使特斯拉的估值更接近\",\n        \"en\": \"and other terms. And here's the twist. Tesla shares had surged almost 20 percent over the last couple of weeks as investors bet that a deal would happen. That pushed Tesla's valuation closer\",\n        \"relative_start\": 29.8,\n        \"relative_end\": 42.4\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"SpaceX，从而增加了谈判的复杂性。现在两家公司都已解散了负责谈判条款的董事会特别委员会。交易方面\",\n        \"en\": \"to SpaceX's, which complicated the negotiations. Now both companies have dissolved the special committees, the board level special committees, that were negotiating terms. And that trade on\",\n        \"relative_start\": 42.4,\n        \"relative_end\": 54.2\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"也是如此，特斯拉股价大幅下跌，SpaceX小幅上涨，反映出所有需要逆转的影响。但这一切真的结束了吗？\",\n        \"en\": \"well too, you saw Tesla shares fall pretty sharply and SpaceX pushed a little bit higher, reflecting everything that needed to be undone. But is this really the end?\",\n        \"relative_start\": 54.2,\n        \"relative_end\": 63.9\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"许多人仍相信，这两家公司最终能否合并只是时间问题，而非是否可能。\",\n        \"en\": \"Many still believe it's a question of when, not if, these companies eventually can buy.\",\n        \"relative_start\": 63.9,\n        \"relative_end\": 68.9\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"回到更大的图景，马斯克希望整合他在人工智能、自动驾驶汽车、机器人甚至太空数据中心方面的雄心。两家公司已经合作非常紧密\",\n        \"en\": \"And you go back to the bigger picture here. Musk wants to bring together his ambitions in AI, self-driving cars, robotics, even data centers in space. The companies already work really closely\",\n        \"relative_start\": 68.9,\n        \"relative_end\": 81.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"一直以来都是如此。分析师表示，他们可以在不合并的情况下继续保持这种合作。特斯拉自己的文件在这一点上很有意思，它提醒市场参与者\",\n        \"en\": \"together. Like that's always been the case. And analysts say they can keep doing that without the merger. Now, Tesla's own filing is really interesting on this point. It reminds investors that\",\n        \"relative_start\": 81.2,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"Chinese references consistently use 彭博 for Bloomberg; 布隆伯格 is a demonstrably nonstandard variant for the company.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Tesla and SpaceX called off merger talks because the two sides could not agree on what each company and the combination were worth; Tesla shares had surged almost 20% in the prior two weeks on deal bets, complicating negotiations.\",\n      \"public_baseline\": \"Public filings and Chinese coverage confirm the talks were terminated over valuation and other terms, that special committees were dissolved, and that Tesla shares had risen roughly 19% between Nov 20 and Dec 4 before falling sharply on the news.\",\n      \"surprise_gap\": \"The deal was widely expected to close before Christmas and would have been the largest corporate merger in history; the collapse came just days after Tesla's chairman said talks were progressing, and the stock rally itself helped kill the deal by narrowing the valuation gap.\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Tesla says the parties couldn't agree on valuation; SpaceX says price and other terms.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Tesla shares had surged almost 20% over the prior couple of weeks as investors bet on a deal, pushing its valuation closer to SpaceX's.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://www.thepaper.cn/newsDetail_forward_34647719\",\n          \"fact\": \"Tesla's 8-K says special committees terminated discussions after failing to agree on terms including valuation; SpaceX said price was among the unresolved terms.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://finance.sina.cn/2026-12-08/detail-inkcktpu6217251.d.html?vt=4\",\n          \"fact\": \"Tesla shares rose about 19% from Nov 20 to Dec 4, then fell 10.36% to $368.12 on Dec 7; SpaceX fell 2.89%.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://www.mitrade.com/zh-au/insights/news/live-news/article-8-2302138-20261208\",\n          \"fact\": \"Before the collapse Tesla's market cap was about $1.62 trillion and SpaceX about $1.8 trillion; Tesla traded near 195x forward earnings versus about 32x for SpaceX.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim the merger was blocked by regulators; no evidence shows regulation was the direct cause.\",\n        \"Do not claim Musk personally killed the deal; filings attribute it to failure to agree on terms.\",\n        \"Do not state a specific exchange ratio or premium as agreed; none was disclosed.\",\n        \"Do not claim the deal is permanently dead; analysts cited expect a possible restart in 2-5 years.\",\n        \"Do not attribute the 'question of when, not if' view to Bloomberg as its own editorial position.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"SpaceX is treated as a public company in the snippets (ticker SPCX), consistent with the clip's reference to a stock reaction; this is public context, not a transcript fact.\",\n    \"The current Chinese title 马斯克旗下两家公司合并谈判终止 is accurate but generic; a title using 特斯拉与SpaceX终止合并谈判 matches the dominant Chinese media phrasing.\",\n    \"Bloomberg is the publisher/speaker context, not an opinion-holding actor; do not frame its anchors as taking a position.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "特斯拉与SpaceX的合并谈判因无法就各自公司估值及合并后估值达成一致而终止，此前特斯拉股价因市场押注交易达成而飙升近20%，推高其估值并增加了谈判复杂性。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "3万亿美元合并告吹 特斯拉股价反成绊脚石",
+                "title_lines": [
+                  "3万亿美元合并告吹",
+                  "特斯拉股价反成绊脚石",
+                  "估值分歧如何收场"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 合并谈判因估值分歧终止，特斯拉股价此前飙升近20%使估值接近SpaceX，增加谈判复杂性",
+                  "public: 特斯拉股价11月20日至12月4日涨约19%，12月7日跌10.36%"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "居然是这样",
+                "title": "马斯克两大巨头谈崩 3万亿美元合并差在哪",
+                "title_lines": [
+                  "马斯克两大巨头谈崩",
+                  "3万亿美元合并差在哪",
+                  "估值分歧细节曝光"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 合并总价值超3万亿美元，双方未能就各自估值和合并后估值达成一致",
+                  "public: 特斯拉市值约1.62万亿美元，SpaceX约1.8万亿美元，估值倍数差异大"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "彭博：特斯拉与SpaceX合并谈判全面终止",
+                "title_lines": [
+                  "彭博：特斯拉与SpaceX",
+                  "合并谈判全面终止",
+                  "估值分歧成关键"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 彭博报道合并谈判全面终止，双方未能就估值达成一致",
+                  "public: 特斯拉8-K文件确认特别委员会终止讨论"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 6,
+                  "specificity": 8,
+                  "curiosity_gap": 7,
+                  "factual_fidelity": 10,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "合并终止股价大跌 马斯克帝国转折点？",
+                "title_lines": [
+                  "合并终止股价大跌",
+                  "马斯克帝国转折点？",
+                  "分析师：或只是时间问题"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 特斯拉股价大幅下跌，SpaceX小幅上涨；许多人仍相信合并只是时间问题",
+                  "public: 分析师预计可能2-5年内重启谈判"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 7,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Spacex And Tesla Call Off Talks For Blockbuster Merger\",\n    \"source_title\": \"Spacex And Tesla Call Off Talks For Blockbuster Merger\",\n    \"show_date\": \"\",\n    \"current_title\": \"马斯克旗下两家公司合并谈判终止\",\n    \"current_title_lines\": [\n      \"马斯克旗下两家公司\",\n      \"合并谈判终止\",\n      \"估值分歧成关键\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"埃隆·马斯克的商业帝国出现惊人转折，特斯拉与SpaceX的合并谈判全面终止。\",\n        \"en\": \"A shock twist in Elon Musk's business empire talks to merge Tesla with SpaceX all off.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.0\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这本可能是史上最大的企业合并，总价值超过3万亿美元，为何破裂？双方未能就\",\n        \"en\": \"What could have been the biggest corporate merger in history worth combined more than three trillion dollars has fallen apart? Why? The two sides couldn't agree\",\n        \"relative_start\": 7.0,\n        \"relative_end\": 17.5\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"各自公司的价值以及合并后的价值达成一致。声明非常简短，但措辞非常具体。特斯拉表示双方无法就估值达成一致，SpaceX则提到价格\",\n        \"en\": \"what each company was worth and what the combination was worth. Very short statements, but very specific language. So, Tesla says that the parties couldn't agree on valuation. SpaceX says price\",\n        \"relative_start\": 17.5,\n        \"relative_end\": 29.8\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"和其他条款。转折在于，过去几周特斯拉股价飙升近20%，因市场参与者押注交易将达成。这使特斯拉的估值更接近\",\n        \"en\": \"and other terms. And here's the twist. Tesla shares had surged almost 20 percent over the last couple of weeks as investors bet that a deal would happen. That pushed Tesla's valuation closer\",\n        \"relative_start\": 29.8,\n        \"relative_end\": 42.4\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"SpaceX，从而增加了谈判的复杂性。现在两家公司都已解散了负责谈判条款的董事会特别委员会。交易方面\",\n        \"en\": \"to SpaceX's, which complicated the negotiations. Now both companies have dissolved the special committees, the board level special committees, that were negotiating terms. And that trade on\",\n        \"relative_start\": 42.4,\n        \"relative_end\": 54.2\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"也是如此，特斯拉股价大幅下跌，SpaceX小幅上涨，反映出所有需要逆转的影响。但这一切真的结束了吗？\",\n        \"en\": \"well too, you saw Tesla shares fall pretty sharply and SpaceX pushed a little bit higher, reflecting everything that needed to be undone. But is this really the end?\",\n        \"relative_start\": 54.2,\n        \"relative_end\": 63.9\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"许多人仍相信，这两家公司最终能否合并只是时间问题，而非是否可能。\",\n        \"en\": \"Many still believe it's a question of when, not if, these companies eventually can buy.\",\n        \"relative_start\": 63.9,\n        \"relative_end\": 68.9\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"回到更大的图景，马斯克希望整合他在人工智能、自动驾驶汽车、机器人甚至太空数据中心方面的雄心。两家公司已经合作非常紧密\",\n        \"en\": \"And you go back to the bigger picture here. Musk wants to bring together his ambitions in AI, self-driving cars, robotics, even data centers in space. The companies already work really closely\",\n        \"relative_start\": 68.9,\n        \"relative_end\": 81.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"一直以来都是如此。分析师表示，他们可以在不合并的情况下继续保持这种合作。特斯拉自己的文件在这一点上很有意思，它提醒市场参与者\",\n        \"en\": \"together. Like that's always been the case. And analysts say they can keep doing that without the merger. Now, Tesla's own filing is really interesting on this point. It reminds investors that\",\n        \"relative_start\": 81.2,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"Chinese references consistently use 彭博 for Bloomberg; 布隆伯格 is a demonstrably nonstandard variant for the company.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Tesla and SpaceX called off merger talks because the two sides could not agree on what each company and the combination were worth; Tesla shares had surged almost 20% in the prior two weeks on deal bets, complicating negotiations.\",\n      \"public_baseline\": \"Public filings and Chinese coverage confirm the talks were terminated over valuation and other terms, that special committees were dissolved, and that Tesla shares had risen roughly 19% between Nov 20 and Dec 4 before falling sharply on the news.\",\n      \"surprise_gap\": \"The deal was widely expected to close before Christmas and would have been the largest corporate merger in history; the collapse came just days after Tesla's chairman said talks were progressing, and the stock rally itself helped kill the deal by narrowing the valuation gap.\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Tesla says the parties couldn't agree on valuation; SpaceX says price and other terms.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Tesla shares had surged almost 20% over the prior couple of weeks as investors bet on a deal, pushing its valuation closer to SpaceX's.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://www.thepaper.cn/newsDetail_forward_34647719\",\n          \"fact\": \"Tesla's 8-K says special committees terminated discussions after failing to agree on terms including valuation; SpaceX said price was among the unresolved terms.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://finance.sina.cn/2026-12-08/detail-inkcktpu6217251.d.html?vt=4\",\n          \"fact\": \"Tesla shares rose about 19% from Nov 20 to Dec 4, then fell 10.36% to $368.12 on Dec 7; SpaceX fell 2.89%.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"SpaceX Tesla 合并谈判 终止 估值 分歧\",\n          \"url\": \"https://www.mitrade.com/zh-au/insights/news/live-news/article-8-2302138-20261208\",\n          \"fact\": \"Before the collapse Tesla's market cap was about $1.62 trillion and SpaceX about $1.8 trillion; Tesla traded near 195x forward earnings versus about 32x for SpaceX.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim the merger was blocked by regulators; no evidence shows regulation was the direct cause.\",\n        \"Do not claim Musk personally killed the deal; filings attribute it to failure to agree on terms.\",\n        \"Do not state a specific exchange ratio or premium as agreed; none was disclosed.\",\n        \"Do not claim the deal is permanently dead; analysts cited expect a possible restart in 2-5 years.\",\n        \"Do not attribute the 'question of when, not if' view to Bloomberg as its own editorial position.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"SpaceX is treated as a public company in the snippets (ticker SPCX), consistent with the clip's reference to a stock reaction; this is public context, not a transcript fact.\",\n    \"The current Chinese title 马斯克旗下两家公司合并谈判终止 is accurate but generic; a title using 特斯拉与SpaceX终止合并谈判 matches the dominant Chinese media phrasing.\",\n    \"Bloomberg is the publisher/speaker context, not an opinion-holding actor; do not frame its anchors as taking a position.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"特斯拉与SpaceX的合并谈判因无法就各自公司估值及合并后估值达成一致而终止，此前特斯拉股价因市场押注交易达成而飙升近20%，推高其估值并增加了谈判复杂性。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"3万亿美元合并告吹 特斯拉股价反成绊脚石\",\n          \"title_lines\": [\n            \"3万亿美元合并告吹\",\n            \"特斯拉股价反成绊脚石\",\n            \"估值分歧如何收场\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 合并谈判因估值分歧终止，特斯拉股价此前飙升近20%使估值接近SpaceX，增加谈判复杂性\",\n            \"public: 特斯拉股价11月20日至12月4日涨约19%，12月7日跌10.36%\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"马斯克两大巨头谈崩 3万亿美元合并差在哪\",\n          \"title_lines\": [\n            \"马斯克两大巨头谈崩\",\n            \"3万亿美元合并差在哪\",\n            \"估值分歧细节曝光\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 合并总价值超3万亿美元，双方未能就各自估值和合并后估值达成一致\",\n            \"public: 特斯拉市值约1.62万亿美元，SpaceX约1.8万亿美元，估值倍数差异大\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"彭博：特斯拉与SpaceX合并谈判全面终止\",\n          \"title_lines\": [\n            \"彭博：特斯拉与SpaceX\",\n            \"合并谈判全面终止\",\n            \"估值分歧成关键\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 彭博报道合并谈判全面终止，双方未能就估值达成一致\",\n            \"public: 特斯拉8-K文件确认特别委员会终止讨论\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 6,\n            \"specificity\": 8,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"合并终止股价大跌 马斯克帝国转折点？\",\n          \"title_lines\": [\n            \"合并终止股价大跌\",\n            \"马斯克帝国转折点？\",\n            \"分析师：或只是时间问题\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 特斯拉股价大幅下跌，SpaceX小幅上涨；许多人仍相信合并只是时间问题\",\n            \"public: 分析师预计可能2-5年内重启谈判\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 7,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "surprise_reversal",
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "居然是这样",
+            "evidence_basis": [
+              "transcript: 合并谈判因估值分歧终止，特斯拉股价此前飙升近20%使估值接近SpaceX，增加谈判复杂性",
+              "public: 特斯拉股价11月20日至12月4日涨约19%，12月7日跌10.36%"
+            ],
+            "title": "3万亿美元合并告吹 特斯拉股价反成绊脚石",
+            "title_lines": [
+              "3万亿美元合并告吹",
+              "特斯拉股价反成绊脚石",
+              "估值分歧如何收场"
+            ],
+            "title_highlights": [
+              "3万亿美元合并告吹",
+              "特斯拉股价反成绊脚石"
+            ],
+            "runner_up_titles": [
+              "马斯克两大巨头谈崩 3万亿美元合并差在哪",
+              "彭博：特斯拉与SpaceX合并谈判全面终止"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：特斯拉股价两周涨近20%，反而推高估值让谈判更难，市场押注落空。",
+            "comment_highlights": [
+              "特斯拉股价两周涨近20%"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：合并谈判全面终止，市场此前押注的交易预期瞬间反转。",
+                "comment_highlights": [
+                  "合并谈判全面终止"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：3万亿美元级合并因估值分歧破裂，规模越大分歧越难调和。",
+                "comment_highlights": [
+                  "3万亿美元级合并"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：双方声明措辞具体，特斯拉称估值未达一致，SpaceX提价格条款。",
+                "comment_highlights": [
+                  "估值未达一致"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：特斯拉股价此前飙升近20%，反而拉近与SpaceX估值，增加谈判复杂性。",
+                "comment_highlights": [
+                  "飙升近20%"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：双方解散谈判特别委员会，交易推进的机制性安排已撤。",
+                "comment_highlights": [
+                  "解散谈判特别委员会"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：特斯拉股价大幅下跌，SpaceX小幅上涨，市场重新定价合并预期。",
+                "comment_highlights": [
+                  "重新定价合并预期"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：部分人仍认为合并只是时间问题，但当前谈判已终止。",
+                "comment_highlights": [
+                  "只是时间问题"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：马斯克希望整合AI、自动驾驶、机器人等雄心，合并并非唯一路径。",
+                "comment_highlights": [
+                  "合并并非唯一路径"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：分析师称两家公司可不合并继续合作，特斯拉文件提醒市场参与者。",
+                "comment_highlights": [
+                  "可不合并继续合作"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "3万亿美元合并告吹：特斯拉股价反成绊脚石，估值分歧如何收场",
+          "title_lines": [
+            "3万亿美元合并告吹",
+            "特斯拉股价反成绊脚石",
+            "估值分歧如何收场"
+          ],
+          "formula_id": "surprise_reversal",
+          "angle_id": "surprise_reversal",
+          "emotion_pole": "意外",
+          "viewer_reaction": "居然是这样",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:surprise_reversal",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            }
+          },
+          "comment": "KC评论：特斯拉股价两周涨近20%，反而推高估值让谈判更难，市场押注落空"
+        }
+      }
+    }
+  ]
+}
