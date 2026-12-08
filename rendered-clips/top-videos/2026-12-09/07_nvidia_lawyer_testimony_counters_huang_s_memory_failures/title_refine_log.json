@@ -1,0 +1,1447 @@
+{
+  "timestamp_utc": "2026-12-08T17:46:09.750647+00:00",
+  "plan_path": "work/top-videos/07_nvidia_lawyer_testimony_counters_huang_s_memory_failures/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Nvidia",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "NVIDIA Corporation",
+        "preferred_en": "NVIDIA Corporation",
+        "official_zh": "英伟达公司",
+        "common_zh": "英伟达",
+        "title_label": "英伟达",
+        "preferred_zh": "英伟达",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文财经媒体普遍使用“英伟达”（大陆简体）／“辉达”（台湾），简体标题宜用“英伟达”。"
+      },
+      {
+        "source_text": "Jensen Huang",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Jensen Huang",
+        "preferred_en": "Jensen Huang",
+        "official_zh": "",
+        "common_zh": "黄仁勋",
+        "title_label": "黄仁勋",
+        "preferred_zh": "黄仁勋",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "多家中文媒体一致使用“黄仁勋”指英伟达CEO。"
+      },
+      {
+        "source_text": "Tim Teter",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Tim Teter",
+        "preferred_en": "Tim Teter",
+        "official_zh": "",
+        "common_zh": "蒂姆·泰特",
+        "title_label": "泰特",
+        "preferred_zh": "蒂姆·泰特",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体多称“泰特（Tim Teter）”，并称其为辉达／英伟达法务长；简体全名“蒂姆·泰特”为常见音译，但各源未统一给出全名。"
+      },
+      {
+        "source_text": "Nvidia's top lawyer / General Counsel",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "General Counsel",
+        "preferred_en": "General Counsel",
+        "official_zh": "总法律顾问",
+        "common_zh": "法务长",
+        "title_label": "法务长",
+        "preferred_zh": "法务长",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文报道以“法务长”称呼该职位；大陆企业语境常用“总法律顾问”。"
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格新闻公司"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/Bloomberg/7482108",
+          "https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573"
+        ],
+        "evidence": "彭博为其中文通用名；“布隆伯格”多指创始人，不宜作为机构标题名。"
+      },
+      {
+        "source_text": "Tyler Kendall",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Tyler Kendall",
+        "preferred_en": "Tyler Kendall",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Tyler Kendall",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "公开检索未提供可靠中文译名，保留英文。"
+      },
+      {
+        "source_text": "Megaspeed",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Megaspeed",
+        "preferred_en": "Megaspeed",
+        "official_zh": "",
+        "common_zh": "Megaspeed",
+        "title_label": "Megaspeed",
+        "preferred_zh": "Megaspeed",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://www.chinatimes.com/cn/realtimenews/20261203002334-260408",
+          "https://www.ettoday.net/amp/3285031"
+        ],
+        "evidence": "中文报道保留英文名Megaspeed，称其为新加坡云端运算公司，无通行中文译名。"
+      },
+      {
+        "source_text": "Howard Lutnick",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Howard Lutnick",
+        "preferred_en": "Howard Lutnick",
+        "official_zh": "",
+        "common_zh": "霍华德·卢特尼克",
+        "title_label": "卢特尼克",
+        "preferred_zh": "霍华德·卢特尼克",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "本次检索结果未提供支持该中文名的可靠来源，仅作待核实的常见译名，标题宜保留英文或使用职务。"
+      },
+      {
+        "source_text": "US Commerce Secretary",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "US Secretary of Commerce",
+        "preferred_en": "US Secretary of Commerce",
+        "official_zh": "美国商务部长",
+        "common_zh": "美国商务部长",
+        "title_label": "美国商务部长",
+        "preferred_zh": "美国商务部长",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体通用职务译名。"
+      },
+      {
+        "source_text": "House Foreign Affairs Committee",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "House Foreign Affairs Committee",
+        "preferred_en": "House Foreign Affairs Committee",
+        "official_zh": "美国众议院外交事务委员会",
+        "common_zh": "众议院外交事务委员会",
+        "title_label": "众议院外交事务委员会",
+        "preferred_zh": "众议院外交事务委员会",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文报道一致使用“众议院外交事务委员会”。"
+      },
+      {
+        "source_text": "Brian Mast",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Brian Mast",
+        "preferred_en": "Brian Mast",
+        "official_zh": "",
+        "common_zh": "马斯特",
+        "title_label": "马斯特",
+        "preferred_zh": "马斯特",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体称“马斯特（Brian Mast）”，众议院外交事务委员会主席。"
+      },
+      {
+        "source_text": "John Moolenaar",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "John Moolenaar",
+        "preferred_en": "John Moolenaar",
+        "official_zh": "",
+        "common_zh": "穆勒纳尔",
+        "title_label": "穆勒纳尔",
+        "preferred_zh": "穆勒纳尔",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体称“穆勒纳尔（John Moolenaar）”，众议院中国问题特别委员会共和党主席。"
+      },
+      {
+        "source_text": "H200 chips",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "NVIDIA H200",
+        "preferred_en": "NVIDIA H200",
+        "official_zh": "",
+        "common_zh": "H200芯片",
+        "title_label": "H200芯片",
+        "preferred_zh": "H200芯片",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文报道直接使用“H200芯片”。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "export controls",
+        "clip_indexes": [],
+        "context": "US restrictions on advanced AI chip sales to China",
+        "sense": "government licensing rules restricting export of controlled technology",
+        "preferred_zh": "出口管制",
+        "title_label": "出口管制",
+        "avoid_zh": [
+          "出口控制"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "compliance",
+        "clip_indexes": [],
+        "context": "company adherence to chip export rules",
+        "sense": "regulatory compliance program",
+        "preferred_zh": "合规",
+        "title_label": "合规",
+        "avoid_zh": [
+          "法遵（大陆标题不常用）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "transcript",
+        "clip_indexes": [],
+        "context": "released testimony record",
+        "sense": "verbatim record of testimony",
+        "preferred_zh": "逐字稿",
+        "title_label": "证词逐字稿",
+        "avoid_zh": [
+          "笔录稿"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "I don't recall",
+        "clip_indexes": [],
+        "context": "Huang's public testimony on when he learned of the Megaspeed block",
+        "sense": "claim of not remembering",
+        "preferred_zh": "我不记得",
+        "title_label": "“不记得”说法",
+        "avoid_zh": [
+          "失忆"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "licensing process",
+        "clip_indexes": [],
+        "context": "chip export licensing for H200 sales to China",
+        "sense": "government approval procedure",
+        "preferred_zh": "许可审批流程",
+        "title_label": "许可流程",
+        "avoid_zh": [
+          "牌照流程"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称“不记得”何时被告知、只是“最近才知道”原因。",
+        "public_baseline": "公开报道显示，众议院两个委员会公布泰特183页证词逐字稿，议员称泰特证词在多个地方与黄仁勋前一日证词矛盾，尤其禁售Megaspeed的时间点与告知情况。",
+        "surprise_gap": "CEO公开称“不记得／最近才知道”，公司最高法务却称“我告诉他，他完全没反对”，形成直接说法冲突。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "surprise_reversal",
+          "words_vs_actions",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": true,
+          "spoken_position": "黄仁勋公开作证称对Megaspeed禁售令“直到后来才知道”，且“没有人问过我”。",
+          "public_action": "泰特作证称2025年10月亲自下令停供后“马上”通知黄仁勋，黄仁勋“完全没有反对”。",
+          "independent_source_count": 2,
+          "evidence": [
+            "https://www.ettoday.net/amp/3285031",
+            "https://www.chinatimes.com/cn/realtimenews/20261203002334-260408"
+          ]
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。"
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。"
+          },
+          {
+            "kind": "public",
+            "query": "英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词",
+            "url": "https://www.ettoday.net/amp/3285031",
+            "fact": "泰特作证称禁售Megaspeed后“马上”通知黄仁勋，与其“后来才知道”说法矛盾。"
+          },
+          {
+            "kind": "public",
+            "query": "英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词",
+            "url": "https://www.chinatimes.com/cn/realtimenews/20261203002334-260408",
+            "fact": "众议院外交事务委员会主席马斯特称泰特证词比黄仁勋更坦率，部分回答与黄仁勋证词矛盾。"
+          },
+          {
+            "kind": "public",
+            "query": "Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official",
+            "url": "https://news.ebc.net.tw/news/world/584420",
+            "fact": "两委员会主席声明称泰特的解释让外界对黄仁勋如何经营公司产生更多疑问。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得称黄仁勋“撒谎”或“作伪证”，只能并列两种说法。",
+          "不得称泰特与黄仁勋已公开决裂或黄仁勋将被追责。",
+          "不得称英伟达已承认违反出口管制。",
+          "不得把彭博社或主持人当作持观点的一方。",
+          "不得称黄仁勋因该证词已被刑事调查。"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "“辉达”为台湾媒体常用名，简体标题统一用“英伟达”。",
+      "Howard Lutnick 的中文名未获本次检索可靠来源支持，标题宜用“美国商务部长”或保留英文。",
+      "Tyler Kendall 无可靠中文译名，保留英文。",
+      "来源片段中“Nice president J.D. fans”“Tim Teeter”“Jensen Wang”“mega speed”“each 200 chips”“Howard Lutnik”等为转写误差，分别对应副总统J.D. Vance相关表述、Tim Teter、Jensen Huang、Megaspeed、H200芯片、Howard Lutni"
+    ],
+    "research_queries": [
+      {
+        "query": "英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the Chinese name and title of NVIDIA's top lawyer (Tim Teter) and his testimony context regarding Jensen Huang and export controls."
+      },
+      {
+        "query": "Jensen Huang Tim Teter October 2025 Malaysia crates inspection export sales testimony",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the specific claim that Teter testified he told Huang in October 2025 about blocking sales after officials were prevented from inspecting crates in Malaysia."
+      },
+      {
+        "query": "黄仁勋 公开证词 不记得 何时 得知 出口管制 决定",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Huang's public testimony that he could not recall when he was informed about the export decision and only recently learned why it was made."
+      },
+      {
+        "query": "Howard Lutnick Commerce Secretary chip export rules China H200 licensing 2025",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim about Commerce Secretary Howard Lutnick and the licensing process for H200 chips approved for China last year."
+      },
+      {
+        "query": "NVIDIA H200 China export license approval 2025 Commerce Department",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the factual baseline on whether H200 chip sales to China were approved and involved a licensing process with Commerce."
+      },
+      {
+        "query": "Tim Teter 'Jensen is the ultimate policy maker' export controls testimony",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the exact quote attributed to Teter describing Huang as the ultimate policy maker on export controls."
+      },
+      {
+        "query": "Republican committee chairs Teter candor transcripts NVIDIA export controls",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that Republican chairs commended Teter for his candor after the transcripts were released."
+      },
+      {
+        "query": "NVIDIA export controls Malaysia facility crates inspection blocked 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the underlying incident of company officials being prevented from inspecting crates at a Malaysia facility, which Teter allegedly referenced."
+      },
+      {
+        "query": "黄仁勋 记忆 争议 英伟达 法务 证词 回应",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check Chinese-language coverage of the dispute over Huang's memory and NVIDIA legal testimony to assess the current title's framing."
+      },
+      {
+        "query": "Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Nvidia Lawyer Praises Huang’s 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 9,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "黄仁勋说不记得：律师说已当面告知，那谁的说法对不上？",
+      "title_lines": [
+        "黄仁勋说不记得",
+        "律师说已当面告知",
+        "那谁的说法对不上？"
+      ],
+      "formula_id": "CEO记忆反差",
+      "angle_id": "words_vs_actions",
+      "emotion_pole": "反差质疑",
+      "viewer_reaction": "居然是这样",
+      "evidence_basis": [
+        "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+        "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+        "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+      ],
+      "runner_up_titles": [
+        "黄仁勋称不记得，律师称已告知，那谁的说法对不上？"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 9,
+        "curiosity_gap": 9,
+        "factual_fidelity": 9,
+        "china_resonance": 3
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:words_vs_actions",
+          "emotion:反差质疑",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 3
+        }
+      },
+      "comment": "KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-08T17:46:07.000681+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 87.9,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory",
+          "source_title": "Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory",
+          "show_date": "",
+          "current_title": "英伟达法务证词回应黄仁勋记忆争议",
+          "current_title_lines": [
+            "英伟达法务团队",
+            "回应CEO记忆争议",
+            "出口许可细节成焦点"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "J.D. 的支持者推动收紧出口限制，同时支持黄仁勋，而英伟达首席律师的证词基本上推翻了CEO的说法。我不记得有辩护。",
+              "en": "Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.",
+              "relative_start": 0.0,
+              "relative_end": 9.2
+            },
+            {
+              "index": 2,
+              "zh": "彭博社的泰勒·肯德尔带来最新消息。嘿，泰勒。嘿，约翰，早上好。这份笔录中的几个爆料凸显了一些",
+              "en": "Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some",
+              "relative_start": 9.2,
+              "relative_end": 17.2
+            },
+            {
+              "index": 3,
+              "zh": "蒂姆·蒂特和黄仁勋之间的差异。包括蒂特作证说，他在2025年10月直接告诉黄，在阻止向Megaspeed销售之后",
+              "en": "of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after",
+              "relative_start": 17.2,
+              "relative_end": 27.9
+            },
+            {
+              "index": 4,
+              "zh": "公司官员被阻止检查马来西亚工厂的箱子，尽管在公开作证时，英伟达CEO表示他不记得何时被告知",
+              "en": "company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed",
+              "relative_start": 27.9,
+              "relative_end": 38.5
+            },
+            {
+              "index": 5,
+              "zh": "关于这一决定，并且他“最近才得知为何做出这一决定”。",
+              "en": "about the decision and that he, quote, only recently learned why the decision was even made.",
+              "relative_start": 38.5,
+              "relative_end": 43.6
+            },
+            {
+              "index": 6,
+              "zh": "黄还暗示蒂特在出口管制中扮演了实际角色，而蒂特描述了一个更复杂的系统，其中合规由团队处理，尽管",
+              "en": "Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though",
+              "relative_start": 43.6,
+              "relative_end": 51.9
+            },
+            {
+              "index": 7,
+              "zh": "他接着补充说，“我会说黄仁勋是最终的政策制定者。”我们还预览了下周一些问题可能走向，当美国商务部长",
+              "en": "he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary",
+              "relative_start": 51.9,
+              "relative_end": 61.2
+            },
+            {
+              "index": 8,
+              "zh": "霍华德·卢特尼克出现在国会山时，但蒂特概述了公司和商务部在芯片出口规则上的密切关系，包括合作",
+              "en": "Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working",
+              "relative_start": 61.2,
+              "relative_end": 71.2
+            },
+            {
+              "index": 9,
+              "zh": "去年批准对华销售时，每个200芯片的许可流程。",
+              "en": "together on the licensing process for each 200 chips when those sales were approved to China last year.",
+              "relative_start": 71.2,
+              "relative_end": 76.9
+            },
+            {
+              "index": 10,
+              "zh": "现在，约翰，我们在笔录公布后听到了这些委员会的共和党主席的意见，他们说在坦率方面他们赞赏蒂特，",
+              "en": "Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,",
+              "relative_start": 76.9,
+              "relative_end": 85.8
+            },
+            {
+              "index": 11,
+              "zh": "但他们有更多问题。",
+              "en": "but that they had a lot more questions.",
+              "relative_start": 85.8,
+              "relative_end": 87.9
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.9,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"source_title\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"show_date\": \"\",\n    \"current_title\": \"英伟达法务证词回应黄仁勋记忆争议\",\n    \"current_title_lines\": [\n      \"英伟达法务团队\",\n      \"回应CEO记忆争议\",\n      \"出口许可细节成焦点\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"J.D. 的支持者推动收紧出口限制，同时支持黄仁勋，而英伟达首席律师的证词基本上推翻了CEO的说法。我不记得有辩护。\",\n        \"en\": \"Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 9.2\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"彭博社的泰勒·肯德尔带来最新消息。嘿，泰勒。嘿，约翰，早上好。这份笔录中的几个爆料凸显了一些\",\n        \"en\": \"Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some\",\n        \"relative_start\": 9.2,\n        \"relative_end\": 17.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"蒂姆·蒂特和黄仁勋之间的差异。包括蒂特作证说，他在2025年10月直接告诉黄，在阻止向Megaspeed销售之后\",\n        \"en\": \"of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after\",\n        \"relative_start\": 17.2,\n        \"relative_end\": 27.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"公司官员被阻止检查马来西亚工厂的箱子，尽管在公开作证时，英伟达CEO表示他不记得何时被告知\",\n        \"en\": \"company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed\",\n        \"relative_start\": 27.9,\n        \"relative_end\": 38.5\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"关于这一决定，并且他“最近才得知为何做出这一决定”。\",\n        \"en\": \"about the decision and that he, quote, only recently learned why the decision was even made.\",\n        \"relative_start\": 38.5,\n        \"relative_end\": 43.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"黄还暗示蒂特在出口管制中扮演了实际角色，而蒂特描述了一个更复杂的系统，其中合规由团队处理，尽管\",\n        \"en\": \"Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though\",\n        \"relative_start\": 43.6,\n        \"relative_end\": 51.9\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"他接着补充说，“我会说黄仁勋是最终的政策制定者。”我们还预览了下周一些问题可能走向，当美国商务部长\",\n        \"en\": \"he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary\",\n        \"relative_start\": 51.9,\n        \"relative_end\": 61.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"霍华德·卢特尼克出现在国会山时，但蒂特概述了公司和商务部在芯片出口规则上的密切关系，包括合作\",\n        \"en\": \"Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working\",\n        \"relative_start\": 61.2,\n        \"relative_end\": 71.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"去年批准对华销售时，每个200芯片的许可流程。\",\n        \"en\": \"together on the licensing process for each 200 chips when those sales were approved to China last year.\",\n        \"relative_start\": 71.2,\n        \"relative_end\": 76.9\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"现在，约翰，我们在笔录公布后听到了这些委员会的共和党主席的意见，他们说在坦率方面他们赞赏蒂特，\",\n        \"en\": \"Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,\",\n        \"relative_start\": 76.9,\n        \"relative_end\": 85.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"但他们有更多问题。\",\n        \"en\": \"but that they had a lot more questions.\",\n        \"relative_start\": 85.8,\n        \"relative_end\": 87.9\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻公司\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"彭博为其中文通用名；“布隆伯格”多指创始人，不宜作为机构标题名。\"\n    },\n    {\n      \"source_text\": \"Megaspeed\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Megaspeed\",\n      \"preferred_en\": \"Megaspeed\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Megaspeed\",\n      \"title_label\": \"Megaspeed\",\n      \"preferred_zh\": \"Megaspeed\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n        \"https://www.ettoday.net/amp/3285031\"\n      ],\n      \"evidence\": \"中文报道保留英文名Megaspeed，称其为新加坡云端运算公司，无通行中文译名。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称“不记得”何时被告知、只是“最近才知道”原因。\",\n      \"public_baseline\": \"公开报道显示，众议院两个委员会公布泰特183页证词逐字稿，议员称泰特证词在多个地方与黄仁勋前一日证词矛盾，尤其禁售Megaspeed的时间点与告知情况。\",\n      \"surprise_gap\": \"CEO公开称“不记得／最近才知道”，公司最高法务却称“我告诉他，他完全没反对”，形成直接说法冲突。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"words_vs_actions\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": true,\n        \"spoken_position\": \"黄仁勋公开作证称对Megaspeed禁售令“直到后来才知道”，且“没有人问过我”。\",\n        \"public_action\": \"泰特作证称2025年10月亲自下令停供后“马上”通知黄仁勋，黄仁勋“完全没有反对”。\",\n        \"independent_source_count\": 2,\n        \"evidence\": [\n          \"https://www.ettoday.net/amp/3285031\",\n          \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\"\n        ]\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.ettoday.net/amp/3285031\",\n          \"fact\": \"泰特作证称禁售Megaspeed后“马上”通知黄仁勋，与其“后来才知道”说法矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n          \"fact\": \"众议院外交事务委员会主席马斯特称泰特证词比黄仁勋更坦率，部分回答与黄仁勋证词矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official\",\n          \"url\": \"https://news.ebc.net.tw/news/world/584420\",\n          \"fact\": \"两委员会主席声明称泰特的解释让外界对黄仁勋如何经营公司产生更多疑问。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黄仁勋“撒谎”或“作伪证”，只能并列两种说法。\",\n        \"不得称泰特与黄仁勋已公开决裂或黄仁勋将被追责。\",\n        \"不得称英伟达已承认违反出口管制。\",\n        \"不得把彭博社或主持人当作持观点的一方。\",\n        \"不得称黄仁勋因该证词已被刑事调查。\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"“辉达”为台湾媒体常用名，简体标题统一用“英伟达”。\",\n    \"Howard Lutnick 的中文名未获本次检索可靠来源支持，标题宜用“美国商务部长”或保留英文。\",\n    \"Tyler Kendall 无可靠中文译名，保留英文。\",\n    \"来源片段中“Nice president J.D. fans”“Tim Teeter”“Jensen Wang”“mega speed”“each 200 chips”“Howard Lutnik”等为转写误差，分别对应副总统J.D. Vance相关表述、Tim Teter、Jensen Huang、Megaspeed、H200芯片、Howard Lutni\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称不记得何时被告知、只是最近才知道原因。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "words_vs_actions",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "黄仁勋说不记得，英伟达律师说已当面告知",
+                "title_lines": [
+                  "黄仁勋说不记得",
+                  "律师说已当面告知",
+                  "谁的说法对不上"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+                  "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+                  "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "CEO说最近才知道，律师说10月就通知了",
+                "title_lines": [
+                  "CEO说最近才知道",
+                  "律师说10月就通知了",
+                  "禁售Megaspeed时间对不上"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+                  "黄仁勋公开作证称不记得何时被告知，只是最近才知道原因。"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "律师说黄仁勋是最终政策制定者，议员追问",
+                "title_lines": [
+                  "律师说黄仁勋",
+                  "是最终政策制定者",
+                  "议员说还有更多问题"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "泰特作证时称黄仁勋是最终政策制定者。",
+                  "共和党委员会主席称赞赏泰特坦率，但有更多问题。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "居然是这样",
+                "title": "马来西亚工厂箱子被拦，黄仁勋说不记得",
+                "title_lines": [
+                  "马来西亚工厂箱子被拦",
+                  "黄仁勋说不记得",
+                  "H200对华许可流程成焦点"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "泰特作证称公司官员被阻止检查马来西亚工厂的箱子。",
+                  "黄仁勋公开作证称不记得何时被告知禁售决定。",
+                  "泰特概述公司与商务部在H200芯片对华出口许可流程上的密切合作。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.9,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"source_title\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"show_date\": \"\",\n    \"current_title\": \"英伟达法务证词回应黄仁勋记忆争议\",\n    \"current_title_lines\": [\n      \"英伟达法务团队\",\n      \"回应CEO记忆争议\",\n      \"出口许可细节成焦点\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"J.D. 的支持者推动收紧出口限制，同时支持黄仁勋，而英伟达首席律师的证词基本上推翻了CEO的说法。我不记得有辩护。\",\n        \"en\": \"Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 9.2\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"彭博社的泰勒·肯德尔带来最新消息。嘿，泰勒。嘿，约翰，早上好。这份笔录中的几个爆料凸显了一些\",\n        \"en\": \"Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some\",\n        \"relative_start\": 9.2,\n        \"relative_end\": 17.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"蒂姆·蒂特和黄仁勋之间的差异。包括蒂特作证说，他在2025年10月直接告诉黄，在阻止向Megaspeed销售之后\",\n        \"en\": \"of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after\",\n        \"relative_start\": 17.2,\n        \"relative_end\": 27.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"公司官员被阻止检查马来西亚工厂的箱子，尽管在公开作证时，英伟达CEO表示他不记得何时被告知\",\n        \"en\": \"company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed\",\n        \"relative_start\": 27.9,\n        \"relative_end\": 38.5\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"关于这一决定，并且他“最近才得知为何做出这一决定”。\",\n        \"en\": \"about the decision and that he, quote, only recently learned why the decision was even made.\",\n        \"relative_start\": 38.5,\n        \"relative_end\": 43.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"黄还暗示蒂特在出口管制中扮演了实际角色，而蒂特描述了一个更复杂的系统，其中合规由团队处理，尽管\",\n        \"en\": \"Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though\",\n        \"relative_start\": 43.6,\n        \"relative_end\": 51.9\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"他接着补充说，“我会说黄仁勋是最终的政策制定者。”我们还预览了下周一些问题可能走向，当美国商务部长\",\n        \"en\": \"he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary\",\n        \"relative_start\": 51.9,\n        \"relative_end\": 61.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"霍华德·卢特尼克出现在国会山时，但蒂特概述了公司和商务部在芯片出口规则上的密切关系，包括合作\",\n        \"en\": \"Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working\",\n        \"relative_start\": 61.2,\n        \"relative_end\": 71.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"去年批准对华销售时，每个200芯片的许可流程。\",\n        \"en\": \"together on the licensing process for each 200 chips when those sales were approved to China last year.\",\n        \"relative_start\": 71.2,\n        \"relative_end\": 76.9\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"现在，约翰，我们在笔录公布后听到了这些委员会的共和党主席的意见，他们说在坦率方面他们赞赏蒂特，\",\n        \"en\": \"Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,\",\n        \"relative_start\": 76.9,\n        \"relative_end\": 85.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"但他们有更多问题。\",\n        \"en\": \"but that they had a lot more questions.\",\n        \"relative_start\": 85.8,\n        \"relative_end\": 87.9\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻公司\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"彭博为其中文通用名；“布隆伯格”多指创始人，不宜作为机构标题名。\"\n    },\n    {\n      \"source_text\": \"Megaspeed\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Megaspeed\",\n      \"preferred_en\": \"Megaspeed\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Megaspeed\",\n      \"title_label\": \"Megaspeed\",\n      \"preferred_zh\": \"Megaspeed\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n        \"https://www.ettoday.net/amp/3285031\"\n      ],\n      \"evidence\": \"中文报道保留英文名Megaspeed，称其为新加坡云端运算公司，无通行中文译名。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称“不记得”何时被告知、只是“最近才知道”原因。\",\n      \"public_baseline\": \"公开报道显示，众议院两个委员会公布泰特183页证词逐字稿，议员称泰特证词在多个地方与黄仁勋前一日证词矛盾，尤其禁售Megaspeed的时间点与告知情况。\",\n      \"surprise_gap\": \"CEO公开称“不记得／最近才知道”，公司最高法务却称“我告诉他，他完全没反对”，形成直接说法冲突。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"words_vs_actions\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": true,\n        \"spoken_position\": \"黄仁勋公开作证称对Megaspeed禁售令“直到后来才知道”，且“没有人问过我”。\",\n        \"public_action\": \"泰特作证称2025年10月亲自下令停供后“马上”通知黄仁勋，黄仁勋“完全没有反对”。\",\n        \"independent_source_count\": 2,\n        \"evidence\": [\n          \"https://www.ettoday.net/amp/3285031\",\n          \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\"\n        ]\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.ettoday.net/amp/3285031\",\n          \"fact\": \"泰特作证称禁售Megaspeed后“马上”通知黄仁勋，与其“后来才知道”说法矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n          \"fact\": \"众议院外交事务委员会主席马斯特称泰特证词比黄仁勋更坦率，部分回答与黄仁勋证词矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official\",\n          \"url\": \"https://news.ebc.net.tw/news/world/584420\",\n          \"fact\": \"两委员会主席声明称泰特的解释让外界对黄仁勋如何经营公司产生更多疑问。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黄仁勋“撒谎”或“作伪证”，只能并列两种说法。\",\n        \"不得称泰特与黄仁勋已公开决裂或黄仁勋将被追责。\",\n        \"不得称英伟达已承认违反出口管制。\",\n        \"不得把彭博社或主持人当作持观点的一方。\",\n        \"不得称黄仁勋因该证词已被刑事调查。\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"“辉达”为台湾媒体常用名，简体标题统一用“英伟达”。\",\n    \"Howard Lutnick 的中文名未获本次检索可靠来源支持，标题宜用“美国商务部长”或保留英文。\",\n    \"Tyler Kendall 无可靠中文译名，保留英文。\",\n    \"来源片段中“Nice president J.D. fans”“Tim Teeter”“Jensen Wang”“mega speed”“each 200 chips”“Howard Lutnik”等为转写误差，分别对应副总统J.D. Vance相关表述、Tim Teter、Jensen Huang、Megaspeed、H200芯片、Howard Lutni\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称不记得何时被告知、只是最近才知道原因。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"words_vs_actions\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"黄仁勋说不记得，英伟达律师说已当面告知\",\n          \"title_lines\": [\n            \"黄仁勋说不记得\",\n            \"律师说已当面告知\",\n            \"谁的说法对不上\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n            \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\",\n            \"众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"CEO说最近才知道，律师说10月就通知了\",\n          \"title_lines\": [\n            \"CEO说最近才知道\",\n            \"律师说10月就通知了\",\n            \"禁售Megaspeed时间对不上\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n            \"黄仁勋公开作证称不记得何时被告知，只是最近才知道原因。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"律师说黄仁勋是最终政策制定者，议员追问\",\n          \"title_lines\": [\n            \"律师说黄仁勋\",\n            \"是最终政策制定者\",\n            \"议员说还有更多问题\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特作证时称黄仁勋是最终政策制定者。\",\n            \"共和党委员会主席称赞赏泰特坦率，但有更多问题。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"马来西亚工厂箱子被拦，黄仁勋说不记得\",\n          \"title_lines\": [\n            \"马来西亚工厂箱子被拦\",\n            \"黄仁勋说不记得\",\n            \"H200对华许可流程成焦点\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特作证称公司官员被阻止检查马来西亚工厂的箱子。\",\n            \"黄仁勋公开作证称不记得何时被告知禁售决定。\",\n            \"泰特概述公司与商务部在H200芯片对华出口许可流程上的密切合作。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "CEO记忆反差",
+            "angle_id": "words_vs_actions",
+            "emotion_pole": "反差质疑",
+            "viewer_reaction": "居然是这样",
+            "evidence_basis": [
+              "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+              "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+              "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+            ],
+            "title": "黄仁勋说不记得，律师说已当面告知",
+            "title_lines": [
+              "黄仁勋说不记得",
+              "律师说已当面告知",
+              "谁的说法对不上"
+            ],
+            "title_highlights": [
+              "黄仁勋说不记得",
+              "律师说已当面告知"
+            ],
+            "runner_up_titles": [
+              "CEO说最近才知道，律师说10月就通知了",
+              "律师说黄仁勋是最终政策制定者，议员追问"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 3
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞。",
+            "comment_highlights": [
+              "10月已当面告知",
+              "最近才知道"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：律师证词与CEO说法出现明显出入，争议点被摆上台面。",
+                "comment_highlights": [
+                  "明显出入"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：彭博拿到笔录，几个爆料把矛盾细节逐条摊开。",
+                "comment_highlights": [
+                  "矛盾细节"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：泰特称2025年10月直接告知黄仁勋，时间点成为关键。",
+                "comment_highlights": [
+                  "2025年10月"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：马来西亚工厂箱子被拦，黄仁勋却说记不清何时被告知。",
+                "comment_highlights": [
+                  "记不清何时被告知"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：黄仁勋称最近才知原因，与律师的当面告知说法对不上。",
+                "comment_highlights": [
+                  "最近才知原因"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：黄仁勋暗示泰特主导出口管制，泰特却描述团队合规体系。",
+                "comment_highlights": [
+                  "团队合规体系"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：泰特一句黄仁勋是最终政策制定者，把责任指向CEO本人。",
+                "comment_highlights": [
+                  "最终政策制定者"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：泰特还勾勒出公司与商务部在芯片出口规则上的密切互动。",
+                "comment_highlights": [
+                  "密切互动"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：H200对华销售许可流程被逐项说明，合作细节浮出水面。",
+                "comment_highlights": [
+                  "H200对华销售"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：共和党主席赞赏泰特坦率，但表示还有更多问题要问。",
+                "comment_highlights": [
+                  "更多问题"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：一句还有更多问题，意味着后续追问不会就此停下。",
+                "comment_highlights": [
+                  "不会就此停下"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.9,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"source_title\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n    \"show_date\": \"\",\n    \"current_title\": \"英伟达法务证词回应黄仁勋记忆争议\",\n    \"current_title_lines\": [\n      \"英伟达法务团队\",\n      \"回应CEO记忆争议\",\n      \"出口许可细节成焦点\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"J.D. 的支持者推动收紧出口限制，同时支持黄仁勋，而英伟达首席律师的证词基本上推翻了CEO的说法。我不记得有辩护。\",\n        \"en\": \"Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 9.2\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"彭博社的泰勒·肯德尔带来最新消息。嘿，泰勒。嘿，约翰，早上好。这份笔录中的几个爆料凸显了一些\",\n        \"en\": \"Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some\",\n        \"relative_start\": 9.2,\n        \"relative_end\": 17.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"蒂姆·蒂特和黄仁勋之间的差异。包括蒂特作证说，他在2025年10月直接告诉黄，在阻止向Megaspeed销售之后\",\n        \"en\": \"of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after\",\n        \"relative_start\": 17.2,\n        \"relative_end\": 27.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"公司官员被阻止检查马来西亚工厂的箱子，尽管在公开作证时，英伟达CEO表示他不记得何时被告知\",\n        \"en\": \"company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed\",\n        \"relative_start\": 27.9,\n        \"relative_end\": 38.5\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"关于这一决定，并且他“最近才得知为何做出这一决定”。\",\n        \"en\": \"about the decision and that he, quote, only recently learned why the decision was even made.\",\n        \"relative_start\": 38.5,\n        \"relative_end\": 43.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"黄还暗示蒂特在出口管制中扮演了实际角色，而蒂特描述了一个更复杂的系统，其中合规由团队处理，尽管\",\n        \"en\": \"Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though\",\n        \"relative_start\": 43.6,\n        \"relative_end\": 51.9\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"他接着补充说，“我会说黄仁勋是最终的政策制定者。”我们还预览了下周一些问题可能走向，当美国商务部长\",\n        \"en\": \"he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary\",\n        \"relative_start\": 51.9,\n        \"relative_end\": 61.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"霍华德·卢特尼克出现在国会山时，但蒂特概述了公司和商务部在芯片出口规则上的密切关系，包括合作\",\n        \"en\": \"Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working\",\n        \"relative_start\": 61.2,\n        \"relative_end\": 71.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"去年批准对华销售时，每个200芯片的许可流程。\",\n        \"en\": \"together on the licensing process for each 200 chips when those sales were approved to China last year.\",\n        \"relative_start\": 71.2,\n        \"relative_end\": 76.9\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"现在，约翰，我们在笔录公布后听到了这些委员会的共和党主席的意见，他们说在坦率方面他们赞赏蒂特，\",\n        \"en\": \"Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,\",\n        \"relative_start\": 76.9,\n        \"relative_end\": 85.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"但他们有更多问题。\",\n        \"en\": \"but that they had a lot more questions.\",\n        \"relative_start\": 85.8,\n        \"relative_end\": 87.9\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻公司\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"彭博为其中文通用名；“布隆伯格”多指创始人，不宜作为机构标题名。\"\n    },\n    {\n      \"source_text\": \"Megaspeed\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Megaspeed\",\n      \"preferred_en\": \"Megaspeed\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Megaspeed\",\n      \"title_label\": \"Megaspeed\",\n      \"preferred_zh\": \"Megaspeed\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n        \"https://www.ettoday.net/amp/3285031\"\n      ],\n      \"evidence\": \"中文报道保留英文名Megaspeed，称其为新加坡云端运算公司，无通行中文译名。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称“不记得”何时被告知、只是“最近才知道”原因。\",\n      \"public_baseline\": \"公开报道显示，众议院两个委员会公布泰特183页证词逐字稿，议员称泰特证词在多个地方与黄仁勋前一日证词矛盾，尤其禁售Megaspeed的时间点与告知情况。\",\n      \"surprise_gap\": \"CEO公开称“不记得／最近才知道”，公司最高法务却称“我告诉他，他完全没反对”，形成直接说法冲突。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"words_vs_actions\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": true,\n        \"spoken_position\": \"黄仁勋公开作证称对Megaspeed禁售令“直到后来才知道”，且“没有人问过我”。\",\n        \"public_action\": \"泰特作证称2025年10月亲自下令停供后“马上”通知黄仁勋，黄仁勋“完全没有反对”。\",\n        \"independent_source_count\": 2,\n        \"evidence\": [\n          \"https://www.ettoday.net/amp/3285031\",\n          \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\"\n        ]\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.ettoday.net/amp/3285031\",\n          \"fact\": \"泰特作证称禁售Megaspeed后“马上”通知黄仁勋，与其“后来才知道”说法矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n          \"fact\": \"众议院外交事务委员会主席马斯特称泰特证词比黄仁勋更坦率，部分回答与黄仁勋证词矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official\",\n          \"url\": \"https://news.ebc.net.tw/news/world/584420\",\n          \"fact\": \"两委员会主席声明称泰特的解释让外界对黄仁勋如何经营公司产生更多疑问。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黄仁勋“撒谎”或“作伪证”，只能并列两种说法。\",\n        \"不得称泰特与黄仁勋已公开决裂或黄仁勋将被追责。\",\n        \"不得称英伟达已承认违反出口管制。\",\n        \"不得把彭博社或主持人当作持观点的一方。\",\n        \"不得称黄仁勋因该证词已被刑事调查。\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"“辉达”为台湾媒体常用名，简体标题统一用“英伟达”。\",\n    \"Howard Lutnick 的中文名未获本次检索可靠来源支持，标题宜用“美国商务部长”或保留英文。\",\n    \"Tyler Kendall 无可靠中文译名，保留英文。\",\n    \"来源片段中“Nice president J.D. fans”“Tim Teeter”“Jensen Wang”“mega speed”“each 200 chips”“Howard Lutnik”等为转写误差，分别对应副总统J.D. Vance相关表述、Tim Teter、Jensen Huang、Megaspeed、H200芯片、Howard Lutni\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称不记得何时被告知、只是最近才知道原因。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"words_vs_actions\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"黄仁勋说不记得，英伟达律师说已当面告知\",\n          \"title_lines\": [\n            \"黄仁勋说不记得\",\n            \"律师说已当面告知\",\n            \"谁的说法对不上\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n            \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\",\n            \"众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"CEO说最近才知道，律师说10月就通知了\",\n          \"title_lines\": [\n            \"CEO说最近才知道\",\n            \"律师说10月就通知了\",\n            \"禁售Megaspeed时间对不上\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n            \"黄仁勋公开作证称不记得何时被告知，只是最近才知道原因。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"律师说黄仁勋是最终政策制定者，议员追问\",\n          \"title_lines\": [\n            \"律师说黄仁勋\",\n            \"是最终政策制定者\",\n            \"议员说还有更多问题\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特作证时称黄仁勋是最终政策制定者。\",\n            \"共和党委员会主席称赞赏泰特坦率，但有更多问题。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"马来西亚工厂箱子被拦，黄仁勋说不记得\",\n          \"title_lines\": [\n            \"马来西亚工厂箱子被拦\",\n            \"黄仁勋说不记得\",\n            \"H200对华许可流程成焦点\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"泰特作证称公司官员被阻止检查马来西亚工厂的箱子。\",\n            \"黄仁勋公开作证称不记得何时被告知禁售决定。\",\n            \"泰特概述公司与商务部在H200芯片对华出口许可流程上的密切合作。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"黄仁勋说不记得：律师说已当面告知，谁的说法对不上\",\n      \"title_lines\": [\n        \"黄仁勋说不记得\",\n        \"律师说已当面告知\",\n        \"谁的说法对不上\"\n      ],\n      \"title_highlights\": [\n        \"黄仁勋说不记得\",\n        \"律师说已当面告知\"\n      ],\n      \"comment\": \"KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞\",\n      \"comment_highlights\": [\n        \"10月已当面告知\",\n        \"最近才知道\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：律师证词与CEO说法出现明显出入，争议点被摆上台面\",\n          \"comment_highlights\": [\n            \"明显出入\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：彭博拿到笔录，几个爆料把矛盾细节逐条摊开\",\n          \"comment_highlights\": [\n            \"矛盾细节\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：泰特称2025年10月直接告知黄仁勋，时间点成为关键\",\n          \"comment_highlights\": [\n            \"2025年10月\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：马来西亚工厂箱子被拦，黄仁勋却说记不清何时被告知\",\n          \"comment_highlights\": [\n            \"记不清何时被告知\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：黄仁勋称最近才知原因，与律师的当面告知说法对不上\",\n          \"comment_highlights\": [\n            \"最近才知原因\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：黄仁勋暗示泰特主导出口管制，泰特却描述团队合规体系\",\n          \"comment_highlights\": [\n            \"团队合规体系\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：泰特一句黄仁勋是最终政策制定者，把责任指向CEO本人\",\n          \"comment_highlights\": [\n            \"最终政策制定者\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：泰特还勾勒出公司与商务部在芯片出口规则上的密切互动\",\n          \"comment_highlights\": [\n            \"密切互动\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：H200对华销售许可流程被逐项说明，合作细节浮出水面\",\n          \"comment_highlights\": [\n            \"H200对华销售\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：共和党主席赞赏泰特坦率，但表示还有更多问题要问\",\n          \"comment_highlights\": [\n            \"更多问题\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：一句还有更多问题，意味着后续追问不会就此停下\",\n          \"comment_highlights\": [\n            \"不会就此停下\"\n          ]\n        }\n      ],\n      \"formula_id\": \"CEO记忆反差\",\n      \"angle_id\": \"words_vs_actions\",\n      \"emotion_pole\": \"反差质疑\",\n      \"viewer_reaction\": \"居然是这样\",\n      \"evidence_basis\": [\n        \"泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n        \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\",\n        \"众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。\"\n      ],\n      \"runner_up_titles\": [\n        \"CEO说最近才知道，律师说10月就通知了\",\n        \"律师说黄仁勋是最终政策制定者，议员追问\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 9,\n        \"curiosity_gap\": 9,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 3\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 95,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:words_vs_actions\",\n          \"emotion:反差质疑\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 9,\n          \"curiosity_gap\": 9,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 3\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "CEO记忆反差",
+                "angle_id": "words_vs_actions",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "evidence_basis": [
+                  "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+                  "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+                  "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+                ],
+                "title": "黄仁勋说不记得，律师却说10月已当面告知",
+                "title_lines": [
+                  "黄仁勋说不记得",
+                  "律师却说10月",
+                  "已当面告知"
+                ],
+                "title_highlights": [
+                  "说不记得",
+                  "10月",
+                  "已当面告知"
+                ],
+                "runner_up_titles": [
+                  "CEO说最近才知道，律师说10月就通知了",
+                  "律师说黄仁勋是最终政策制定者，议员追问"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞",
+                "comment_highlights": [
+                  "10月已当面告知",
+                  "最近才知道"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：律师证词与CEO说法出现明显出入，争议点被摆上台面",
+                    "comment_highlights": [
+                      "明显出入"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：彭博拿到笔录，几个爆料把矛盾细节逐条摊开",
+                    "comment_highlights": [
+                      "矛盾细节"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：泰特称2025年10月直接告知黄仁勋，时间点成为关键",
+                    "comment_highlights": [
+                      "2025年10月"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：马来西亚工厂箱子被拦，黄仁勋却说记不清何时被告知",
+                    "comment_highlights": [
+                      "记不清何时被告知"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：黄仁勋称最近才知原因，与律师的当面告知说法对不上",
+                    "comment_highlights": [
+                      "最近才知原因"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：黄仁勋暗示泰特主导出口管制，泰特却描述团队合规体系",
+                    "comment_highlights": [
+                      "团队合规体系"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：泰特一句黄仁勋是最终政策制定者，把责任指向CEO本人",
+                    "comment_highlights": [
+                      "最终政策制定者"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：泰特还勾勒出公司与商务部在芯片出口规则上的密切互动",
+                    "comment_highlights": [
+                      "密切互动"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：H200对华销售许可流程被逐项说明，合作细节浮出水面",
+                    "comment_highlights": [
+                      "H200对华销售"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：共和党主席赞赏泰特坦率，但表示还有更多问题要问",
+                    "comment_highlights": [
+                      "更多问题"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：一句还有更多问题，意味着后续追问不会就此停下",
+                    "comment_highlights": [
+                      "不会就此停下"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "黄仁勋说不记得：律师说已当面告知，谁的说法对不上",
+          "title_lines": [
+            "黄仁勋说不记得",
+            "律师说已当面告知",
+            "谁的说法对不上"
+          ],
+          "formula_id": "CEO记忆反差",
+          "angle_id": "words_vs_actions",
+          "emotion_pole": "反差质疑",
+          "viewer_reaction": "居然是这样",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 3
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 95,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:words_vs_actions",
+              "emotion:反差质疑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 3
+            }
+          },
+          "comment": "KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-08T17:46:08.924687+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 87.9,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory",
+          "source_title": "Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory",
+          "show_date": "",
+          "current_title": "英伟达法务证词回应黄仁勋记忆争议",
+          "current_title_lines": [
+            "英伟达法务团队",
+            "回应CEO记忆争议",
+            "出口许可细节成焦点"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "J.D. 的支持者推动收紧出口限制，同时支持黄仁勋，而英伟达首席律师的证词基本上推翻了CEO的说法。我不记得有辩护。",
+              "en": "Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.",
+              "relative_start": 0.0,
+              "relative_end": 9.2
+            },
+            {
+              "index": 2,
+              "zh": "彭博社的泰勒·肯德尔带来最新消息。嘿，泰勒。嘿，约翰，早上好。这份笔录中的几个爆料凸显了一些",
+              "en": "Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some",
+              "relative_start": 9.2,
+              "relative_end": 17.2
+            },
+            {
+              "index": 3,
+              "zh": "蒂姆·蒂特和黄仁勋之间的差异。包括蒂特作证说，他在2025年10月直接告诉黄，在阻止向Megaspeed销售之后",
+              "en": "of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after",
+              "relative_start": 17.2,
+              "relative_end": 27.9
+            },
+            {
+              "index": 4,
+              "zh": "公司官员被阻止检查马来西亚工厂的箱子，尽管在公开作证时，英伟达CEO表示他不记得何时被告知",
+              "en": "company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed",
+              "relative_start": 27.9,
+              "relative_end": 38.5
+            },
+            {
+              "index": 5,
+              "zh": "关于这一决定，并且他“最近才得知为何做出这一决定”。",
+              "en": "about the decision and that he, quote, only recently learned why the decision was even made.",
+              "relative_start": 38.5,
+              "relative_end": 43.6
+            },
+            {
+              "index": 6,
+              "zh": "黄还暗示蒂特在出口管制中扮演了实际角色，而蒂特描述了一个更复杂的系统，其中合规由团队处理，尽管",
+              "en": "Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though",
+              "relative_start": 43.6,
+              "relative_end": 51.9
+            },
+            {
+              "index": 7,
+              "zh": "他接着补充说，“我会说黄仁勋是最终的政策制定者。”我们还预览了下周一些问题可能走向，当美国商务部长",
+              "en": "he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary",
+              "relative_start": 51.9,
+              "relative_end": 61.2
+            },
+            {
+              "index": 8,
+              "zh": "霍华德·卢特尼克出现在国会山时，但蒂特概述了公司和商务部在芯片出口规则上的密切关系，包括合作",
+              "en": "Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working",
+              "relative_start": 61.2,
+              "relative_end": 71.2
+            },
+            {
+              "index": 9,
+              "zh": "去年批准对华销售时，每个200芯片的许可流程。",
+              "en": "together on the licensing process for each 200 chips when those sales were approved to China last year.",
+              "relative_start": 71.2,
+              "relative_end": 76.9
+            },
+            {
+              "index": 10,
+              "zh": "现在，约翰，我们在笔录公布后听到了这些委员会的共和党主席的意见，他们说在坦率方面他们赞赏蒂特，",
+              "en": "Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,",
+              "relative_start": 76.9,
+              "relative_end": 85.8
+            },
+            {
+              "index": 11,
+              "zh": "但他们有更多问题。",
+              "en": "but that they had a lot more questions.",
+              "relative_start": 85.8,
+              "relative_end": 87.9
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n  \"source_title\": \"Duration: 1:37 Nvidia Lawyer Praises Huang’s 'Amazing' Memory\",\n  \"current_title\": \"英伟达法务证词回应黄仁勋记忆争议\",\n  \"source_claims\": [\n    \"Nice president J.D. fans pushing for tighter export curves while backing Jensen Wang as testimony from NVIDIA's top lawyer essentially blows up the CEOs. I don't recall defense.\",\n    \"Bloomberg's Tyler Kendall has the latest. Hey, Tyler. Hey, John, good morning. Well, several revelations in this transcript are highlighting some\",\n    \"of these discrepancies between Tim Teeter and Jensen Wang. That includes Teeter testifying that he told Wang directly in October of 2025 about blocking sales to mega speed after\",\n    \"company officials were prevented from inspecting crates at a facility in Malaysia, though during his public testimony, the NVIDIA CEO said that he couldn't recall when he was informed\",\n    \"about the decision and that he, quote, only recently learned why the decision was even made.\",\n    \"Wang also had implied that Teeter had this hands-on role in export controls while Teeter described a more nuanced system where illegal compliance was handled by a team, though\",\n    \"he went on to add, quote, I would say that Jensen is the ultimate policy maker. We also got a preview of where some of the questions next week may head when the US Commerce Secretary\",\n    \"Howard Lutnik appears on Capitol Hill, but Teeter outlining this very close relationship between the company and commerce when it came to chip export rules, including working\",\n    \"together on the licensing process for each 200 chips when those sales were approved to China last year.\",\n    \"Now, John, we did hear from the Republican chairs of these committees after the transcripts were released and they said that they can mended a Teeter when it came to his candor,\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻公司\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"彭博为其中文通用名；“布隆伯格”多指创始人，不宜作为机构标题名。\"\n    },\n    {\n      \"source_text\": \"Megaspeed\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Megaspeed\",\n      \"preferred_en\": \"Megaspeed\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Megaspeed\",\n      \"title_label\": \"Megaspeed\",\n      \"preferred_zh\": \"Megaspeed\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n        \"https://www.ettoday.net/amp/3285031\"\n      ],\n      \"evidence\": \"中文报道保留英文名Megaspeed，称其为新加坡云端运算公司，无通行中文译名。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"英伟达首席律师泰特作证称，他于2025年10月直接告知黄仁勋停止向Megaspeed销售芯片，黄仁勋没有反对；而黄仁勋公开作证称“不记得”何时被告知、只是“最近才知道”原因。\",\n      \"public_baseline\": \"公开报道显示，众议院两个委员会公布泰特183页证词逐字稿，议员称泰特证词在多个地方与黄仁勋前一日证词矛盾，尤其禁售Megaspeed的时间点与告知情况。\",\n      \"surprise_gap\": \"CEO公开称“不记得／最近才知道”，公司最高法务却称“我告诉他，他完全没反对”，形成直接说法冲突。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"words_vs_actions\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": true,\n        \"spoken_position\": \"黄仁勋公开作证称对Megaspeed禁售令“直到后来才知道”，且“没有人问过我”。\",\n        \"public_action\": \"泰特作证称2025年10月亲自下令停供后“马上”通知黄仁勋，黄仁勋“完全没有反对”。\",\n        \"independent_source_count\": 2,\n        \"evidence\": [\n          \"https://www.ettoday.net/amp/3285031\",\n          \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\"\n        ]\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"泰特称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.ettoday.net/amp/3285031\",\n          \"fact\": \"泰特作证称禁售Megaspeed后“马上”通知黄仁勋，与其“后来才知道”说法矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 总法律顾问 Tim Teter 黄仁勋 出口管制 证词\",\n          \"url\": \"https://www.chinatimes.com/cn/realtimenews/20261203002334-260408\",\n          \"fact\": \"众议院外交事务委员会主席马斯特称泰特证词比黄仁勋更坦率，部分回答与黄仁勋证词矛盾。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Nvidia Lawyer Praises Huang’s established Chinese name title official\",\n          \"url\": \"https://news.ebc.net.tw/news/world/584420\",\n          \"fact\": \"两委员会主席声明称泰特的解释让外界对黄仁勋如何经营公司产生更多疑问。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黄仁勋“撒谎”或“作伪证”，只能并列两种说法。\",\n        \"不得称泰特与黄仁勋已公开决裂或黄仁勋将被追责。\",\n        \"不得称英伟达已承认违反出口管制。\",\n        \"不得把彭博社或主持人当作持观点的一方。\",\n        \"不得称黄仁勋因该证词已被刑事调查。\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"“辉达”为台湾媒体常用名，简体标题统一用“英伟达”。\",\n    \"Howard Lutnick 的中文名未获本次检索可靠来源支持，标题宜用“美国商务部长”或保留英文。\",\n    \"Tyler Kendall 无可靠中文译名，保留英文。\",\n    \"来源片段中“Nice president J.D. fans”“Tim Teeter”“Jensen Wang”“mega speed”“each 200 chips”“Howard Lutnik”等为转写误差，分别对应副总统J.D. Vance相关表述、Tim Teter、Jensen Huang、Megaspeed、H200芯片、Howard Lutni\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"黄仁勋说不记得：律师说已当面告知，谁的说法对不上\",\n  \"title_lines\": [\n    \"黄仁勋说不记得\",\n    \"律师说已当面告知\",\n    \"谁的说法对不上\"\n  ],\n  \"angle_id\": \"words_vs_actions\",\n  \"emotion_pole\": \"反差质疑\",\n  \"viewer_reaction\": \"居然是这样\",\n  \"evidence_basis\": [\n    \"泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。\",\n    \"黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。\",\n    \"众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 9,\n    \"novelty\": 8,\n    \"specificity\": 9,\n    \"curiosity_gap\": 9,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 3\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "words_vs_actions",
+            "emotion_pole": "反差质疑",
+            "viewer_reaction": "居然是这样",
+            "evidence_basis": [
+              "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+              "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+              "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+            ],
+            "title": "黄仁勋说不记得，律师说已当面告知，那谁的说法对不上？",
+            "title_lines": [
+              "黄仁勋说不记得",
+              "律师说已当面告知",
+              "那谁的说法对不上？"
+            ],
+            "title_highlights": [
+              "黄仁勋说不记得",
+              "律师说已当面告知",
+              "那谁的说法对不上？"
+            ],
+            "runner_up_titles": [
+              "黄仁勋称不记得，律师称已告知，那谁的说法对不上？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 3
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "黄仁勋说不记得：律师说已当面告知，那谁的说法对不上？",
+        "title_lines": [
+          "黄仁勋说不记得",
+          "律师说已当面告知",
+          "那谁的说法对不上？"
+        ],
+        "title_highlights": [
+          "黄仁勋说不记得",
+          "律师说已当面告知",
+          "那谁的说法对不上？"
+        ],
+        "comment": "KC评论：泰特称10月已当面告知禁售，黄仁勋却说最近才知道，两种说法正面碰撞",
+        "comment_highlights": [
+          "10月已当面告知",
+          "最近才知道"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：律师证词与CEO说法出现明显出入，争议点被摆上台面",
+            "comment_highlights": [
+              "明显出入"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：彭博拿到笔录，几个爆料把矛盾细节逐条摊开",
+            "comment_highlights": [
+              "矛盾细节"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：泰特称2025年10月直接告知黄仁勋，时间点成为关键",
+            "comment_highlights": [
+              "2025年10月"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：马来西亚工厂箱子被拦，黄仁勋却说记不清何时被告知",
+            "comment_highlights": [
+              "记不清何时被告知"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：黄仁勋称最近才知原因，与律师的当面告知说法对不上",
+            "comment_highlights": [
+              "最近才知原因"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：黄仁勋暗示泰特主导出口管制，泰特却描述团队合规体系",
+            "comment_highlights": [
+              "团队合规体系"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：泰特一句黄仁勋是最终政策制定者，把责任指向CEO本人",
+            "comment_highlights": [
+              "最终政策制定者"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：泰特还勾勒出公司与商务部在芯片出口规则上的密切互动",
+            "comment_highlights": [
+              "密切互动"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：H200对华销售许可流程被逐项说明，合作细节浮出水面",
+            "comment_highlights": [
+              "H200对华销售"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：共和党主席赞赏泰特坦率，但表示还有更多问题要问",
+            "comment_highlights": [
+              "更多问题"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：一句还有更多问题，意味着后续追问不会就此停下",
+            "comment_highlights": [
+              "不会就此停下"
+            ]
+          }
+        ],
+        "formula_id": "CEO记忆反差",
+        "angle_id": "words_vs_actions",
+        "emotion_pole": "反差质疑",
+        "viewer_reaction": "居然是这样",
+        "evidence_basis": [
+          "泰特作证称2025年10月直接告知黄仁勋停止向Megaspeed销售，黄仁勋未反对。",
+          "黄仁勋公开作证称不记得何时被告知禁售决定，只是最近才知道原因。",
+          "众议院两个委员会公布泰特183页证词逐字稿，议员称与黄仁勋证词矛盾。"
+        ],
+        "runner_up_titles": [
+          "黄仁勋称不记得，律师称已告知，那谁的说法对不上？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 3
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 100,
+          "pass": true,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:words_vs_actions",
+            "emotion:反差质疑",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [],
+          "semantic_thresholds": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 3
+          }
+        }
+      }
+    }
+  ]
+}
