@@ -1,0 +1,842 @@
+{
+  "timestamp_utc": "2026-12-09T19:19:29.396781+00:00",
+  "plan_path": "work/top-videos/03_inspired_capital_warns_of_catastrophic_losses_in_ai/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Inspired Capital",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Inspired Capital",
+        "preferred_en": "Inspired Capital",
+        "official_zh": "",
+        "common_zh": "Inspired Capital",
+        "title_label": "Inspired Capital",
+        "preferred_zh": "Inspired Capital",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/",
+          "https://www.sidley.com/ja/newslanding/newsannouncements/2026/10/sidley-advises-inspired-capital-on-new-vc-fund",
+          "https://app.qudong.com/article/526773.html"
+        ],
+        "evidence": "TechCrunch and Sidley use the English name; Chinese outlets mostly keep 'Inspired Capital' in Latin script, while one blog renders it '启发资本' (not an established official name)."
+      },
+      {
+        "source_text": "Penny Pritzker",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Penny Pritzker",
+        "preferred_en": "Penny Pritzker",
+        "official_zh": "",
+        "common_zh": "彭妮·普里茨克",
+        "title_label": "彭妮·普里茨克",
+        "preferred_zh": "彭妮·普里茨克",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese reports render her as 彭妮·普里茨克 (驱动中国) and 彭妮·普里茨克 (参考消息转载); she is described as former US Commerce Secretary and co-founder of Inspired Capital."
+      },
+      {
+        "source_text": "Microsoft",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Microsoft Corporation",
+        "preferred_en": "Microsoft Corporation",
+        "official_zh": "微软公司",
+        "common_zh": "微软",
+        "title_label": "微软",
+        "preferred_zh": "微软",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "SEC proxy and Equilar bio confirm Penny S. Pritzker as a Microsoft board member; 微软 is the standard Chinese short form."
+      },
+      {
+        "source_text": "Google",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Google LLC",
+        "preferred_en": "Google LLC",
+        "official_zh": "谷歌公司",
+        "common_zh": "谷歌",
+        "title_label": "谷歌",
+        "preferred_zh": "谷歌",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Standard Chinese media rendering; no lookup snippet in this batch directly supports it, so count is zero."
+      },
+      {
+        "source_text": "Character AI",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Character.AI",
+        "preferred_en": "Character.AI",
+        "official_zh": "",
+        "common_zh": "Character.AI",
+        "title_label": "Character.AI",
+        "preferred_zh": "Character.AI",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "No Chinese-name evidence in the provided snippets; keep the English brand name."
+      },
+      {
+        "source_text": "physical AI",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "physical AI",
+        "preferred_en": "physical AI",
+        "official_zh": "",
+        "common_zh": "物理AI",
+        "title_label": "物理AI",
+        "preferred_zh": "物理AI",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Speaker's own framing of AI in the physical world; no lookup snippet confirms a settled Chinese term."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "catastrophic losses",
+        "clip_indexes": [],
+        "context": "venture investing in AI",
+        "sense": "severe, potentially total write-downs on AI investments",
+        "preferred_zh": "灾难性损失",
+        "title_label": "灾难性损失",
+        "avoid_zh": [
+          "重大损失"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "moat",
+        "clip_indexes": [],
+        "context": "competitive strategy for AI startups",
+        "sense": "durable competitive advantage",
+        "preferred_zh": "护城河",
+        "title_label": "护城河",
+        "avoid_zh": [
+          "壕沟"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "distribution",
+        "clip_indexes": [],
+        "context": "big tech product launch advantage",
+        "sense": "existing user base and channels for reaching customers",
+        "preferred_zh": "分发渠道",
+        "title_label": "分发渠道",
+        "avoid_zh": [
+          "分配"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "zeroed out",
+        "clip_indexes": [],
+        "context": "startup valuation collapse",
+        "sense": "value driven to zero",
+        "preferred_zh": "归零",
+        "title_label": "归零",
+        "avoid_zh": [
+          "清零"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "We are going to see some truly catastrophic losses that happen in AI.",
+        "public_baseline": "Inspired Capital is a 2019-founded New York early-stage VC with ~$1.4B AUM after a $450M fourth fund, investing pre-seed to Series A across AI infrastructure, healthcare, defense, fintech, robotics and consumer.",
+        "surprise_gap": "A VC firm that lists AI infrastructure as a portfolio sector publicly warns of catastrophic AI losses, and its co-founder sits on Microsoft's board while arguing incumbents can bundle a mediocre product for free and zero out startups.",
+        "speaker_relation": "foreign_institution",
+        "supported_angles": [
+          "surprise_reversal",
+          "outsider_candor",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Speaker predicts 'truly catastrophic losses' in AI and cites Character AI going 'overnight to zero'."
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Speaker says incumbents like Microsoft (~1B users) and Google (~3B users) could launch a mediocre bundled product for free and zero out startups."
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Speaker says the firm favors 'physical AI' as a place for value creation."
+          },
+          {
+            "kind": "public",
+            "query": "Inspired Capital AUM fund size founded 2019",
+            "url": "https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/",
+            "fact": "Founded 2019 by Alexa von Tobel and Penny Pritzker; fourth fund $450M; AUM near $1.4B."
+          },
+          {
+            "kind": "public",
+            "query": "Penny Pritzker Microsoft board of directors",
+            "url": "https://www.sec.gov/Archives/edgar/data/1518042/000158064226005023/proxytable.xml",
+            "fact": "Penny S. Pritzker listed for election as Microsoft director in SEC proxy."
+          },
+          {
+            "kind": "public",
+            "query": "Inspired Capital 中文名 创始人 Penny Pritzker",
+            "url": "https://fund.aiying.cc/inspired-capital-fund-iv-450m-close.htm",
+            "fact": "Portfolio spans AI infrastructure, healthcare, defense, fintech, robotics and consumer."
+          }
+        ],
+        "forbidden_claims": [
+          "Inspired Capital is exiting or shorting AI",
+          "Penny Pritzker spoke on Microsoft's behalf",
+          "Character.AI has actually shut down or been valued at zero",
+          "Inspired Capital has publicly disclosed AI losses",
+          "The speaker is Alexa von Tobel (not established by the transcript)"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "No official Chinese legal name for Inspired Capital was found; Chinese media mostly keep the English name, so the title label stays in English.",
+      "'启发资本' appears in one blog only and is not treated as an established common name.",
+      "The current Chinese title's '重大损失' understates the transcript's 'catastrophic losses'; consider '灾难性损失'.",
+      "Speaker identity is not confirmed in the provided transcript; do not attribute the quote to a named individual without further verification."
+    ],
+    "research_queries": [
+      {
+        "query": "Inspired Capital 中文名 创始人 Penny Pritzker",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "确认 Inspired Capital 的规范中文译名及其联合创始人 Penny Pritzker 的身份"
+      },
+      {
+        "query": "Penny Pritzker Microsoft board of directors",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Penny Pritzker 是否为微软董事会成员，以及演讲者所称的关联是否准确"
+      },
+      {
+        "query": "Inspired Capital catastrophic losses AI investments",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Inspired Capital 是否公开表达过 AI 投资将出现灾难性损失的观点"
+      },
+      {
+        "query": "Character.AI valuation decline users 2024 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Character.AI 是否如演讲者所称一夜归零，还是估值下滑但仍在运营"
+      },
+      {
+        "query": "Character.AI 估值 用户 下滑 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "用中文来源交叉验证 Character.AI 的实际经营状况与归零说法是否相符"
+      },
+      {
+        "query": "Microsoft 1 billion users Google 3 billion users AI distribution moat",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实微软约10亿、谷歌约30亿用户这一统计口径是否成立"
+      },
+      {
+        "query": "physical AI investment thesis Inspired Capital portfolio",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Inspired Capital 是否公开将物理AI列为重点投资方向"
+      },
+      {
+        "query": "Inspired Capital portfolio companies AI investments list",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "查看其实际投资组合是否与其警示AI损失、偏好物理AI的立场一致"
+      },
+      {
+        "query": "Penny Pritzker Inspired Capital AI investment comments",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Penny Pritzker 本人是否就AI投资风险发表过类似公开言论"
+      },
+      {
+        "query": "AI startup overnight zeroed out incumbent bundling free product examples",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实是否有公认案例支持大厂免费捆绑导致AI初创迅速归零的判断"
+      },
+      {
+        "query": "中国 物理AI 具身智能 投资 优势 2025",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实中国在物理AI、具身智能领域的产业优势是否被公开讨论，以支撑对比"
+      },
+      {
+        "query": "Inspired Capital AUM fund size founded 2019",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "核实 Inspired Capital 的成立时间与资产管理规模，确认机构背景"
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 9,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "微软董事所在机构警示：AI明星项目一夜归零，免费捆绑成关键变量",
+      "title_lines": [
+        "微软董事所在机构警示",
+        "AI明星项目一夜归零",
+        "免费捆绑成关键变量"
+      ],
+      "formula_id": "authority-warning-bundling-zero",
+      "angle_id": "authority_breaks_consensus",
+      "emotion_pole": "意外",
+      "viewer_reaction": "巨头免费捆绑就能让AI明星项目归零？",
+      "evidence_basis": [
+        "transcript: 预测AI领域将出现真正灾难性的损失",
+        "transcript: Character AI一夜归零",
+        "transcript: 微软约10亿用户、谷歌约30亿用户可免费捆绑产品",
+        "transcript: 非常关注护城河，看好物理AI",
+        "public: Penny Pritzker在微软董事会任职"
+      ],
+      "runner_up_titles": [
+        "30亿用户压顶 AI初创如何不被归零",
+        "AI初创被巨头免费产品逼到墙角"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 9,
+        "specificity": 8,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 3
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:authority_breaks_consensus",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 9,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 3
+        }
+      },
+      "comment": "KC评论：联合创始人点出巨头用分发和免费捆绑改写初创生存条件，护城河成关键"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-09T19:19:28.614108+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 79.8,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order",
+          "source_title": "Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order",
+          "show_date": "",
+          "current_title": "Inspired Capital警示AI领域或现重大损失",
+          "current_title_lines": [
+            "Inspired Capital警示",
+            "AI领域或现重大损失",
+            "巨头生态挤压下如何选"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我喜欢这个双重问题，因为实际上我要问你，你在什么情况下会放弃一项AI**？但还有一个好问题：如今市场参与者在AI领域赚钱有多难？",
+              "en": "I like the double question because actually I'm going to ask you where you at what point would you walk away from an AI investment But also, I have a great question is how hard is it for investors to make money in AI today?",
+              "relative_start": 0.0,
+              "relative_end": 9.3
+            },
+            {
+              "index": 2,
+              "zh": "好问题。我认为我们将会看到AI领域出现一些真正灾难性的损失，我会",
+              "en": "Great question. I Think that We are going to see some truly catastrophic losses that happen in AI and I'll get",
+              "relative_start": 9.9,
+              "relative_end": 19.6
+            },
+            {
+              "index": 3,
+              "zh": "我会给你一个我思考这个问题的视角。我的联合创始人Penny Pritzker是微软董事会成员，微软大约有10亿用户",
+              "en": "I'll I'll give you the lens of how I think about this my co-founder Penny Pritzker's on the board of Microsoft Microsoft has roughly a billion users",
+              "relative_start": 19.6,
+              "relative_end": 27.4
+            },
+            {
+              "index": 4,
+              "zh": "谷歌大约有30亿用户。他们可以随时推出一个C+级产品，但他们有自己的分发渠道，所以你知道",
+              "en": "Google has roughly three billion users They could launch at any time a C plus product, but they have their own distribution and so you know",
+              "relative_start": 27.6,
+              "relative_end": 36.2
+            },
+            {
+              "index": 5,
+              "zh": "想想像Character AI这样的公司，一夜之间归零。我认为我们会看到一些我们认为飞速发展的企业突然很快归零，所以我们非常关注这一点，也就是",
+              "en": "You think about companies like character AI that overnight went to zero how I think we're going to see some some businesses that we Think are flying to the moon and then all of a sudden are zeroed out pretty quickly and so we think a lot ab",
+              "relative_start": 36.2,
+              "relative_end": 50.8
+            },
+            {
+              "index": 6,
+              "zh": "其中一个大型现有企业，比如你知道的核心七家科技公司之一，能否一夜之间推出一个也许平庸版本的这个产品，我免费提供并捆绑，那个产品会不会归零",
+              "en": "Could one of the big incumbents one of you know your core seven technology companies overnight launch a very Maybe mediocre version of this product. I make it for free and bundle it and could that product good is zero",
+              "relative_start": 51.0,
+              "relative_end": 63.7
+            },
+            {
+              "index": 7,
+              "zh": "所以我们非常关注护城河，我们喜欢物理AI作为一个例子，我们认为这实际上可能是最大的价值创造领域之一",
+              "en": "And so we think a lot about moat to be think a lot about and so we love physical AI as an example Something that and we think actually potentially one of the greatest places for",
+              "relative_start": 63.7,
+              "relative_end": 71.8
+            },
+            {
+              "index": 8,
+              "zh": "价值创造将在于你知道的物理AI在现实世界中，你只需要更固化的自然模式",
+              "en": "Value creation will be in you know the physical AI in the real world where you just have natural modes that are more hardwired",
+              "relative_start": 72.3,
+              "relative_end": 79.1
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 79.8,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"Inspired Capital警示AI领域或现重大损失\",\n    \"current_title_lines\": [\n      \"Inspired Capital警示\",\n      \"AI领域或现重大损失\",\n      \"巨头生态挤压下如何选\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我喜欢这个双重问题，因为实际上我要问你，你在什么情况下会放弃一项AI**？但还有一个好问题：如今市场参与者在AI领域赚钱有多难？\",\n        \"en\": \"I like the double question because actually I'm going to ask you where you at what point would you walk away from an AI investment But also, I have a great question is how hard is it for investors to make money in AI today?\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 9.3\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"好问题。我认为我们将会看到AI领域出现一些真正灾难性的损失，我会\",\n        \"en\": \"Great question. I Think that We are going to see some truly catastrophic losses that happen in AI and I'll get\",\n        \"relative_start\": 9.9,\n        \"relative_end\": 19.6\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我会给你一个我思考这个问题的视角。我的联合创始人Penny Pritzker是微软董事会成员，微软大约有10亿用户\",\n        \"en\": \"I'll I'll give you the lens of how I think about this my co-founder Penny Pritzker's on the board of Microsoft Microsoft has roughly a billion users\",\n        \"relative_start\": 19.6,\n        \"relative_end\": 27.4\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"谷歌大约有30亿用户。他们可以随时推出一个C+级产品，但他们有自己的分发渠道，所以你知道\",\n        \"en\": \"Google has roughly three billion users They could launch at any time a C plus product, but they have their own distribution and so you know\",\n        \"relative_start\": 27.6,\n        \"relative_end\": 36.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"想想像Character AI这样的公司，一夜之间归零。我认为我们会看到一些我们认为飞速发展的企业突然很快归零，所以我们非常关注这一点，也就是\",\n        \"en\": \"You think about companies like character AI that overnight went to zero how I think we're going to see some some businesses that we Think are flying to the moon and then all of a sudden are zeroed out pretty quickly and so we think a lot ab\",\n        \"relative_start\": 36.2,\n        \"relative_end\": 50.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"其中一个大型现有企业，比如你知道的核心七家科技公司之一，能否一夜之间推出一个也许平庸版本的这个产品，我免费提供并捆绑，那个产品会不会归零\",\n        \"en\": \"Could one of the big incumbents one of you know your core seven technology companies overnight launch a very Maybe mediocre version of this product. I make it for free and bundle it and could that product good is zero\",\n        \"relative_start\": 51.0,\n        \"relative_end\": 63.7\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"所以我们非常关注护城河，我们喜欢物理AI作为一个例子，我们认为这实际上可能是最大的价值创造领域之一\",\n        \"en\": \"And so we think a lot about moat to be think a lot about and so we love physical AI as an example Something that and we think actually potentially one of the greatest places for\",\n        \"relative_start\": 63.7,\n        \"relative_end\": 71.8\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"价值创造将在于你知道的物理AI在现实世界中，你只需要更固化的自然模式\",\n        \"en\": \"Value creation will be in you know the physical AI in the real world where you just have natural modes that are more hardwired\",\n        \"relative_start\": 72.3,\n        \"relative_end\": 79.1\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Inspired Capital\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Inspired Capital\",\n      \"preferred_en\": \"Inspired Capital\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Inspired Capital\",\n      \"title_label\": \"Inspired Capital\",\n      \"preferred_zh\": \"Inspired Capital\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/\",\n        \"https://www.sidley.com/ja/newslanding/newsannouncements/2026/10/sidley-advises-inspired-capital-on-new-vc-fund\",\n        \"https://app.qudong.com/article/526773.html\"\n      ],\n      \"evidence\": \"TechCrunch and Sidley use the English name; Chinese outlets mostly keep 'Inspired Capital' in Latin script, while one blog renders it '启发资本' (not an established official name).\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"We are going to see some truly catastrophic losses that happen in AI.\",\n      \"public_baseline\": \"Inspired Capital is a 2019-founded New York early-stage VC with ~$1.4B AUM after a $450M fourth fund, investing pre-seed to Series A across AI infrastructure, healthcare, defense, fintech, robotics and consumer.\",\n      \"surprise_gap\": \"A VC firm that lists AI infrastructure as a portfolio sector publicly warns of catastrophic AI losses, and its co-founder sits on Microsoft's board while arguing incumbents can bundle a mediocre product for free and zero out startups.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker predicts 'truly catastrophic losses' in AI and cites Character AI going 'overnight to zero'.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says incumbents like Microsoft (~1B users) and Google (~3B users) could launch a mediocre bundled product for free and zero out startups.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says the firm favors 'physical AI' as a place for value creation.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Inspired Capital AUM fund size founded 2019\",\n          \"url\": \"https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/\",\n          \"fact\": \"Founded 2019 by Alexa von Tobel and Penny Pritzker; fourth fund $450M; AUM near $1.4B.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Penny Pritzker Microsoft board of directors\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/1518042/000158064226005023/proxytable.xml\",\n          \"fact\": \"Penny S. Pritzker listed for election as Microsoft director in SEC proxy.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Inspired Capital 中文名 创始人 Penny Pritzker\",\n          \"url\": \"https://fund.aiying.cc/inspired-capital-fund-iv-450m-close.htm\",\n          \"fact\": \"Portfolio spans AI infrastructure, healthcare, defense, fintech, robotics and consumer.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Inspired Capital is exiting or shorting AI\",\n        \"Penny Pritzker spoke on Microsoft's behalf\",\n        \"Character.AI has actually shut down or been valued at zero\",\n        \"Inspired Capital has publicly disclosed AI losses\",\n        \"The speaker is Alexa von Tobel (not established by the transcript)\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"No official Chinese legal name for Inspired Capital was found; Chinese media mostly keep the English name, so the title label stays in English.\",\n    \"'启发资本' appears in one blog only and is not treated as an established common name.\",\n    \"The current Chinese title's '重大损失' understates the transcript's 'catastrophic losses'; consider '灾难性损失'.\",\n    \"Speaker identity is not confirmed in the provided transcript; do not attribute the quote to a named individual without further verification.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "Inspired Capital 联合创始人公开预测AI领域将出现真正灾难性的损失，并以Character AI一夜归零为例，指出微软约10亿用户、谷歌约30亿用户的分发优势可让巨头免费捆绑平庸产品，从而让初创迅速归零。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "AI明星项目一夜归零 Inspired Capital联合创始人发出警示 物理AI成避风港",
+                "title_lines": [
+                  "AI明星项目一夜归零",
+                  "Inspired Capital联合创始人警示",
+                  "物理AI成避风港"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 预测AI领域将出现真正灾难性的损失",
+                  "transcript: Character AI一夜归零",
+                  "transcript: 微软约10亿用户、谷歌约30亿用户可免费捆绑产品",
+                  "transcript: 看好物理AI作为价值创造领域"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "AI初创被巨头免费产品逼到墙角 Inspired Capital联合创始人说透 护城河才是关键",
+                "title_lines": [
+                  "AI初创被巨头免费产品逼到墙角",
+                  "Inspired Capital联合创始人说透",
+                  "护城河才是关键"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 巨头可随时推出C+级产品但拥有分发渠道",
+                  "transcript: 微软约10亿用户、谷歌约30亿用户",
+                  "transcript: 免费捆绑可让产品归零",
+                  "transcript: 非常关注护城河"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "30亿用户压顶 AI初创如何不被归零 Inspired Capital联合创始人点出物理AI",
+                "title_lines": [
+                  "30亿用户压顶",
+                  "AI初创如何不被归零",
+                  "Inspired Capital联合创始人点出物理AI"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 谷歌约30亿用户、微软约10亿用户",
+                  "transcript: 巨头免费捆绑可让产品归零",
+                  "transcript: 物理AI可能是最大价值创造领域之一"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 8,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "微软董事会成员所在机构警示AI灾难性损失 免费捆绑如何让初创归零",
+                "title_lines": [
+                  "微软董事会成员所在机构警示",
+                  "AI灾难性损失",
+                  "免费捆绑如何让初创归零"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "public: Penny Pritzker在微软董事会任职",
+                  "transcript: 联合创始人Penny Pritzker是微软董事会成员",
+                  "transcript: 预测AI领域将出现真正灾难性的损失",
+                  "transcript: 巨头免费捆绑可让产品归零"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 9,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 79.8,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:19 Inspired Capital Warns of 'Catastrophic Losses' in AI Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"Inspired Capital警示AI领域或现重大损失\",\n    \"current_title_lines\": [\n      \"Inspired Capital警示\",\n      \"AI领域或现重大损失\",\n      \"巨头生态挤压下如何选\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我喜欢这个双重问题，因为实际上我要问你，你在什么情况下会放弃一项AI**？但还有一个好问题：如今市场参与者在AI领域赚钱有多难？\",\n        \"en\": \"I like the double question because actually I'm going to ask you where you at what point would you walk away from an AI investment But also, I have a great question is how hard is it for investors to make money in AI today?\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 9.3\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"好问题。我认为我们将会看到AI领域出现一些真正灾难性的损失，我会\",\n        \"en\": \"Great question. I Think that We are going to see some truly catastrophic losses that happen in AI and I'll get\",\n        \"relative_start\": 9.9,\n        \"relative_end\": 19.6\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我会给你一个我思考这个问题的视角。我的联合创始人Penny Pritzker是微软董事会成员，微软大约有10亿用户\",\n        \"en\": \"I'll I'll give you the lens of how I think about this my co-founder Penny Pritzker's on the board of Microsoft Microsoft has roughly a billion users\",\n        \"relative_start\": 19.6,\n        \"relative_end\": 27.4\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"谷歌大约有30亿用户。他们可以随时推出一个C+级产品，但他们有自己的分发渠道，所以你知道\",\n        \"en\": \"Google has roughly three billion users They could launch at any time a C plus product, but they have their own distribution and so you know\",\n        \"relative_start\": 27.6,\n        \"relative_end\": 36.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"想想像Character AI这样的公司，一夜之间归零。我认为我们会看到一些我们认为飞速发展的企业突然很快归零，所以我们非常关注这一点，也就是\",\n        \"en\": \"You think about companies like character AI that overnight went to zero how I think we're going to see some some businesses that we Think are flying to the moon and then all of a sudden are zeroed out pretty quickly and so we think a lot ab\",\n        \"relative_start\": 36.2,\n        \"relative_end\": 50.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"其中一个大型现有企业，比如你知道的核心七家科技公司之一，能否一夜之间推出一个也许平庸版本的这个产品，我免费提供并捆绑，那个产品会不会归零\",\n        \"en\": \"Could one of the big incumbents one of you know your core seven technology companies overnight launch a very Maybe mediocre version of this product. I make it for free and bundle it and could that product good is zero\",\n        \"relative_start\": 51.0,\n        \"relative_end\": 63.7\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"所以我们非常关注护城河，我们喜欢物理AI作为一个例子，我们认为这实际上可能是最大的价值创造领域之一\",\n        \"en\": \"And so we think a lot about moat to be think a lot about and so we love physical AI as an example Something that and we think actually potentially one of the greatest places for\",\n        \"relative_start\": 63.7,\n        \"relative_end\": 71.8\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"价值创造将在于你知道的物理AI在现实世界中，你只需要更固化的自然模式\",\n        \"en\": \"Value creation will be in you know the physical AI in the real world where you just have natural modes that are more hardwired\",\n        \"relative_start\": 72.3,\n        \"relative_end\": 79.1\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Inspired Capital\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Inspired Capital\",\n      \"preferred_en\": \"Inspired Capital\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"Inspired Capital\",\n      \"title_label\": \"Inspired Capital\",\n      \"preferred_zh\": \"Inspired Capital\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/\",\n        \"https://www.sidley.com/ja/newslanding/newsannouncements/2026/10/sidley-advises-inspired-capital-on-new-vc-fund\",\n        \"https://app.qudong.com/article/526773.html\"\n      ],\n      \"evidence\": \"TechCrunch and Sidley use the English name; Chinese outlets mostly keep 'Inspired Capital' in Latin script, while one blog renders it '启发资本' (not an established official name).\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"We are going to see some truly catastrophic losses that happen in AI.\",\n      \"public_baseline\": \"Inspired Capital is a 2019-founded New York early-stage VC with ~$1.4B AUM after a $450M fourth fund, investing pre-seed to Series A across AI infrastructure, healthcare, defense, fintech, robotics and consumer.\",\n      \"surprise_gap\": \"A VC firm that lists AI infrastructure as a portfolio sector publicly warns of catastrophic AI losses, and its co-founder sits on Microsoft's board while arguing incumbents can bundle a mediocre product for free and zero out startups.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker predicts 'truly catastrophic losses' in AI and cites Character AI going 'overnight to zero'.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says incumbents like Microsoft (~1B users) and Google (~3B users) could launch a mediocre bundled product for free and zero out startups.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Speaker says the firm favors 'physical AI' as a place for value creation.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Inspired Capital AUM fund size founded 2019\",\n          \"url\": \"https://techcrunch.com/2026/10/20/inspired-capital-closes-450m-fourth-fund-as-new-york-pushes-back-on-silicon-valleys-gravitational-pull/\",\n          \"fact\": \"Founded 2019 by Alexa von Tobel and Penny Pritzker; fourth fund $450M; AUM near $1.4B.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Penny Pritzker Microsoft board of directors\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/1518042/000158064226005023/proxytable.xml\",\n          \"fact\": \"Penny S. Pritzker listed for election as Microsoft director in SEC proxy.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Inspired Capital 中文名 创始人 Penny Pritzker\",\n          \"url\": \"https://fund.aiying.cc/inspired-capital-fund-iv-450m-close.htm\",\n          \"fact\": \"Portfolio spans AI infrastructure, healthcare, defense, fintech, robotics and consumer.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Inspired Capital is exiting or shorting AI\",\n        \"Penny Pritzker spoke on Microsoft's behalf\",\n        \"Character.AI has actually shut down or been valued at zero\",\n        \"Inspired Capital has publicly disclosed AI losses\",\n        \"The speaker is Alexa von Tobel (not established by the transcript)\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"No official Chinese legal name for Inspired Capital was found; Chinese media mostly keep the English name, so the title label stays in English.\",\n    \"'启发资本' appears in one blog only and is not treated as an established common name.\",\n    \"The current Chinese title's '重大损失' understates the transcript's 'catastrophic losses'; consider '灾难性损失'.\",\n    \"Speaker identity is not confirmed in the provided transcript; do not attribute the quote to a named individual without further verification.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"Inspired Capital 联合创始人公开预测AI领域将出现真正灾难性的损失，并以Character AI一夜归零为例，指出微软约10亿用户、谷歌约30亿用户的分发优势可让巨头免费捆绑平庸产品，从而让初创迅速归零。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"AI明星项目一夜归零 Inspired Capital联合创始人发出警示 物理AI成避风港\",\n          \"title_lines\": [\n            \"AI明星项目一夜归零\",\n            \"Inspired Capital联合创始人警示\",\n            \"物理AI成避风港\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 预测AI领域将出现真正灾难性的损失\",\n            \"transcript: Character AI一夜归零\",\n            \"transcript: 微软约10亿用户、谷歌约30亿用户可免费捆绑产品\",\n            \"transcript: 看好物理AI作为价值创造领域\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"AI初创被巨头免费产品逼到墙角 Inspired Capital联合创始人说透 护城河才是关键\",\n          \"title_lines\": [\n            \"AI初创被巨头免费产品逼到墙角\",\n            \"Inspired Capital联合创始人说透\",\n            \"护城河才是关键\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 巨头可随时推出C+级产品但拥有分发渠道\",\n            \"transcript: 微软约10亿用户、谷歌约30亿用户\",\n            \"transcript: 免费捆绑可让产品归零\",\n            \"transcript: 非常关注护城河\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"30亿用户压顶 AI初创如何不被归零 Inspired Capital联合创始人点出物理AI\",\n          \"title_lines\": [\n            \"30亿用户压顶\",\n            \"AI初创如何不被归零\",\n            \"Inspired Capital联合创始人点出物理AI\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 谷歌约30亿用户、微软约10亿用户\",\n            \"transcript: 巨头免费捆绑可让产品归零\",\n            \"transcript: 物理AI可能是最大价值创造领域之一\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"微软董事会成员所在机构警示AI灾难性损失 免费捆绑如何让初创归零\",\n          \"title_lines\": [\n            \"微软董事会成员所在机构警示\",\n            \"AI灾难性损失\",\n            \"免费捆绑如何让初创归零\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"public: Penny Pritzker在微软董事会任职\",\n            \"transcript: 联合创始人Penny Pritzker是微软董事会成员\",\n            \"transcript: 预测AI领域将出现真正灾难性的损失\",\n            \"transcript: 巨头免费捆绑可让产品归零\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 9,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 3\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority-warning-bundling-zero",
+            "angle_id": "authority_breaks_consensus",
+            "emotion_pole": "意外",
+            "viewer_reaction": "巨头免费捆绑就能让AI明星项目归零？",
+            "evidence_basis": [
+              "transcript: 预测AI领域将出现真正灾难性的损失",
+              "transcript: Character AI一夜归零",
+              "transcript: 微软约10亿用户、谷歌约30亿用户可免费捆绑产品",
+              "transcript: 非常关注护城河，看好物理AI",
+              "public: Penny Pritzker在微软董事会任职"
+            ],
+            "title": "微软董事所在机构警示 AI明星项目一夜归零",
+            "title_lines": [
+              "微软董事所在机构警示",
+              "AI明星项目一夜归零",
+              "免费捆绑成关键变量"
+            ],
+            "title_highlights": [
+              "微软董事所在机构警示",
+              "AI明星项目一夜归零",
+              "免费捆绑"
+            ],
+            "runner_up_titles": [
+              "30亿用户压顶 AI初创如何不被归零",
+              "AI初创被巨头免费产品逼到墙角"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 3
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：联合创始人点出巨头用分发和免费捆绑改写初创生存条件，护城河成关键。",
+            "comment_highlights": [
+              "免费捆绑",
+              "护城河"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：问题直指当下AI领域赚钱难度，为后面警示做铺垫。",
+                "comment_highlights": [
+                  "赚钱难度"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：原话用灾难性损失定调，语气比重大损失更重。",
+                "comment_highlights": [
+                  "灾难性损失"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：联合创始人Penny Pritzker在微软董事会，视角自带分发端信息。",
+                "comment_highlights": [
+                  "微软董事会"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：谷歌约30亿用户，C+级产品也能靠分发触达。",
+                "comment_highlights": [
+                  "30亿用户"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：Character AI一夜归零被当作样本，提醒飞得快的项目也可能迅速归零。",
+                "comment_highlights": [
+                  "一夜归零"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：巨头免费捆绑平庸版本，可能直接抹掉初创的产品空间。",
+                "comment_highlights": [
+                  "免费捆绑"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：因此机构把护城河放第一位，并点名物理AI作为价值创造方向。",
+                "comment_highlights": [
+                  "护城河",
+                  "物理AI"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：物理AI落在现实世界，靠更固化的自然模式建立壁垒。",
+                "comment_highlights": [
+                  "现实世界"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "微软董事所在机构警示：AI明星项目一夜归零，免费捆绑成关键变量",
+          "title_lines": [
+            "微软董事所在机构警示",
+            "AI明星项目一夜归零",
+            "免费捆绑成关键变量"
+          ],
+          "formula_id": "authority-warning-bundling-zero",
+          "angle_id": "authority_breaks_consensus",
+          "emotion_pole": "意外",
+          "viewer_reaction": "巨头免费捆绑就能让AI明星项目归零？",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 9,
+            "specificity": 8,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 3
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:authority_breaks_consensus",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 3
+            }
+          },
+          "comment": "KC评论：联合创始人点出巨头用分发和免费捆绑改写初创生存条件，护城河成关键"
+        }
+      }
+    }
+  ]
+}
