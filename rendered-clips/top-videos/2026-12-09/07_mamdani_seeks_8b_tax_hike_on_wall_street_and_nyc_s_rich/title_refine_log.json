@@ -1,0 +1,984 @@
+{
+  "timestamp_utc": "2026-12-09T06:45:44.526831+00:00",
+  "plan_path": "work/top-videos/07_mamdani_seeks_8b_tax_hike_on_wall_street_and_nyc_s_rich/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Zora Mamdani",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Zohran Mamdani",
+        "preferred_en": "Zohran Mamdani",
+        "official_zh": "佐赫兰·曼达尼",
+        "common_zh": "曼达尼",
+        "title_label": "曼达尼",
+        "preferred_zh": "曼达尼",
+        "aliases": [
+          "佐拉·曼达尼",
+          "Zora Mamdani"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中央社与世界日报均以「曼达尼（Zohran Mamdani）」指称现任纽约市长，并明确其为纽约市长；转录中的「Zora」为语音识别误差。"
+      },
+      {
+        "source_text": "Kathy Hoekall",
+        "entity_type": "person",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Kathy Hochul",
+        "preferred_en": "Kathy Hochul",
+        "official_zh": "凯茜·霍楚尔",
+        "common_zh": "霍楚尔",
+        "title_label": "霍楚尔",
+        "preferred_zh": "霍楚尔",
+        "aliases": [
+          "凯西·霍克尔",
+          "Kathy Hoekall"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://news.qq.com/rain/a/20260902A05TKX00",
+          "https://zh.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-wnycs-all-things-considered"
+        ],
+        "evidence": "腾讯新闻译名发布、纽约州政府中文官网及中新视频均使用「凯茜·霍楚尔／凯西·霍楚尔」，身份为纽约州州长；转录「Hoekall」为识别误差。"
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格新闻社"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/Bloomberg/7482108",
+          "https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573"
+        ],
+        "evidence": "百度百科与上海一中院商标案报道均确认 Bloomberg 的中文名为「彭博」；正式公司名可作「彭博有限合伙企业」，媒体场景通用「彭博」。"
+      },
+      {
+        "source_text": "New York City",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "New York City",
+        "preferred_en": "New York City",
+        "official_zh": "纽约市",
+        "common_zh": "纽约市",
+        "title_label": "纽约市",
+        "preferred_zh": "纽约市",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中央社与世界日报均以「纽约市」指称 NYC，并称曼达尼为「纽约市长」。"
+      },
+      {
+        "source_text": "New York Governor",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Governor of New York",
+        "preferred_en": "Governor of New York",
+        "official_zh": "纽约州州长",
+        "common_zh": "纽约州州长",
+        "title_label": "纽约州州长",
+        "preferred_zh": "纽约州州长",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "腾讯新闻译名发布与纽约州政府中文官网均使用「纽约州州长」指称该职位。"
+      },
+      {
+        "source_text": "Wall Street",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Wall Street",
+        "preferred_en": "Wall Street",
+        "official_zh": "华尔街",
+        "common_zh": "华尔街",
+        "title_label": "华尔街",
+        "preferred_zh": "华尔街",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文财经媒体与百科均以「华尔街」指称纽约金融业聚集地；本片段中「Wall Street」指金融企业与高收入群体。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "tax hike",
+        "clip_indexes": [],
+        "context": "NYC mayor proposes more than $8 billion a year in new taxes",
+        "sense": "increase in tax rates or new levies",
+        "preferred_zh": "加税",
+        "title_label": "加税",
+        "avoid_zh": [
+          "税率上涨"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "hedge funds",
+        "clip_indexes": [],
+        "context": "financial firms, law firms, hedge funds targeted by tax proposal",
+        "sense": "alternative investment funds",
+        "preferred_zh": "对冲基金",
+        "title_label": "对冲基金",
+        "avoid_zh": [
+          "避险基金"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "universal child care",
+        "clip_indexes": [],
+        "context": "Governor Hochul proposed levies to fund universal child care",
+        "sense": "publicly funded child care for all",
+        "preferred_zh": "普惠托育",
+        "title_label": "普惠托育",
+        "avoid_zh": [
+          "普遍儿童照护"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "纽约市长曼达尼呼吁每年对纽约市最高收入者和最赚钱企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收。",
+        "public_baseline": "公开报道确认曼达尼为纽约市长，并在就职演说中主张「向富人课税」；州长霍楚尔亦提出征税方案以资助普惠托育。",
+        "surprise_gap": "公开基线显示曼达尼长期主张对富人加税，因此「加税80亿美元」本身并非立场反转，而是其既有议程的规模升级；意外点在于与州长霍楚尔的征税计划形成叠加，可能使纽约市与纽约州税率成为全美最高之一。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "concrete_stakes",
+          "authority_breaks_consensus"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "纽约市长曼达尼呼吁每年加税超过80亿美元，目标为最高收入者与最赚钱企业。"
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "该计划拟提高金融公司、律师事务所和对冲基金的税收。"
+          },
+          {
+            "kind": "public",
+            "query": "Zohran Mamdani 纽约市长 中文名",
+            "url": "https://www.cna.com.tw/news/aopl/202601020024.aspx",
+            "fact": "中央社确认曼达尼为纽约市长，并报道其主张向纽约最富有居民提高课税。"
+          },
+          {
+            "kind": "public",
+            "query": "Kathy Hochul 纽约州长 中文名 霍楚尔",
+            "url": "https://news.qq.com/rain/a/20260902A05TKX00",
+            "fact": "腾讯新闻译名发布确认 Kathy Hochul 的中文名为凯茜·霍楚尔，身份为纽约州州长。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得声称曼达尼已正式提交或通过80亿美元加税法案；转录仅称其「呼吁」并「计划」。",
+          "不得声称企业已因该提案迁离纽约；转录仅提及存在这种风险。",
+          "不得将彭博或节目主持人表述为支持或反对该加税提案的立场方。",
+          "不得声称曼达尼在加税立场上发生反转；公开基线显示其一贯主张向富人课税。",
+          "不得将转录中的「Zora Mamdani」「Kathy Hoekall」当作正确人名使用。"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "转录中「Zora Mamdani」应为 Zohran Mamdani（曼达尼），「Kathy Hoekall」应为 Kathy Hochul（霍楚尔），均为语音识别误差。",
+      "「Mendoza」在转录中亦指曼达尼，属同一识别误差，标题中不应保留。",
+      "「universal child care」的「普惠托育」译法仅有单一公开来源间接支持，置信度为 medium；若标题需严格可审计，可改用「免费托育」并标注为转录表述。",
+      "Bloomberg 作为媒体机构时标题标签用「彭博」，不使用创始人名「布隆伯格」。"
+    ],
+    "research_queries": [
+      {
+        "query": "Zohran Mamdani 纽约市长 中文名",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for NYC Mayor Zohran Mamdani (transcript says 'Zora Mamdani')"
+      },
+      {
+        "query": "Kathy Hochul 纽约州长 中文名 霍楚尔",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for NY Governor Kathy Hochul (transcript says 'Kathy Hoekall')"
+      },
+      {
+        "query": "Mamdani $8 billion tax hike Wall Street wealthy NYC proposal",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the $8 billion annual tax proposal on high earners and profitable companies and its details"
+      },
+      {
+        "query": "Hochul universal child care tax proposal New York 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Governor Hochul's proposed levies to fund universal child care the day before Mamdani's plan"
+      },
+      {
+        "query": "Mamdani tax the rich statement New York City mayor",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Mamdani's quoted statement 'it's time to tax the rich' and his stance"
+      },
+      {
+        "query": "New York City tax rates highest in country Mamdani Hochul combined",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that combined city and state tax rates would be among the highest in the US"
+      },
+      {
+        "query": "Mamdani plan increase tax financial firms law firms hedge funds",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the specific targets: financial firms, law firms, hedge funds in the proposal"
+      },
+      {
+        "query": "companies objecting moving New York City tax hike Mamdani business reaction",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether companies are publicly objecting or threatening to relocate in response"
+      },
+      {
+        "query": "Mamdani free child care city buses social plans funding",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the link between the tax plan and funding free child care and other social plans"
+      },
+      {
+        "query": "Bloomberg Mamdani Seeks established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Mamdani Seeks 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 9,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "市长州长一起加税：纽约税率冲全美最高，金融企业会搬走吗",
+      "title_lines": [
+        "市长州长一起加税",
+        "纽约税率冲全美最高",
+        "金融企业会搬走吗"
+      ],
+      "formula_id": "权威加税叠加",
+      "angle_id": "authority_breaks_consensus",
+      "emotion_pole": "强疑惑",
+      "viewer_reaction": "市长和州长一起加税，纽约的金融企业会不会真的搬走",
+      "evidence_basis": [
+        "转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元",
+        "转录：结合州长霍楚尔前一天提出的征税方案，纽约市和纽约州税率将成为全国最高之一",
+        "转录：计划提高金融公司、律师事务所和对冲基金的税收",
+        "转录：企业反对并搬迁的风险始终存在，但很少报道留下来的公司"
+      ],
+      "runner_up_titles": [
+        "纽约市长要加税80亿，钱从谁口袋出",
+        "80亿加税养免费托育，企业却可能搬走"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 9,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 5
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:authority_breaks_consensus",
+          "emotion:强疑惑",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 5
+        }
+      },
+      "comment": "KC评论：80亿加税叠加州长方案，金融企业搬迁风险成下一步看点"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-09T06:45:42.975560+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich",
+          "source_title": "Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich",
+          "show_date": "",
+          "current_title": "纽约市长拟加税80亿美元 对准高收入与金融企业",
+          "current_title_lines": [
+            "纽约市长曼达尼",
+            "拟年增税80亿美元",
+            "对准高收入与金融企业"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "纽约市长佐兰·马姆达尼呼吁每年对城市最高收入者和最盈利公司征收超过80亿美元的新税。马姆达尼正在升级他的计划",
+              "en": "The New York City Mayor, Zora Mamdani, is calling for more than $8 billion a year in new taxes on the city's highest earners and most profitable companies. The Mamdani is escalating his plan",
+              "relative_start": 0.0,
+              "relative_end": 10.7
+            },
+            {
+              "index": 2,
+              "zh": "针对富裕阶层，一天前州长凯西·霍卡尔提议征税以资助全民儿童保育。",
+              "en": "to target the wealthy a day after Governor Kathy Hoekall proposed levies to fund universal child care.",
+              "relative_start": 10.7,
+              "relative_end": 17.7
+            },
+            {
+              "index": 3,
+              "zh": "让我们连线彭博的贝拉·法尔，她来到节目现场。早上好。那么纽约市长的税收提案有多重要？",
+              "en": "Let's get more than from Bloomberg's Bella Farr who joins us on set here on the Pulse Vela Good Morning. So how significant is the New York Mayor's proposal around taxation?",
+              "relative_start": 17.7,
+              "relative_end": 26.5
+            },
+            {
+              "index": 4,
+              "zh": "嗯，就像你说的，他计划筹集80亿美元，结合昨天纽约州长凯西·霍卡尔的计划，",
+              "en": "Well, I mean, like you said, he is looking to raise $8 billion, you know, combined with the plans that we saw from Kathy Hoekall, the New York Governor, yesterday,",
+              "relative_start": 26.5,
+              "relative_end": 36.2
+            },
+            {
+              "index": 5,
+              "zh": "纽约市和纽约州的税率将成为全国最高的之一。",
+              "en": "you know, the tax rates in New York City and the state would be one of the highest in the country.",
+              "relative_start": 37.0,
+              "relative_end": 42.6
+            },
+            {
+              "index": 6,
+              "zh": "这似乎对他资助城市公交车免费儿童保育和其他社会计划至关重要。他在一份声明中直言不讳，",
+              "en": "It also seems to be quite crucial to his plans to fund free child care for city buses and some of his other kind of social plans for the city. And he didn't mince words in a statement,",
+              "relative_start": 43.4,
+              "relative_end": 53.4
+            },
+            {
+              "index": 7,
+              "zh": "对吧？他说是时候对富人征税了。所以这相当重要，也显示了州长和市长门多萨之间的一种一致性。是的，这总是相当",
+              "en": "right? He said it's time to tax the rich. So it is quite significant, and, you know, it does show sort of an alignment there between the Governor and Mayor Mendoza. Yes, it's always quite",
+              "relative_start": 53.4,
+              "relative_end": 64.4
+            },
+            {
+              "index": 8,
+              "zh": "有新闻价值，当公司大张旗鼓地反对并因此搬迁时。我们很少报道那些留下来的公司，但当然总有这种风险。那么我们从居民和公司那里听到",
+              "en": "newsworthy when companies make a fuss of objecting to this and moving as a result. We never cover quite so much the ones that stay, but there is always that risk, of course. So what are we hearing",
+              "relative_start": 64.4,
+              "relative_end": 75.2
+            },
+            {
+              "index": 9,
+              "zh": "什么关于他们可能搬迁到其他地方的风险？所以在他的新提案中，他计划增加对",
+              "en": "then from residents, from companies about the risks that they could kind of upsticks and go somewhere else? So his new, you know, in his proposal, he is planning to increase the tax on",
+              "relative_start": 75.2,
+              "relative_end": 86.2
+            },
+            {
+              "index": 10,
+              "zh": "金融公司、律师事务所、对冲基金的税收。而且他们喜欢大声宣扬这个事实",
+              "en": "financial firms, law firms, hedge funds. And, you know, they like to be kind of loud about the fact",
+              "relative_start": 86.2,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"source_title\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"show_date\": \"\",\n    \"current_title\": \"纽约市长拟加税80亿美元 对准高收入与金融企业\",\n    \"current_title_lines\": [\n      \"纽约市长曼达尼\",\n      \"拟年增税80亿美元\",\n      \"对准高收入与金融企业\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"纽约市长佐兰·马姆达尼呼吁每年对城市最高收入者和最盈利公司征收超过80亿美元的新税。马姆达尼正在升级他的计划\",\n        \"en\": \"The New York City Mayor, Zora Mamdani, is calling for more than $8 billion a year in new taxes on the city's highest earners and most profitable companies. The Mamdani is escalating his plan\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 10.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"针对富裕阶层，一天前州长凯西·霍卡尔提议征税以资助全民儿童保育。\",\n        \"en\": \"to target the wealthy a day after Governor Kathy Hoekall proposed levies to fund universal child care.\",\n        \"relative_start\": 10.7,\n        \"relative_end\": 17.7\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"让我们连线彭博的贝拉·法尔，她来到节目现场。早上好。那么纽约市长的税收提案有多重要？\",\n        \"en\": \"Let's get more than from Bloomberg's Bella Farr who joins us on set here on the Pulse Vela Good Morning. So how significant is the New York Mayor's proposal around taxation?\",\n        \"relative_start\": 17.7,\n        \"relative_end\": 26.5\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"嗯，就像你说的，他计划筹集80亿美元，结合昨天纽约州长凯西·霍卡尔的计划，\",\n        \"en\": \"Well, I mean, like you said, he is looking to raise $8 billion, you know, combined with the plans that we saw from Kathy Hoekall, the New York Governor, yesterday,\",\n        \"relative_start\": 26.5,\n        \"relative_end\": 36.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"纽约市和纽约州的税率将成为全国最高的之一。\",\n        \"en\": \"you know, the tax rates in New York City and the state would be one of the highest in the country.\",\n        \"relative_start\": 37.0,\n        \"relative_end\": 42.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这似乎对他资助城市公交车免费儿童保育和其他社会计划至关重要。他在一份声明中直言不讳，\",\n        \"en\": \"It also seems to be quite crucial to his plans to fund free child care for city buses and some of his other kind of social plans for the city. And he didn't mince words in a statement,\",\n        \"relative_start\": 43.4,\n        \"relative_end\": 53.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对吧？他说是时候对富人征税了。所以这相当重要，也显示了州长和市长门多萨之间的一种一致性。是的，这总是相当\",\n        \"en\": \"right? He said it's time to tax the rich. So it is quite significant, and, you know, it does show sort of an alignment there between the Governor and Mayor Mendoza. Yes, it's always quite\",\n        \"relative_start\": 53.4,\n        \"relative_end\": 64.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"有新闻价值，当公司大张旗鼓地反对并因此搬迁时。我们很少报道那些留下来的公司，但当然总有这种风险。那么我们从居民和公司那里听到\",\n        \"en\": \"newsworthy when companies make a fuss of objecting to this and moving as a result. We never cover quite so much the ones that stay, but there is always that risk, of course. So what are we hearing\",\n        \"relative_start\": 64.4,\n        \"relative_end\": 75.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"什么关于他们可能搬迁到其他地方的风险？所以在他的新提案中，他计划增加对\",\n        \"en\": \"then from residents, from companies about the risks that they could kind of upsticks and go somewhere else? So his new, you know, in his proposal, he is planning to increase the tax on\",\n        \"relative_start\": 75.2,\n        \"relative_end\": 86.2\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"金融公司、律师事务所、对冲基金的税收。而且他们喜欢大声宣扬这个事实\",\n        \"en\": \"financial firms, law firms, hedge funds. And, you know, they like to be kind of loud about the fact\",\n        \"relative_start\": 86.2,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Kathy Hoekall\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Kathy Hochul\",\n      \"preferred_en\": \"Kathy Hochul\",\n      \"official_zh\": \"凯茜·霍楚尔\",\n      \"common_zh\": \"霍楚尔\",\n      \"title_label\": \"霍楚尔\",\n      \"preferred_zh\": \"霍楚尔\",\n      \"aliases\": [\n        \"凯西·霍克尔\",\n        \"Kathy Hoekall\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://news.qq.com/rain/a/20260902A05TKX00\",\n        \"https://zh.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-wnycs-all-things-considered\"\n      ],\n      \"evidence\": \"腾讯新闻译名发布、纽约州政府中文官网及中新视频均使用「凯茜·霍楚尔／凯西·霍楚尔」，身份为纽约州州长；转录「Hoekall」为识别误差。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻社\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"百度百科与上海一中院商标案报道均确认 Bloomberg 的中文名为「彭博」；正式公司名可作「彭博有限合伙企业」，媒体场景通用「彭博」。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"纽约市长曼达尼呼吁每年对纽约市最高收入者和最赚钱企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收。\",\n      \"public_baseline\": \"公开报道确认曼达尼为纽约市长，并在就职演说中主张「向富人课税」；州长霍楚尔亦提出征税方案以资助普惠托育。\",\n      \"surprise_gap\": \"公开基线显示曼达尼长期主张对富人加税，因此「加税80亿美元」本身并非立场反转，而是其既有议程的规模升级；意外点在于与州长霍楚尔的征税计划形成叠加，可能使纽约市与纽约州税率成为全美最高之一。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"纽约市长曼达尼呼吁每年加税超过80亿美元，目标为最高收入者与最赚钱企业。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"该计划拟提高金融公司、律师事务所和对冲基金的税收。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Zohran Mamdani 纽约市长 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202601020024.aspx\",\n          \"fact\": \"中央社确认曼达尼为纽约市长，并报道其主张向纽约最富有居民提高课税。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Kathy Hochul 纽约州长 中文名 霍楚尔\",\n          \"url\": \"https://news.qq.com/rain/a/20260902A05TKX00\",\n          \"fact\": \"腾讯新闻译名发布确认 Kathy Hochul 的中文名为凯茜·霍楚尔，身份为纽约州州长。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称曼达尼已正式提交或通过80亿美元加税法案；转录仅称其「呼吁」并「计划」。\",\n        \"不得声称企业已因该提案迁离纽约；转录仅提及存在这种风险。\",\n        \"不得将彭博或节目主持人表述为支持或反对该加税提案的立场方。\",\n        \"不得声称曼达尼在加税立场上发生反转；公开基线显示其一贯主张向富人课税。\",\n        \"不得将转录中的「Zora Mamdani」「Kathy Hoekall」当作正确人名使用。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中「Zora Mamdani」应为 Zohran Mamdani（曼达尼），「Kathy Hoekall」应为 Kathy Hochul（霍楚尔），均为语音识别误差。\",\n    \"「Mendoza」在转录中亦指曼达尼，属同一识别误差，标题中不应保留。\",\n    \"「universal child care」的「普惠托育」译法仅有单一公开来源间接支持，置信度为 medium；若标题需严格可审计，可改用「免费托育」并标注为转录表述。\",\n    \"Bloomberg 作为媒体机构时标题标签用「彭博」，不使用创始人名「布隆伯格」。\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "纽约市长曼达尼呼吁每年对最高收入者和最盈利企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收；州长霍楚尔前一天也提出征税方案以资助普惠托育，两相加可能使纽约市与纽约州税率成为全美最高之一。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "纽约市长要加税80亿，钱从谁口袋出",
+                "title_lines": [
+                  "纽约市长加税80亿",
+                  "对准高收入与金融企业",
+                  "钱到底从谁口袋出"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元",
+                  "转录：计划提高金融公司、律师事务所和对冲基金的税收",
+                  "公开报道：曼达尼一贯主张向富人课税"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "市长和州长同时加税，纽约税率要冲全美最高",
+                "title_lines": [
+                  "市长和州长同时出手",
+                  "纽约税率要冲全美最高",
+                  "企业会走还是留"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：市长计划80亿美元，结合州长霍楚尔前一天提出的征税方案",
+                  "转录：纽约市和纽约州税率将成为全国最高之一",
+                  "公开报道：霍楚尔提出征税以资助普惠托育"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "加税80亿不是反转，曼达尼把老主张升级了",
+                "title_lines": [
+                  "加税80亿不是改口",
+                  "曼达尼把老主张升级",
+                  "金融企业成重点目标"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "公开报道：曼达尼就职演说即主张向富人课税",
+                  "转录：本次呼吁每年加税超过80亿美元，规模升级",
+                  "转录：目标包括金融公司、律师事务所和对冲基金"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 7,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "80亿加税养免费托育和公交，企业却可能搬走",
+                "title_lines": [
+                  "80亿加税养免费托育",
+                  "也补贴城市公交",
+                  "企业却可能搬走"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：加税资金用于免费托育、城市公交和其他社会计划",
+                  "转录：企业反对并搬迁的风险始终存在",
+                  "转录：彭博嘉宾称很少报道留下来的公司"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"source_title\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"show_date\": \"\",\n    \"current_title\": \"纽约市长拟加税80亿美元 对准高收入与金融企业\",\n    \"current_title_lines\": [\n      \"纽约市长曼达尼\",\n      \"拟年增税80亿美元\",\n      \"对准高收入与金融企业\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"纽约市长佐兰·马姆达尼呼吁每年对城市最高收入者和最盈利公司征收超过80亿美元的新税。马姆达尼正在升级他的计划\",\n        \"en\": \"The New York City Mayor, Zora Mamdani, is calling for more than $8 billion a year in new taxes on the city's highest earners and most profitable companies. The Mamdani is escalating his plan\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 10.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"针对富裕阶层，一天前州长凯西·霍卡尔提议征税以资助全民儿童保育。\",\n        \"en\": \"to target the wealthy a day after Governor Kathy Hoekall proposed levies to fund universal child care.\",\n        \"relative_start\": 10.7,\n        \"relative_end\": 17.7\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"让我们连线彭博的贝拉·法尔，她来到节目现场。早上好。那么纽约市长的税收提案有多重要？\",\n        \"en\": \"Let's get more than from Bloomberg's Bella Farr who joins us on set here on the Pulse Vela Good Morning. So how significant is the New York Mayor's proposal around taxation?\",\n        \"relative_start\": 17.7,\n        \"relative_end\": 26.5\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"嗯，就像你说的，他计划筹集80亿美元，结合昨天纽约州长凯西·霍卡尔的计划，\",\n        \"en\": \"Well, I mean, like you said, he is looking to raise $8 billion, you know, combined with the plans that we saw from Kathy Hoekall, the New York Governor, yesterday,\",\n        \"relative_start\": 26.5,\n        \"relative_end\": 36.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"纽约市和纽约州的税率将成为全国最高的之一。\",\n        \"en\": \"you know, the tax rates in New York City and the state would be one of the highest in the country.\",\n        \"relative_start\": 37.0,\n        \"relative_end\": 42.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这似乎对他资助城市公交车免费儿童保育和其他社会计划至关重要。他在一份声明中直言不讳，\",\n        \"en\": \"It also seems to be quite crucial to his plans to fund free child care for city buses and some of his other kind of social plans for the city. And he didn't mince words in a statement,\",\n        \"relative_start\": 43.4,\n        \"relative_end\": 53.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对吧？他说是时候对富人征税了。所以这相当重要，也显示了州长和市长门多萨之间的一种一致性。是的，这总是相当\",\n        \"en\": \"right? He said it's time to tax the rich. So it is quite significant, and, you know, it does show sort of an alignment there between the Governor and Mayor Mendoza. Yes, it's always quite\",\n        \"relative_start\": 53.4,\n        \"relative_end\": 64.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"有新闻价值，当公司大张旗鼓地反对并因此搬迁时。我们很少报道那些留下来的公司，但当然总有这种风险。那么我们从居民和公司那里听到\",\n        \"en\": \"newsworthy when companies make a fuss of objecting to this and moving as a result. We never cover quite so much the ones that stay, but there is always that risk, of course. So what are we hearing\",\n        \"relative_start\": 64.4,\n        \"relative_end\": 75.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"什么关于他们可能搬迁到其他地方的风险？所以在他的新提案中，他计划增加对\",\n        \"en\": \"then from residents, from companies about the risks that they could kind of upsticks and go somewhere else? So his new, you know, in his proposal, he is planning to increase the tax on\",\n        \"relative_start\": 75.2,\n        \"relative_end\": 86.2\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"金融公司、律师事务所、对冲基金的税收。而且他们喜欢大声宣扬这个事实\",\n        \"en\": \"financial firms, law firms, hedge funds. And, you know, they like to be kind of loud about the fact\",\n        \"relative_start\": 86.2,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Kathy Hoekall\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Kathy Hochul\",\n      \"preferred_en\": \"Kathy Hochul\",\n      \"official_zh\": \"凯茜·霍楚尔\",\n      \"common_zh\": \"霍楚尔\",\n      \"title_label\": \"霍楚尔\",\n      \"preferred_zh\": \"霍楚尔\",\n      \"aliases\": [\n        \"凯西·霍克尔\",\n        \"Kathy Hoekall\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://news.qq.com/rain/a/20260902A05TKX00\",\n        \"https://zh.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-wnycs-all-things-considered\"\n      ],\n      \"evidence\": \"腾讯新闻译名发布、纽约州政府中文官网及中新视频均使用「凯茜·霍楚尔／凯西·霍楚尔」，身份为纽约州州长；转录「Hoekall」为识别误差。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻社\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"百度百科与上海一中院商标案报道均确认 Bloomberg 的中文名为「彭博」；正式公司名可作「彭博有限合伙企业」，媒体场景通用「彭博」。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"纽约市长曼达尼呼吁每年对纽约市最高收入者和最赚钱企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收。\",\n      \"public_baseline\": \"公开报道确认曼达尼为纽约市长，并在就职演说中主张「向富人课税」；州长霍楚尔亦提出征税方案以资助普惠托育。\",\n      \"surprise_gap\": \"公开基线显示曼达尼长期主张对富人加税，因此「加税80亿美元」本身并非立场反转，而是其既有议程的规模升级；意外点在于与州长霍楚尔的征税计划形成叠加，可能使纽约市与纽约州税率成为全美最高之一。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"纽约市长曼达尼呼吁每年加税超过80亿美元，目标为最高收入者与最赚钱企业。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"该计划拟提高金融公司、律师事务所和对冲基金的税收。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Zohran Mamdani 纽约市长 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202601020024.aspx\",\n          \"fact\": \"中央社确认曼达尼为纽约市长，并报道其主张向纽约最富有居民提高课税。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Kathy Hochul 纽约州长 中文名 霍楚尔\",\n          \"url\": \"https://news.qq.com/rain/a/20260902A05TKX00\",\n          \"fact\": \"腾讯新闻译名发布确认 Kathy Hochul 的中文名为凯茜·霍楚尔，身份为纽约州州长。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称曼达尼已正式提交或通过80亿美元加税法案；转录仅称其「呼吁」并「计划」。\",\n        \"不得声称企业已因该提案迁离纽约；转录仅提及存在这种风险。\",\n        \"不得将彭博或节目主持人表述为支持或反对该加税提案的立场方。\",\n        \"不得声称曼达尼在加税立场上发生反转；公开基线显示其一贯主张向富人课税。\",\n        \"不得将转录中的「Zora Mamdani」「Kathy Hoekall」当作正确人名使用。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中「Zora Mamdani」应为 Zohran Mamdani（曼达尼），「Kathy Hoekall」应为 Kathy Hochul（霍楚尔），均为语音识别误差。\",\n    \"「Mendoza」在转录中亦指曼达尼，属同一识别误差，标题中不应保留。\",\n    \"「universal child care」的「普惠托育」译法仅有单一公开来源间接支持，置信度为 medium；若标题需严格可审计，可改用「免费托育」并标注为转录表述。\",\n    \"Bloomberg 作为媒体机构时标题标签用「彭博」，不使用创始人名「布隆伯格」。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"纽约市长曼达尼呼吁每年对最高收入者和最盈利企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收；州长霍楚尔前一天也提出征税方案以资助普惠托育，两相加可能使纽约市与纽约州税率成为全美最高之一。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"纽约市长要加税80亿，钱从谁口袋出\",\n          \"title_lines\": [\n            \"纽约市长加税80亿\",\n            \"对准高收入与金融企业\",\n            \"钱到底从谁口袋出\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元\",\n            \"转录：计划提高金融公司、律师事务所和对冲基金的税收\",\n            \"公开报道：曼达尼一贯主张向富人课税\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"市长和州长同时加税，纽约税率要冲全美最高\",\n          \"title_lines\": [\n            \"市长和州长同时出手\",\n            \"纽约税率要冲全美最高\",\n            \"企业会走还是留\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：市长计划80亿美元，结合州长霍楚尔前一天提出的征税方案\",\n            \"转录：纽约市和纽约州税率将成为全国最高之一\",\n            \"公开报道：霍楚尔提出征税以资助普惠托育\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"加税80亿不是反转，曼达尼把老主张升级了\",\n          \"title_lines\": [\n            \"加税80亿不是改口\",\n            \"曼达尼把老主张升级\",\n            \"金融企业成重点目标\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"公开报道：曼达尼就职演说即主张向富人课税\",\n            \"转录：本次呼吁每年加税超过80亿美元，规模升级\",\n            \"转录：目标包括金融公司、律师事务所和对冲基金\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"80亿加税养免费托育和公交，企业却可能搬走\",\n          \"title_lines\": [\n            \"80亿加税养免费托育\",\n            \"也补贴城市公交\",\n            \"企业却可能搬走\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：加税资金用于免费托育、城市公交和其他社会计划\",\n            \"转录：企业反对并搬迁的风险始终存在\",\n            \"转录：彭博嘉宾称很少报道留下来的公司\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "权威加税冲突",
+            "angle_id": "authority_breaks_consensus",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "市长和州长一起加税，纽约的企业会不会真的搬走",
+            "evidence_basis": [
+              "转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元",
+              "转录：结合州长霍楚尔前一天提出的征税方案，纽约市和纽约州税率将成为全国最高之一",
+              "转录：计划提高金融公司、律师事务所和对冲基金的税收",
+              "转录：企业反对并搬迁的风险始终存在，但很少报道留下来的公司"
+            ],
+            "title": "市长州长同时加税，纽约税率冲全美最高",
+            "title_lines": [
+              "市长州长同时加税",
+              "纽约税率冲全美最高",
+              "金融企业会走还是留"
+            ],
+            "title_highlights": [
+              "市长州长同时加税",
+              "全美最高",
+              "金融企业"
+            ],
+            "runner_up_titles": [
+              "纽约市长要加税80亿，钱从谁口袋出",
+              "80亿加税养免费托育，企业却可能搬走"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：80亿加税叠加州长方案，金融企业搬迁风险成下一步看点。",
+            "comment_highlights": [
+              "80亿加税",
+              "搬迁风险"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：曼达尼把加税目标锁定最高收入者和最盈利公司。",
+                "comment_highlights": [
+                  "最高收入者"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：州长前一天已提征税，两套方案形成叠加。",
+                "comment_highlights": [
+                  "两套方案"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：彭博嘉宾点出提案分量，关键在税率高度。",
+                "comment_highlights": [
+                  "税率高度"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：80亿美元与州长计划合并，影响面扩大。",
+                "comment_highlights": [
+                  "影响面扩大"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：纽约市与州税率或升至全美最高之一。",
+                "comment_highlights": [
+                  "全美最高之一"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：资金指向免费托育、城市公交等社会计划。",
+                "comment_highlights": [
+                  "免费托育"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：市长与州长立场趋同，加税信号更明确。",
+                "comment_highlights": [
+                  "立场趋同"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：企业反对搬迁常上新闻，留下的却少被报道。",
+                "comment_highlights": [
+                  "留下的却少被报道"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：新提案把金融公司、律所、对冲基金列为重点。",
+                "comment_highlights": [
+                  "对冲基金"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：金融企业倾向高调表态，搬迁风险仍待观察。",
+                "comment_highlights": [
+                  "搬迁风险"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"source_title\": \"Duration: 2:08 Mamdani Seeks $8 Billion Tax Hike on Wall Street and NYC’s Rich\",\n    \"show_date\": \"\",\n    \"current_title\": \"纽约市长拟加税80亿美元 对准高收入与金融企业\",\n    \"current_title_lines\": [\n      \"纽约市长曼达尼\",\n      \"拟年增税80亿美元\",\n      \"对准高收入与金融企业\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"纽约市长佐兰·马姆达尼呼吁每年对城市最高收入者和最盈利公司征收超过80亿美元的新税。马姆达尼正在升级他的计划\",\n        \"en\": \"The New York City Mayor, Zora Mamdani, is calling for more than $8 billion a year in new taxes on the city's highest earners and most profitable companies. The Mamdani is escalating his plan\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 10.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"针对富裕阶层，一天前州长凯西·霍卡尔提议征税以资助全民儿童保育。\",\n        \"en\": \"to target the wealthy a day after Governor Kathy Hoekall proposed levies to fund universal child care.\",\n        \"relative_start\": 10.7,\n        \"relative_end\": 17.7\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"让我们连线彭博的贝拉·法尔，她来到节目现场。早上好。那么纽约市长的税收提案有多重要？\",\n        \"en\": \"Let's get more than from Bloomberg's Bella Farr who joins us on set here on the Pulse Vela Good Morning. So how significant is the New York Mayor's proposal around taxation?\",\n        \"relative_start\": 17.7,\n        \"relative_end\": 26.5\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"嗯，就像你说的，他计划筹集80亿美元，结合昨天纽约州长凯西·霍卡尔的计划，\",\n        \"en\": \"Well, I mean, like you said, he is looking to raise $8 billion, you know, combined with the plans that we saw from Kathy Hoekall, the New York Governor, yesterday,\",\n        \"relative_start\": 26.5,\n        \"relative_end\": 36.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"纽约市和纽约州的税率将成为全国最高的之一。\",\n        \"en\": \"you know, the tax rates in New York City and the state would be one of the highest in the country.\",\n        \"relative_start\": 37.0,\n        \"relative_end\": 42.6\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这似乎对他资助城市公交车免费儿童保育和其他社会计划至关重要。他在一份声明中直言不讳，\",\n        \"en\": \"It also seems to be quite crucial to his plans to fund free child care for city buses and some of his other kind of social plans for the city. And he didn't mince words in a statement,\",\n        \"relative_start\": 43.4,\n        \"relative_end\": 53.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对吧？他说是时候对富人征税了。所以这相当重要，也显示了州长和市长门多萨之间的一种一致性。是的，这总是相当\",\n        \"en\": \"right? He said it's time to tax the rich. So it is quite significant, and, you know, it does show sort of an alignment there between the Governor and Mayor Mendoza. Yes, it's always quite\",\n        \"relative_start\": 53.4,\n        \"relative_end\": 64.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"有新闻价值，当公司大张旗鼓地反对并因此搬迁时。我们很少报道那些留下来的公司，但当然总有这种风险。那么我们从居民和公司那里听到\",\n        \"en\": \"newsworthy when companies make a fuss of objecting to this and moving as a result. We never cover quite so much the ones that stay, but there is always that risk, of course. So what are we hearing\",\n        \"relative_start\": 64.4,\n        \"relative_end\": 75.2\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"什么关于他们可能搬迁到其他地方的风险？所以在他的新提案中，他计划增加对\",\n        \"en\": \"then from residents, from companies about the risks that they could kind of upsticks and go somewhere else? So his new, you know, in his proposal, he is planning to increase the tax on\",\n        \"relative_start\": 75.2,\n        \"relative_end\": 86.2\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"金融公司、律师事务所、对冲基金的税收。而且他们喜欢大声宣扬这个事实\",\n        \"en\": \"financial firms, law firms, hedge funds. And, you know, they like to be kind of loud about the fact\",\n        \"relative_start\": 86.2,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Kathy Hoekall\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Kathy Hochul\",\n      \"preferred_en\": \"Kathy Hochul\",\n      \"official_zh\": \"凯茜·霍楚尔\",\n      \"common_zh\": \"霍楚尔\",\n      \"title_label\": \"霍楚尔\",\n      \"preferred_zh\": \"霍楚尔\",\n      \"aliases\": [\n        \"凯西·霍克尔\",\n        \"Kathy Hoekall\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://news.qq.com/rain/a/20260902A05TKX00\",\n        \"https://zh.governor.ny.gov/news/audio-rush-transcript-governor-hochul-guest-wnycs-all-things-considered\"\n      ],\n      \"evidence\": \"腾讯新闻译名发布、纽约州政府中文官网及中新视频均使用「凯茜·霍楚尔／凯西·霍楚尔」，身份为纽约州州长；转录「Hoekall」为识别误差。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格新闻社\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/Bloomberg/7482108\",\n        \"https://wapbaike.baidu.com/item/%e7%be%8e%e5%9b%bd%e5%bd%ad%e5%8d%9a%e8%b5%84%e8%ae%af%e5%85%ac%e5%8f%b8/10980573\"\n      ],\n      \"evidence\": \"百度百科与上海一中院商标案报道均确认 Bloomberg 的中文名为「彭博」；正式公司名可作「彭博有限合伙企业」，媒体场景通用「彭博」。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"纽约市长曼达尼呼吁每年对纽约市最高收入者和最赚钱企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收。\",\n      \"public_baseline\": \"公开报道确认曼达尼为纽约市长，并在就职演说中主张「向富人课税」；州长霍楚尔亦提出征税方案以资助普惠托育。\",\n      \"surprise_gap\": \"公开基线显示曼达尼长期主张对富人加税，因此「加税80亿美元」本身并非立场反转，而是其既有议程的规模升级；意外点在于与州长霍楚尔的征税计划形成叠加，可能使纽约市与纽约州税率成为全美最高之一。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"纽约市长曼达尼呼吁每年加税超过80亿美元，目标为最高收入者与最赚钱企业。\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"该计划拟提高金融公司、律师事务所和对冲基金的税收。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Zohran Mamdani 纽约市长 中文名\",\n          \"url\": \"https://www.cna.com.tw/news/aopl/202601020024.aspx\",\n          \"fact\": \"中央社确认曼达尼为纽约市长，并报道其主张向纽约最富有居民提高课税。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Kathy Hochul 纽约州长 中文名 霍楚尔\",\n          \"url\": \"https://news.qq.com/rain/a/20260902A05TKX00\",\n          \"fact\": \"腾讯新闻译名发布确认 Kathy Hochul 的中文名为凯茜·霍楚尔，身份为纽约州州长。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称曼达尼已正式提交或通过80亿美元加税法案；转录仅称其「呼吁」并「计划」。\",\n        \"不得声称企业已因该提案迁离纽约；转录仅提及存在这种风险。\",\n        \"不得将彭博或节目主持人表述为支持或反对该加税提案的立场方。\",\n        \"不得声称曼达尼在加税立场上发生反转；公开基线显示其一贯主张向富人课税。\",\n        \"不得将转录中的「Zora Mamdani」「Kathy Hoekall」当作正确人名使用。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中「Zora Mamdani」应为 Zohran Mamdani（曼达尼），「Kathy Hoekall」应为 Kathy Hochul（霍楚尔），均为语音识别误差。\",\n    \"「Mendoza」在转录中亦指曼达尼，属同一识别误差，标题中不应保留。\",\n    \"「universal child care」的「普惠托育」译法仅有单一公开来源间接支持，置信度为 medium；若标题需严格可审计，可改用「免费托育」并标注为转录表述。\",\n    \"Bloomberg 作为媒体机构时标题标签用「彭博」，不使用创始人名「布隆伯格」。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"纽约市长曼达尼呼吁每年对最高收入者和最盈利企业加税超过80亿美元，并计划提高对金融公司、律师事务所和对冲基金的税收；州长霍楚尔前一天也提出征税方案以资助普惠托育，两相加可能使纽约市与纽约州税率成为全美最高之一。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"纽约市长要加税80亿，钱从谁口袋出\",\n          \"title_lines\": [\n            \"纽约市长加税80亿\",\n            \"对准高收入与金融企业\",\n            \"钱到底从谁口袋出\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元\",\n            \"转录：计划提高金融公司、律师事务所和对冲基金的税收\",\n            \"公开报道：曼达尼一贯主张向富人课税\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"市长和州长同时加税，纽约税率要冲全美最高\",\n          \"title_lines\": [\n            \"市长和州长同时出手\",\n            \"纽约税率要冲全美最高\",\n            \"企业会走还是留\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：市长计划80亿美元，结合州长霍楚尔前一天提出的征税方案\",\n            \"转录：纽约市和纽约州税率将成为全国最高之一\",\n            \"公开报道：霍楚尔提出征税以资助普惠托育\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"加税80亿不是反转，曼达尼把老主张升级了\",\n          \"title_lines\": [\n            \"加税80亿不是改口\",\n            \"曼达尼把老主张升级\",\n            \"金融企业成重点目标\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"公开报道：曼达尼就职演说即主张向富人课税\",\n            \"转录：本次呼吁每年加税超过80亿美元，规模升级\",\n            \"转录：目标包括金融公司、律师事务所和对冲基金\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"80亿加税养免费托育和公交，企业却可能搬走\",\n          \"title_lines\": [\n            \"80亿加税养免费托育\",\n            \"也补贴城市公交\",\n            \"企业却可能搬走\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：加税资金用于免费托育、城市公交和其他社会计划\",\n            \"转录：企业反对并搬迁的风险始终存在\",\n            \"转录：彭博嘉宾称很少报道留下来的公司\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"市长州长同时加税：纽约税率冲全美最高，金融企业会走还是留\",\n      \"title_lines\": [\n        \"市长州长同时加税\",\n        \"纽约税率冲全美最高\",\n        \"金融企业会走还是留\"\n      ],\n      \"title_highlights\": [\n        \"市长州长同时加税\",\n        \"全美最高\",\n        \"金融企业\"\n      ],\n      \"comment\": \"KC评论：80亿加税叠加州长方案，金融企业搬迁风险成下一步看点\",\n      \"comment_highlights\": [\n        \"80亿加税\",\n        \"搬迁风险\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：曼达尼把加税目标锁定最高收入者和最盈利公司\",\n          \"comment_highlights\": [\n            \"最高收入者\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：州长前一天已提征税，两套方案形成叠加\",\n          \"comment_highlights\": [\n            \"两套方案\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：彭博嘉宾点出提案分量，关键在税率高度\",\n          \"comment_highlights\": [\n            \"税率高度\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：80亿美元与州长计划合并，影响面扩大\",\n          \"comment_highlights\": [\n            \"影响面扩大\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：纽约市与州税率或升至全美最高之一\",\n          \"comment_highlights\": [\n            \"全美最高之一\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：资金指向免费托育、城市公交等社会计划\",\n          \"comment_highlights\": [\n            \"免费托育\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：市长与州长立场趋同，加税信号更明确\",\n          \"comment_highlights\": [\n            \"立场趋同\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：企业反对搬迁常上新闻，留下的却少被报道\",\n          \"comment_highlights\": [\n            \"留下的却少被报道\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：新提案把金融公司、律所、对冲基金列为重点\",\n          \"comment_highlights\": [\n            \"对冲基金\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：金融企业倾向高调表态，搬迁风险仍待观察\",\n          \"comment_highlights\": [\n            \"搬迁风险\"\n          ]\n        }\n      ],\n      \"formula_id\": \"权威加税冲突\",\n      \"angle_id\": \"authority_breaks_consensus\",\n      \"emotion_pole\": \"强疑惑\",\n      \"viewer_reaction\": \"市长和州长一起加税，纽约的企业会不会真的搬走\",\n      \"evidence_basis\": [\n        \"转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元\",\n        \"转录：结合州长霍楚尔前一天提出的征税方案，纽约市和纽约州税率将成为全国最高之一\",\n        \"转录：计划提高金融公司、律师事务所和对冲基金的税收\",\n        \"转录：企业反对并搬迁的风险始终存在，但很少报道留下来的公司\"\n      ],\n      \"runner_up_titles\": [\n        \"纽约市长要加税80亿，钱从谁口袋出\",\n        \"80亿加税养免费托育，企业却可能搬走\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 9,\n        \"curiosity_gap\": 8,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 5\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 95,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:authority_breaks_consensus\",\n          \"emotion:强疑惑\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 9,\n          \"curiosity_gap\": 8,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 5\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "权威加税叠加",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "市长和州长一起加税，纽约的金融企业会不会真的搬走",
+                "evidence_basis": [
+                  "转录：曼达尼呼吁每年对最高收入者和最盈利公司加税超过80亿美元",
+                  "转录：结合州长霍楚尔前一天提出的征税方案，纽约市和纽约州税率将成为全国最高之一",
+                  "转录：计划提高金融公司、律师事务所和对冲基金的税收",
+                  "转录：企业反对并搬迁的风险始终存在，但很少报道留下来的公司"
+                ],
+                "title": "市长州长一起加税，纽约金融企业会搬走吗",
+                "title_lines": [
+                  "市长州长一起加税",
+                  "纽约税率冲全美最高",
+                  "金融企业会搬走吗"
+                ],
+                "title_highlights": [
+                  "一起加税",
+                  "全美最高",
+                  "金融企业"
+                ],
+                "runner_up_titles": [
+                  "纽约市长要加税80亿，钱从谁口袋出",
+                  "80亿加税养免费托育，企业却可能搬走"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：80亿加税叠加州长方案，金融企业搬迁风险成下一步看点",
+                "comment_highlights": [
+                  "80亿加税",
+                  "搬迁风险"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：曼达尼把加税目标锁定最高收入者和最盈利公司",
+                    "comment_highlights": [
+                      "最高收入者"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：州长前一天已提征税，两套方案形成叠加",
+                    "comment_highlights": [
+                      "两套方案"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：彭博嘉宾点出提案分量，关键在税率高度",
+                    "comment_highlights": [
+                      "税率高度"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：80亿美元与州长计划合并，影响面扩大",
+                    "comment_highlights": [
+                      "影响面扩大"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：纽约市与州税率或升至全美最高之一",
+                    "comment_highlights": [
+                      "全美最高之一"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：资金指向免费托育、城市公交等社会计划",
+                    "comment_highlights": [
+                      "免费托育"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：市长与州长立场趋同，加税信号更明确",
+                    "comment_highlights": [
+                      "立场趋同"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：企业反对搬迁常上新闻，留下的却少被报道",
+                    "comment_highlights": [
+                      "留下的却少被报道"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：新提案把金融公司、律所、对冲基金列为重点",
+                    "comment_highlights": [
+                      "对冲基金"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：金融企业倾向高调表态，搬迁风险仍待观察",
+                    "comment_highlights": [
+                      "搬迁风险"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": []
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "市长州长一起加税：纽约税率冲全美最高，金融企业会搬走吗",
+          "title_lines": [
+            "市长州长一起加税",
+            "纽约税率冲全美最高",
+            "金融企业会搬走吗"
+          ],
+          "formula_id": "权威加税叠加",
+          "angle_id": "authority_breaks_consensus",
+          "emotion_pole": "强疑惑",
+          "viewer_reaction": "市长和州长一起加税，纽约的金融企业会不会真的搬走",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:authority_breaks_consensus",
+              "emotion:强疑惑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            }
+          },
+          "comment": "KC评论：80亿加税叠加州长方案，金融企业搬迁风险成下一步看点"
+        }
+      }
+    }
+  ]
+}
