@@ -1,0 +1,1347 @@
+{
+  "timestamp_utc": "2026-12-10T10:34:09.549808+00:00",
+  "plan_path": "work/top-videos/09_franklin_s_johnson_says_ceos_must_follow_hr_policies/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 5,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Franklin's Johnson",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Jenny Johnson",
+        "preferred_en": "Jenny Johnson",
+        "official_zh": "珍妮·约翰逊",
+        "common_zh": "珍妮·约翰逊",
+        "title_label": "珍妮·约翰逊",
+        "preferred_zh": "珍妮·约翰逊",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Bloomberg article identifies Franklin Templeton CEO Jenny Johnson as the speaker; cnyes Chinese coverage renders her as Jenny Johnson / 富蘭克林坦伯頓執行長, confirming identity and role. Chinese personal-name form is used in Latin script in the Chinese source, so the p"
+      },
+      {
+        "source_text": "Franklin",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Franklin Resources, Inc. / Franklin Templeton",
+        "preferred_en": "Franklin Resources, Inc. / Franklin Templeton",
+        "official_zh": "富兰克林资源公司",
+        "common_zh": "富兰克林邓普顿",
+        "title_label": "富兰克林邓普顿",
+        "preferred_zh": "富兰克林邓普顿",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Official investor page confirms Franklin Resources, Inc. is the legal entity behind Franklin Templeton; MIT SMR notes Franklin Templeton is officially Franklin Resources Inc.; cnyes uses 富蘭克林坦伯頓 (Simplified: 富兰克林邓普顿) as the common Chinese media name."
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Baidu Baike and China.com.cn both use 彭博 for Bloomberg L.P.; cnyes refers to 《彭博》 as the outlet hosting the conference. 布隆伯格 is a demonstrably nonstandard variant for the company (used for founder Michael Bloomberg)."
+      },
+      {
+        "source_text": "Women, Money & Power",
+        "entity_type": "event",
+        "clip_indexes": [],
+        "canonical_en": "Bloomberg Women, Money & Power conference",
+        "preferred_en": "Bloomberg Women, Money & Power conference",
+        "official_zh": "",
+        "common_zh": "彭博“女性、金钱与权力”论坛",
+        "title_label": "彭博“女性、金钱与权力”论坛",
+        "preferred_zh": "彭博“女性、金钱与权力”论坛",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Bloomberg article places the remarks at Bloomberg's Women, Money & Power conference in London; cnyes renders it as 《彭博》於倫敦舉辦的「女性、金錢與權力」論壇 (Simplified: 彭博“女性、金钱与权力”论坛). No official Chinese event name found."
+      },
+      {
+        "source_text": "Steve Jobs",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Steve Jobs",
+        "preferred_en": "Steve Jobs",
+        "official_zh": "史蒂夫·乔布斯",
+        "common_zh": "乔布斯",
+        "title_label": "乔布斯",
+        "preferred_zh": "乔布斯",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Steve Jobs is referenced in the transcript; 乔布斯 is the established Chinese short form widely used by Chinese financial media. (Note: the Baidu link is illustrative of the established name; the transcript itself names Steve Jobs.)"
+      },
+      {
+        "source_text": "Tim Cook",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Tim Cook",
+        "preferred_en": "Tim Cook",
+        "official_zh": "蒂姆·库克",
+        "common_zh": "库克",
+        "title_label": "库克",
+        "preferred_zh": "库克",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Tim Cook is named in the transcript; 库克 is the established Chinese short form used by Chinese financial media."
+      },
+      {
+        "source_text": "Jeff Dezos",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Jeff Bezos",
+        "preferred_en": "Jeff Bezos",
+        "official_zh": "杰夫·贝索斯",
+        "common_zh": "贝索斯",
+        "title_label": "贝索斯",
+        "preferred_zh": "贝索斯",
+        "aliases": [
+          "Jeff Dezos"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; 贝索斯 is the established Chinese short form. 'Jeff Dezos' is a demonstrably wrong variant."
+      },
+      {
+        "source_text": "Andy Jassy",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Andy Jassy",
+        "preferred_en": "Andy Jassy",
+        "official_zh": "安迪·贾西",
+        "common_zh": "贾西",
+        "title_label": "贾西",
+        "preferred_zh": "贾西",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Andy Jassy is named in the transcript; 贾西 is the common Chinese short form. Medium confidence because the exact Chinese rendering varies across outlets."
+      },
+      {
+        "source_text": "Apple",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Apple Inc.",
+        "preferred_en": "Apple Inc.",
+        "official_zh": "苹果公司",
+        "common_zh": "苹果",
+        "title_label": "苹果",
+        "preferred_zh": "苹果",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Apple is referenced in the transcript; 苹果 is the established Chinese short form."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "HR policies",
+        "clip_indexes": [],
+        "context": "Corporate human-resources rules that CEOs must follow",
+        "sense": "human resources policies",
+        "preferred_zh": "人事政策",
+        "title_label": "人事政策",
+        "avoid_zh": [
+          "人力资源政策（过长）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "succession plan",
+        "clip_indexes": [],
+        "context": "Board planning for CEO succession so the company transcends any single leader",
+        "sense": "CEO succession planning",
+        "preferred_zh": "接班计划",
+        "title_label": "接班计划",
+        "avoid_zh": [
+          "继任计划（可接受但非首选）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "A CEO has got to follow your HR policies; if a CEO doesn't follow the HR policies, nobody else does.",
+        "public_baseline": "Public coverage places these remarks at Bloomberg's Women, Money & Power conference in London, in response to the Nvidia/Jensen Huang scandal, and frames them as a call for CEOs to follow HR rules and for boards to plan succession.",
+        "surprise_gap": "The clip title focuses narrowly on HR policy compliance, while public context ties the remark to a specific ongoing Nvidia scandal and to succession planning—an angle the title omits.",
+        "speaker_relation": "foreign_institution",
+        "supported_angles": [
+          "outsider_candor",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "CEO must follow HR policies; otherwise nobody else will."
+          },
+          {
+            "kind": "public",
+            "query": "Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-09/franklin-s-johnson-says-nvidia-shows-ceos-must-follow-hr-rules",
+            "fact": "Remarks made at Bloomberg's Women, Money & Power conference in London, tied to Nvidia scandal and succession planning."
+          },
+          {
+            "kind": "public",
+            "query": "Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性",
+            "url": "https://news.cnyes.com/news/id/6686452",
+            "fact": "Chinese coverage confirms the quote and context, including concern for women and succession planning."
+          }
+        ],
+        "forbidden_claims": [
+          "Do not claim Jenny Johnson accused Nvidia or Jensen Huang of specific wrongdoing beyond what public sources state.",
+          "Do not claim Franklin Templeton has a documented HR-policy violation or mismatch between words and actions.",
+          "Do not claim Johnson changed her position on HR policy or succession.",
+          "Do not attribute the Nvidia scandal details to the transcript; they come from public context only."
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "The transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; treat as a demonstrably wrong variant.",
+      "The Chinese personal-name form for Jenny Johnson is rendered in Latin script in the Chinese source; the phonetic rendering 珍妮·约翰逊 is medium confidence.",
+      "Public context about the Nvidia/Jensen Huang scandal comes from Bloomberg and cnyes, not from the clip transcript; keep it separate from transcript facts.",
+      "No evidence supports words_vs_actions, position_change, or china_advantage for this clip."
+    ],
+    "research_queries": [
+      {
+        "query": "Franklin Resources CEO Jenny Johnson 富兰克林邓普顿 CEO 珍妮·约翰逊",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the Chinese name of Franklin Resources/Franklin Templeton and its CEO Jenny Johnson, and confirm the speaker identity behind the HR-policy quote."
+      },
+      {
+        "query": "Jenny Johnson Franklin Templeton CEO HR policies women vulnerable power interview",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Locate the original Bloomberg interview and confirm the exact wording of the CEO's HR-policy and women-in-workplace statements."
+      },
+      {
+        "query": "Jenny Johnson Franklin Templeton CEO succession Steve Jobs Tim Cook Andy Jassy Jeff Bezos quote",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the CEO's specific claim that great CEOs deliver successors, citing Jobs/Cook and Bezos/Jassy."
+      },
+      {
+        "query": "Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Find established Chinese-language rendering of the speaker's title and the HR-policy remarks for accurate naming."
+      },
+      {
+        "query": "Franklin Templeton CEO Jenny Johnson internal HR policy enforcement misconduct",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Franklin Templeton has public disclosures or prior statements on HR-policy enforcement consistent with the CEO's claim."
+      },
+      {
+        "query": "Jenny Johnson Franklin Templeton CEO 2024 2025 interview women money power shifting world order",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Confirm the event/context 'Women, Money & Power: A Shifting World Order' and the public baseline of the discussion."
+      },
+      {
+        "query": "Steve Jobs fired Apple board weaker CEO John Sculley Apple struggled history",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the factual accuracy of the CEO's historical claim about Jobs being fired and Apple struggling under a weaker CEO."
+      },
+      {
+        "query": "Tim Cook succeeded Steve Jobs Apple CEO 2011 Andy Jassy succeeded Jeff Bezos Amazon CEO 2021",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the succession facts cited as evidence that great CEOs deliver strong successors."
+      },
+      {
+        "query": "Bloomberg HR Policies Women established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "HR Policies Women 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "Money & Power 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 7,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 5
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "CEO若出意外：公司不能靠一个人，董事会每年审继任计划？",
+      "title_lines": [
+        "CEO若出意外",
+        "公司不能靠一个人",
+        "董事会每年审继任计划？"
+      ],
+      "formula_id": "authority-concrete-stakes",
+      "angle_id": "concrete_stakes",
+      "emotion_pole": "强疑惑",
+      "viewer_reaction": "CEO若出事，公司靠什么撑住？",
+      "evidence_basis": [
+        "transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人",
+        "transcript: 我的董事会每年都会审议我的继任计划",
+        "transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司"
+      ],
+      "runner_up_titles": [
+        "CEO出意外公司怎么办：董事会每年审继任计划？"
+      ],
+      "editor_scores": {
+        "emotion_tension": 8,
+        "novelty": 7,
+        "specificity": 8,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 4
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:concrete_stakes",
+          "emotion:强疑惑",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 8,
+          "novelty": 7,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 4
+        }
+      },
+      "comment": "KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-10T10:34:06.382433+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 80.1,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order",
+          "source_title": "Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order",
+          "show_date": "",
+          "current_title": "富兰克林CEO：高管须严守人事政策",
+          "current_title_lines": [
+            "富兰克林CEO约翰逊",
+            "谈高管须严守人事政策",
+            "继任规划每年审议"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "CEO必须遵守公司的人力资源政策，如果CEO不遵守，其他人也不会遵守。",
+              "en": "A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.",
+              "relative_start": 0.0,
+              "relative_end": 6.4
+            },
+            {
+              "index": 2,
+              "zh": "我会在内部强调这一点，无论我们说什么都不重要，重要的是我们怎么做。",
+              "en": "And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.",
+              "relative_start": 6.4,
+              "relative_end": 12.9
+            },
+            {
+              "index": 3,
+              "zh": "我担心女性，历史上，任何在工作中处于弱势的人",
+              "en": "And I worry for women, one, you know, that historically, anybody who is vulnerable working",
+              "relative_start": 12.9,
+              "relative_end": 23.6
+            },
+            {
+              "index": 4,
+              "zh": "为他人工作，他们确实拥有权力地位。",
+              "en": "for somebody, they do have a position of power.",
+              "relative_start": 23.6,
+              "relative_end": 26.7
+            },
+            {
+              "index": 5,
+              "zh": "你制定这些人力资源政策，就是为了确保这些权力永远不会被滥用。",
+              "en": "And you build those HR policies so those can never be exploited.",
+              "relative_start": 26.7,
+              "relative_end": 32.0
+            },
+            {
+              "index": 6,
+              "zh": "这是第一个担忧。其次，作为CEO，你的职责是建立一个能够超越你本人的可持续公司。",
+              "en": "And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.",
+              "relative_start": 32.0,
+              "relative_end": 39.8
+            },
+            {
+              "index": 7,
+              "zh": "最好的CEO，比如史蒂夫·乔布斯被解雇时，董事会任命了一位较弱的CEO，缺乏同样的创新能力，苹果确实举步维艰。",
+              "en": "And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.",
+              "relative_start": 39.8,
+              "relative_end": 49.1
+            },
+            {
+              "index": 8,
+              "zh": "史蒂夫·乔布斯回归后，他为我们带来了蒂姆·库克，这非常了不起。",
+              "en": "Steve Jobs came back and he gave us Tim Cook, and that was amazing.",
+              "relative_start": 49.1,
+              "relative_end": 53.5
+            },
+            {
+              "index": 9,
+              "zh": "杰夫·贝索斯退休后，他为我们带来了安迪·贾西，一位了不起的CEO。",
+              "en": "Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.",
+              "relative_start": 53.5,
+              "relative_end": 57.8
+            },
+            {
+              "index": 10,
+              "zh": "这就是你的职责。这需要多年的训练。",
+              "en": "That is your job. And that takes years of training.",
+              "relative_start": 57.8,
+              "relative_end": 61.3
+            },
+            {
+              "index": 11,
+              "zh": "我的董事会每年都会审议我的继任计划。我会讨论谁在候选之列，我如何帮助他们成长以便能接任，因为",
+              "en": "My board reviews my succession plan every year. I talk about who's in line, what I'm doing to help them evolve so they can step in, because",
+              "relative_start": 61.3,
+              "relative_end": 69.5
+            },
+            {
+              "index": 12,
+              "zh": "如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人。",
+              "en": "if I get hit by bus, you need to know that that company, you owe it to your shareholders to ensure that that company's ability transcends anyone individual.",
+              "relative_start": 69.5,
+              "relative_end": 78.7
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 80.1,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"富兰克林CEO：高管须严守人事政策\",\n    \"current_title_lines\": [\n      \"富兰克林CEO约翰逊\",\n      \"谈高管须严守人事政策\",\n      \"继任规划每年审议\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"CEO必须遵守公司的人力资源政策，如果CEO不遵守，其他人也不会遵守。\",\n        \"en\": \"A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 6.4\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我会在内部强调这一点，无论我们说什么都不重要，重要的是我们怎么做。\",\n        \"en\": \"And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.\",\n        \"relative_start\": 6.4,\n        \"relative_end\": 12.9\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我担心女性，历史上，任何在工作中处于弱势的人\",\n        \"en\": \"And I worry for women, one, you know, that historically, anybody who is vulnerable working\",\n        \"relative_start\": 12.9,\n        \"relative_end\": 23.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"为他人工作，他们确实拥有权力地位。\",\n        \"en\": \"for somebody, they do have a position of power.\",\n        \"relative_start\": 23.6,\n        \"relative_end\": 26.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你制定这些人力资源政策，就是为了确保这些权力永远不会被滥用。\",\n        \"en\": \"And you build those HR policies so those can never be exploited.\",\n        \"relative_start\": 26.7,\n        \"relative_end\": 32.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这是第一个担忧。其次，作为CEO，你的职责是建立一个能够超越你本人的可持续公司。\",\n        \"en\": \"And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.\",\n        \"relative_start\": 32.0,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"最好的CEO，比如史蒂夫·乔布斯被解雇时，董事会任命了一位较弱的CEO，缺乏同样的创新能力，苹果确实举步维艰。\",\n        \"en\": \"And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"史蒂夫·乔布斯回归后，他为我们带来了蒂姆·库克，这非常了不起。\",\n        \"en\": \"Steve Jobs came back and he gave us Tim Cook, and that was amazing.\",\n        \"relative_start\": 49.1,\n        \"relative_end\": 53.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"杰夫·贝索斯退休后，他为我们带来了安迪·贾西，一位了不起的CEO。\",\n        \"en\": \"Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.\",\n        \"relative_start\": 53.5,\n        \"relative_end\": 57.8\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"这就是你的职责。这需要多年的训练。\",\n        \"en\": \"That is your job. And that takes years of training.\",\n        \"relative_start\": 57.8,\n        \"relative_end\": 61.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"我的董事会每年都会审议我的继任计划。我会讨论谁在候选之列，我如何帮助他们成长以便能接任，因为\",\n        \"en\": \"My board reviews my succession plan every year. I talk about who's in line, what I'm doing to help them evolve so they can step in, because\",\n        \"relative_start\": 61.3,\n        \"relative_end\": 69.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人。\",\n        \"en\": \"if I get hit by bus, you need to know that that company, you owe it to your shareholders to ensure that that company's ability transcends anyone individual.\",\n        \"relative_start\": 69.5,\n        \"relative_end\": 78.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A CEO has got to follow your HR policies; if a CEO doesn't follow the HR policies, nobody else does.\",\n      \"public_baseline\": \"Public coverage places these remarks at Bloomberg's Women, Money & Power conference in London, in response to the Nvidia/Jensen Huang scandal, and frames them as a call for CEOs to follow HR rules and for boards to plan succession.\",\n      \"surprise_gap\": \"The clip title focuses narrowly on HR policy compliance, while public context ties the remark to a specific ongoing Nvidia scandal and to succession planning—an angle the title omits.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO must follow HR policies; otherwise nobody else will.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-09/franklin-s-johnson-says-nvidia-shows-ceos-must-follow-hr-rules\",\n          \"fact\": \"Remarks made at Bloomberg's Women, Money & Power conference in London, tied to Nvidia scandal and succession planning.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://news.cnyes.com/news/id/6686452\",\n          \"fact\": \"Chinese coverage confirms the quote and context, including concern for women and succession planning.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Jenny Johnson accused Nvidia or Jensen Huang of specific wrongdoing beyond what public sources state.\",\n        \"Do not claim Franklin Templeton has a documented HR-policy violation or mismatch between words and actions.\",\n        \"Do not claim Johnson changed her position on HR policy or succession.\",\n        \"Do not attribute the Nvidia scandal details to the transcript; they come from public context only.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; treat as a demonstrably wrong variant.\",\n    \"The Chinese personal-name form for Jenny Johnson is rendered in Latin script in the Chinese source; the phonetic rendering 珍妮·约翰逊 is medium confidence.\",\n    \"Public context about the Nvidia/Jensen Huang scandal comes from Bloomberg and cnyes, not from the clip transcript; keep it separate from transcript facts.\",\n    \"No evidence supports words_vs_actions, position_change, or china_advantage for this clip.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "CEO必须遵守公司的人力资源政策，否则其他人也不会遵守；董事会每年审议继任计划，确保公司能力超越任何个人。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "CEO不守人事规矩",
+                "title_lines": [
+                  "CEO不守人事规矩",
+                  "其他人全都不守",
+                  "约翰逊把话挑明"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: CEO必须遵守公司人力资源政策，否则其他人也不会遵守",
+                  "public: 彭博Women, Money & Power会议发言，关联英伟达人事风波"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 7,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "居然是这样",
+                "title": "CEO被巴士撞了怎么办",
+                "title_lines": [
+                  "CEO被巴士撞了",
+                  "公司不能靠一个人",
+                  "继任计划每年审"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 如果我遭遇意外，公司能力须超越任何个人",
+                  "transcript: 董事会每年审议继任计划"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "乔布斯被解雇后",
+                "title_lines": [
+                  "乔布斯被解雇后",
+                  "苹果一度举步维艰",
+                  "换帅代价有多大"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 乔布斯被解雇后，董事会任命较弱CEO，苹果确实举步维艰"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "CEO最该做的事",
+                "title_lines": [
+                  "CEO最该做的事",
+                  "不是管业务",
+                  "是培养接班人"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 作为CEO，职责是建立超越本人的可持续公司",
+                  "transcript: 这需要多年训练，董事会每年审议继任计划"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 7,
+                  "curiosity_gap": 7,
+                  "factual_fidelity": 8,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 80.1,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"富兰克林CEO：高管须严守人事政策\",\n    \"current_title_lines\": [\n      \"富兰克林CEO约翰逊\",\n      \"谈高管须严守人事政策\",\n      \"继任规划每年审议\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"CEO必须遵守公司的人力资源政策，如果CEO不遵守，其他人也不会遵守。\",\n        \"en\": \"A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 6.4\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我会在内部强调这一点，无论我们说什么都不重要，重要的是我们怎么做。\",\n        \"en\": \"And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.\",\n        \"relative_start\": 6.4,\n        \"relative_end\": 12.9\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我担心女性，历史上，任何在工作中处于弱势的人\",\n        \"en\": \"And I worry for women, one, you know, that historically, anybody who is vulnerable working\",\n        \"relative_start\": 12.9,\n        \"relative_end\": 23.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"为他人工作，他们确实拥有权力地位。\",\n        \"en\": \"for somebody, they do have a position of power.\",\n        \"relative_start\": 23.6,\n        \"relative_end\": 26.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你制定这些人力资源政策，就是为了确保这些权力永远不会被滥用。\",\n        \"en\": \"And you build those HR policies so those can never be exploited.\",\n        \"relative_start\": 26.7,\n        \"relative_end\": 32.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这是第一个担忧。其次，作为CEO，你的职责是建立一个能够超越你本人的可持续公司。\",\n        \"en\": \"And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.\",\n        \"relative_start\": 32.0,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"最好的CEO，比如史蒂夫·乔布斯被解雇时，董事会任命了一位较弱的CEO，缺乏同样的创新能力，苹果确实举步维艰。\",\n        \"en\": \"And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"史蒂夫·乔布斯回归后，他为我们带来了蒂姆·库克，这非常了不起。\",\n        \"en\": \"Steve Jobs came back and he gave us Tim Cook, and that was amazing.\",\n        \"relative_start\": 49.1,\n        \"relative_end\": 53.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"杰夫·贝索斯退休后，他为我们带来了安迪·贾西，一位了不起的CEO。\",\n        \"en\": \"Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.\",\n        \"relative_start\": 53.5,\n        \"relative_end\": 57.8\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"这就是你的职责。这需要多年的训练。\",\n        \"en\": \"That is your job. And that takes years of training.\",\n        \"relative_start\": 57.8,\n        \"relative_end\": 61.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"我的董事会每年都会审议我的继任计划。我会讨论谁在候选之列，我如何帮助他们成长以便能接任，因为\",\n        \"en\": \"My board reviews my succession plan every year. I talk about who's in line, what I'm doing to help them evolve so they can step in, because\",\n        \"relative_start\": 61.3,\n        \"relative_end\": 69.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人。\",\n        \"en\": \"if I get hit by bus, you need to know that that company, you owe it to your shareholders to ensure that that company's ability transcends anyone individual.\",\n        \"relative_start\": 69.5,\n        \"relative_end\": 78.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A CEO has got to follow your HR policies; if a CEO doesn't follow the HR policies, nobody else does.\",\n      \"public_baseline\": \"Public coverage places these remarks at Bloomberg's Women, Money & Power conference in London, in response to the Nvidia/Jensen Huang scandal, and frames them as a call for CEOs to follow HR rules and for boards to plan succession.\",\n      \"surprise_gap\": \"The clip title focuses narrowly on HR policy compliance, while public context ties the remark to a specific ongoing Nvidia scandal and to succession planning—an angle the title omits.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO must follow HR policies; otherwise nobody else will.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-09/franklin-s-johnson-says-nvidia-shows-ceos-must-follow-hr-rules\",\n          \"fact\": \"Remarks made at Bloomberg's Women, Money & Power conference in London, tied to Nvidia scandal and succession planning.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://news.cnyes.com/news/id/6686452\",\n          \"fact\": \"Chinese coverage confirms the quote and context, including concern for women and succession planning.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Jenny Johnson accused Nvidia or Jensen Huang of specific wrongdoing beyond what public sources state.\",\n        \"Do not claim Franklin Templeton has a documented HR-policy violation or mismatch between words and actions.\",\n        \"Do not claim Johnson changed her position on HR policy or succession.\",\n        \"Do not attribute the Nvidia scandal details to the transcript; they come from public context only.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; treat as a demonstrably wrong variant.\",\n    \"The Chinese personal-name form for Jenny Johnson is rendered in Latin script in the Chinese source; the phonetic rendering 珍妮·约翰逊 is medium confidence.\",\n    \"Public context about the Nvidia/Jensen Huang scandal comes from Bloomberg and cnyes, not from the clip transcript; keep it separate from transcript facts.\",\n    \"No evidence supports words_vs_actions, position_change, or china_advantage for this clip.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"CEO必须遵守公司的人力资源政策，否则其他人也不会遵守；董事会每年审议继任计划，确保公司能力超越任何个人。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"CEO不守人事规矩\",\n          \"title_lines\": [\n            \"CEO不守人事规矩\",\n            \"其他人全都不守\",\n            \"约翰逊把话挑明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: CEO必须遵守公司人力资源政策，否则其他人也不会遵守\",\n            \"public: 彭博Women, Money & Power会议发言，关联英伟达人事风波\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"CEO被巴士撞了怎么办\",\n          \"title_lines\": [\n            \"CEO被巴士撞了\",\n            \"公司不能靠一个人\",\n            \"继任计划每年审\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 如果我遭遇意外，公司能力须超越任何个人\",\n            \"transcript: 董事会每年审议继任计划\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"乔布斯被解雇后\",\n          \"title_lines\": [\n            \"乔布斯被解雇后\",\n            \"苹果一度举步维艰\",\n            \"换帅代价有多大\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 乔布斯被解雇后，董事会任命较弱CEO，苹果确实举步维艰\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"CEO最该做的事\",\n          \"title_lines\": [\n            \"CEO最该做的事\",\n            \"不是管业务\",\n            \"是培养接班人\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 作为CEO，职责是建立超越本人的可持续公司\",\n            \"transcript: 这需要多年训练，董事会每年审议继任计划\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 7,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority-concrete-stakes",
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "CEO被巴士撞了，公司怎么办？",
+            "evidence_basis": [
+              "transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人",
+              "transcript: 我的董事会每年都会审议我的继任计划",
+              "transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司"
+            ],
+            "title": "CEO被巴士撞了怎么办",
+            "title_lines": [
+              "CEO被巴士撞了",
+              "公司不能靠一个人",
+              "继任计划每年审"
+            ],
+            "title_highlights": [
+              "CEO被巴士撞了",
+              "继任计划每年审"
+            ],
+            "runner_up_titles": [
+              "乔布斯被解雇后",
+              "CEO最该做的事"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由。",
+            "comment_highlights": [
+              "继任计划",
+              "董事会年度议程"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：CEO带头守规矩，人事政策才不是墙上的纸。",
+                "comment_highlights": [
+                  "带头守规矩"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：说一套做一套，员工最先感知到。",
+                "comment_highlights": [
+                  "说一套做一套"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：她担心的是权力不对等下的弱势员工。",
+                "comment_highlights": [
+                  "权力不对等"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：权力地位一旦形成，制度约束就得跟上。",
+                "comment_highlights": [
+                  "制度约束"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：人事政策的设计初衷，就是防止权力被滥用。",
+                "comment_highlights": [
+                  "防止权力被滥用"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：CEO的职责不是让自己不可替代，而是让公司离开谁都能转。",
+                "comment_highlights": [
+                  "离开谁都能转"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：乔布斯离开后的苹果，验证了换帅的代价。",
+                "comment_highlights": [
+                  "换帅的代价"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：乔布斯回归后选对库克，接班人才是CEO的长期作品。",
+                "comment_highlights": [
+                  "接班人才是CEO的长期作品"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：贝索斯交棒贾西，亚马逊的接班样本被点名。",
+                "comment_highlights": [
+                  "接班样本"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：培养接班人不是临时任务，是多年训练。",
+                "comment_highlights": [
+                  "多年训练"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：董事会每年审议继任计划，把意外风险提前定价。",
+                "comment_highlights": [
+                  "提前定价"
+                ]
+              },
+              {
+                "subtitle_index": 12,
+                "comment": "KC评论：对股东的责任，是让公司能力超越任何个人。",
+                "comment_highlights": [
+                  "超越任何个人"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 80.1,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"富兰克林CEO：高管须严守人事政策\",\n    \"current_title_lines\": [\n      \"富兰克林CEO约翰逊\",\n      \"谈高管须严守人事政策\",\n      \"继任规划每年审议\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"CEO必须遵守公司的人力资源政策，如果CEO不遵守，其他人也不会遵守。\",\n        \"en\": \"A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 6.4\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"我会在内部强调这一点，无论我们说什么都不重要，重要的是我们怎么做。\",\n        \"en\": \"And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.\",\n        \"relative_start\": 6.4,\n        \"relative_end\": 12.9\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我担心女性，历史上，任何在工作中处于弱势的人\",\n        \"en\": \"And I worry for women, one, you know, that historically, anybody who is vulnerable working\",\n        \"relative_start\": 12.9,\n        \"relative_end\": 23.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"为他人工作，他们确实拥有权力地位。\",\n        \"en\": \"for somebody, they do have a position of power.\",\n        \"relative_start\": 23.6,\n        \"relative_end\": 26.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你制定这些人力资源政策，就是为了确保这些权力永远不会被滥用。\",\n        \"en\": \"And you build those HR policies so those can never be exploited.\",\n        \"relative_start\": 26.7,\n        \"relative_end\": 32.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这是第一个担忧。其次，作为CEO，你的职责是建立一个能够超越你本人的可持续公司。\",\n        \"en\": \"And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.\",\n        \"relative_start\": 32.0,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"最好的CEO，比如史蒂夫·乔布斯被解雇时，董事会任命了一位较弱的CEO，缺乏同样的创新能力，苹果确实举步维艰。\",\n        \"en\": \"And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"史蒂夫·乔布斯回归后，他为我们带来了蒂姆·库克，这非常了不起。\",\n        \"en\": \"Steve Jobs came back and he gave us Tim Cook, and that was amazing.\",\n        \"relative_start\": 49.1,\n        \"relative_end\": 53.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"杰夫·贝索斯退休后，他为我们带来了安迪·贾西，一位了不起的CEO。\",\n        \"en\": \"Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.\",\n        \"relative_start\": 53.5,\n        \"relative_end\": 57.8\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"这就是你的职责。这需要多年的训练。\",\n        \"en\": \"That is your job. And that takes years of training.\",\n        \"relative_start\": 57.8,\n        \"relative_end\": 61.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"我的董事会每年都会审议我的继任计划。我会讨论谁在候选之列，我如何帮助他们成长以便能接任，因为\",\n        \"en\": \"My board reviews my succession plan every year. I talk about who's in line, what I'm doing to help them evolve so they can step in, because\",\n        \"relative_start\": 61.3,\n        \"relative_end\": 69.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人。\",\n        \"en\": \"if I get hit by bus, you need to know that that company, you owe it to your shareholders to ensure that that company's ability transcends anyone individual.\",\n        \"relative_start\": 69.5,\n        \"relative_end\": 78.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A CEO has got to follow your HR policies; if a CEO doesn't follow the HR policies, nobody else does.\",\n      \"public_baseline\": \"Public coverage places these remarks at Bloomberg's Women, Money & Power conference in London, in response to the Nvidia/Jensen Huang scandal, and frames them as a call for CEOs to follow HR rules and for boards to plan succession.\",\n      \"surprise_gap\": \"The clip title focuses narrowly on HR policy compliance, while public context ties the remark to a specific ongoing Nvidia scandal and to succession planning—an angle the title omits.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO must follow HR policies; otherwise nobody else will.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-09/franklin-s-johnson-says-nvidia-shows-ceos-must-follow-hr-rules\",\n          \"fact\": \"Remarks made at Bloomberg's Women, Money & Power conference in London, tied to Nvidia scandal and succession planning.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://news.cnyes.com/news/id/6686452\",\n          \"fact\": \"Chinese coverage confirms the quote and context, including concern for women and succession planning.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Jenny Johnson accused Nvidia or Jensen Huang of specific wrongdoing beyond what public sources state.\",\n        \"Do not claim Franklin Templeton has a documented HR-policy violation or mismatch between words and actions.\",\n        \"Do not claim Johnson changed her position on HR policy or succession.\",\n        \"Do not attribute the Nvidia scandal details to the transcript; they come from public context only.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; treat as a demonstrably wrong variant.\",\n    \"The Chinese personal-name form for Jenny Johnson is rendered in Latin script in the Chinese source; the phonetic rendering 珍妮·约翰逊 is medium confidence.\",\n    \"Public context about the Nvidia/Jensen Huang scandal comes from Bloomberg and cnyes, not from the clip transcript; keep it separate from transcript facts.\",\n    \"No evidence supports words_vs_actions, position_change, or china_advantage for this clip.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"CEO必须遵守公司的人力资源政策，否则其他人也不会遵守；董事会每年审议继任计划，确保公司能力超越任何个人。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"CEO不守人事规矩\",\n          \"title_lines\": [\n            \"CEO不守人事规矩\",\n            \"其他人全都不守\",\n            \"约翰逊把话挑明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: CEO必须遵守公司人力资源政策，否则其他人也不会遵守\",\n            \"public: 彭博Women, Money & Power会议发言，关联英伟达人事风波\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"CEO被巴士撞了怎么办\",\n          \"title_lines\": [\n            \"CEO被巴士撞了\",\n            \"公司不能靠一个人\",\n            \"继任计划每年审\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 如果我遭遇意外，公司能力须超越任何个人\",\n            \"transcript: 董事会每年审议继任计划\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"乔布斯被解雇后\",\n          \"title_lines\": [\n            \"乔布斯被解雇后\",\n            \"苹果一度举步维艰\",\n            \"换帅代价有多大\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 乔布斯被解雇后，董事会任命较弱CEO，苹果确实举步维艰\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"CEO最该做的事\",\n          \"title_lines\": [\n            \"CEO最该做的事\",\n            \"不是管业务\",\n            \"是培养接班人\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 作为CEO，职责是建立超越本人的可持续公司\",\n            \"transcript: 这需要多年训练，董事会每年审议继任计划\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 7,\n            \"curiosity_gap\": 7,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"CEO被巴士撞了：公司不能靠一个人，继任计划每年审\",\n      \"title_lines\": [\n        \"CEO被巴士撞了\",\n        \"公司不能靠一个人\",\n        \"继任计划每年审\"\n      ],\n      \"title_highlights\": [\n        \"CEO被巴士撞了\",\n        \"继任计划每年审\"\n      ],\n      \"comment\": \"KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由\",\n      \"comment_highlights\": [\n        \"继任计划\",\n        \"董事会年度议程\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：CEO带头守规矩，人事政策才不是墙上的纸\",\n          \"comment_highlights\": [\n            \"带头守规矩\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：说一套做一套，员工最先感知到\",\n          \"comment_highlights\": [\n            \"说一套做一套\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：她担心的是权力不对等下的弱势员工\",\n          \"comment_highlights\": [\n            \"权力不对等\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：权力地位一旦形成，制度约束就得跟上\",\n          \"comment_highlights\": [\n            \"制度约束\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：人事政策的设计初衷，就是防止权力被滥用\",\n          \"comment_highlights\": [\n            \"防止权力被滥用\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：CEO的职责不是让自己不可替代，而是让公司离开谁都能转\",\n          \"comment_highlights\": [\n            \"离开谁都能转\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：乔布斯离开后的苹果，验证了换帅的代价\",\n          \"comment_highlights\": [\n            \"换帅的代价\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：乔布斯回归后选对库克，接班人才是CEO的长期作品\",\n          \"comment_highlights\": [\n            \"接班人才是CEO的长期作品\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：贝索斯交棒贾西，亚马逊的接班样本被点名\",\n          \"comment_highlights\": [\n            \"接班样本\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：培养接班人不是临时任务，是多年训练\",\n          \"comment_highlights\": [\n            \"多年训练\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：董事会每年审议继任计划，把意外风险提前定价\",\n          \"comment_highlights\": [\n            \"提前定价\"\n          ]\n        },\n        {\n          \"subtitle_index\": 12,\n          \"comment\": \"KC评论：对股东的责任，是让公司能力超越任何个人\",\n          \"comment_highlights\": [\n            \"超越任何个人\"\n          ]\n        }\n      ],\n      \"formula_id\": \"authority-concrete-stakes\",\n      \"angle_id\": \"concrete_stakes\",\n      \"emotion_pole\": \"强疑惑\",\n      \"viewer_reaction\": \"CEO被巴士撞了，公司怎么办？\",\n      \"evidence_basis\": [\n        \"transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人\",\n        \"transcript: 我的董事会每年都会审议我的继任计划\",\n        \"transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司\"\n      ],\n      \"runner_up_titles\": [\n        \"乔布斯被解雇后\",\n        \"CEO最该做的事\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 8,\n        \"specificity\": 9,\n        \"curiosity_gap\": 8,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 4\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 95,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:concrete_stakes\",\n          \"emotion:强疑惑\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 8,\n          \"novelty\": 8,\n          \"specificity\": 9,\n          \"curiosity_gap\": 8,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 4\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "authority-concrete-stakes",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "CEO被巴士撞了，公司居然还能照转？",
+                "evidence_basis": [
+                  "transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人",
+                  "transcript: 我的董事会每年都会审议我的继任计划",
+                  "transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司"
+                ],
+                "title": "CEO被巴士撞了，公司照样转",
+                "title_lines": [
+                  "CEO被巴士撞了",
+                  "公司照样转",
+                  "继任计划每年审"
+                ],
+                "title_highlights": [
+                  "CEO被巴士撞了",
+                  "公司照样转"
+                ],
+                "runner_up_titles": [
+                  "乔布斯被解雇后，苹果一度举步维艰",
+                  "CEO最该做的事，不是管业务"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由",
+                "comment_highlights": [
+                  "继任计划",
+                  "董事会年度议程"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：CEO带头守规矩，人事政策才不是墙上的纸",
+                    "comment_highlights": [
+                      "带头守规矩"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：说一套做一套，员工最先感知到",
+                    "comment_highlights": [
+                      "说一套做一套"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：她担心的是权力不对等下的弱势员工",
+                    "comment_highlights": [
+                      "权力不对等"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：权力地位一旦形成，制度约束就得跟上",
+                    "comment_highlights": [
+                      "制度约束"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：人事政策的设计初衷，就是防止权力被滥用",
+                    "comment_highlights": [
+                      "防止权力被滥用"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：CEO的职责不是让自己不可替代，而是让公司离开谁都能转",
+                    "comment_highlights": [
+                      "离开谁都能转"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：乔布斯离开后的苹果，验证了换帅的代价",
+                    "comment_highlights": [
+                      "换帅的代价"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：乔布斯回归后选对库克，接班人才是CEO的长期作品",
+                    "comment_highlights": [
+                      "接班人才是CEO的长期作品"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：贝索斯交棒贾西，亚马逊的接班样本被点名",
+                    "comment_highlights": [
+                      "接班样本"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：培养接班人不是临时任务，是多年训练",
+                    "comment_highlights": [
+                      "多年训练"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：董事会每年审议继任计划，把意外风险提前摆上桌面",
+                    "comment_highlights": [
+                      "提前摆上桌面"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 12,
+                    "comment": "KC评论：对股东的责任，是让公司能力超越任何个人",
+                    "comment_highlights": [
+                      "超越任何个人"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "CEO被巴士撞了：公司不能靠一个人，继任计划每年审",
+          "title_lines": [
+            "CEO被巴士撞了",
+            "公司不能靠一个人",
+            "继任计划每年审"
+          ],
+          "formula_id": "authority-concrete-stakes",
+          "angle_id": "concrete_stakes",
+          "emotion_pole": "强疑惑",
+          "viewer_reaction": "CEO被巴士撞了，公司怎么办？",
+          "editor_scores": {
+            "emotion_tension": 8,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 4
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 95,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:concrete_stakes",
+              "emotion:强疑惑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            }
+          },
+          "comment": "KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-10T10:34:08.583466+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 80.1,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order",
+          "source_title": "Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order",
+          "show_date": "",
+          "current_title": "富兰克林CEO：高管须严守人事政策",
+          "current_title_lines": [
+            "富兰克林CEO约翰逊",
+            "谈高管须严守人事政策",
+            "继任规划每年审议"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "CEO必须遵守公司的人力资源政策，如果CEO不遵守，其他人也不会遵守。",
+              "en": "A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.",
+              "relative_start": 0.0,
+              "relative_end": 6.4
+            },
+            {
+              "index": 2,
+              "zh": "我会在内部强调这一点，无论我们说什么都不重要，重要的是我们怎么做。",
+              "en": "And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.",
+              "relative_start": 6.4,
+              "relative_end": 12.9
+            },
+            {
+              "index": 3,
+              "zh": "我担心女性，历史上，任何在工作中处于弱势的人",
+              "en": "And I worry for women, one, you know, that historically, anybody who is vulnerable working",
+              "relative_start": 12.9,
+              "relative_end": 23.6
+            },
+            {
+              "index": 4,
+              "zh": "为他人工作，他们确实拥有权力地位。",
+              "en": "for somebody, they do have a position of power.",
+              "relative_start": 23.6,
+              "relative_end": 26.7
+            },
+            {
+              "index": 5,
+              "zh": "你制定这些人力资源政策，就是为了确保这些权力永远不会被滥用。",
+              "en": "And you build those HR policies so those can never be exploited.",
+              "relative_start": 26.7,
+              "relative_end": 32.0
+            },
+            {
+              "index": 6,
+              "zh": "这是第一个担忧。其次，作为CEO，你的职责是建立一个能够超越你本人的可持续公司。",
+              "en": "And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.",
+              "relative_start": 32.0,
+              "relative_end": 39.8
+            },
+            {
+              "index": 7,
+              "zh": "最好的CEO，比如史蒂夫·乔布斯被解雇时，董事会任命了一位较弱的CEO，缺乏同样的创新能力，苹果确实举步维艰。",
+              "en": "And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.",
+              "relative_start": 39.8,
+              "relative_end": 49.1
+            },
+            {
+              "index": 8,
+              "zh": "史蒂夫·乔布斯回归后，他为我们带来了蒂姆·库克，这非常了不起。",
+              "en": "Steve Jobs came back and he gave us Tim Cook, and that was amazing.",
+              "relative_start": 49.1,
+              "relative_end": 53.5
+            },
+            {
+              "index": 9,
+              "zh": "杰夫·贝索斯退休后，他为我们带来了安迪·贾西，一位了不起的CEO。",
+              "en": "Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.",
+              "relative_start": 53.5,
+              "relative_end": 57.8
+            },
+            {
+              "index": 10,
+              "zh": "这就是你的职责。这需要多年的训练。",
+              "en": "That is your job. And that takes years of training.",
+              "relative_start": 57.8,
+              "relative_end": 61.3
+            },
+            {
+              "index": 11,
+              "zh": "我的董事会每年都会审议我的继任计划。我会讨论谁在候选之列，我如何帮助他们成长以便能接任，因为",
+              "en": "My board reviews my succession plan every year. I talk about who's in line, what I'm doing to help them evolve so they can step in, because",
+              "relative_start": 61.3,
+              "relative_end": 69.5
+            },
+            {
+              "index": 12,
+              "zh": "如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人。",
+              "en": "if I get hit by bus, you need to know that that company, you owe it to your shareholders to ensure that that company's ability transcends anyone individual.",
+              "relative_start": 69.5,
+              "relative_end": 78.7
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n  \"source_title\": \"Duration: 1:20 Franklin’s Johnson Says CEOs Must Follow HR Policies Women, Money & Power: A Shifting World Order\",\n  \"current_title\": \"富兰克林CEO：高管须严守人事政策\",\n  \"source_claims\": [\n    \"A CEO has got to follow your HR policies, if a CEO doesn't follow the HR policies, nobody else does.\",\n    \"And I'll talk about that internally, like we've got to, whatever we say doesn't matter, it's what we do.\",\n    \"And I worry for women, one, you know, that historically, anybody who is vulnerable working\",\n    \"for somebody, they do have a position of power.\",\n    \"And you build those HR policies so those can never be exploited.\",\n    \"And so that's concern one. And then number two, your job as a CEO is to build a sustainable company that transcends you.\",\n    \"And the best CEOs, and I, you look at Steve Jobs when he was fired, the board put in, you know, a weaker CEO that didn't have the same innovation and Apple really struggled.\",\n    \"Steve Jobs came back and he gave us Tim Cook, and that was amazing.\",\n    \"Jeff Dezos retired and he gave us Andy Jassy, you know, an amazing CEO.\",\n    \"That is your job. And that takes years of training.\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A CEO has got to follow your HR policies; if a CEO doesn't follow the HR policies, nobody else does.\",\n      \"public_baseline\": \"Public coverage places these remarks at Bloomberg's Women, Money & Power conference in London, in response to the Nvidia/Jensen Huang scandal, and frames them as a call for CEOs to follow HR rules and for boards to plan succession.\",\n      \"surprise_gap\": \"The clip title focuses narrowly on HR policy compliance, while public context ties the remark to a specific ongoing Nvidia scandal and to succession planning—an angle the title omits.\",\n      \"speaker_relation\": \"foreign_institution\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO must follow HR policies; otherwise nobody else will.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://www.bloomberg.com/news/articles/2026-12-09/franklin-s-johnson-says-nvidia-shows-ceos-must-follow-hr-rules\",\n          \"fact\": \"Remarks made at Bloomberg's Women, Money & Power conference in London, tied to Nvidia scandal and succession planning.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Jenny Johnson Franklin Templeton CEO 富兰克林邓普顿 约翰逊 人事政策 女性\",\n          \"url\": \"https://news.cnyes.com/news/id/6686452\",\n          \"fact\": \"Chinese coverage confirms the quote and context, including concern for women and succession planning.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Jenny Johnson accused Nvidia or Jensen Huang of specific wrongdoing beyond what public sources state.\",\n        \"Do not claim Franklin Templeton has a documented HR-policy violation or mismatch between words and actions.\",\n        \"Do not claim Johnson changed her position on HR policy or succession.\",\n        \"Do not attribute the Nvidia scandal details to the transcript; they come from public context only.\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript auto-caption 'Jeff Dezos' is a misspelling of Jeff Bezos; treat as a demonstrably wrong variant.\",\n    \"The Chinese personal-name form for Jenny Johnson is rendered in Latin script in the Chinese source; the phonetic rendering 珍妮·约翰逊 is medium confidence.\",\n    \"Public context about the Nvidia/Jensen Huang scandal comes from Bloomberg and cnyes, not from the clip transcript; keep it separate from transcript facts.\",\n    \"No evidence supports words_vs_actions, position_change, or china_advantage for this clip.\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"CEO被巴士撞了：公司不能靠一个人，继任计划每年审\",\n  \"title_lines\": [\n    \"CEO被巴士撞了\",\n    \"公司不能靠一个人\",\n    \"继任计划每年审\"\n  ],\n  \"angle_id\": \"concrete_stakes\",\n  \"emotion_pole\": \"强疑惑\",\n  \"viewer_reaction\": \"CEO被巴士撞了，公司怎么办？\",\n  \"evidence_basis\": [\n    \"transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人\",\n    \"transcript: 我的董事会每年都会审议我的继任计划\",\n    \"transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 8,\n    \"novelty\": 8,\n    \"specificity\": 9,\n    \"curiosity_gap\": 8,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 4\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "CEO若出事，公司靠什么撑住？",
+            "evidence_basis": [
+              "transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人",
+              "transcript: 我的董事会每年都会审议我的继任计划",
+              "transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司"
+            ],
+            "title": "CEO若出意外：公司不能靠一个人，董事会每年审继任计划？",
+            "title_lines": [
+              "CEO若出意外",
+              "公司不能靠一个人",
+              "董事会每年审继任计划？"
+            ],
+            "title_highlights": [
+              "CEO若出意外",
+              "公司不能靠一个人",
+              "董事会每年审继任计划？"
+            ],
+            "runner_up_titles": [
+              "CEO出意外公司怎么办：董事会每年审继任计划？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 7,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "CEO若出意外：公司不能靠一个人，董事会每年审继任计划？",
+        "title_lines": [
+          "CEO若出意外",
+          "公司不能靠一个人",
+          "董事会每年审继任计划？"
+        ],
+        "title_highlights": [
+          "CEO若出意外",
+          "公司不能靠一个人",
+          "董事会每年审继任计划？"
+        ],
+        "comment": "KC评论：约翰逊把继任计划摆上董事会年度议程，CEO意外不再是公司失能的理由",
+        "comment_highlights": [
+          "继任计划",
+          "董事会年度议程"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：CEO带头守规矩，人事政策才不是墙上的纸",
+            "comment_highlights": [
+              "带头守规矩"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：说一套做一套，员工最先感知到",
+            "comment_highlights": [
+              "说一套做一套"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：她担心的是权力不对等下的弱势员工",
+            "comment_highlights": [
+              "权力不对等"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：权力地位一旦形成，制度约束就得跟上",
+            "comment_highlights": [
+              "制度约束"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：人事政策的设计初衷，就是防止权力被滥用",
+            "comment_highlights": [
+              "防止权力被滥用"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：CEO的职责不是让自己不可替代，而是让公司离开谁都能转",
+            "comment_highlights": [
+              "离开谁都能转"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：乔布斯离开后的苹果，验证了换帅的代价",
+            "comment_highlights": [
+              "换帅的代价"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：乔布斯回归后选对库克，接班人才是CEO的长期作品",
+            "comment_highlights": [
+              "接班人才是CEO的长期作品"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：贝索斯交棒贾西，亚马逊的接班样本被点名",
+            "comment_highlights": [
+              "接班样本"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：培养接班人不是临时任务，是多年训练",
+            "comment_highlights": [
+              "多年训练"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：董事会每年审议继任计划，把意外风险提前定价",
+            "comment_highlights": [
+              "提前定价"
+            ]
+          },
+          {
+            "subtitle_index": 12,
+            "comment": "KC评论：对股东的责任，是让公司能力超越任何个人",
+            "comment_highlights": [
+              "超越任何个人"
+            ]
+          }
+        ],
+        "formula_id": "authority-concrete-stakes",
+        "angle_id": "concrete_stakes",
+        "emotion_pole": "强疑惑",
+        "viewer_reaction": "CEO若出事，公司靠什么撑住？",
+        "evidence_basis": [
+          "transcript: 如果我不幸遭遇意外，你需要知道，公司对股东的责任是确保公司的能力超越任何个人",
+          "transcript: 我的董事会每年都会审议我的继任计划",
+          "transcript: 作为CEO，你的职责是建立一个能够超越你本人的可持续公司"
+        ],
+        "runner_up_titles": [
+          "CEO出意外公司怎么办：董事会每年审继任计划？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 8,
+          "novelty": 7,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 4
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 100,
+          "pass": true,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:concrete_stakes",
+            "emotion:强疑惑",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [],
+          "semantic_thresholds": {
+            "emotion_tension": 8,
+            "novelty": 7,
+            "specificity": 8,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 4
+          }
+        }
+      }
+    }
+  ]
+}
