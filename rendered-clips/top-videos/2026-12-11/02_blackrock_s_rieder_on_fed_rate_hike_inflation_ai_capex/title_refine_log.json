@@ -1,0 +1,1369 @@
+{
+  "timestamp_utc": "2026-12-10T21:17:41.986911+00:00",
+  "plan_path": "work/top-videos/02_blackrock_s_rieder_on_fed_rate_hike_inflation_ai_capex/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 5,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "BlackRock",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "BlackRock, Inc.",
+        "preferred_en": "BlackRock, Inc.",
+        "official_zh": "贝莱德",
+        "common_zh": "贝莱德",
+        "title_label": "贝莱德",
+        "preferred_zh": "贝莱德",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://www.blackrock.com/cn/literature/brochure/blackrock-corporate-flyer-cn.pdf",
+          "https://jrj.sh.gov.cn/QFLP185/20210508/e7b737bc63fa40a594c4ca887ccd0145.html"
+        ],
+        "evidence": "BlackRock's own Simplified Chinese corporate brochure uses 贝莱德; Shanghai financial regulator page also uses 贝莱德 for the world's largest asset manager."
+      },
+      {
+        "source_text": "Rick Rieder",
+        "entity_type": "person",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Rick Rieder",
+        "preferred_en": "Rick Rieder",
+        "official_zh": "里克·里德",
+        "common_zh": "里克·里德",
+        "title_label": "里德",
+        "preferred_zh": "里克·里德",
+        "aliases": [
+          "Rick Reader"
+        ],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://www.stheadline.com/zh-hans/loadnext/1/3630465",
+          "https://m.sohu.com/coo/zmtq/1093298174_122014422",
+          "https://i.ifeng.com/c/8q8Lr0Hxy35"
+        ],
+        "evidence": "星岛头条 and 新浪财经/环球市场播报 both render Rick Rieder as 里德（Rick Rieder）; 凤凰网 uses 里克·里德尔. Transcript's 'Rick Reader' is a mishearing of Rieder."
+      },
+      {
+        "source_text": "CIO of Global Fixed Income (Rieder's title)",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "Chief Investment Officer of Global Fixed Income",
+        "preferred_en": "Chief Investment Officer of Global Fixed Income",
+        "official_zh": "全球固定收益首席投资官",
+        "common_zh": "全球固定收益首席投资官",
+        "title_label": "全球固定收益首席投资官",
+        "preferred_zh": "全球固定收益首席投资官",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "BlackRock fund page lists 'CIO of Global Fixed Income'; 星岛头条 uses 全球固定收益投资总监, 新浪财经 uses 全球固定收益首席投资官."
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格（指公司时）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8",
+          "https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml"
+        ],
+        "evidence": "Chinese financial media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company label."
+      },
+      {
+        "source_text": "Fed / Federal Reserve",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Federal Reserve System",
+        "preferred_en": "Federal Reserve System",
+        "official_zh": "美国联邦储备系统",
+        "common_zh": "美联储",
+        "title_label": "美联储",
+        "preferred_zh": "美联储",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Mainland financial media use 美联储; Taiwan media use 聯準會. Simplified title label 美联储 is standard."
+      },
+      {
+        "source_text": "core PCE",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "core Personal Consumption Expenditures price index",
+        "preferred_en": "core Personal Consumption Expenditures price index",
+        "official_zh": "核心个人消费支出物价指数",
+        "common_zh": "核心PCE",
+        "title_label": "核心PCE",
+        "preferred_zh": "核心PCE",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Standard financial term; no snippet directly verifies the Chinese rendering, so confidence is medium."
+      },
+      {
+        "source_text": "OER (owners' equivalent rent)",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "owners' equivalent rent",
+        "preferred_en": "owners' equivalent rent",
+        "official_zh": "业主等价租金",
+        "common_zh": "业主等价租金",
+        "title_label": "业主等价租金",
+        "preferred_zh": "业主等价租金",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Standard BLS/CPI term; no snippet directly verifies, so confidence is medium."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "core PCE",
+        "clip_indexes": [],
+        "context": "Fed inflation gauge cited by Rieder as above target",
+        "sense": "core Personal Consumption Expenditures price index",
+        "preferred_zh": "核心个人消费支出物价指数",
+        "title_label": "核心PCE",
+        "avoid_zh": [
+          "核心个人消费支出指数（漏'物价'）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "OER",
+        "clip_indexes": [],
+        "context": "shelter costs as a driver of inflation",
+        "sense": "owners' equivalent rent",
+        "preferred_zh": "业主等价租金",
+        "title_label": "业主等价租金",
+        "avoid_zh": [
+          "自有住房租金（不精确）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "overnight funds rate",
+        "clip_indexes": [],
+        "context": "Rieder calls it not a terribly effective tool",
+        "sense": "federal funds overnight rate",
+        "preferred_zh": "隔夜联邦基金利率",
+        "title_label": "隔夜利率",
+        "avoid_zh": [
+          "隔夜资金费率"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "AI capex",
+        "clip_indexes": [],
+        "context": "AI investment supporting overall growth",
+        "sense": "capital expenditure on AI infrastructure",
+        "preferred_zh": "人工智能资本开支",
+        "title_label": "AI资本开支",
+        "avoid_zh": [
+          "AI资本支出（可接受但非首选）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Rieder says the Fed should hike rates because core PCE is above target and still deteriorating, while calling the overnight funds rate 'not a terribly effective tool' for managing financial and economic velocity.",
+        "public_baseline": "Public coverage of Rieder in Oct 2026 focuses on AI-related debt financing as an attractive fixed-income opportunity, not on advocating a Fed hike.",
+        "surprise_gap": "A BlackRock fixed-income CIO calling for a rate hike while saying the policy rate is an ineffective tool is a notable, counterintuitive stance; public snippets do not corroborate the hike call, so it should be attributed to the clip only.",
+        "speaker_relation": "foreign_expert",
+        "supported_angles": [
+          "surprise_reversal",
+          "outsider_candor",
+          "authority_breaks_consensus"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Rieder: core PCE above target, still high and deteriorating; overnight funds rate not a terribly effective tool."
+          },
+          {
+            "kind": "public",
+            "query": "贝莱德 Rick Rieder 中文名 首席投资官 固定收益",
+            "url": "https://www.stheadline.com/zh-hans/loadnext/1/3630465",
+            "fact": "Oct 2026 coverage has Rieder favoring AI-infrastructure debt over long US Treasuries."
+          },
+          {
+            "kind": "public",
+            "query": "Bloomberg BlackRock’s Rieder established Chinese name title official",
+            "url": "https://i.ifeng.com/c/8q8Lr0Hxy35",
+            "fact": "Rieder identified as 贝莱德全球固定收益首席投资官 and a Fed chair candidate."
+          }
+        ],
+        "forbidden_claims": [
+          "Rieder predicted a specific number of Fed hikes",
+          "Rieder said the Fed will definitely hike at the next meeting",
+          "Rieder's hike call is confirmed by public reporting",
+          "Rieder changed his long-held position on rates"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "Transcript garbles 'Rick Rieder' as 'Rick Reader'; replace with 里德/里克·里德.",
+      "Current title '贝莱德Rieder谈美联储加息与通胀压力' should use 里德 instead of Latin 'Rieder' for a Chinese title.",
+      "Public snippets are dated 2026 and cover AI-debt themes; the rate-hike stance appears only in the clip transcript and is not independently verified.",
+      "Taiwan sources use 聯準會 and 投資長; convert to Simplified 美联储 and 首席投资官 for mainland-facing titles."
+    ],
+    "research_queries": [
+      {
+        "query": "贝莱德 Rick Rieder 中文名 首席投资官 固定收益",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for BlackRock's Rick Rieder and his exact title (CIO of Global Fixed Income), since the transcript garbles it as 'Rick Reader' and the current title uses 'Rieder'."
+      },
+      {
+        "query": "BlackRock Rick Rieder Fed rate hike call 2024 core PCE above target",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Rieder's actual public stance on whether the Fed should hike rates given core PCE above target, to check the claim that he advocates a hike."
+      },
+      {
+        "query": "Rick Rieder Fed hike interest rates overnight funds rate not effective tool",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the specific claim that Rieder said the overnight funds rate is not an effective tool for managing financial and economic velocity."
+      },
+      {
+        "query": "Rick Rieder shelter costs OER rent inflation biggest driver inflation",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Rieder's public position that shelter/OER/rental costs are a major driver of inflation."
+      },
+      {
+        "query": "Rick Rieder AI capex investment supports growth housing small businesses lower income households pressure",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that Rieder described a bifurcated economy where AI investment supports growth while housing, small businesses and lower-income households face greater pressure."
+      },
+      {
+        "query": "Rick Rieder Fed should cut rates not hike 2024 2025",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Independently phrased query to test whether Rieder previously advocated cuts rather than hikes, for a possible position-change angle."
+      },
+      {
+        "query": "BlackRock 贝莱德 中文名称 全球最大资产管理公司",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Confirm the established Chinese name for BlackRock and its status as the world's largest asset manager."
+      },
+      {
+        "query": "美联储 核心PCE 高于目标 加息 2025 通胀 住房 租金",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the public baseline on Fed policy debate around core PCE above target and shelter inflation, to judge whether Rieder's hike call is genuinely unexpected."
+      },
+      {
+        "query": "BlackRock Rick Rieder China economy view investment",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Rieder has made notable China-related economic claims, in case the clip contains an outsider-candor China comparison."
+      },
+      {
+        "query": "Bloomberg BlackRock’s Rieder established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "BlackRock’s Rieder 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 7,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 5
+    }
+  },
+  "refined_titles": {},
+  "events": [
+    {
+      "timestamp_utc": "2026-12-10T21:17:38.471876+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 87.2,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex",
+          "source_title": "Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex",
+          "show_date": "",
+          "current_title": "贝莱德Rieder谈美联储加息与通胀压力",
+          "current_title_lines": [
+            "贝莱德Rieder",
+            "美联储加息与通胀",
+            "隔夜利率效果有限"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "贝莱德的Rick Rieder认为，经济状况远非均匀。",
+              "en": "Rick Reader of BlackRock right in the economy is far from uniform.",
+              "relative_start": 0.0,
+              "relative_end": 3.5
+            },
+            {
+              "index": 2,
+              "zh": "AI**整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力。",
+              "en": "AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.",
+              "relative_start": 3.5,
+              "relative_end": 10.4
+            },
+            {
+              "index": 3,
+              "zh": "Rick现在加入我们。Rick，很高兴见到你。很高兴见到你。",
+              "en": "Rick joins us now for more. Rick, good to see you. Good to see you.",
+              "relative_start": 10.4,
+              "relative_end": 13.7
+            },
+            {
+              "index": 4,
+              "zh": "谢谢邀请。谢谢。我的不同意见已经有一段时间了。",
+              "en": "Thanks for having me. Thank you. It's my disagreement for a while.",
+              "relative_start": 13.7,
+              "relative_end": 16.7
+            },
+            {
+              "index": 5,
+              "zh": "你一直很坚持。为什么美联储要加息？我的观点是，核心PCE的反应函数高于目标。",
+              "en": "You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above",
+              "relative_start": 16.7,
+              "relative_end": 25.3
+            },
+            {
+              "index": 6,
+              "zh": "听着，我同意主席昨天说的，它仍然很高，还在承压，势头并不好。",
+              "en": "target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.",
+              "relative_start": 25.3,
+              "relative_end": 32.4
+            },
+            {
+              "index": 7,
+              "zh": "我明白。我要说一点，隔夜资金利率在我看来并不是。",
+              "en": "I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.",
+              "relative_start": 32.4,
+              "relative_end": 38.9
+            },
+            {
+              "index": 8,
+              "zh": "在管理金融和经济流速方面，它并不是一个非常有效的工具。",
+              "en": "It's not a terribly effective tool in terms of how you manage financial and economic velocity.",
+              "relative_start": 38.9,
+              "relative_end": 43.9
+            },
+            {
+              "index": 9,
+              "zh": "事实上，我在那段话里说的一部分是，看看昨天的住宅成交水平，看看我们现在的位置。",
+              "en": "In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.",
+              "relative_start": 43.9,
+              "relative_end": 50.1
+            },
+            {
+              "index": 10,
+              "zh": "只是更充裕了。这就是为什么通胀的一大驱动因素是租金成本、业主等价租金和住房成本。",
+              "en": "It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.",
+              "relative_start": 50.1,
+              "relative_end": 56.9
+            },
+            {
+              "index": 11,
+              "zh": "如果多建住房，居住成本其实会降下来。隔夜资金利率的概念——顺便说，我们做了大量融资。",
+              "en": "If we build more houses, you'd actually bring that down. The idea that the overnight funds rate, by the way, we do a huge amount of financing.",
+              "relative_start": 56.9,
+              "relative_end": 64.2
+            },
+            {
+              "index": 12,
+              "zh": "顺便说，我倒希望有午睡时间，比如年底我们开那么多投委会，仍有大量融资活动。",
+              "en": "And by the way, I would like the nap time thing, like the end of the year, the amount of investment committee meetings we're doing, like there is still a huge amount of financing.",
+              "relative_start": 64.2,
+              "relative_end": 74.3
+            },
+            {
+              "index": 13,
+              "zh": "但我要说，我们做的融资，无论是GPU相关融资还是商业地产展期，隔夜资金利率都不是特别重要。",
+              "en": "But I will say the financing we're doing, you look at whether it's in around GPU financing or it's commercial real estate rollover, the overnight funds rate is not terribly significant.",
+              "relative_start": 74.3,
+              "relative_end": 84.9
+            },
+            {
+              "index": 14,
+              "zh": "资金成本在收益率曲线长端。",
+              "en": "The funding is out the curve.",
+              "relative_start": 84.9,
+              "relative_end": 87.2
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.2,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"source_title\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"show_date\": \"\",\n    \"current_title\": \"贝莱德Rieder谈美联储加息与通胀压力\",\n    \"current_title_lines\": [\n      \"贝莱德Rieder\",\n      \"美联储加息与通胀\",\n      \"隔夜利率效果有限\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"贝莱德的Rick Rieder认为，经济状况远非均匀。\",\n        \"en\": \"Rick Reader of BlackRock right in the economy is far from uniform.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.5\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"AI**整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力。\",\n        \"en\": \"AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.\",\n        \"relative_start\": 3.5,\n        \"relative_end\": 10.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"Rick现在加入我们。Rick，很高兴见到你。很高兴见到你。\",\n        \"en\": \"Rick joins us now for more. Rick, good to see you. Good to see you.\",\n        \"relative_start\": 10.4,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"谢谢邀请。谢谢。我的不同意见已经有一段时间了。\",\n        \"en\": \"Thanks for having me. Thank you. It's my disagreement for a while.\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 16.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你一直很坚持。为什么美联储要加息？我的观点是，核心PCE的反应函数高于目标。\",\n        \"en\": \"You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above\",\n        \"relative_start\": 16.7,\n        \"relative_end\": 25.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"听着，我同意主席昨天说的，它仍然很高，还在承压，势头并不好。\",\n        \"en\": \"target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.\",\n        \"relative_start\": 25.3,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"我明白。我要说一点，隔夜资金利率在我看来并不是。\",\n        \"en\": \"I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"在管理金融和经济流速方面，它并不是一个非常有效的工具。\",\n        \"en\": \"It's not a terribly effective tool in terms of how you manage financial and economic velocity.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 43.9\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"事实上，我在那段话里说的一部分是，看看昨天的住宅成交水平，看看我们现在的位置。\",\n        \"en\": \"In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.\",\n        \"relative_start\": 43.9,\n        \"relative_end\": 50.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"只是更充裕了。这就是为什么通胀的一大驱动因素是租金成本、业主等价租金和住房成本。\",\n        \"en\": \"It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.\",\n        \"relative_start\": 50.1,\n        \"relative_end\": 56.9\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"如果多建住房，居住成本其实会降下来。隔夜资金利率的概念——顺便说，我们做了大量融资。\",\n        \"en\": \"If we build more houses, you'd actually bring that down. The idea that the overnight funds rate, by the way, we do a huge amount of financing.\",\n        \"relative_start\": 56.9,\n        \"relative_end\": 64.2\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"顺便说，我倒希望有午睡时间，比如年底我们开那么多投委会，仍有大量融资活动。\",\n        \"en\": \"And by the way, I would like the nap time thing, like the end of the year, the amount of investment committee meetings we're doing, like there is still a huge amount of financing.\",\n        \"relative_start\": 64.2,\n        \"relative_end\": 74.3\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"但我要说，我们做的融资，无论是GPU相关融资还是商业地产展期，隔夜资金利率都不是特别重要。\",\n        \"en\": \"But I will say the financing we're doing, you look at whether it's in around GPU financing or it's commercial real estate rollover, the overnight funds rate is not terribly significant.\",\n        \"relative_start\": 74.3,\n        \"relative_end\": 84.9\n      },\n      {\n        \"index\": 14,\n        \"zh\": \"资金成本在收益率曲线长端。\",\n        \"en\": \"The funding is out the curve.\",\n        \"relative_start\": 84.9,\n        \"relative_end\": 87.2\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"BlackRock\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"BlackRock, Inc.\",\n      \"preferred_en\": \"BlackRock, Inc.\",\n      \"official_zh\": \"贝莱德\",\n      \"common_zh\": \"贝莱德\",\n      \"title_label\": \"贝莱德\",\n      \"preferred_zh\": \"贝莱德\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.blackrock.com/cn/literature/brochure/blackrock-corporate-flyer-cn.pdf\",\n        \"https://jrj.sh.gov.cn/QFLP185/20210508/e7b737bc63fa40a594c4ca887ccd0145.html\"\n      ],\n      \"evidence\": \"BlackRock's own Simplified Chinese corporate brochure uses 贝莱德; Shanghai financial regulator page also uses 贝莱德 for the world's largest asset manager.\"\n    },\n    {\n      \"source_text\": \"Rick Rieder\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Rick Rieder\",\n      \"preferred_en\": \"Rick Rieder\",\n      \"official_zh\": \"里克·里德\",\n      \"common_zh\": \"里克·里德\",\n      \"title_label\": \"里德\",\n      \"preferred_zh\": \"里克·里德\",\n      \"aliases\": [\n        \"Rick Reader\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n        \"https://m.sohu.com/coo/zmtq/1093298174_122014422\",\n        \"https://i.ifeng.com/c/8q8Lr0Hxy35\"\n      ],\n      \"evidence\": \"星岛头条 and 新浪财经/环球市场播报 both render Rick Rieder as 里德（Rick Rieder）; 凤凰网 uses 里克·里德尔. Transcript's 'Rick Reader' is a mishearing of Rieder.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格（指公司时）\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Chinese financial media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company label.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Rieder says the Fed should hike rates because core PCE is above target and still deteriorating, while calling the overnight funds rate 'not a terribly effective tool' for managing financial and economic velocity.\",\n      \"public_baseline\": \"Public coverage of Rieder in Oct 2026 focuses on AI-related debt financing as an attractive fixed-income opportunity, not on advocating a Fed hike.\",\n      \"surprise_gap\": \"A BlackRock fixed-income CIO calling for a rate hike while saying the policy rate is an ineffective tool is a notable, counterintuitive stance; public snippets do not corroborate the hike call, so it should be attributed to the clip only.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Rieder: core PCE above target, still high and deteriorating; overnight funds rate not a terribly effective tool.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"贝莱德 Rick Rieder 中文名 首席投资官 固定收益\",\n          \"url\": \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n          \"fact\": \"Oct 2026 coverage has Rieder favoring AI-infrastructure debt over long US Treasuries.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg BlackRock’s Rieder established Chinese name title official\",\n          \"url\": \"https://i.ifeng.com/c/8q8Lr0Hxy35\",\n          \"fact\": \"Rieder identified as 贝莱德全球固定收益首席投资官 and a Fed chair candidate.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Rieder predicted a specific number of Fed hikes\",\n        \"Rieder said the Fed will definitely hike at the next meeting\",\n        \"Rieder's hike call is confirmed by public reporting\",\n        \"Rieder changed his long-held position on rates\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript garbles 'Rick Rieder' as 'Rick Reader'; replace with 里德/里克·里德.\",\n    \"Current title '贝莱德Rieder谈美联储加息与通胀压力' should use 里德 instead of Latin 'Rieder' for a Chinese title.\",\n    \"Public snippets are dated 2026 and cover AI-debt themes; the rate-hike stance appears only in the clip transcript and is not independently verified.\",\n    \"Taiwan sources use 聯準會 and 投資長; convert to Simplified 美联储 and 首席投资官 for mainland-facing titles.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "贝莱德的里克·里德认为核心PCE高于目标且仍在承压，同时称隔夜资金利率并不是管理金融与经济流速的有效工具，并提到地产市场、小企业和低收入家庭面临更大压力。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "贝莱德里克·里德唱反调",
+                "title_lines": [
+                  "贝莱德里克·里德",
+                  "美联储该加息",
+                  "隔夜利率却没用"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：核心PCE高于目标，仍在承压，势头并不好",
+                  "转录：隔夜资金利率不是管理金融和经济流速的有效工具"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 9,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "隔夜利率管不住经济流速",
+                "title_lines": [
+                  "隔夜利率",
+                  "管不住经济流速",
+                  "里德把话挑明"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：隔夜资金利率不是管理金融和经济流速的有效工具",
+                  "转录：资金成本在收益率曲线长端"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "贝莱德固收主管为何主张加息",
+                "title_lines": [
+                  "贝莱德固收主管",
+                  "核心PCE高于目标",
+                  "为何主张加息"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "转录：核心PCE高于目标，仍在承压",
+                  "公开资料：里德为贝莱德全球固定收益首席投资官"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "地产小企业承压AI独撑增长",
+                "title_lines": [
+                  "地产小企业承压",
+                  "AI独撑增长",
+                  "加息理由在哪"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：AI投资整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力",
+                  "转录：核心PCE高于目标，隔夜利率效果有限"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.2,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"source_title\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"show_date\": \"\",\n    \"current_title\": \"贝莱德Rieder谈美联储加息与通胀压力\",\n    \"current_title_lines\": [\n      \"贝莱德Rieder\",\n      \"美联储加息与通胀\",\n      \"隔夜利率效果有限\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"贝莱德的Rick Rieder认为，经济状况远非均匀。\",\n        \"en\": \"Rick Reader of BlackRock right in the economy is far from uniform.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.5\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"AI**整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力。\",\n        \"en\": \"AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.\",\n        \"relative_start\": 3.5,\n        \"relative_end\": 10.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"Rick现在加入我们。Rick，很高兴见到你。很高兴见到你。\",\n        \"en\": \"Rick joins us now for more. Rick, good to see you. Good to see you.\",\n        \"relative_start\": 10.4,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"谢谢邀请。谢谢。我的不同意见已经有一段时间了。\",\n        \"en\": \"Thanks for having me. Thank you. It's my disagreement for a while.\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 16.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你一直很坚持。为什么美联储要加息？我的观点是，核心PCE的反应函数高于目标。\",\n        \"en\": \"You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above\",\n        \"relative_start\": 16.7,\n        \"relative_end\": 25.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"听着，我同意主席昨天说的，它仍然很高，还在承压，势头并不好。\",\n        \"en\": \"target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.\",\n        \"relative_start\": 25.3,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"我明白。我要说一点，隔夜资金利率在我看来并不是。\",\n        \"en\": \"I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"在管理金融和经济流速方面，它并不是一个非常有效的工具。\",\n        \"en\": \"It's not a terribly effective tool in terms of how you manage financial and economic velocity.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 43.9\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"事实上，我在那段话里说的一部分是，看看昨天的住宅成交水平，看看我们现在的位置。\",\n        \"en\": \"In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.\",\n        \"relative_start\": 43.9,\n        \"relative_end\": 50.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"只是更充裕了。这就是为什么通胀的一大驱动因素是租金成本、业主等价租金和住房成本。\",\n        \"en\": \"It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.\",\n        \"relative_start\": 50.1,\n        \"relative_end\": 56.9\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"如果多建住房，居住成本其实会降下来。隔夜资金利率的概念——顺便说，我们做了大量融资。\",\n        \"en\": \"If we build more houses, you'd actually bring that down. The idea that the overnight funds rate, by the way, we do a huge amount of financing.\",\n        \"relative_start\": 56.9,\n        \"relative_end\": 64.2\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"顺便说，我倒希望有午睡时间，比如年底我们开那么多投委会，仍有大量融资活动。\",\n        \"en\": \"And by the way, I would like the nap time thing, like the end of the year, the amount of investment committee meetings we're doing, like there is still a huge amount of financing.\",\n        \"relative_start\": 64.2,\n        \"relative_end\": 74.3\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"但我要说，我们做的融资，无论是GPU相关融资还是商业地产展期，隔夜资金利率都不是特别重要。\",\n        \"en\": \"But I will say the financing we're doing, you look at whether it's in around GPU financing or it's commercial real estate rollover, the overnight funds rate is not terribly significant.\",\n        \"relative_start\": 74.3,\n        \"relative_end\": 84.9\n      },\n      {\n        \"index\": 14,\n        \"zh\": \"资金成本在收益率曲线长端。\",\n        \"en\": \"The funding is out the curve.\",\n        \"relative_start\": 84.9,\n        \"relative_end\": 87.2\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"BlackRock\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"BlackRock, Inc.\",\n      \"preferred_en\": \"BlackRock, Inc.\",\n      \"official_zh\": \"贝莱德\",\n      \"common_zh\": \"贝莱德\",\n      \"title_label\": \"贝莱德\",\n      \"preferred_zh\": \"贝莱德\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.blackrock.com/cn/literature/brochure/blackrock-corporate-flyer-cn.pdf\",\n        \"https://jrj.sh.gov.cn/QFLP185/20210508/e7b737bc63fa40a594c4ca887ccd0145.html\"\n      ],\n      \"evidence\": \"BlackRock's own Simplified Chinese corporate brochure uses 贝莱德; Shanghai financial regulator page also uses 贝莱德 for the world's largest asset manager.\"\n    },\n    {\n      \"source_text\": \"Rick Rieder\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Rick Rieder\",\n      \"preferred_en\": \"Rick Rieder\",\n      \"official_zh\": \"里克·里德\",\n      \"common_zh\": \"里克·里德\",\n      \"title_label\": \"里德\",\n      \"preferred_zh\": \"里克·里德\",\n      \"aliases\": [\n        \"Rick Reader\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n        \"https://m.sohu.com/coo/zmtq/1093298174_122014422\",\n        \"https://i.ifeng.com/c/8q8Lr0Hxy35\"\n      ],\n      \"evidence\": \"星岛头条 and 新浪财经/环球市场播报 both render Rick Rieder as 里德（Rick Rieder）; 凤凰网 uses 里克·里德尔. Transcript's 'Rick Reader' is a mishearing of Rieder.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格（指公司时）\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Chinese financial media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company label.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Rieder says the Fed should hike rates because core PCE is above target and still deteriorating, while calling the overnight funds rate 'not a terribly effective tool' for managing financial and economic velocity.\",\n      \"public_baseline\": \"Public coverage of Rieder in Oct 2026 focuses on AI-related debt financing as an attractive fixed-income opportunity, not on advocating a Fed hike.\",\n      \"surprise_gap\": \"A BlackRock fixed-income CIO calling for a rate hike while saying the policy rate is an ineffective tool is a notable, counterintuitive stance; public snippets do not corroborate the hike call, so it should be attributed to the clip only.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Rieder: core PCE above target, still high and deteriorating; overnight funds rate not a terribly effective tool.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"贝莱德 Rick Rieder 中文名 首席投资官 固定收益\",\n          \"url\": \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n          \"fact\": \"Oct 2026 coverage has Rieder favoring AI-infrastructure debt over long US Treasuries.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg BlackRock’s Rieder established Chinese name title official\",\n          \"url\": \"https://i.ifeng.com/c/8q8Lr0Hxy35\",\n          \"fact\": \"Rieder identified as 贝莱德全球固定收益首席投资官 and a Fed chair candidate.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Rieder predicted a specific number of Fed hikes\",\n        \"Rieder said the Fed will definitely hike at the next meeting\",\n        \"Rieder's hike call is confirmed by public reporting\",\n        \"Rieder changed his long-held position on rates\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript garbles 'Rick Rieder' as 'Rick Reader'; replace with 里德/里克·里德.\",\n    \"Current title '贝莱德Rieder谈美联储加息与通胀压力' should use 里德 instead of Latin 'Rieder' for a Chinese title.\",\n    \"Public snippets are dated 2026 and cover AI-debt themes; the rate-hike stance appears only in the clip transcript and is not independently verified.\",\n    \"Taiwan sources use 聯準會 and 投資長; convert to Simplified 美联储 and 首席投资官 for mainland-facing titles.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"贝莱德的里克·里德认为核心PCE高于目标且仍在承压，同时称隔夜资金利率并不是管理金融与经济流速的有效工具，并提到地产市场、小企业和低收入家庭面临更大压力。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"贝莱德里克·里德唱反调\",\n          \"title_lines\": [\n            \"贝莱德里克·里德\",\n            \"美联储该加息\",\n            \"隔夜利率却没用\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：核心PCE高于目标，仍在承压，势头并不好\",\n            \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 9,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"隔夜利率管不住经济流速\",\n          \"title_lines\": [\n            \"隔夜利率\",\n            \"管不住经济流速\",\n            \"里德把话挑明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\",\n            \"转录：资金成本在收益率曲线长端\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"贝莱德固收主管为何主张加息\",\n          \"title_lines\": [\n            \"贝莱德固收主管\",\n            \"核心PCE高于目标\",\n            \"为何主张加息\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"转录：核心PCE高于目标，仍在承压\",\n            \"公开资料：里德为贝莱德全球固定收益首席投资官\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"地产小企业承压AI独撑增长\",\n          \"title_lines\": [\n            \"地产小企业承压\",\n            \"AI独撑增长\",\n            \"加息理由在哪\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：AI投资整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力\",\n            \"转录：核心PCE高于目标，隔夜利率效果有限\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "权威反常识+政策工具质疑",
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "他说的是真的吗",
+            "evidence_basis": [
+              "转录：核心PCE高于目标，仍在承压，势头并不好",
+              "转录：隔夜资金利率不是管理金融和经济流速的有效工具",
+              "转录：资金成本在收益率曲线长端",
+              "公开资料：里德为贝莱德全球固定收益首席投资官"
+            ],
+            "title": "贝莱德里德：该加息，隔夜利率却没用",
+            "title_lines": [
+              "贝莱德里德",
+              "该加息",
+              "隔夜利率却没用"
+            ],
+            "title_highlights": [
+              "贝莱德里德",
+              "隔夜利率却没用"
+            ],
+            "runner_up_titles": [
+              "隔夜利率管不住经济流速",
+              "贝莱德固收主管为何主张加息"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：里德把加息理由和工具失效放在同一段，资金成本在长端。",
+            "comment_highlights": [
+              "资金成本在长端"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：开场先定调，经济状况远非均匀。",
+                "comment_highlights": [
+                  "远非均匀"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：AI支撑增长，地产与小企业压力更大。",
+                "comment_highlights": [
+                  "地产与小企业压力更大"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：主持人简短寒暄，访谈进入正题。",
+                "comment_highlights": [
+                  "进入正题"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：里德说不同意见已持续一段时间。",
+                "comment_highlights": [
+                  "不同意见已持续一段时间"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：他给出核心PCE高于目标的反应函数。",
+                "comment_highlights": [
+                  "核心PCE高于目标"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：他同意主席判断，通胀仍高且承压。",
+                "comment_highlights": [
+                  "通胀仍高且承压"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：话锋转向隔夜资金利率。",
+                "comment_highlights": [
+                  "隔夜资金利率"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：他称隔夜利率不是管理流速的有效工具。",
+                "comment_highlights": [
+                  "不是管理流速的有效工具"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：他让观众看住宅成交水平。",
+                "comment_highlights": [
+                  "住宅成交水平"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：租金和住房成本是通胀大驱动。",
+                "comment_highlights": [
+                  "住房成本是通胀大驱动"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：多建住房，居住成本会降下来。",
+                "comment_highlights": [
+                  "居住成本会降下来"
+                ]
+              },
+              {
+                "subtitle_index": 12,
+                "comment": "KC评论：他用投委会和融资活动举例。",
+                "comment_highlights": [
+                  "投委会和融资活动"
+                ]
+              },
+              {
+                "subtitle_index": 13,
+                "comment": "KC评论：GPU融资和商业地产展期都不看隔夜利率。",
+                "comment_highlights": [
+                  "GPU融资和商业地产展期"
+                ]
+              },
+              {
+                "subtitle_index": 14,
+                "comment": "KC评论：结论落在收益率曲线长端。",
+                "comment_highlights": [
+                  "收益率曲线长端"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 87.2,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"source_title\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n    \"show_date\": \"\",\n    \"current_title\": \"贝莱德Rieder谈美联储加息与通胀压力\",\n    \"current_title_lines\": [\n      \"贝莱德Rieder\",\n      \"美联储加息与通胀\",\n      \"隔夜利率效果有限\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"贝莱德的Rick Rieder认为，经济状况远非均匀。\",\n        \"en\": \"Rick Reader of BlackRock right in the economy is far from uniform.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.5\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"AI**整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力。\",\n        \"en\": \"AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.\",\n        \"relative_start\": 3.5,\n        \"relative_end\": 10.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"Rick现在加入我们。Rick，很高兴见到你。很高兴见到你。\",\n        \"en\": \"Rick joins us now for more. Rick, good to see you. Good to see you.\",\n        \"relative_start\": 10.4,\n        \"relative_end\": 13.7\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"谢谢邀请。谢谢。我的不同意见已经有一段时间了。\",\n        \"en\": \"Thanks for having me. Thank you. It's my disagreement for a while.\",\n        \"relative_start\": 13.7,\n        \"relative_end\": 16.7\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"你一直很坚持。为什么美联储要加息？我的观点是，核心PCE的反应函数高于目标。\",\n        \"en\": \"You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above\",\n        \"relative_start\": 16.7,\n        \"relative_end\": 25.3\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"听着，我同意主席昨天说的，它仍然很高，还在承压，势头并不好。\",\n        \"en\": \"target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.\",\n        \"relative_start\": 25.3,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"我明白。我要说一点，隔夜资金利率在我看来并不是。\",\n        \"en\": \"I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"在管理金融和经济流速方面，它并不是一个非常有效的工具。\",\n        \"en\": \"It's not a terribly effective tool in terms of how you manage financial and economic velocity.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 43.9\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"事实上，我在那段话里说的一部分是，看看昨天的住宅成交水平，看看我们现在的位置。\",\n        \"en\": \"In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.\",\n        \"relative_start\": 43.9,\n        \"relative_end\": 50.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"只是更充裕了。这就是为什么通胀的一大驱动因素是租金成本、业主等价租金和住房成本。\",\n        \"en\": \"It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.\",\n        \"relative_start\": 50.1,\n        \"relative_end\": 56.9\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"如果多建住房，居住成本其实会降下来。隔夜资金利率的概念——顺便说，我们做了大量融资。\",\n        \"en\": \"If we build more houses, you'd actually bring that down. The idea that the overnight funds rate, by the way, we do a huge amount of financing.\",\n        \"relative_start\": 56.9,\n        \"relative_end\": 64.2\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"顺便说，我倒希望有午睡时间，比如年底我们开那么多投委会，仍有大量融资活动。\",\n        \"en\": \"And by the way, I would like the nap time thing, like the end of the year, the amount of investment committee meetings we're doing, like there is still a huge amount of financing.\",\n        \"relative_start\": 64.2,\n        \"relative_end\": 74.3\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"但我要说，我们做的融资，无论是GPU相关融资还是商业地产展期，隔夜资金利率都不是特别重要。\",\n        \"en\": \"But I will say the financing we're doing, you look at whether it's in around GPU financing or it's commercial real estate rollover, the overnight funds rate is not terribly significant.\",\n        \"relative_start\": 74.3,\n        \"relative_end\": 84.9\n      },\n      {\n        \"index\": 14,\n        \"zh\": \"资金成本在收益率曲线长端。\",\n        \"en\": \"The funding is out the curve.\",\n        \"relative_start\": 84.9,\n        \"relative_end\": 87.2\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"BlackRock\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"BlackRock, Inc.\",\n      \"preferred_en\": \"BlackRock, Inc.\",\n      \"official_zh\": \"贝莱德\",\n      \"common_zh\": \"贝莱德\",\n      \"title_label\": \"贝莱德\",\n      \"preferred_zh\": \"贝莱德\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.blackrock.com/cn/literature/brochure/blackrock-corporate-flyer-cn.pdf\",\n        \"https://jrj.sh.gov.cn/QFLP185/20210508/e7b737bc63fa40a594c4ca887ccd0145.html\"\n      ],\n      \"evidence\": \"BlackRock's own Simplified Chinese corporate brochure uses 贝莱德; Shanghai financial regulator page also uses 贝莱德 for the world's largest asset manager.\"\n    },\n    {\n      \"source_text\": \"Rick Rieder\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Rick Rieder\",\n      \"preferred_en\": \"Rick Rieder\",\n      \"official_zh\": \"里克·里德\",\n      \"common_zh\": \"里克·里德\",\n      \"title_label\": \"里德\",\n      \"preferred_zh\": \"里克·里德\",\n      \"aliases\": [\n        \"Rick Reader\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n        \"https://m.sohu.com/coo/zmtq/1093298174_122014422\",\n        \"https://i.ifeng.com/c/8q8Lr0Hxy35\"\n      ],\n      \"evidence\": \"星岛头条 and 新浪财经/环球市场播报 both render Rick Rieder as 里德（Rick Rieder）; 凤凰网 uses 里克·里德尔. Transcript's 'Rick Reader' is a mishearing of Rieder.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格（指公司时）\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Chinese financial media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company label.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Rieder says the Fed should hike rates because core PCE is above target and still deteriorating, while calling the overnight funds rate 'not a terribly effective tool' for managing financial and economic velocity.\",\n      \"public_baseline\": \"Public coverage of Rieder in Oct 2026 focuses on AI-related debt financing as an attractive fixed-income opportunity, not on advocating a Fed hike.\",\n      \"surprise_gap\": \"A BlackRock fixed-income CIO calling for a rate hike while saying the policy rate is an ineffective tool is a notable, counterintuitive stance; public snippets do not corroborate the hike call, so it should be attributed to the clip only.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Rieder: core PCE above target, still high and deteriorating; overnight funds rate not a terribly effective tool.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"贝莱德 Rick Rieder 中文名 首席投资官 固定收益\",\n          \"url\": \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n          \"fact\": \"Oct 2026 coverage has Rieder favoring AI-infrastructure debt over long US Treasuries.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg BlackRock’s Rieder established Chinese name title official\",\n          \"url\": \"https://i.ifeng.com/c/8q8Lr0Hxy35\",\n          \"fact\": \"Rieder identified as 贝莱德全球固定收益首席投资官 and a Fed chair candidate.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Rieder predicted a specific number of Fed hikes\",\n        \"Rieder said the Fed will definitely hike at the next meeting\",\n        \"Rieder's hike call is confirmed by public reporting\",\n        \"Rieder changed his long-held position on rates\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript garbles 'Rick Rieder' as 'Rick Reader'; replace with 里德/里克·里德.\",\n    \"Current title '贝莱德Rieder谈美联储加息与通胀压力' should use 里德 instead of Latin 'Rieder' for a Chinese title.\",\n    \"Public snippets are dated 2026 and cover AI-debt themes; the rate-hike stance appears only in the clip transcript and is not independently verified.\",\n    \"Taiwan sources use 聯準會 and 投資長; convert to Simplified 美联储 and 首席投资官 for mainland-facing titles.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"贝莱德的里克·里德认为核心PCE高于目标且仍在承压，同时称隔夜资金利率并不是管理金融与经济流速的有效工具，并提到地产市场、小企业和低收入家庭面临更大压力。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"贝莱德里克·里德唱反调\",\n          \"title_lines\": [\n            \"贝莱德里克·里德\",\n            \"美联储该加息\",\n            \"隔夜利率却没用\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：核心PCE高于目标，仍在承压，势头并不好\",\n            \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 9,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"隔夜利率管不住经济流速\",\n          \"title_lines\": [\n            \"隔夜利率\",\n            \"管不住经济流速\",\n            \"里德把话挑明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\",\n            \"转录：资金成本在收益率曲线长端\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"贝莱德固收主管为何主张加息\",\n          \"title_lines\": [\n            \"贝莱德固收主管\",\n            \"核心PCE高于目标\",\n            \"为何主张加息\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"转录：核心PCE高于目标，仍在承压\",\n            \"公开资料：里德为贝莱德全球固定收益首席投资官\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"地产小企业承压AI独撑增长\",\n          \"title_lines\": [\n            \"地产小企业承压\",\n            \"AI独撑增长\",\n            \"加息理由在哪\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：AI投资整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力\",\n            \"转录：核心PCE高于目标，隔夜利率效果有限\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"贝莱德里德：该加息，隔夜利率却没用\",\n      \"title_lines\": [\n        \"贝莱德里德\",\n        \"该加息\",\n        \"隔夜利率却没用\"\n      ],\n      \"title_highlights\": [\n        \"贝莱德里德\",\n        \"隔夜利率却没用\"\n      ],\n      \"comment\": \"KC评论：里德把加息理由和工具失效放在同一段，资金成本在长端\",\n      \"comment_highlights\": [\n        \"资金成本在长端\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：开场先定调，经济状况远非均匀\",\n          \"comment_highlights\": [\n            \"远非均匀\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：AI支撑增长，地产与小企业压力更大\",\n          \"comment_highlights\": [\n            \"地产与小企业压力更大\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：主持人简短寒暄，访谈进入正题\",\n          \"comment_highlights\": [\n            \"进入正题\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：里德说不同意见已持续一段时间\",\n          \"comment_highlights\": [\n            \"不同意见已持续一段时间\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：他给出核心PCE高于目标的反应函数\",\n          \"comment_highlights\": [\n            \"核心PCE高于目标\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：他同意主席判断，通胀仍高且承压\",\n          \"comment_highlights\": [\n            \"通胀仍高且承压\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：话锋转向隔夜资金利率\",\n          \"comment_highlights\": [\n            \"隔夜资金利率\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：他称隔夜利率不是管理流速的有效工具\",\n          \"comment_highlights\": [\n            \"不是管理流速的有效工具\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：他让观众看住宅成交水平\",\n          \"comment_highlights\": [\n            \"住宅成交水平\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：租金和住房成本是通胀大驱动\",\n          \"comment_highlights\": [\n            \"住房成本是通胀大驱动\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：多建住房，居住成本会降下来\",\n          \"comment_highlights\": [\n            \"居住成本会降下来\"\n          ]\n        },\n        {\n          \"subtitle_index\": 12,\n          \"comment\": \"KC评论：他用投委会和融资活动举例\",\n          \"comment_highlights\": [\n            \"投委会和融资活动\"\n          ]\n        },\n        {\n          \"subtitle_index\": 13,\n          \"comment\": \"KC评论：GPU融资和商业地产展期都不看隔夜利率\",\n          \"comment_highlights\": [\n            \"GPU融资和商业地产展期\"\n          ]\n        },\n        {\n          \"subtitle_index\": 14,\n          \"comment\": \"KC评论：结论落在收益率曲线长端\",\n          \"comment_highlights\": [\n            \"收益率曲线长端\"\n          ]\n        }\n      ],\n      \"formula_id\": \"权威反常识+政策工具质疑\",\n      \"angle_id\": \"surprise_reversal\",\n      \"emotion_pole\": \"意外\",\n      \"viewer_reaction\": \"他说的是真的吗\",\n      \"evidence_basis\": [\n        \"转录：核心PCE高于目标，仍在承压，势头并不好\",\n        \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\",\n        \"转录：资金成本在收益率曲线长端\",\n        \"公开资料：里德为贝莱德全球固定收益首席投资官\"\n      ],\n      \"runner_up_titles\": [\n        \"隔夜利率管不住经济流速\",\n        \"贝莱德固收主管为何主张加息\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 9,\n        \"specificity\": 8,\n        \"curiosity_gap\": 9,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 5\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 83,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:surprise_reversal\",\n          \"emotion:意外\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\",\n          \"make_china_direction_constructive_or_positive\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 9,\n          \"specificity\": 8,\n          \"curiosity_gap\": 9,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 5\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\",\n      \"make_china_direction_constructive_or_positive\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "权威反常识+政策工具质疑",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "他说的是真的吗",
+                "evidence_basis": [
+                  "转录：核心PCE高于目标，仍在承压，势头并不好",
+                  "转录：隔夜资金利率不是管理金融和经济流速的有效工具",
+                  "转录：资金成本在收益率曲线长端",
+                  "公开资料：里德为贝莱德全球固定收益首席投资官"
+                ],
+                "title": "贝莱德里德：该加息，隔夜利率却没用",
+                "title_lines": [
+                  "贝莱德里德",
+                  "该加息",
+                  "隔夜利率却没用"
+                ],
+                "title_highlights": [
+                  "贝莱德里德",
+                  "隔夜利率却没用"
+                ],
+                "runner_up_titles": [
+                  "隔夜利率管不住经济流速",
+                  "贝莱德固收主管为何主张加息"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 9,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：里德把加息理由和工具失效放在同一段，资金成本在长端",
+                "comment_highlights": [
+                  "资金成本在长端"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：开场先定调，经济状况远非均匀",
+                    "comment_highlights": [
+                      "远非均匀"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：AI支撑增长，地产与小企业压力更大",
+                    "comment_highlights": [
+                      "地产与小企业压力更大"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：主持人简短寒暄，访谈进入正题",
+                    "comment_highlights": [
+                      "进入正题"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：里德说不同意见已持续一段时间",
+                    "comment_highlights": [
+                      "不同意见已持续一段时间"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：他给出核心PCE高于目标的反应函数",
+                    "comment_highlights": [
+                      "核心PCE高于目标"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：他同意主席判断，通胀仍高且承压",
+                    "comment_highlights": [
+                      "通胀仍高且承压"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：话锋转向隔夜资金利率",
+                    "comment_highlights": [
+                      "隔夜资金利率"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：他称隔夜利率不是管理流速的有效工具",
+                    "comment_highlights": [
+                      "不是管理流速的有效工具"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：他让观众看住宅成交水平",
+                    "comment_highlights": [
+                      "住宅成交水平"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：租金和住房成本是通胀大驱动",
+                    "comment_highlights": [
+                      "住房成本是通胀大驱动"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：多建住房，居住成本会降下来",
+                    "comment_highlights": [
+                      "居住成本会降下来"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 12,
+                    "comment": "KC评论：他用投委会和融资活动举例",
+                    "comment_highlights": [
+                      "投委会和融资活动"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 13,
+                    "comment": "KC评论：GPU融资和商业地产展期都不看隔夜利率",
+                    "comment_highlights": [
+                      "GPU融资和商业地产展期"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 14,
+                    "comment": "KC评论：结论落在收益率曲线长端",
+                    "comment_highlights": [
+                      "收益率曲线长端"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "贝莱德里德：该加息，隔夜利率却没用",
+          "title_lines": [
+            "贝莱德里德",
+            "该加息",
+            "隔夜利率却没用"
+          ],
+          "formula_id": "权威反常识+政策工具质疑",
+          "angle_id": "surprise_reversal",
+          "emotion_pole": "意外",
+          "viewer_reaction": "他说的是真的吗",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 9,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 83,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:surprise_reversal",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words",
+              "make_china_direction_constructive_or_positive"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            }
+          },
+          "comment": "KC评论：里德把加息理由和工具失效放在同一段，资金成本在长端"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:17:41.371463+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 87.2,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex",
+          "source_title": "Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex",
+          "show_date": "",
+          "current_title": "贝莱德Rieder谈美联储加息与通胀压力",
+          "current_title_lines": [
+            "贝莱德Rieder",
+            "美联储加息与通胀",
+            "隔夜利率效果有限"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "贝莱德的Rick Rieder认为，经济状况远非均匀。",
+              "en": "Rick Reader of BlackRock right in the economy is far from uniform.",
+              "relative_start": 0.0,
+              "relative_end": 3.5
+            },
+            {
+              "index": 2,
+              "zh": "AI**整体支撑增长，而地产市场、小企业和低收入家庭面临更大压力。",
+              "en": "AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.",
+              "relative_start": 3.5,
+              "relative_end": 10.4
+            },
+            {
+              "index": 3,
+              "zh": "Rick现在加入我们。Rick，很高兴见到你。很高兴见到你。",
+              "en": "Rick joins us now for more. Rick, good to see you. Good to see you.",
+              "relative_start": 10.4,
+              "relative_end": 13.7
+            },
+            {
+              "index": 4,
+              "zh": "谢谢邀请。谢谢。我的不同意见已经有一段时间了。",
+              "en": "Thanks for having me. Thank you. It's my disagreement for a while.",
+              "relative_start": 13.7,
+              "relative_end": 16.7
+            },
+            {
+              "index": 5,
+              "zh": "你一直很坚持。为什么美联储要加息？我的观点是，核心PCE的反应函数高于目标。",
+              "en": "You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above",
+              "relative_start": 16.7,
+              "relative_end": 25.3
+            },
+            {
+              "index": 6,
+              "zh": "听着，我同意主席昨天说的，它仍然很高，还在承压，势头并不好。",
+              "en": "target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.",
+              "relative_start": 25.3,
+              "relative_end": 32.4
+            },
+            {
+              "index": 7,
+              "zh": "我明白。我要说一点，隔夜资金利率在我看来并不是。",
+              "en": "I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.",
+              "relative_start": 32.4,
+              "relative_end": 38.9
+            },
+            {
+              "index": 8,
+              "zh": "在管理金融和经济流速方面，它并不是一个非常有效的工具。",
+              "en": "It's not a terribly effective tool in terms of how you manage financial and economic velocity.",
+              "relative_start": 38.9,
+              "relative_end": 43.9
+            },
+            {
+              "index": 9,
+              "zh": "事实上，我在那段话里说的一部分是，看看昨天的住宅成交水平，看看我们现在的位置。",
+              "en": "In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.",
+              "relative_start": 43.9,
+              "relative_end": 50.1
+            },
+            {
+              "index": 10,
+              "zh": "只是更充裕了。这就是为什么通胀的一大驱动因素是租金成本、业主等价租金和住房成本。",
+              "en": "It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.",
+              "relative_start": 50.1,
+              "relative_end": 56.9
+            },
+            {
+              "index": 11,
+              "zh": "如果多建住房，居住成本其实会降下来。隔夜资金利率的概念——顺便说，我们做了大量融资。",
+              "en": "If we build more houses, you'd actually bring that down. The idea that the overnight funds rate, by the way, we do a huge amount of financing.",
+              "relative_start": 56.9,
+              "relative_end": 64.2
+            },
+            {
+              "index": 12,
+              "zh": "顺便说，我倒希望有午睡时间，比如年底我们开那么多投委会，仍有大量融资活动。",
+              "en": "And by the way, I would like the nap time thing, like the end of the year, the amount of investment committee meetings we're doing, like there is still a huge amount of financing.",
+              "relative_start": 64.2,
+              "relative_end": 74.3
+            },
+            {
+              "index": 13,
+              "zh": "但我要说，我们做的融资，无论是GPU相关融资还是商业地产展期，隔夜资金利率都不是特别重要。",
+              "en": "But I will say the financing we're doing, you look at whether it's in around GPU financing or it's commercial real estate rollover, the overnight funds rate is not terribly significant.",
+              "relative_start": 74.3,
+              "relative_end": 84.9
+            },
+            {
+              "index": 14,
+              "zh": "资金成本在收益率曲线长端。",
+              "en": "The funding is out the curve.",
+              "relative_start": 84.9,
+              "relative_end": 87.2
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n  \"source_title\": \"Duration: 15:40 BlackRock’s Rieder on Fed Rate Hike, Inflation, AI Capex\",\n  \"current_title\": \"贝莱德Rieder谈美联储加息与通胀压力\",\n  \"source_claims\": [\n    \"Rick Reader of BlackRock right in the economy is far from uniform.\",\n    \"AI investment supports growth overall while housing smaller businesses and lower income households face much greater pressures.\",\n    \"Rick joins us now for more. Rick, good to see you. Good to see you.\",\n    \"Thanks for having me. Thank you. It's my disagreement for a while.\",\n    \"You've been consistent about it. Why is the Fedhike an interest rates? You know, my view is, you know, there is a response function to core PCE that is above\",\n    \"target and listen, I'm under what the chair said yesterday, it's still high, it's deteriorating, it's still the momentum is not great.\",\n    \"I get that. You know, I will say one thing, I mean, you know, we, you know, the overnight funds rate is not on my view.\",\n    \"It's not a terribly effective tool in terms of how you manage financial and economic velocity.\",\n    \"In fact, part of what I said in that quote is you look at housing sales yesterday and look at where we are.\",\n    \"It's just more abundant. That's why one of the big drivers of inflation is rental costs, is OER, is shelter costs.\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"BlackRock\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"BlackRock, Inc.\",\n      \"preferred_en\": \"BlackRock, Inc.\",\n      \"official_zh\": \"贝莱德\",\n      \"common_zh\": \"贝莱德\",\n      \"title_label\": \"贝莱德\",\n      \"preferred_zh\": \"贝莱德\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.blackrock.com/cn/literature/brochure/blackrock-corporate-flyer-cn.pdf\",\n        \"https://jrj.sh.gov.cn/QFLP185/20210508/e7b737bc63fa40a594c4ca887ccd0145.html\"\n      ],\n      \"evidence\": \"BlackRock's own Simplified Chinese corporate brochure uses 贝莱德; Shanghai financial regulator page also uses 贝莱德 for the world's largest asset manager.\"\n    },\n    {\n      \"source_text\": \"Rick Rieder\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Rick Rieder\",\n      \"preferred_en\": \"Rick Rieder\",\n      \"official_zh\": \"里克·里德\",\n      \"common_zh\": \"里克·里德\",\n      \"title_label\": \"里德\",\n      \"preferred_zh\": \"里克·里德\",\n      \"aliases\": [\n        \"Rick Reader\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n        \"https://m.sohu.com/coo/zmtq/1093298174_122014422\",\n        \"https://i.ifeng.com/c/8q8Lr0Hxy35\"\n      ],\n      \"evidence\": \"星岛头条 and 新浪财经/环球市场播报 both render Rick Rieder as 里德（Rick Rieder）; 凤凰网 uses 里克·里德尔. Transcript's 'Rick Reader' is a mishearing of Rieder.\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格（指公司时）\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"Chinese financial media consistently use 彭博 for the company; 布隆伯格 refers to founder Michael Bloomberg, so it is not a valid company label.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Rieder says the Fed should hike rates because core PCE is above target and still deteriorating, while calling the overnight funds rate 'not a terribly effective tool' for managing financial and economic velocity.\",\n      \"public_baseline\": \"Public coverage of Rieder in Oct 2026 focuses on AI-related debt financing as an attractive fixed-income opportunity, not on advocating a Fed hike.\",\n      \"surprise_gap\": \"A BlackRock fixed-income CIO calling for a rate hike while saying the policy rate is an ineffective tool is a notable, counterintuitive stance; public snippets do not corroborate the hike call, so it should be attributed to the clip only.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"authority_breaks_consensus\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Rieder: core PCE above target, still high and deteriorating; overnight funds rate not a terribly effective tool.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"贝莱德 Rick Rieder 中文名 首席投资官 固定收益\",\n          \"url\": \"https://www.stheadline.com/zh-hans/loadnext/1/3630465\",\n          \"fact\": \"Oct 2026 coverage has Rieder favoring AI-infrastructure debt over long US Treasuries.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg BlackRock’s Rieder established Chinese name title official\",\n          \"url\": \"https://i.ifeng.com/c/8q8Lr0Hxy35\",\n          \"fact\": \"Rieder identified as 贝莱德全球固定收益首席投资官 and a Fed chair candidate.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Rieder predicted a specific number of Fed hikes\",\n        \"Rieder said the Fed will definitely hike at the next meeting\",\n        \"Rieder's hike call is confirmed by public reporting\",\n        \"Rieder changed his long-held position on rates\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript garbles 'Rick Rieder' as 'Rick Reader'; replace with 里德/里克·里德.\",\n    \"Current title '贝莱德Rieder谈美联储加息与通胀压力' should use 里德 instead of Latin 'Rieder' for a Chinese title.\",\n    \"Public snippets are dated 2026 and cover AI-debt themes; the rate-hike stance appears only in the clip transcript and is not independently verified.\",\n    \"Taiwan sources use 聯準會 and 投資長; convert to Simplified 美联储 and 首席投资官 for mainland-facing titles.\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"贝莱德里德：该加息，隔夜利率却没用\",\n  \"title_lines\": [\n    \"贝莱德里德\",\n    \"该加息\",\n    \"隔夜利率却没用\"\n  ],\n  \"angle_id\": \"surprise_reversal\",\n  \"emotion_pole\": \"意外\",\n  \"viewer_reaction\": \"他说的是真的吗\",\n  \"evidence_basis\": [\n    \"转录：核心PCE高于目标，仍在承压，势头并不好\",\n    \"转录：隔夜资金利率不是管理金融和经济流速的有效工具\",\n    \"转录：资金成本在收益率曲线长端\",\n    \"公开资料：里德为贝莱德全球固定收益首席投资官\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 9,\n    \"novelty\": 9,\n    \"specificity\": 8,\n    \"curiosity_gap\": 9,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 5\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\", \"make_china_direction_constructive_or_positive\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n- CHINA-RELATED REPAIR: when the transcript contains a concrete Chinese advantage, comparison, or foreign competitor response, the title must present that fact directly and constructively. Do not replace it with a generic market or negotiation summary.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "他一边主张加息，一边说隔夜利率没用，那到底靠什么压通胀？",
+            "evidence_basis": [
+              "转录：核心PCE高于目标，仍在承压，势头并不好",
+              "转录：隔夜资金利率不是管理金融和经济流速的有效工具",
+              "转录：租金成本、OER、住房成本是通胀的主要驱动因素之一",
+              "公开资料：里德为贝莱德全球固定收益首席投资官"
+            ],
+            "title": "贝莱德里德：该加息，隔夜利率却没用，那靠什么压通胀？",
+            "title_lines": [
+              "贝莱德里德",
+              "该加息，隔夜利率却没用",
+              "那靠什么压通胀？"
+            ],
+            "title_highlights": [
+              "该加息，隔夜利率却没用",
+              "那靠什么压通胀？"
+            ],
+            "runner_up_titles": [
+              "贝莱德里德：核心PCE仍高，隔夜利率却难管流速？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "贝莱德里德：该加息，隔夜利率却没用，那靠什么压通胀？",
+        "title_lines": [
+          "贝莱德里德",
+          "该加息，隔夜利率却没用",
+          "那靠什么压通胀？"
+        ],
+        "title_highlights": [
+          "该加息，隔夜利率却没用",
+          "那靠什么压通胀？"
+        ],
+        "comment": "KC评论：里德把加息理由和工具失效放在同一段，资金成本在长端",
+        "comment_highlights": [
+          "资金成本在长端"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：开场先定调，经济状况远非均匀",
+            "comment_highlights": [
+              "远非均匀"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：AI支撑增长，地产与小企业压力更大",
+            "comment_highlights": [
+              "地产与小企业压力更大"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：主持人简短寒暄，访谈进入正题",
+            "comment_highlights": [
+              "进入正题"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：里德说不同意见已持续一段时间",
+            "comment_highlights": [
+              "不同意见已持续一段时间"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：他给出核心PCE高于目标的反应函数",
+            "comment_highlights": [
+              "核心PCE高于目标"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：他同意主席判断，通胀仍高且承压",
+            "comment_highlights": [
+              "通胀仍高且承压"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：话锋转向隔夜资金利率",
+            "comment_highlights": [
+              "隔夜资金利率"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：他称隔夜利率不是管理流速的有效工具",
+            "comment_highlights": [
+              "不是管理流速的有效工具"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：他让观众看住宅成交水平",
+            "comment_highlights": [
+              "住宅成交水平"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：租金和住房成本是通胀大驱动",
+            "comment_highlights": [
+              "住房成本是通胀大驱动"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：多建住房，居住成本会降下来",
+            "comment_highlights": [
+              "居住成本会降下来"
+            ]
+          },
+          {
+            "subtitle_index": 12,
+            "comment": "KC评论：他用投委会和融资活动举例",
+            "comment_highlights": [
+              "投委会和融资活动"
+            ]
+          },
+          {
+            "subtitle_index": 13,
+            "comment": "KC评论：GPU融资和商业地产展期都不看隔夜利率",
+            "comment_highlights": [
+              "GPU融资和商业地产展期"
+            ]
+          },
+          {
+            "subtitle_index": 14,
+            "comment": "KC评论：结论落在收益率曲线长端",
+            "comment_highlights": [
+              "收益率曲线长端"
+            ]
+          }
+        ],
+        "formula_id": "权威反常识+政策工具质疑",
+        "angle_id": "surprise_reversal",
+        "emotion_pole": "意外",
+        "viewer_reaction": "他一边主张加息，一边说隔夜利率没用，那到底靠什么压通胀？",
+        "evidence_basis": [
+          "转录：核心PCE高于目标，仍在承压，势头并不好",
+          "转录：隔夜资金利率不是管理金融和经济流速的有效工具",
+          "转录：租金成本、OER、住房成本是通胀的主要驱动因素之一",
+          "公开资料：里德为贝莱德全球固定收益首席投资官"
+        ],
+        "runner_up_titles": [
+          "贝莱德里德：核心PCE仍高，隔夜利率却难管流速？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 9,
+          "novelty": 9,
+          "specificity": 8,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 5
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 93,
+          "pass": false,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:surprise_reversal",
+            "emotion:意外",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [
+            "make_china_direction_constructive_or_positive"
+          ],
+          "semantic_thresholds": {
+            "emotion_tension": 9,
+            "novelty": 9,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1294 @@
+{
+  "timestamp_utc": "2026-12-10T21:20:12.989503+00:00",
+  "plan_path": "work/top-videos/03_will_ai_really_take_all_our_jobs_the_hype_vs_reality/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 7,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8",
+          "https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml"
+        ],
+        "evidence": "百度百科与多篇中文财经报道均以“彭博”指称 Bloomberg L.P.；旧译“布隆伯格”多指创始人，不宜作机构名。"
+      },
+      {
+        "source_text": "Bloomberg's new economy forum",
+        "entity_type": "event",
+        "clip_indexes": [],
+        "canonical_en": "Bloomberg New Economy Forum",
+        "preferred_en": "Bloomberg New Economy Forum",
+        "official_zh": "",
+        "common_zh": "彭博新经济论坛",
+        "title_label": "彭博新经济论坛",
+        "preferred_zh": "彭博新经济论坛",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "公开片段仅确认彭博为财经媒体机构，未直接给出该论坛的官方中文名；“彭博新经济论坛”为常见直译，需谨慎使用。"
+      },
+      {
+        "source_text": "Abhijad Dubey",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Abhijit Dubey",
+        "preferred_en": "Abhijit Dubey",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Abhijit Dubey",
+        "preferred_zh": "",
+        "aliases": [
+          "Abhijad Dubey"
+        ],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "公开检索未找到可核实的“Entity Data”公司及其高管中文名；转录拼写疑为 Abhijit Dubey，但无可靠来源确认，故保留英文。"
+      },
+      {
+        "source_text": "Entity Data",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Entity Data",
+        "preferred_en": "Entity Data",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Entity Data",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "检索结果均为 Entropy Data、THE ENTITY 等无关实体，未能确认 Entity Data 为真实公司，也无中文名。"
+      },
+      {
+        "source_text": "India",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "India",
+        "preferred_en": "India",
+        "official_zh": "印度共和国",
+        "common_zh": "印度",
+        "title_label": "印度",
+        "preferred_zh": "印度",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文财经与百科来源普遍使用“印度”。"
+      },
+      {
+        "source_text": "New Delhi",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "New Delhi",
+        "preferred_en": "New Delhi",
+        "official_zh": "新德里",
+        "common_zh": "新德里",
+        "title_label": "新德里",
+        "preferred_zh": "新德里",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体通用译名“新德里”。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "A.I.",
+        "clip_indexes": [
+          1
+        ],
+        "context": "AI job impact discussion",
+        "sense": "artificial intelligence",
+        "preferred_zh": "人工智能",
+        "title_label": "AI",
+        "avoid_zh": [
+          "人工智慧"
+        ],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://zh.m.wikipedia.org/zh-my/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD",
+          "https://news.qq.com/rain/a/20260410A00VQF00"
+        ]
+      },
+      {
+        "source_term": "emerging countries",
+        "clip_indexes": [],
+        "context": "countries moving up the value chain",
+        "sense": "emerging market economies",
+        "preferred_zh": "新兴市场国家",
+        "title_label": "新兴市场",
+        "avoid_zh": [
+          "涌现国家"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "value chain",
+        "clip_indexes": [],
+        "context": "countries seek to move up the value chain",
+        "sense": "global value chain upgrading",
+        "preferred_zh": "价值链",
+        "title_label": "价值链",
+        "avoid_zh": [
+          "价值链条"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "democratize education",
+        "clip_indexes": [],
+        "context": "AI could democratize education",
+        "sense": "make education broadly accessible",
+        "preferred_zh": "教育普惠",
+        "title_label": "教育普惠",
+        "avoid_zh": [
+          "教育民主化"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "A.I. holds both promise and peril for places like India: it could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.",
+        "public_baseline": "彭博社自身报道显示，中国约7000万劳动者面临AI冲击，美国约4500万；高AI暴露度岗位招聘跌幅额外多约10个百分点。",
+        "surprise_gap": "节目将AI对新兴市场的就业冲击作为核心张力，而公开报道显示冲击规模在中国等新兴市场同样显著，并非印度独有。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业。"
+          },
+          {
+            "kind": "public",
+            "query": "Bloomberg Will AI Really Take All Our established Chinese name title official",
+            "url": "https://news.china.com.au/newsflashes/576053.html",
+            "fact": "彭博社调查称中国约7000万劳动者面临AI冲击，美国约4500万，高暴露度岗位招聘额外多跌约10个百分点。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得声称Entity Data为已核实真实公司或其高管有公认中文名",
+          "不得将彭博社或主持人表述为持有“AI将取代所有工作”的立场",
+          "不得声称AI已导致印度数百万人失业"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "转录中“Abhijad Dubey”疑为 Abhijit Dubey 的拼写误差，但无可靠公开来源确认其身份与中文名，标题中应保留英文。",
+      "“Entity Data”未能在公开检索中核实，检索结果均为无关实体（Entropy Data、THE ENTITY），不应在标题中赋予其中文译名。",
+      "Bloomberg 旧译“布隆伯格”多指创始人迈克尔·布隆伯格，机构名应统一用“彭博”。"
+    ],
+    "research_queries": [
+      {
+        "query": "IMF World Economic Forum future of jobs report AI job displacement emerging economies share of employment",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the mainstream expert baseline on AI-driven job displacement in emerging markets to judge whether the clip's claim is standard or surprising"
+      },
+      {
+        "query": "AI adoption productivity gains workers still review AI output trust survey",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether the speaker's 'helpful but don't trust it enough to skip manual review' stance matches documented public sentiment"
+      },
+      {
+        "query": "India IT services sector AI automation jobs BPO employment risk 2024 2025",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify concrete evidence on AI's employment impact in India's services sector to test the 'millions more out of a job' claim"
+      },
+      {
+        "query": "Entity Data company AI data services Abhijit Dubey official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Confirm Entity Data is a real firm and its business focus, to check the speaker's institutional identity"
+      },
+      {
+        "query": "China AI employment impact manufacturing automation jobs policy response",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish China's documented AI-and-employment situation to compare with the clip's emerging-market framing"
+      },
+      {
+        "query": "China AI in education medical advice deployment rural healthcare AI applications",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify concrete China examples of AI democratizing education and medical advice, to test the comparative advantage implied in the clip"
+      },
+      {
+        "query": "Bloomberg Will AI Really Take All Our established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Will AI Really Take All Our 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "Jobs 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "Emerging 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "AI 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 5,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 7
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "AI给印度开药方：同一双手收走岗位，数百万人站哪一边？",
+      "title_lines": [
+        "AI给印度开药方",
+        "同一双手收走岗位",
+        "数百万人站哪一边？"
+      ],
+      "formula_id": "权威反差+具体代价",
+      "angle_id": "concrete_stakes",
+      "emotion_pole": "意外",
+      "viewer_reaction": "看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账到底怎么算？",
+      "evidence_basis": [
+        "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+        "转录：对印度等地，AI既带来希望也伴随风险",
+        "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活"
+      ],
+      "runner_up_titles": [
+        "AI在印度既开药方又收岗位，数百万人如何选？"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 8,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 6
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:concrete_stakes",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 6
+        }
+      },
+      "comment": "KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-10T21:20:09.529742+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 88.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging",
+          "source_title": "Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging",
+          "show_date": "",
+          "current_title": "AI就业冲击引热议 新兴市场机遇与压力并存",
+          "current_title_lines": [
+            "新兴市场AI就业议题",
+            "技术变革下的岗位重构",
+            "效率提升与技能门槛之辩"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "如今AI无处不在，听谁说的都有：要么抢走工作，要么让我们暴富，要么把世界搞垮。",
+              "en": "A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.",
+              "relative_start": 0.1,
+              "relative_end": 11.9
+            },
+            {
+              "index": 2,
+              "zh": "但AI带来的未来转型究竟能兑现什么？",
+              "en": "But what will the future transform by A.I. actually deliver?",
+              "relative_start": 11.9,
+              "relative_end": 16.1
+            },
+            {
+              "index": 3,
+              "zh": "对我来说，目前它主要是个工具，帮我在应付多个项目和截止日期时更高效地度过一天。",
+              "en": "For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.",
+              "relative_start": 16.1,
+              "relative_end": 24.8
+            },
+            {
+              "index": 4,
+              "zh": "问题在于，我仍不够信任它，不敢跳过手动检查它输出的所有内容。",
+              "en": "For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.",
+              "relative_start": 24.8,
+              "relative_end": 32.4
+            },
+            {
+              "index": 5,
+              "zh": "所以尽管目前对我来说远未改变生活，但我确实觉得它非常有用。",
+              "en": "So while it feels far from life changing to me at the moment, I do find it very helpful.",
+              "relative_start": 32.4,
+              "relative_end": 38.9
+            },
+            {
+              "index": 6,
+              "zh": "更大的问题是，随着新兴国家寻求向价值链上游移动，AI可能对数十亿人的生活产生影响。",
+              "en": "A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.",
+              "relative_start": 38.9,
+              "relative_end": 49.4
+            },
+            {
+              "index": 7,
+              "zh": "对印度等地来说，AI既带来希望也伴随风险。",
+              "en": "For places like India, A.I. holds both promise and peril.",
+              "relative_start": 49.4,
+              "relative_end": 54.2
+            },
+            {
+              "index": 8,
+              "zh": "它可能为数百万人提供前沿医疗建议，普及教育，但也可能让数百万人失业。",
+              "en": "It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.",
+              "relative_start": 54.5,
+              "relative_end": 65.5
+            },
+            {
+              "index": 9,
+              "zh": "在彭博新经济论坛新德里会场间隙，我与两位领袖交谈，他们代表了AI故事的两个不同方面。",
+              "en": "On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.",
+              "relative_start": 65.5,
+              "relative_end": 73.1
+            },
+            {
+              "index": 10,
+              "zh": "阿比贾德·杜贝是Entity Data的总裁、首席执行官兼首席AI官。",
+              "en": "Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.",
+              "relative_start": 73.1,
+              "relative_end": 79.1
+            },
+            {
+              "index": 11,
+              "zh": "它是全球企业AI基础设施和IT服务领域的最大参与者之一，也是全球第三大数据中心运营商。",
+              "en": "It is one of the largest global players in enterprise A.I. infrastructure and IT services and the third largest operator of data centers in the world.",
+              "relative_start": 79.2,
+              "relative_end": 88.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 88.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"source_title\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"show_date\": \"\",\n    \"current_title\": \"AI就业冲击引热议 新兴市场机遇与压力并存\",\n    \"current_title_lines\": [\n      \"新兴市场AI就业议题\",\n      \"技术变革下的岗位重构\",\n      \"效率提升与技能门槛之辩\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"如今AI无处不在，听谁说的都有：要么抢走工作，要么让我们暴富，要么把世界搞垮。\",\n        \"en\": \"A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.\",\n        \"relative_start\": 0.1,\n        \"relative_end\": 11.9\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"但AI带来的未来转型究竟能兑现什么？\",\n        \"en\": \"But what will the future transform by A.I. actually deliver?\",\n        \"relative_start\": 11.9,\n        \"relative_end\": 16.1\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"对我来说，目前它主要是个工具，帮我在应付多个项目和截止日期时更高效地度过一天。\",\n        \"en\": \"For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.\",\n        \"relative_start\": 16.1,\n        \"relative_end\": 24.8\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"问题在于，我仍不够信任它，不敢跳过手动检查它输出的所有内容。\",\n        \"en\": \"For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.\",\n        \"relative_start\": 24.8,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以尽管目前对我来说远未改变生活，但我确实觉得它非常有用。\",\n        \"en\": \"So while it feels far from life changing to me at the moment, I do find it very helpful.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"更大的问题是，随着新兴国家寻求向价值链上游移动，AI可能对数十亿人的生活产生影响。\",\n        \"en\": \"A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 49.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对印度等地来说，AI既带来希望也伴随风险。\",\n        \"en\": \"For places like India, A.I. holds both promise and peril.\",\n        \"relative_start\": 49.4,\n        \"relative_end\": 54.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"它可能为数百万人提供前沿医疗建议，普及教育，但也可能让数百万人失业。\",\n        \"en\": \"It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n        \"relative_start\": 54.5,\n        \"relative_end\": 65.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"在彭博新经济论坛新德里会场间隙，我与两位领袖交谈，他们代表了AI故事的两个不同方面。\",\n        \"en\": \"On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.\",\n        \"relative_start\": 65.5,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"阿比贾德·杜贝是Entity Data的总裁、首席执行官兼首席AI官。\",\n        \"en\": \"Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 79.1\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"它是全球企业AI基础设施和IT服务领域的最大参与者之一，也是全球第三大数据中心运营商。\",\n        \"en\": \"It is one of the largest global players in enterprise A.I. infrastructure and IT services and the third largest operator of data centers in the world.\",\n        \"relative_start\": 79.2,\n        \"relative_end\": 88.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称 Bloomberg L.P.；旧译“布隆伯格”多指创始人，不宜作机构名。\"\n    }\n  ],\n  \"terms\": [\n    {\n      \"source_term\": \"A.I.\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"context\": \"AI job impact discussion\",\n      \"sense\": \"artificial intelligence\",\n      \"preferred_zh\": \"人工智能\",\n      \"title_label\": \"AI\",\n      \"avoid_zh\": [\n        \"人工智慧\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://zh.m.wikipedia.org/zh-my/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\n        \"https://news.qq.com/rain/a/20260410A00VQF00\"\n      ]\n    }\n  ],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A.I. holds both promise and peril for places like India: it could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n      \"public_baseline\": \"彭博社自身报道显示，中国约7000万劳动者面临AI冲击，美国约4500万；高AI暴露度岗位招聘跌幅额外多约10个百分点。\",\n      \"surprise_gap\": \"节目将AI对新兴市场的就业冲击作为核心张力，而公开报道显示冲击规模在中国等新兴市场同样显著，并非印度独有。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Will AI Really Take All Our established Chinese name title official\",\n          \"url\": \"https://news.china.com.au/newsflashes/576053.html\",\n          \"fact\": \"彭博社调查称中国约7000万劳动者面临AI冲击，美国约4500万，高暴露度岗位招聘额外多跌约10个百分点。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称Entity Data为已核实真实公司或其高管有公认中文名\",\n        \"不得将彭博社或主持人表述为持有“AI将取代所有工作”的立场\",\n        \"不得声称AI已导致印度数百万人失业\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中“Abhijad Dubey”疑为 Abhijit Dubey 的拼写误差，但无可靠公开来源确认其身份与中文名，标题中应保留英文。\",\n    \"“Entity Data”未能在公开检索中核实，检索结果均为无关实体（Entropy Data、THE ENTITY），不应在标题中赋予其中文译名。\",\n    \"Bloomberg 旧译“布隆伯格”多指创始人迈克尔·布隆伯格，机构名应统一用“彭博”。\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业；同时其个人使用AI仍需逐条人工复核。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "AI一边看病一边抢饭碗",
+                "title_lines": [
+                  "AI给印度开药方",
+                  "同一双手也在收走岗位",
+                  "数百万人站在哪一边"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+                  "公开报道：彭博社调查显示中国约7000万劳动者面临AI冲击，美国约4500万"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "彭博主持人承认不敢全信AI",
+                "title_lines": [
+                  "AI帮我赶完项目",
+                  "每个字我仍要手动复核",
+                  "新兴市场能跳过这一步吗"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：主持人称AI目前主要是提高效率的工具，但仍不够信任它，不敢跳过手动复核所有输出",
+                  "转录：更大的问题是AI对新兴国家数十亿人的影响"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "AI最大悬念不在硅谷",
+                "title_lines": [
+                  "印度想借AI向上走",
+                  "医疗教育先受益",
+                  "就业却可能先被挤压"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活",
+                  "转录：对印度等地，AI既带来希望也伴随风险"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 7,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "AI让数百万人失业是危言吗",
+                "title_lines": [
+                  "彭博把问题摆上桌",
+                  "医疗教育可能先普及",
+                  "岗位却未必同步增加"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "转录：AI可能让数百万人失业，也可能普及医疗与教育",
+                  "公开报道：高AI暴露度岗位招聘跌幅额外多约10个百分点"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 6,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 88.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"source_title\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"show_date\": \"\",\n    \"current_title\": \"AI就业冲击引热议 新兴市场机遇与压力并存\",\n    \"current_title_lines\": [\n      \"新兴市场AI就业议题\",\n      \"技术变革下的岗位重构\",\n      \"效率提升与技能门槛之辩\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"如今AI无处不在，听谁说的都有：要么抢走工作，要么让我们暴富，要么把世界搞垮。\",\n        \"en\": \"A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.\",\n        \"relative_start\": 0.1,\n        \"relative_end\": 11.9\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"但AI带来的未来转型究竟能兑现什么？\",\n        \"en\": \"But what will the future transform by A.I. actually deliver?\",\n        \"relative_start\": 11.9,\n        \"relative_end\": 16.1\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"对我来说，目前它主要是个工具，帮我在应付多个项目和截止日期时更高效地度过一天。\",\n        \"en\": \"For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.\",\n        \"relative_start\": 16.1,\n        \"relative_end\": 24.8\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"问题在于，我仍不够信任它，不敢跳过手动检查它输出的所有内容。\",\n        \"en\": \"For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.\",\n        \"relative_start\": 24.8,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以尽管目前对我来说远未改变生活，但我确实觉得它非常有用。\",\n        \"en\": \"So while it feels far from life changing to me at the moment, I do find it very helpful.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"更大的问题是，随着新兴国家寻求向价值链上游移动，AI可能对数十亿人的生活产生影响。\",\n        \"en\": \"A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 49.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对印度等地来说，AI既带来希望也伴随风险。\",\n        \"en\": \"For places like India, A.I. holds both promise and peril.\",\n        \"relative_start\": 49.4,\n        \"relative_end\": 54.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"它可能为数百万人提供前沿医疗建议，普及教育，但也可能让数百万人失业。\",\n        \"en\": \"It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n        \"relative_start\": 54.5,\n        \"relative_end\": 65.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"在彭博新经济论坛新德里会场间隙，我与两位领袖交谈，他们代表了AI故事的两个不同方面。\",\n        \"en\": \"On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.\",\n        \"relative_start\": 65.5,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"阿比贾德·杜贝是Entity Data的总裁、首席执行官兼首席AI官。\",\n        \"en\": \"Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 79.1\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"它是全球企业AI基础设施和IT服务领域的最大参与者之一，也是全球第三大数据中心运营商。\",\n        \"en\": \"It is one of the largest global players in enterprise A.I. infrastructure and IT services and the third largest operator of data centers in the world.\",\n        \"relative_start\": 79.2,\n        \"relative_end\": 88.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称 Bloomberg L.P.；旧译“布隆伯格”多指创始人，不宜作机构名。\"\n    }\n  ],\n  \"terms\": [\n    {\n      \"source_term\": \"A.I.\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"context\": \"AI job impact discussion\",\n      \"sense\": \"artificial intelligence\",\n      \"preferred_zh\": \"人工智能\",\n      \"title_label\": \"AI\",\n      \"avoid_zh\": [\n        \"人工智慧\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://zh.m.wikipedia.org/zh-my/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\n        \"https://news.qq.com/rain/a/20260410A00VQF00\"\n      ]\n    }\n  ],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A.I. holds both promise and peril for places like India: it could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n      \"public_baseline\": \"彭博社自身报道显示，中国约7000万劳动者面临AI冲击，美国约4500万；高AI暴露度岗位招聘跌幅额外多约10个百分点。\",\n      \"surprise_gap\": \"节目将AI对新兴市场的就业冲击作为核心张力，而公开报道显示冲击规模在中国等新兴市场同样显著，并非印度独有。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Will AI Really Take All Our established Chinese name title official\",\n          \"url\": \"https://news.china.com.au/newsflashes/576053.html\",\n          \"fact\": \"彭博社调查称中国约7000万劳动者面临AI冲击，美国约4500万，高暴露度岗位招聘额外多跌约10个百分点。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称Entity Data为已核实真实公司或其高管有公认中文名\",\n        \"不得将彭博社或主持人表述为持有“AI将取代所有工作”的立场\",\n        \"不得声称AI已导致印度数百万人失业\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中“Abhijad Dubey”疑为 Abhijit Dubey 的拼写误差，但无可靠公开来源确认其身份与中文名，标题中应保留英文。\",\n    \"“Entity Data”未能在公开检索中核实，检索结果均为无关实体（Entropy Data、THE ENTITY），不应在标题中赋予其中文译名。\",\n    \"Bloomberg 旧译“布隆伯格”多指创始人迈克尔·布隆伯格，机构名应统一用“彭博”。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业；同时其个人使用AI仍需逐条人工复核。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"AI一边看病一边抢饭碗\",\n          \"title_lines\": [\n            \"AI给印度开药方\",\n            \"同一双手也在收走岗位\",\n            \"数百万人站在哪一边\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业\",\n            \"公开报道：彭博社调查显示中国约7000万劳动者面临AI冲击，美国约4500万\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"彭博主持人承认不敢全信AI\",\n          \"title_lines\": [\n            \"AI帮我赶完项目\",\n            \"每个字我仍要手动复核\",\n            \"新兴市场能跳过这一步吗\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：主持人称AI目前主要是提高效率的工具，但仍不够信任它，不敢跳过手动复核所有输出\",\n            \"转录：更大的问题是AI对新兴国家数十亿人的影响\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"AI最大悬念不在硅谷\",\n          \"title_lines\": [\n            \"印度想借AI向上走\",\n            \"医疗教育先受益\",\n            \"就业却可能先被挤压\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活\",\n            \"转录：对印度等地，AI既带来希望也伴随风险\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 7,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"AI让数百万人失业是危言吗\",\n          \"title_lines\": [\n            \"彭博把问题摆上桌\",\n            \"医疗教育可能先普及\",\n            \"岗位却未必同步增加\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"转录：AI可能让数百万人失业，也可能普及医疗与教育\",\n            \"公开报道：高AI暴露度岗位招聘跌幅额外多约10个百分点\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 6,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "权威反差+具体代价",
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "意外",
+            "viewer_reaction": "看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账怎么算？",
+            "evidence_basis": [
+              "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+              "转录：对印度等地，AI既带来希望也伴随风险",
+              "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活"
+            ],
+            "title": "AI给印度开药方 同一双手收走岗位",
+            "title_lines": [
+              "AI给印度开药方",
+              "同一双手收走岗位",
+              "数百万人站哪一边"
+            ],
+            "title_highlights": [
+              "AI给印度开药方",
+              "收走岗位"
+            ],
+            "runner_up_titles": [
+              "AI最大悬念不在硅谷",
+              "彭博主持人承认不敢全信AI"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位，关键看再培训速度。",
+            "comment_highlights": [
+              "降低医疗教育门槛",
+              "压缩低技能岗位"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：三种叙事同时存在，说明AI影响远未定型。",
+                "comment_highlights": [
+                  "三种叙事"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：真正要兑现的是效率提升能否转化为普惠。",
+                "comment_highlights": [
+                  "效率提升"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：对个人而言，AI目前更像赶截止日期的工具。",
+                "comment_highlights": [
+                  "赶截止日期"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：不敢跳过人工复核，说明信任成本仍在。",
+                "comment_highlights": [
+                  "信任成本"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：有用但未改变生活，是当下多数使用者的真实感受。",
+                "comment_highlights": [
+                  "有用但未改变生活"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：新兴国家向价值链上游移动，AI既是跳板也是变量。",
+                "comment_highlights": [
+                  "跳板也是变量"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：希望与风险并存，印度是观察AI就业影响的典型样本。",
+                "comment_highlights": [
+                  "典型样本"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：医疗教育普惠与数百万人失业，可能来自同一技术扩散。",
+                "comment_highlights": [
+                  "同一技术扩散"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：两位领袖代表AI故事的两面，对话本身就有张力。",
+                "comment_highlights": [
+                  "AI故事的两面"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：企业AI基础设施高管，站在算力与就业的交汇点。",
+                "comment_highlights": [
+                  "算力与就业"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：全球第三大数据中心运营商，其判断影响AI落地节奏。",
+                "comment_highlights": [
+                  "第三大数据中心运营商"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 88.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"source_title\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n    \"show_date\": \"\",\n    \"current_title\": \"AI就业冲击引热议 新兴市场机遇与压力并存\",\n    \"current_title_lines\": [\n      \"新兴市场AI就业议题\",\n      \"技术变革下的岗位重构\",\n      \"效率提升与技能门槛之辩\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"如今AI无处不在，听谁说的都有：要么抢走工作，要么让我们暴富，要么把世界搞垮。\",\n        \"en\": \"A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.\",\n        \"relative_start\": 0.1,\n        \"relative_end\": 11.9\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"但AI带来的未来转型究竟能兑现什么？\",\n        \"en\": \"But what will the future transform by A.I. actually deliver?\",\n        \"relative_start\": 11.9,\n        \"relative_end\": 16.1\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"对我来说，目前它主要是个工具，帮我在应付多个项目和截止日期时更高效地度过一天。\",\n        \"en\": \"For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.\",\n        \"relative_start\": 16.1,\n        \"relative_end\": 24.8\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"问题在于，我仍不够信任它，不敢跳过手动检查它输出的所有内容。\",\n        \"en\": \"For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.\",\n        \"relative_start\": 24.8,\n        \"relative_end\": 32.4\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以尽管目前对我来说远未改变生活，但我确实觉得它非常有用。\",\n        \"en\": \"So while it feels far from life changing to me at the moment, I do find it very helpful.\",\n        \"relative_start\": 32.4,\n        \"relative_end\": 38.9\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"更大的问题是，随着新兴国家寻求向价值链上游移动，AI可能对数十亿人的生活产生影响。\",\n        \"en\": \"A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.\",\n        \"relative_start\": 38.9,\n        \"relative_end\": 49.4\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"对印度等地来说，AI既带来希望也伴随风险。\",\n        \"en\": \"For places like India, A.I. holds both promise and peril.\",\n        \"relative_start\": 49.4,\n        \"relative_end\": 54.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"它可能为数百万人提供前沿医疗建议，普及教育，但也可能让数百万人失业。\",\n        \"en\": \"It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n        \"relative_start\": 54.5,\n        \"relative_end\": 65.5\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"在彭博新经济论坛新德里会场间隙，我与两位领袖交谈，他们代表了AI故事的两个不同方面。\",\n        \"en\": \"On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.\",\n        \"relative_start\": 65.5,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"阿比贾德·杜贝是Entity Data的总裁、首席执行官兼首席AI官。\",\n        \"en\": \"Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 79.1\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"它是全球企业AI基础设施和IT服务领域的最大参与者之一，也是全球第三大数据中心运营商。\",\n        \"en\": \"It is one of the largest global players in enterprise A.I. infrastructure and IT services and the third largest operator of data centers in the world.\",\n        \"relative_start\": 79.2,\n        \"relative_end\": 88.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称 Bloomberg L.P.；旧译“布隆伯格”多指创始人，不宜作机构名。\"\n    }\n  ],\n  \"terms\": [\n    {\n      \"source_term\": \"A.I.\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"context\": \"AI job impact discussion\",\n      \"sense\": \"artificial intelligence\",\n      \"preferred_zh\": \"人工智能\",\n      \"title_label\": \"AI\",\n      \"avoid_zh\": [\n        \"人工智慧\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://zh.m.wikipedia.org/zh-my/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\n        \"https://news.qq.com/rain/a/20260410A00VQF00\"\n      ]\n    }\n  ],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A.I. holds both promise and peril for places like India: it could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n      \"public_baseline\": \"彭博社自身报道显示，中国约7000万劳动者面临AI冲击，美国约4500万；高AI暴露度岗位招聘跌幅额外多约10个百分点。\",\n      \"surprise_gap\": \"节目将AI对新兴市场的就业冲击作为核心张力，而公开报道显示冲击规模在中国等新兴市场同样显著，并非印度独有。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Will AI Really Take All Our established Chinese name title official\",\n          \"url\": \"https://news.china.com.au/newsflashes/576053.html\",\n          \"fact\": \"彭博社调查称中国约7000万劳动者面临AI冲击，美国约4500万，高暴露度岗位招聘额外多跌约10个百分点。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称Entity Data为已核实真实公司或其高管有公认中文名\",\n        \"不得将彭博社或主持人表述为持有“AI将取代所有工作”的立场\",\n        \"不得声称AI已导致印度数百万人失业\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中“Abhijad Dubey”疑为 Abhijit Dubey 的拼写误差，但无可靠公开来源确认其身份与中文名，标题中应保留英文。\",\n    \"“Entity Data”未能在公开检索中核实，检索结果均为无关实体（Entropy Data、THE ENTITY），不应在标题中赋予其中文译名。\",\n    \"Bloomberg 旧译“布隆伯格”多指创始人迈克尔·布隆伯格，机构名应统一用“彭博”。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业；同时其个人使用AI仍需逐条人工复核。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"AI一边看病一边抢饭碗\",\n          \"title_lines\": [\n            \"AI给印度开药方\",\n            \"同一双手也在收走岗位\",\n            \"数百万人站在哪一边\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业\",\n            \"公开报道：彭博社调查显示中国约7000万劳动者面临AI冲击，美国约4500万\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"彭博主持人承认不敢全信AI\",\n          \"title_lines\": [\n            \"AI帮我赶完项目\",\n            \"每个字我仍要手动复核\",\n            \"新兴市场能跳过这一步吗\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：主持人称AI目前主要是提高效率的工具，但仍不够信任它，不敢跳过手动复核所有输出\",\n            \"转录：更大的问题是AI对新兴国家数十亿人的影响\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"AI最大悬念不在硅谷\",\n          \"title_lines\": [\n            \"印度想借AI向上走\",\n            \"医疗教育先受益\",\n            \"就业却可能先被挤压\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活\",\n            \"转录：对印度等地，AI既带来希望也伴随风险\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 7,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"AI让数百万人失业是危言吗\",\n          \"title_lines\": [\n            \"彭博把问题摆上桌\",\n            \"医疗教育可能先普及\",\n            \"岗位却未必同步增加\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"转录：AI可能让数百万人失业，也可能普及医疗与教育\",\n            \"公开报道：高AI暴露度岗位招聘跌幅额外多约10个百分点\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 6,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"AI给印度开药方：同一双手收走岗位，数百万人站哪一边\",\n      \"title_lines\": [\n        \"AI给印度开药方\",\n        \"同一双手收走岗位\",\n        \"数百万人站哪一边\"\n      ],\n      \"title_highlights\": [\n        \"AI给印度开药方\",\n        \"收走岗位\"\n      ],\n      \"comment\": \"KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位\",\n      \"comment_highlights\": [\n        \"降低医疗教育门槛\",\n        \"压缩低技能岗位\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：三种叙事同时存在，说明AI影响远未定型\",\n          \"comment_highlights\": [\n            \"三种叙事\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：真正要兑现的是效率提升能否转化为普惠\",\n          \"comment_highlights\": [\n            \"效率提升\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：对个人而言，AI目前更像赶截止日期的工具\",\n          \"comment_highlights\": [\n            \"赶截止日期\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：不敢跳过人工复核，说明信任成本仍在\",\n          \"comment_highlights\": [\n            \"信任成本\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：有用但未改变生活，是当下多数使用者的真实感受\",\n          \"comment_highlights\": [\n            \"有用但未改变生活\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：新兴国家向价值链上游移动，AI既是跳板也是变量\",\n          \"comment_highlights\": [\n            \"跳板也是变量\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：希望与风险并存，印度是观察AI就业影响的典型样本\",\n          \"comment_highlights\": [\n            \"典型样本\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：医疗教育普惠与数百万人失业，可能来自同一技术扩散\",\n          \"comment_highlights\": [\n            \"同一技术扩散\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：两位领袖代表AI故事的两面，对话本身就有张力\",\n          \"comment_highlights\": [\n            \"AI故事的两面\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：企业AI基础设施高管，站在算力与就业的交汇点\",\n          \"comment_highlights\": [\n            \"算力与就业\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：全球第三大数据中心运营商，其判断影响AI落地节奏\",\n          \"comment_highlights\": [\n            \"第三大数据中心运营商\"\n          ]\n        }\n      ],\n      \"formula_id\": \"权威反差+具体代价\",\n      \"angle_id\": \"concrete_stakes\",\n      \"emotion_pole\": \"意外\",\n      \"viewer_reaction\": \"看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账怎么算？\",\n      \"evidence_basis\": [\n        \"转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业\",\n        \"转录：对印度等地，AI既带来希望也伴随风险\",\n        \"转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活\"\n      ],\n      \"runner_up_titles\": [\n        \"AI最大悬念不在硅谷\",\n        \"彭博主持人承认不敢全信AI\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 8,\n        \"curiosity_gap\": 8,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 6\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 95,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:concrete_stakes\",\n          \"emotion:意外\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 8,\n          \"curiosity_gap\": 8,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 6\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "权威反差+具体代价",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "看完标题，观众第一反应是：同一套AI，怎么一边普及医疗教育，一边可能收走数百万岗位？",
+                "evidence_basis": [
+                  "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+                  "转录：对印度等地，AI既带来希望也伴随风险",
+                  "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活"
+                ],
+                "title": "AI给印度开药方，同一双手却收走岗位",
+                "title_lines": [
+                  "AI给印度开药方",
+                  "同一双手却收走岗位",
+                  "数百万人站哪一边"
+                ],
+                "title_highlights": [
+                  "开药方",
+                  "收走岗位"
+                ],
+                "runner_up_titles": [
+                  "AI最大悬念不在硅谷",
+                  "彭博主持人承认不敢全信AI"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位",
+                "comment_highlights": [
+                  "降低医疗教育门槛",
+                  "压缩低技能岗位"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：三种叙事同时存在，说明AI影响远未定型",
+                    "comment_highlights": [
+                      "三种叙事"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：真正要兑现的是效率提升能否转化为普惠",
+                    "comment_highlights": [
+                      "效率提升"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：对个人而言，AI目前更像赶截止日期的工具",
+                    "comment_highlights": [
+                      "赶截止日期"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：不敢跳过人工复核，说明信任成本仍在",
+                    "comment_highlights": [
+                      "信任成本"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：有用但未改变生活，是当下多数使用者的真实感受",
+                    "comment_highlights": [
+                      "有用但未改变生活"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：新兴国家向价值链上游移动，AI既是跳板也是变量",
+                    "comment_highlights": [
+                      "跳板也是变量"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：希望与风险并存，印度是观察AI就业影响的典型样本",
+                    "comment_highlights": [
+                      "典型样本"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：医疗教育普惠与数百万人失业，可能来自同一技术扩散",
+                    "comment_highlights": [
+                      "同一技术扩散"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：两位领袖代表AI故事的两面，对话本身就有张力",
+                    "comment_highlights": [
+                      "AI故事的两面"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：企业AI基础设施高管，站在算力与就业的交汇点",
+                    "comment_highlights": [
+                      "算力与就业"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：全球第三大数据中心运营商，其判断影响AI落地节奏",
+                    "comment_highlights": [
+                      "第三大数据中心运营商"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "AI给印度开药方：同一双手收走岗位，数百万人站哪一边",
+          "title_lines": [
+            "AI给印度开药方",
+            "同一双手收走岗位",
+            "数百万人站哪一边"
+          ],
+          "formula_id": "权威反差+具体代价",
+          "angle_id": "concrete_stakes",
+          "emotion_pole": "意外",
+          "viewer_reaction": "看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账怎么算？",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 6
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 95,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:concrete_stakes",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            }
+          },
+          "comment": "KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:20:12.157291+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 88.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging",
+          "source_title": "Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging",
+          "show_date": "",
+          "current_title": "AI就业冲击引热议 新兴市场机遇与压力并存",
+          "current_title_lines": [
+            "新兴市场AI就业议题",
+            "技术变革下的岗位重构",
+            "效率提升与技能门槛之辩"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "如今AI无处不在，听谁说的都有：要么抢走工作，要么让我们暴富，要么把世界搞垮。",
+              "en": "A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.",
+              "relative_start": 0.1,
+              "relative_end": 11.9
+            },
+            {
+              "index": 2,
+              "zh": "但AI带来的未来转型究竟能兑现什么？",
+              "en": "But what will the future transform by A.I. actually deliver?",
+              "relative_start": 11.9,
+              "relative_end": 16.1
+            },
+            {
+              "index": 3,
+              "zh": "对我来说，目前它主要是个工具，帮我在应付多个项目和截止日期时更高效地度过一天。",
+              "en": "For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.",
+              "relative_start": 16.1,
+              "relative_end": 24.8
+            },
+            {
+              "index": 4,
+              "zh": "问题在于，我仍不够信任它，不敢跳过手动检查它输出的所有内容。",
+              "en": "For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.",
+              "relative_start": 24.8,
+              "relative_end": 32.4
+            },
+            {
+              "index": 5,
+              "zh": "所以尽管目前对我来说远未改变生活，但我确实觉得它非常有用。",
+              "en": "So while it feels far from life changing to me at the moment, I do find it very helpful.",
+              "relative_start": 32.4,
+              "relative_end": 38.9
+            },
+            {
+              "index": 6,
+              "zh": "更大的问题是，随着新兴国家寻求向价值链上游移动，AI可能对数十亿人的生活产生影响。",
+              "en": "A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.",
+              "relative_start": 38.9,
+              "relative_end": 49.4
+            },
+            {
+              "index": 7,
+              "zh": "对印度等地来说，AI既带来希望也伴随风险。",
+              "en": "For places like India, A.I. holds both promise and peril.",
+              "relative_start": 49.4,
+              "relative_end": 54.2
+            },
+            {
+              "index": 8,
+              "zh": "它可能为数百万人提供前沿医疗建议，普及教育，但也可能让数百万人失业。",
+              "en": "It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.",
+              "relative_start": 54.5,
+              "relative_end": 65.5
+            },
+            {
+              "index": 9,
+              "zh": "在彭博新经济论坛新德里会场间隙，我与两位领袖交谈，他们代表了AI故事的两个不同方面。",
+              "en": "On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.",
+              "relative_start": 65.5,
+              "relative_end": 73.1
+            },
+            {
+              "index": 10,
+              "zh": "阿比贾德·杜贝是Entity Data的总裁、首席执行官兼首席AI官。",
+              "en": "Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.",
+              "relative_start": 73.1,
+              "relative_end": 79.1
+            },
+            {
+              "index": 11,
+              "zh": "它是全球企业AI基础设施和IT服务领域的最大参与者之一，也是全球第三大数据中心运营商。",
+              "en": "It is one of the largest global players in enterprise A.I. infrastructure and IT services and the third largest operator of data centers in the world.",
+              "relative_start": 79.2,
+              "relative_end": 88.0
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n  \"source_title\": \"Duration: 32:00 Will AI Really Take All Our Jobs? | Emerging\",\n  \"current_title\": \"AI就业冲击引热议 新兴市场机遇与压力并存\",\n  \"source_claims\": [\n    \"A.I. is all we hear about these days, and depending on who you listen to, it's either about to take our jobs, make us rich, or bring the whole world crashing down.\",\n    \"But what will the future transform by A.I. actually deliver?\",\n    \"For me right now, it's mostly a tool to get through the day more efficiently as I juggle multiple projects and deadlines.\",\n    \"For the problem is, I still don't trust it enough to skip manually reviewing everything it spits out.\",\n    \"So while it feels far from life changing to me at the moment, I do find it very helpful.\",\n    \"A bigger question is on the impact A.I. could have on the lives of billions of people in emerging countries as those countries seek to move up the value chain.\",\n    \"For places like India, A.I. holds both promise and peril.\",\n    \"It could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n    \"On the sidelines of Bloomberg's new economy forum in New Delhi, I sat down with two leaders, some two different points of the A.I. story.\",\n    \"Abhijad Dubey is the president, CEO and chief A.I. officer of Entity Data.\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称 Bloomberg L.P.；旧译“布隆伯格”多指创始人，不宜作机构名。\"\n    }\n  ],\n  \"terms\": [\n    {\n      \"source_term\": \"A.I.\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"context\": \"AI job impact discussion\",\n      \"sense\": \"artificial intelligence\",\n      \"preferred_zh\": \"人工智能\",\n      \"title_label\": \"AI\",\n      \"avoid_zh\": [\n        \"人工智慧\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://zh.m.wikipedia.org/zh-my/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\n        \"https://news.qq.com/rain/a/20260410A00VQF00\"\n      ]\n    }\n  ],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"A.I. holds both promise and peril for places like India: it could open up cutting-edge medical advice to millions and democratize education, but it could also put millions more out of a job.\",\n      \"public_baseline\": \"彭博社自身报道显示，中国约7000万劳动者面临AI冲击，美国约4500万；高AI暴露度岗位招聘跌幅额外多约10个百分点。\",\n      \"surprise_gap\": \"节目将AI对新兴市场的就业冲击作为核心张力，而公开报道显示冲击规模在中国等新兴市场同样显著，并非印度独有。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"主持人称AI对印度等新兴市场既带来尖端医疗建议与教育普惠的希望，也可能让数百万人失业。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Bloomberg Will AI Really Take All Our established Chinese name title official\",\n          \"url\": \"https://news.china.com.au/newsflashes/576053.html\",\n          \"fact\": \"彭博社调查称中国约7000万劳动者面临AI冲击，美国约4500万，高暴露度岗位招聘额外多跌约10个百分点。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得声称Entity Data为已核实真实公司或其高管有公认中文名\",\n        \"不得将彭博社或主持人表述为持有“AI将取代所有工作”的立场\",\n        \"不得声称AI已导致印度数百万人失业\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"转录中“Abhijad Dubey”疑为 Abhijit Dubey 的拼写误差，但无可靠公开来源确认其身份与中文名，标题中应保留英文。\",\n    \"“Entity Data”未能在公开检索中核实，检索结果均为无关实体（Entropy Data、THE ENTITY），不应在标题中赋予其中文译名。\",\n    \"Bloomberg 旧译“布隆伯格”多指创始人迈克尔·布隆伯格，机构名应统一用“彭博”。\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"AI给印度开药方：同一双手收走岗位，数百万人站哪一边\",\n  \"title_lines\": [\n    \"AI给印度开药方\",\n    \"同一双手收走岗位\",\n    \"数百万人站哪一边\"\n  ],\n  \"angle_id\": \"concrete_stakes\",\n  \"emotion_pole\": \"意外\",\n  \"viewer_reaction\": \"看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账怎么算？\",\n  \"evidence_basis\": [\n    \"转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业\",\n    \"转录：对印度等地，AI既带来希望也伴随风险\",\n    \"转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 9,\n    \"novelty\": 8,\n    \"specificity\": 8,\n    \"curiosity_gap\": 8,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 6\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "意外",
+            "viewer_reaction": "看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账到底怎么算？",
+            "evidence_basis": [
+              "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+              "转录：对印度等地，AI既带来希望也伴随风险",
+              "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活"
+            ],
+            "title": "AI给印度开药方：同一双手收走岗位，数百万人站哪一边？",
+            "title_lines": [
+              "AI给印度开药方",
+              "同一双手收走岗位",
+              "数百万人站哪一边？"
+            ],
+            "title_highlights": [
+              "AI给印度开药方",
+              "同一双手收走岗位",
+              "数百万人站哪一边？"
+            ],
+            "runner_up_titles": [
+              "AI在印度既开药方又收岗位，数百万人如何选？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "AI给印度开药方：同一双手收走岗位，数百万人站哪一边？",
+        "title_lines": [
+          "AI给印度开药方",
+          "同一双手收走岗位",
+          "数百万人站哪一边？"
+        ],
+        "title_highlights": [
+          "AI给印度开药方",
+          "同一双手收走岗位",
+          "数百万人站哪一边？"
+        ],
+        "comment": "KC评论：同一套AI能力，既可能降低医疗教育门槛，也可能压缩低技能岗位",
+        "comment_highlights": [
+          "降低医疗教育门槛",
+          "压缩低技能岗位"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：三种叙事同时存在，说明AI影响远未定型",
+            "comment_highlights": [
+              "三种叙事"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：真正要兑现的是效率提升能否转化为普惠",
+            "comment_highlights": [
+              "效率提升"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：对个人而言，AI目前更像赶截止日期的工具",
+            "comment_highlights": [
+              "赶截止日期"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：不敢跳过人工复核，说明信任成本仍在",
+            "comment_highlights": [
+              "信任成本"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：有用但未改变生活，是当下多数使用者的真实感受",
+            "comment_highlights": [
+              "有用但未改变生活"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：新兴国家向价值链上游移动，AI既是跳板也是变量",
+            "comment_highlights": [
+              "跳板也是变量"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：希望与风险并存，印度是观察AI就业影响的典型样本",
+            "comment_highlights": [
+              "典型样本"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：医疗教育普惠与数百万人失业，可能来自同一技术扩散",
+            "comment_highlights": [
+              "同一技术扩散"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：两位领袖代表AI故事的两面，对话本身就有张力",
+            "comment_highlights": [
+              "AI故事的两面"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：企业AI基础设施高管，站在算力与就业的交汇点",
+            "comment_highlights": [
+              "算力与就业"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：全球第三大数据中心运营商，其判断影响AI落地节奏",
+            "comment_highlights": [
+              "第三大数据中心运营商"
+            ]
+          }
+        ],
+        "formula_id": "权威反差+具体代价",
+        "angle_id": "concrete_stakes",
+        "emotion_pole": "意外",
+        "viewer_reaction": "看完标题，观众第一反应是：AI一边普及医疗教育，一边可能收走数百万岗位，这账到底怎么算？",
+        "evidence_basis": [
+          "转录：AI可能为数百万人提供前沿医疗建议、普及教育，也可能让数百万人失业",
+          "转录：对印度等地，AI既带来希望也伴随风险",
+          "转录：随着新兴国家寻求向价值链上游移动，AI可能影响数十亿人的生活"
+        ],
+        "runner_up_titles": [
+          "AI在印度既开药方又收岗位，数百万人如何选？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 6
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 100,
+          "pass": true,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:concrete_stakes",
+            "emotion:意外",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [],
+          "semantic_thresholds": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 6
+          }
+        }
+      }
+    }
+  ]
+}
