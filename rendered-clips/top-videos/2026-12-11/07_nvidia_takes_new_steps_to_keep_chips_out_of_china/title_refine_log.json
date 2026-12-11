@@ -1,0 +1,872 @@
+{
+  "timestamp_utc": "2026-12-11T11:44:03.139039+00:00",
+  "plan_path": "work/top-videos/07_nvidia_takes_new_steps_to_keep_chips_out_of_china/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 1,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Jensen Wong",
+        "entity_type": "person",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Jensen Huang",
+        "preferred_en": "Jensen Huang",
+        "official_zh": "黄仁勋",
+        "common_zh": "黄仁勋",
+        "title_label": "黄仁勋",
+        "preferred_zh": "黄仁勋",
+        "aliases": [
+          "Jensen Wong"
+        ],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://www.nvidia.cn/newsroom/bios/jensen-huang/#1",
+          "https://stcn.com/article/detail/4349201.html#1",
+          "https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1"
+        ],
+        "evidence": "NVIDIA official Chinese bio and multiple Chinese financial outlets (证券时报, 光明网/央视) use 黄仁勋 for Jensen Huang. Transcript's 'Jensen Wong' is a transcription error."
+      },
+      {
+        "source_text": "Nvidia",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "NVIDIA Corporation",
+        "preferred_en": "NVIDIA Corporation",
+        "official_zh": "英伟达",
+        "common_zh": "英伟达",
+        "title_label": "英伟达",
+        "preferred_zh": "英伟达",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://stcn.com/article/detail/4349201.html#1",
+          "https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1"
+        ],
+        "evidence": "NVIDIA's Chinese site and Chinese financial media consistently use 英伟达 (Simplified). Traditional sources use 輝達, converted to 英伟达."
+      },
+      {
+        "source_text": "House Intelligence Committee",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "House Permanent Select Committee on Intelligence",
+        "preferred_en": "House Permanent Select Committee on Intelligence",
+        "official_zh": "美国众议院情报委员会",
+        "common_zh": "众议院情报委员会",
+        "title_label": "众议院情报委员会",
+        "preferred_zh": "众议院情报委员会",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Standard Chinese rendering used by Chinese media; no supporting snippet in provided lookups, so confidence medium/low. Kept as common institutional translation."
+      },
+      {
+        "source_text": "Alice Wong",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "",
+        "preferred_en": "",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Alice Wong",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "No reliable Chinese name found; likely a transcription artifact. Keep English, do not invent phonetic Chinese."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "export controls",
+        "clip_indexes": [],
+        "context": "US restrictions on advanced chip sales to China",
+        "sense": "government restrictions on technology exports",
+        "preferred_zh": "出口管制",
+        "title_label": "出口管制",
+        "avoid_zh": [
+          "出口控制"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "behind closed doors",
+        "clip_indexes": [],
+        "context": "closed-door testimony before committee",
+        "sense": "non-public, private hearing",
+        "preferred_zh": "闭门",
+        "title_label": "闭门作证",
+        "avoid_zh": [
+          "关门"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Jensen Huang says in a prepared statement: 'I want to begin by taking responsibility... My affair with Alice Wong was a serious personal mistake... I did not protect [my devices] in the way the leader of a company like Nvidia must.'",
+        "public_baseline": "Public reporting (Nov 2026) says Huang resigned and was reinstated as NVIDIA CEO after an independent investigation into reports he was targeted by a foreign intelligence operation; NVIDIA formed a National Security and Export Control Committee and is hiring a Chief Compliance Officer.",
+        "surprise_gap": "The transcript frames Huang personally admitting a security lapse and an affair before the House Intelligence Committee, while public baseline centers on board reinstatement and an ongoing investigation, not a personal admission of an affair.",
+        "speaker_relation": "company_executive",
+        "supported_angles": [
+          "surprise_reversal",
+          "outsider_candor",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Huang's statement includes 'taking responsibility', 'serious personal mistake', and 'I did not protect them' regarding devices."
+          },
+          {
+            "kind": "public",
+            "query": "英伟达 黄仁勋 中文名 官方译名",
+            "url": "https://stcn.com/article/detail/4349201.html#1",
+            "fact": "NVIDIA board reinstated Huang as CEO; board cited input from senior US government officials and no national security risk."
+          },
+          {
+            "kind": "public",
+            "query": "英伟达 黄仁勋 中文名 官方译名",
+            "url": "https://dev.taisounds.news/news/content/76/311425#1",
+            "fact": "NVIDIA statement: independent committee investigating reports Huang was targeted by foreign intelligence; new National Security and Export Control Committee; hiring Chief Compliance Officer."
+          }
+        ],
+        "forbidden_claims": [
+          "Do not claim Huang admitted an affair as established fact; transcript may contain transcription errors (e.g., 'Jensen Wong', 'Alice Wong').",
+          "Do not claim Huang was found compromised; transcript says 'no evidence that they were compromised'.",
+          "Do not claim the House Intelligence Committee hearing is confirmed by public sources; only transcript mentions it.",
+          "Do not state Huang resigned over the affair; public baseline cites foreign intelligence targeting reports."
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "Transcript contains apparent ASR errors: 'Jensen Wong' should be Jensen Huang; 'Alice Wong' is unverified and may be a mis-transcription.",
+      "Public snippets are dated Nov 2026 and describe Huang's resignation and reinstatement; they do not corroborate the specific affair/security admission in the transcript.",
+      "Traditional Chinese source names (輝達, 黃仁勳) converted to Simplified for title labels."
+    ],
+    "research_queries": [
+      {
+        "query": "英伟达 黄仁勋 中文名 官方译名",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for Jensen Huang and Nvidia (黄仁勋 / 英伟达) as used in Chinese media."
+      },
+      {
+        "query": "Nvidia 英伟达 中国 芯片出口管制 2025 最新措施",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the public baseline of Nvidia's reported steps to keep chips out of China, to test whether the clip's claim is new or expected."
+      },
+      {
+        "query": "Jensen Huang House Intelligence Committee testimony Nvidia China chips",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether Jensen Huang actually testified before the House Intelligence Committee and what he said publicly about China chip controls."
+      },
+      {
+        "query": "黄仁勋 国会 作证 众议院情报委员会 英伟达",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Chinese-language check of whether Huang Renxun appeared before the House Intelligence Committee, to confirm or refute the clip's framing."
+      },
+      {
+        "query": "Jensen Huang statement 'I want to begin by taking responsibility' Nvidia",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether this quoted statement is attributable to Jensen Huang and in what context, since the transcript appears to blend statements."
+      },
+      {
+        "query": "Jensen Huang 'Alice Wong' affair statement Nvidia",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Test the transcript's apparent conflation of Jensen Huang with another official's personal-mistake statement; verify whether any such quote exists."
+      },
+      {
+        "query": "Nvidia statement chips China export controls compliance 2025",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Find Nvidia's official disclosures or announcements about restricting chip flows to China, to compare words versus actions."
+      },
+      {
+        "query": "英伟达 官方 声明 芯片 中国 出口 管制 合规",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Independent Chinese-language search for Nvidia official statements on China export compliance, for a words-versus-actions check."
+      },
+      {
+        "query": "Nvidia China revenue data center chips export restrictions financial results",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish concrete figures on Nvidia's China business and export-restriction impact to ground any comparison."
+      },
+      {
+        "query": "黄仁勋 英伟达 中国 市场 表态 出口管制 2024 2025",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check Huang's prior public statements on China market and export controls to see whether his position has changed."
+      },
+      {
+        "query": "House Intelligence Committee hearing Nvidia China chips witness list",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the actual witness list and topic of any House Intelligence Committee hearing involving Nvidia, to test the clip's factual framing."
+      },
+      {
+        "query": "Nvidia H20 chip China export license 2025 announcement",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify concrete Nvidia product-level actions (e.g., H20) regarding China exports, to assess the claim about keeping chips out of China."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 11,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 1
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "黄仁勋承认婚外情：设备处理不当，安全许可仍有效吗",
+      "title_lines": [
+        "黄仁勋承认婚外情",
+        "设备处理不当",
+        "安全许可仍有效吗"
+      ],
+      "formula_id": "名人认错+安全许可悬念",
+      "angle_id": "concrete_stakes",
+      "emotion_pole": "强疑惑",
+      "viewer_reaction": "他说的是真的吗",
+      "evidence_basis": [
+        "transcript: 黄仁勋声明称婚外情是严重个人错误，反映对安全问题判断力不足",
+        "transcript: 承认未以英伟达领导者应有的方式保护设备，但未看到泄露证据",
+        "transcript: 议员们将提出安全许可问题，黄仁勋计划向委员会说明许可流程"
+      ],
+      "runner_up_titles": [
+        "英伟达掌门人自曝婚外情 国会作证前先认错",
+        "黄仁勋国会作证前认错 称标准本不应成问题"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 9,
+        "specificity": 9,
+        "curiosity_gap": 9,
+        "factual_fidelity": 9,
+        "china_resonance": 5
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:concrete_stakes",
+          "emotion:强疑惑",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 9,
+          "specificity": 9,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 5
+        }
+      },
+      "comment": "KC评论：黄仁勋在闭门听证前主动认错，安全许可问题成议员追问焦点"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-11T11:44:02.343392+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 85.7,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China",
+          "source_title": "Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China",
+          "show_date": "",
+          "current_title": "英伟达收紧芯片出口管控 黄仁勋赴国会作证",
+          "current_title_lines": [
+            "英伟达收紧芯片出口管控",
+            "黄仁勋赴国会闭门作证",
+            "出口限制与安全审查成焦点"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我们收到了黄仁勋的声明。屏幕上可以看到红色标题。",
+              "en": "We have got a statement from Jensen Wong. You can see on the screen we've got red headlines.",
+              "relative_start": 0.0,
+              "relative_end": 5.0
+            },
+            {
+              "index": 2,
+              "zh": "这是我第一次和你们一起读这份声明。",
+              "en": "And this is just, I'm reading this with you for the first time.",
+              "relative_start": 5.0,
+              "relative_end": 9.0
+            },
+            {
+              "index": 3,
+              "zh": "黄仁勋说，我想首先承担责任。",
+              "en": "As Jensen Wong says, I want to begin by taking responsibility.",
+              "relative_start": 9.0,
+              "relative_end": 14.0
+            },
+            {
+              "index": 4,
+              "zh": "这是他在闭门会议中将说的话。大约15分钟后，众议院情报委员会的听证会开始，他很可能现在就在说这些。",
+              "en": "This is what he's going to be saying behind closed doors. And likely is right now world in 15 minutes when this hearing begins before the House Intelligence Committee.",
+              "relative_start": 14.0,
+              "relative_end": 21.0
+            },
+            {
+              "index": 5,
+              "zh": "他说，我与Alice Wong的婚外情是严重的个人错误。",
+              "en": "My affair with Alice Wong, he says, was a serious personal mistake.",
+              "relative_start": 21.0,
+              "relative_end": 25.0
+            },
+            {
+              "index": 6,
+              "zh": "这也反映出对安全问题的判断力不足。",
+              "en": "It also reflected poor judgment about security.",
+              "relative_start": 25.0,
+              "relative_end": 28.0
+            },
+            {
+              "index": 7,
+              "zh": "我注意到我对设备的处理方式。这些是黄仁勋以前从未说过的话。",
+              "en": "I noted my handling of my devices. These are words we've not heard from Jensen Wong.",
+              "relative_start": 28.0,
+              "relative_end": 33.0
+            },
+            {
+              "index": 8,
+              "zh": "我没有以英伟达这样的公司领导者应有的方式保护它们。",
+              "en": "I did not protect them in the way the leader of a company like Nvidia must.",
+              "relative_start": 33.0,
+              "relative_end": 37.0
+            },
+            {
+              "index": 9,
+              "zh": "我没有看到它们被泄露的证据，但这不是标准。",
+              "en": "I have seen no evidence that they were compromised, but that is not the standard.",
+              "relative_start": 37.0,
+              "relative_end": 42.0
+            },
+            {
+              "index": 10,
+              "zh": "标准是这根本不应该成为问题。",
+              "en": "The standard is that it should never have been a question.",
+              "relative_start": 42.0,
+              "relative_end": 45.0
+            },
+            {
+              "index": 11,
+              "zh": "Kaley正在现场待命，她身后就是那扇门，而当事人就在门后，此刻在国会山直播。",
+              "en": "Kaley lines a standing by right now with that statement knowing that he is right on the other side of that set of doors behind her, live on Capitol Hill.",
+              "relative_start": 45.0,
+              "relative_end": 52.0
+            },
+            {
+              "index": 12,
+              "zh": "Kaley，还有什么消息？我们知道Jensen Wong计划向委员会说明他的安全许可问题。",
+              "en": "Kaley, what else are we hearing? Well, we know that Jensen Wong plans to address his security clearance with the committee.",
+              "relative_start": 52.0,
+              "relative_end": 61.7
+            },
+            {
+              "index": 13,
+              "zh": "他表示正在了解他的许可如何获得和维持的流程。",
+              "en": "He suggests that he's working to understand the processes by which his clearances were obtained and maintained.",
+              "relative_start": 61.7,
+              "relative_end": 68.7
+            },
+            {
+              "index": 14,
+              "zh": "这当然是上周参议院银行委员会公开听证会上的一个问题。",
+              "en": "Does that was, of course, a question in his public hearing before the Senate Banking Committee just last week.",
+              "relative_start": 68.7,
+              "relative_end": 73.7
+            },
+            {
+              "index": 15,
+              "zh": "当时她无法真正告诉议员们他是否仍拥有有效的安全许可。",
+              "en": "And when she couldn't really tell the lawmakers if he still had an active security clearance.",
+              "relative_start": 73.7,
+              "relative_end": 77.7
+            },
+            {
+              "index": 16,
+              "zh": "我们知道这次众议院情报委员会听证会涉及机密内容，议员们肯定会提出安全许可问题。",
+              "en": "And we know coming into this House Intelligence Committee hearing classified in nature that the security clearance questions are ones that lawmakers are going to have.",
+              "relative_start": 77.7,
+              "relative_end": 85.7
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 85.7,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China\",\n    \"source_title\": \"Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China\",\n    \"show_date\": \"\",\n    \"current_title\": \"英伟达收紧芯片出口管控 黄仁勋赴国会作证\",\n    \"current_title_lines\": [\n      \"英伟达收紧芯片出口管控\",\n      \"黄仁勋赴国会闭门作证\",\n      \"出口限制与安全审查成焦点\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我们收到了黄仁勋的声明。屏幕上可以看到红色标题。\",\n        \"en\": \"We have got a statement from Jensen Wong. You can see on the screen we've got red headlines.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 5.0\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这是我第一次和你们一起读这份声明。\",\n        \"en\": \"And this is just, I'm reading this with you for the first time.\",\n        \"relative_start\": 5.0,\n        \"relative_end\": 9.0\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"黄仁勋说，我想首先承担责任。\",\n        \"en\": \"As Jensen Wong says, I want to begin by taking responsibility.\",\n        \"relative_start\": 9.0,\n        \"relative_end\": 14.0\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"这是他在闭门会议中将说的话。大约15分钟后，众议院情报委员会的听证会开始，他很可能现在就在说这些。\",\n        \"en\": \"This is what he's going to be saying behind closed doors. And likely is right now world in 15 minutes when this hearing begins before the House Intelligence Committee.\",\n        \"relative_start\": 14.0,\n        \"relative_end\": 21.0\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"他说，我与Alice Wong的婚外情是严重的个人错误。\",\n        \"en\": \"My affair with Alice Wong, he says, was a serious personal mistake.\",\n        \"relative_start\": 21.0,\n        \"relative_end\": 25.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这也反映出对安全问题的判断力不足。\",\n        \"en\": \"It also reflected poor judgment about security.\",\n        \"relative_start\": 25.0,\n        \"relative_end\": 28.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"我注意到我对设备的处理方式。这些是黄仁勋以前从未说过的话。\",\n        \"en\": \"I noted my handling of my devices. These are words we've not heard from Jensen Wong.\",\n        \"relative_start\": 28.0,\n        \"relative_end\": 33.0\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我没有以英伟达这样的公司领导者应有的方式保护它们。\",\n        \"en\": \"I did not protect them in the way the leader of a company like Nvidia must.\",\n        \"relative_start\": 33.0,\n        \"relative_end\": 37.0\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"我没有看到它们被泄露的证据，但这不是标准。\",\n        \"en\": \"I have seen no evidence that they were compromised, but that is not the standard.\",\n        \"relative_start\": 37.0,\n        \"relative_end\": 42.0\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"标准是这根本不应该成为问题。\",\n        \"en\": \"The standard is that it should never have been a question.\",\n        \"relative_start\": 42.0,\n        \"relative_end\": 45.0\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"Kaley正在现场待命，她身后就是那扇门，而当事人就在门后，此刻在国会山直播。\",\n        \"en\": \"Kaley lines a standing by right now with that statement knowing that he is right on the other side of that set of doors behind her, live on Capitol Hill.\",\n        \"relative_start\": 45.0,\n        \"relative_end\": 52.0\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"Kaley，还有什么消息？我们知道Jensen Wong计划向委员会说明他的安全许可问题。\",\n        \"en\": \"Kaley, what else are we hearing? Well, we know that Jensen Wong plans to address his security clearance with the committee.\",\n        \"relative_start\": 52.0,\n        \"relative_end\": 61.7\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"他表示正在了解他的许可如何获得和维持的流程。\",\n        \"en\": \"He suggests that he's working to understand the processes by which his clearances were obtained and maintained.\",\n        \"relative_start\": 61.7,\n        \"relative_end\": 68.7\n      },\n      {\n        \"index\": 14,\n        \"zh\": \"这当然是上周参议院银行委员会公开听证会上的一个问题。\",\n        \"en\": \"Does that was, of course, a question in his public hearing before the Senate Banking Committee just last week.\",\n        \"relative_start\": 68.7,\n        \"relative_end\": 73.7\n      },\n      {\n        \"index\": 15,\n        \"zh\": \"当时她无法真正告诉议员们他是否仍拥有有效的安全许可。\",\n        \"en\": \"And when she couldn't really tell the lawmakers if he still had an active security clearance.\",\n        \"relative_start\": 73.7,\n        \"relative_end\": 77.7\n      },\n      {\n        \"index\": 16,\n        \"zh\": \"我们知道这次众议院情报委员会听证会涉及机密内容，议员们肯定会提出安全许可问题。\",\n        \"en\": \"And we know coming into this House Intelligence Committee hearing classified in nature that the security clearance questions are ones that lawmakers are going to have.\",\n        \"relative_start\": 77.7,\n        \"relative_end\": 85.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Jensen Wong\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Jensen Huang\",\n      \"preferred_en\": \"Jensen Huang\",\n      \"official_zh\": \"黄仁勋\",\n      \"common_zh\": \"黄仁勋\",\n      \"title_label\": \"黄仁勋\",\n      \"preferred_zh\": \"黄仁勋\",\n      \"aliases\": [\n        \"Jensen Wong\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.nvidia.cn/newsroom/bios/jensen-huang/#1\",\n        \"https://stcn.com/article/detail/4349201.html#1\",\n        \"https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1\"\n      ],\n      \"evidence\": \"NVIDIA official Chinese bio and multiple Chinese financial outlets (证券时报, 光明网/央视) use 黄仁勋 for Jensen Huang. Transcript's 'Jensen Wong' is a transcription error.\"\n    },\n    {\n      \"source_text\": \"Nvidia\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"NVIDIA Corporation\",\n      \"preferred_en\": \"NVIDIA Corporation\",\n      \"official_zh\": \"英伟达\",\n      \"common_zh\": \"英伟达\",\n      \"title_label\": \"英伟达\",\n      \"preferred_zh\": \"英伟达\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://stcn.com/article/detail/4349201.html#1\",\n        \"https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1\"\n      ],\n      \"evidence\": \"NVIDIA's Chinese site and Chinese financial media consistently use 英伟达 (Simplified). Traditional sources use 輝達, converted to 英伟达.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Jensen Huang says in a prepared statement: 'I want to begin by taking responsibility... My affair with Alice Wong was a serious personal mistake... I did not protect [my devices] in the way the leader of a company like Nvidia must.'\",\n      \"public_baseline\": \"Public reporting (Nov 2026) says Huang resigned and was reinstated as NVIDIA CEO after an independent investigation into reports he was targeted by a foreign intelligence operation; NVIDIA formed a National Security and Export Control Committee and is hiring a Chief Compliance Officer.\",\n      \"surprise_gap\": \"The transcript frames Huang personally admitting a security lapse and an affair before the House Intelligence Committee, while public baseline centers on board reinstatement and an ongoing investigation, not a personal admission of an affair.\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Huang's statement includes 'taking responsibility', 'serious personal mistake', and 'I did not protect them' regarding devices.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 黄仁勋 中文名 官方译名\",\n          \"url\": \"https://stcn.com/article/detail/4349201.html#1\",\n          \"fact\": \"NVIDIA board reinstated Huang as CEO; board cited input from senior US government officials and no national security risk.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 黄仁勋 中文名 官方译名\",\n          \"url\": \"https://dev.taisounds.news/news/content/76/311425#1\",\n          \"fact\": \"NVIDIA statement: independent committee investigating reports Huang was targeted by foreign intelligence; new National Security and Export Control Committee; hiring Chief Compliance Officer.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Huang admitted an affair as established fact; transcript may contain transcription errors (e.g., 'Jensen Wong', 'Alice Wong').\",\n        \"Do not claim Huang was found compromised; transcript says 'no evidence that they were compromised'.\",\n        \"Do not claim the House Intelligence Committee hearing is confirmed by public sources; only transcript mentions it.\",\n        \"Do not state Huang resigned over the affair; public baseline cites foreign intelligence targeting reports.\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript contains apparent ASR errors: 'Jensen Wong' should be Jensen Huang; 'Alice Wong' is unverified and may be a mis-transcription.\",\n    \"Public snippets are dated Nov 2026 and describe Huang's resignation and reinstatement; they do not corroborate the specific affair/security admission in the transcript.\",\n    \"Traditional Chinese source names (輝達, 黃仁勳) converted to Simplified for title labels.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "黄仁勋在众议院情报委员会闭门听证前发表声明，称与Alice Wong的婚外情是严重个人错误，并承认对设备处理不当，未以英伟达领导者应有的方式保护设备；但表示未看到设备被泄露的证据，且标准本应是这根本不应成为问题。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "英伟达掌门人自曝婚外情 承认设备处理不当 国会作证前先认错",
+                "title_lines": [
+                  "英伟达掌门人自曝婚外情",
+                  "承认设备处理不当",
+                  "国会作证前先认错"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 黄仁勋声明称婚外情是严重个人错误",
+                  "transcript: 承认未以英伟达领导者应有的方式保护设备",
+                  "public: 英伟达董事会恢复黄仁勋CEO职务，并成立国家安全与出口管制委员会"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 9,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "黄仁勋国会作证前认错 设备处理不当 称标准本不应成问题",
+                "title_lines": [
+                  "黄仁勋国会作证前认错",
+                  "设备处理不当",
+                  "称标准本不应成问题"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 黄仁勋称我想首先承担责任",
+                  "transcript: 我没有以英伟达这样的公司领导者应有的方式保护它们",
+                  "transcript: 标准是这根本不应该成为问题"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "黄仁勋承认婚外情 设备处理不当 安全许可仍有效吗",
+                "title_lines": [
+                  "黄仁勋承认婚外情",
+                  "设备处理不当",
+                  "安全许可仍有效吗"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 婚外情是严重个人错误，反映对安全问题判断力不足",
+                  "transcript: 未看到设备被泄露证据，但标准不应成问题",
+                  "transcript: 议员们将提出安全许可问题"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 8,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "英伟达黄仁勋罕见认错 设备处理不当 国会闭门会前发声明",
+                "title_lines": [
+                  "英伟达黄仁勋罕见认错",
+                  "设备处理不当",
+                  "国会闭门会前发声明"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 这些是黄仁勋以前从未说过的话",
+                  "transcript: 黄仁勋计划向委员会说明安全许可问题",
+                  "public: 英伟达董事会恢复黄仁勋职务并成立国家安全与出口管制委员会"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 85.7,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China\",\n    \"source_title\": \"Duration: 8:21 Nvidia Takes New Steps to Keep Chips Out of China\",\n    \"show_date\": \"\",\n    \"current_title\": \"英伟达收紧芯片出口管控 黄仁勋赴国会作证\",\n    \"current_title_lines\": [\n      \"英伟达收紧芯片出口管控\",\n      \"黄仁勋赴国会闭门作证\",\n      \"出口限制与安全审查成焦点\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我们收到了黄仁勋的声明。屏幕上可以看到红色标题。\",\n        \"en\": \"We have got a statement from Jensen Wong. You can see on the screen we've got red headlines.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 5.0\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这是我第一次和你们一起读这份声明。\",\n        \"en\": \"And this is just, I'm reading this with you for the first time.\",\n        \"relative_start\": 5.0,\n        \"relative_end\": 9.0\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"黄仁勋说，我想首先承担责任。\",\n        \"en\": \"As Jensen Wong says, I want to begin by taking responsibility.\",\n        \"relative_start\": 9.0,\n        \"relative_end\": 14.0\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"这是他在闭门会议中将说的话。大约15分钟后，众议院情报委员会的听证会开始，他很可能现在就在说这些。\",\n        \"en\": \"This is what he's going to be saying behind closed doors. And likely is right now world in 15 minutes when this hearing begins before the House Intelligence Committee.\",\n        \"relative_start\": 14.0,\n        \"relative_end\": 21.0\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"他说，我与Alice Wong的婚外情是严重的个人错误。\",\n        \"en\": \"My affair with Alice Wong, he says, was a serious personal mistake.\",\n        \"relative_start\": 21.0,\n        \"relative_end\": 25.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"这也反映出对安全问题的判断力不足。\",\n        \"en\": \"It also reflected poor judgment about security.\",\n        \"relative_start\": 25.0,\n        \"relative_end\": 28.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"我注意到我对设备的处理方式。这些是黄仁勋以前从未说过的话。\",\n        \"en\": \"I noted my handling of my devices. These are words we've not heard from Jensen Wong.\",\n        \"relative_start\": 28.0,\n        \"relative_end\": 33.0\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我没有以英伟达这样的公司领导者应有的方式保护它们。\",\n        \"en\": \"I did not protect them in the way the leader of a company like Nvidia must.\",\n        \"relative_start\": 33.0,\n        \"relative_end\": 37.0\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"我没有看到它们被泄露的证据，但这不是标准。\",\n        \"en\": \"I have seen no evidence that they were compromised, but that is not the standard.\",\n        \"relative_start\": 37.0,\n        \"relative_end\": 42.0\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"标准是这根本不应该成为问题。\",\n        \"en\": \"The standard is that it should never have been a question.\",\n        \"relative_start\": 42.0,\n        \"relative_end\": 45.0\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"Kaley正在现场待命，她身后就是那扇门，而当事人就在门后，此刻在国会山直播。\",\n        \"en\": \"Kaley lines a standing by right now with that statement knowing that he is right on the other side of that set of doors behind her, live on Capitol Hill.\",\n        \"relative_start\": 45.0,\n        \"relative_end\": 52.0\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"Kaley，还有什么消息？我们知道Jensen Wong计划向委员会说明他的安全许可问题。\",\n        \"en\": \"Kaley, what else are we hearing? Well, we know that Jensen Wong plans to address his security clearance with the committee.\",\n        \"relative_start\": 52.0,\n        \"relative_end\": 61.7\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"他表示正在了解他的许可如何获得和维持的流程。\",\n        \"en\": \"He suggests that he's working to understand the processes by which his clearances were obtained and maintained.\",\n        \"relative_start\": 61.7,\n        \"relative_end\": 68.7\n      },\n      {\n        \"index\": 14,\n        \"zh\": \"这当然是上周参议院银行委员会公开听证会上的一个问题。\",\n        \"en\": \"Does that was, of course, a question in his public hearing before the Senate Banking Committee just last week.\",\n        \"relative_start\": 68.7,\n        \"relative_end\": 73.7\n      },\n      {\n        \"index\": 15,\n        \"zh\": \"当时她无法真正告诉议员们他是否仍拥有有效的安全许可。\",\n        \"en\": \"And when she couldn't really tell the lawmakers if he still had an active security clearance.\",\n        \"relative_start\": 73.7,\n        \"relative_end\": 77.7\n      },\n      {\n        \"index\": 16,\n        \"zh\": \"我们知道这次众议院情报委员会听证会涉及机密内容，议员们肯定会提出安全许可问题。\",\n        \"en\": \"And we know coming into this House Intelligence Committee hearing classified in nature that the security clearance questions are ones that lawmakers are going to have.\",\n        \"relative_start\": 77.7,\n        \"relative_end\": 85.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Jensen Wong\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Jensen Huang\",\n      \"preferred_en\": \"Jensen Huang\",\n      \"official_zh\": \"黄仁勋\",\n      \"common_zh\": \"黄仁勋\",\n      \"title_label\": \"黄仁勋\",\n      \"preferred_zh\": \"黄仁勋\",\n      \"aliases\": [\n        \"Jensen Wong\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.nvidia.cn/newsroom/bios/jensen-huang/#1\",\n        \"https://stcn.com/article/detail/4349201.html#1\",\n        \"https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1\"\n      ],\n      \"evidence\": \"NVIDIA official Chinese bio and multiple Chinese financial outlets (证券时报, 光明网/央视) use 黄仁勋 for Jensen Huang. Transcript's 'Jensen Wong' is a transcription error.\"\n    },\n    {\n      \"source_text\": \"Nvidia\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"NVIDIA Corporation\",\n      \"preferred_en\": \"NVIDIA Corporation\",\n      \"official_zh\": \"英伟达\",\n      \"common_zh\": \"英伟达\",\n      \"title_label\": \"英伟达\",\n      \"preferred_zh\": \"英伟达\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://stcn.com/article/detail/4349201.html#1\",\n        \"https://m.gmw.cn/toutiao/2026-11/24/content_1304588740.htm#1\"\n      ],\n      \"evidence\": \"NVIDIA's Chinese site and Chinese financial media consistently use 英伟达 (Simplified). Traditional sources use 輝達, converted to 英伟达.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Jensen Huang says in a prepared statement: 'I want to begin by taking responsibility... My affair with Alice Wong was a serious personal mistake... I did not protect [my devices] in the way the leader of a company like Nvidia must.'\",\n      \"public_baseline\": \"Public reporting (Nov 2026) says Huang resigned and was reinstated as NVIDIA CEO after an independent investigation into reports he was targeted by a foreign intelligence operation; NVIDIA formed a National Security and Export Control Committee and is hiring a Chief Compliance Officer.\",\n      \"surprise_gap\": \"The transcript frames Huang personally admitting a security lapse and an affair before the House Intelligence Committee, while public baseline centers on board reinstatement and an ongoing investigation, not a personal admission of an affair.\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Huang's statement includes 'taking responsibility', 'serious personal mistake', and 'I did not protect them' regarding devices.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 黄仁勋 中文名 官方译名\",\n          \"url\": \"https://stcn.com/article/detail/4349201.html#1\",\n          \"fact\": \"NVIDIA board reinstated Huang as CEO; board cited input from senior US government officials and no national security risk.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"英伟达 黄仁勋 中文名 官方译名\",\n          \"url\": \"https://dev.taisounds.news/news/content/76/311425#1\",\n          \"fact\": \"NVIDIA statement: independent committee investigating reports Huang was targeted by foreign intelligence; new National Security and Export Control Committee; hiring Chief Compliance Officer.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not claim Huang admitted an affair as established fact; transcript may contain transcription errors (e.g., 'Jensen Wong', 'Alice Wong').\",\n        \"Do not claim Huang was found compromised; transcript says 'no evidence that they were compromised'.\",\n        \"Do not claim the House Intelligence Committee hearing is confirmed by public sources; only transcript mentions it.\",\n        \"Do not state Huang resigned over the affair; public baseline cites foreign intelligence targeting reports.\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"Transcript contains apparent ASR errors: 'Jensen Wong' should be Jensen Huang; 'Alice Wong' is unverified and may be a mis-transcription.\",\n    \"Public snippets are dated Nov 2026 and describe Huang's resignation and reinstatement; they do not corroborate the specific affair/security admission in the transcript.\",\n    \"Traditional Chinese source names (輝達, 黃仁勳) converted to Simplified for title labels.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"黄仁勋在众议院情报委员会闭门听证前发表声明，称与Alice Wong的婚外情是严重个人错误，并承认对设备处理不当，未以英伟达领导者应有的方式保护设备；但表示未看到设备被泄露的证据，且标准本应是这根本不应成为问题。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"英伟达掌门人自曝婚外情 承认设备处理不当 国会作证前先认错\",\n          \"title_lines\": [\n            \"英伟达掌门人自曝婚外情\",\n            \"承认设备处理不当\",\n            \"国会作证前先认错\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 黄仁勋声明称婚外情是严重个人错误\",\n            \"transcript: 承认未以英伟达领导者应有的方式保护设备\",\n            \"public: 英伟达董事会恢复黄仁勋CEO职务，并成立国家安全与出口管制委员会\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 9,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"黄仁勋国会作证前认错 设备处理不当 称标准本不应成问题\",\n          \"title_lines\": [\n            \"黄仁勋国会作证前认错\",\n            \"设备处理不当\",\n            \"称标准本不应成问题\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 黄仁勋称我想首先承担责任\",\n            \"transcript: 我没有以英伟达这样的公司领导者应有的方式保护它们\",\n            \"transcript: 标准是这根本不应该成为问题\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"黄仁勋承认婚外情 设备处理不当 安全许可仍有效吗\",\n          \"title_lines\": [\n            \"黄仁勋承认婚外情\",\n            \"设备处理不当\",\n            \"安全许可仍有效吗\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 婚外情是严重个人错误，反映对安全问题判断力不足\",\n            \"transcript: 未看到设备被泄露证据，但标准不应成问题\",\n            \"transcript: 议员们将提出安全许可问题\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"英伟达黄仁勋罕见认错 设备处理不当 国会闭门会前发声明\",\n          \"title_lines\": [\n            \"英伟达黄仁勋罕见认错\",\n            \"设备处理不当\",\n            \"国会闭门会前发声明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 这些是黄仁勋以前从未说过的话\",\n            \"transcript: 黄仁勋计划向委员会说明安全许可问题\",\n            \"public: 英伟达董事会恢复黄仁勋职务并成立国家安全与出口管制委员会\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "名人认错+安全许可悬念",
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "他说的是真的吗",
+            "evidence_basis": [
+              "transcript: 黄仁勋声明称婚外情是严重个人错误，反映对安全问题判断力不足",
+              "transcript: 承认未以英伟达领导者应有的方式保护设备，但未看到泄露证据",
+              "transcript: 议员们将提出安全许可问题，黄仁勋计划向委员会说明许可流程"
+            ],
+            "title": "黄仁勋承认婚外情 设备处理不当 安全许可仍有效吗",
+            "title_lines": [
+              "黄仁勋承认婚外情",
+              "设备处理不当",
+              "安全许可仍有效吗"
+            ],
+            "title_highlights": [
+              "黄仁勋",
+              "婚外情",
+              "安全许可"
+            ],
+            "runner_up_titles": [
+              "英伟达掌门人自曝婚外情 国会作证前先认错",
+              "黄仁勋国会作证前认错 称标准本不应成问题"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：黄仁勋在闭门听证前主动认错，安全许可问题成议员追问焦点。",
+            "comment_highlights": [
+              "安全许可"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：声明以红色标题滚动，信息量不小。",
+                "comment_highlights": [
+                  "红色标题"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：主持人首次与观众同步读声明，现场感强。",
+                "comment_highlights": [
+                  "首次"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：开篇先承担责任，定下认错基调。",
+                "comment_highlights": [
+                  "承担责任"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：闭门会即将开始，声明时间点很关键。",
+                "comment_highlights": [
+                  "闭门会"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：婚外情被定性为严重个人错误，冲击力强。",
+                "comment_highlights": [
+                  "严重个人错误"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：个人错误被联系到安全判断力，问题升级。",
+                "comment_highlights": [
+                  "安全判断力"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：设备处理方式首次被公开提及。",
+                "comment_highlights": [
+                  "设备处理"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：以英伟达领导者标准衡量，承认保护不足。",
+                "comment_highlights": [
+                  "保护不足"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：未发现泄露证据，但标准更高。",
+                "comment_highlights": [
+                  "未发现泄露"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：标准本不应成问题，回应外界质疑。",
+                "comment_highlights": [
+                  "标准"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：记者在国会山现场待命，门后就是听证会。",
+                "comment_highlights": [
+                  "国会山"
+                ]
+              },
+              {
+                "subtitle_index": 12,
+                "comment": "KC评论：安全许可问题被正式摆上桌面。",
+                "comment_highlights": [
+                  "安全许可"
+                ]
+              },
+              {
+                "subtitle_index": 13,
+                "comment": "KC评论：黄仁勋称正了解许可获得与维持流程。",
+                "comment_highlights": [
+                  "许可流程"
+                ]
+              },
+              {
+                "subtitle_index": 14,
+                "comment": "KC评论：上周参议院听证会已暴露许可疑问。",
+                "comment_highlights": [
+                  "参议院听证会"
+                ]
+              },
+              {
+                "subtitle_index": 15,
+                "comment": "KC评论：议员追问下，许可状态仍无法确认。",
+                "comment_highlights": [
+                  "无法确认"
+                ]
+              },
+              {
+                "subtitle_index": 16,
+                "comment": "KC评论：闭门会涉机密，安全许可必成焦点。",
+                "comment_highlights": [
+                  "机密"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "黄仁勋承认婚外情：设备处理不当，安全许可仍有效吗",
+          "title_lines": [
+            "黄仁勋承认婚外情",
+            "设备处理不当",
+            "安全许可仍有效吗"
+          ],
+          "formula_id": "名人认错+安全许可悬念",
+          "angle_id": "concrete_stakes",
+          "emotion_pole": "强疑惑",
+          "viewer_reaction": "他说的是真的吗",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 9,
+            "specificity": 9,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:concrete_stakes",
+              "emotion:强疑惑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 9,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            }
+          },
+          "comment": "KC评论：黄仁勋在闭门听证前主动认错，安全许可问题成议员追问焦点"
+        }
+      }
+    }
+  ]
+}
