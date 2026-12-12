@@ -468,6 +468,29 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertIn("前提约19字、分析约57字、后果约41字", prompt)
         self.assertIn("79至126字", prompt)
 
+    def test_short_window_last_call_selects_only_complete_anchored_drafts(self):
+        quote = "现在他们准备在当地设厂和储备维修配件。"
+        clip = {"start": 0, "end": 26.92, "subtitles": [{"start": 0, "end": 26.92, "zh": quote}]}
+        valid = {"quote_index": 1, "observation": "嘉宾提到在当地储备维修配件。",
+                 "analysis": "把产品发到海外便能确认一笔出口，但当地工厂要承担固定成本，经销商需要备货，维修也要配件和人员，售后开支往往在销售之后才兑现。",
+                 "follow_through": "如果同一批海外客户愿意复购，维修响应也能留住经销商，才有理由把这部分增长看作经营能力的变化。核验时可以对照海外收入和售后费用。",
+                 "comment_highlights": ["固定成本", "售后费用"]}
+        short = dict(valid, follow_through="如果客户愿意复购，可以对照海外收入和售后费用。")
+        wrong = dict(valid, quote_index=99, spoken_anchor="另外一家公司的管理层")
+        long = dict(valid, observation=valid["observation"] * 5)
+        for last, status in ((valid, "ready"), (short, "unavailable")):
+            with self.subTest(status=status), patch.object(kc, "request_deepseek_json",
+                    side_effect=[dict(short), dict(short), {"drafts": [wrong, long, last]}]) as api:
+                result = kc.recover_transcript_windows("abc", clip, {"cards": []})
+            self.assertEqual(api.call_count, 3)
+            self.assertIn('"drafts"', api.call_args.args[2])
+            self.assertEqual(result["status"], status)
+            if status == "ready":
+                self.assertEqual(kc.editorial_problem(clip, result), "")
+                self.assertEqual(result["cards"][0]["spoken_anchor"], quote)
+                self.assertEqual(result["cards"][0]["comment"],
+                                 valid["observation"] + valid["analysis"] + valid["follow_through"])
+
     def test_final_recovery_releases_unusable_opening_and_requires_current_quote(self):
         previous = "过去公司只把产品卖给海外经销商。"
         current = "现在他们准备在当地设厂和储备维修配件。"

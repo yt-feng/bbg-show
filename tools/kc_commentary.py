@@ -1009,6 +1009,34 @@ def editorial_problem(clip: dict, commentary: dict | None = None) -> str:
     return "" if abs(cursor - duration) <= .001 else f"uncovered ending from {cursor:.3f}s"
 
 
+def transcript_candidate(raw: dict, window: dict, timed: list, *, final_repair: bool) -> dict:
+    """Validate whole drafts independently, never splice claims across different quotes."""
+    drafts = raw.get("drafts") if final_repair else None
+    if isinstance(drafts, list):
+        accepted = []
+        for draft in drafts[:3]:
+            if not isinstance(draft, dict) or "drafts" in draft:
+                continue
+            try:
+                accepted.append(transcript_candidate(draft, window, timed, final_repair=True))
+            except (ValueError, KeyError, TypeError):
+                continue
+        if not accepted:
+            raise ValueError("no complete alternative passed transcript and reading checks")
+        return min(accepted, key=lambda card: abs(character_units(card["comment"]) - window["reading_target"]))
+    selected = raw.get("quote_index")
+    if str(selected).isdigit() and int(selected) in window["quote_options"]:
+        raw["spoken_anchor"] = window["quote_options"][int(selected)]
+    elif window.get("retained_anchor"):
+        raw["spoken_anchor"] = window["retained_anchor"]
+    if not transcript_anchor(window, raw.get("spoken_anchor")):
+        raise ValueError("spoken_anchor must be a verbatim phrase from the current dialogue")
+    card = validate_cards({"cards": [dict(raw, index=1)]}, [window], [], final_repair=final_repair)[0]
+    if issue := card_problem(card, timed):
+        raise ValueError(issue)
+    return card
+
+
 def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
     """Keep sound new cards and write only the uncovered speech from the transcript."""
     duration = round(float(clip["end"]) - float(clip["start"]), 3)
@@ -1095,17 +1123,9 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                         counts = {key: [len(v) for v in raw[key] if isinstance(v, str)][:3]
                                   for key in option_keys if isinstance(raw.get(key), list)}
                         raise ValueError(f"no valid combination within the window; option lengths: {counts}")
-                    selected = raw.get("quote_index")
-                    if str(selected).isdigit() and int(selected) in window["quote_options"]:
-                        raw["spoken_anchor"] = window["quote_options"][int(selected)]
-                    elif window.get("retained_anchor"):
-                        raw["spoken_anchor"] = window["retained_anchor"]
                     if card is None:
-                        if not transcript_anchor(window, raw.get("spoken_anchor")):
-                            raise ValueError("spoken_anchor must be a verbatim phrase from the current dialogue")
-                        card = validate_cards({"cards": [dict(raw, index=1)]}, [window], [], final_repair=attempt == 2)[0]
-                    issue = card_problem(card, timed)
-                    if issue:
+                        card = transcript_candidate(raw, window, timed, final_repair=attempt == 2)
+                    elif issue := card_problem(card, timed):
                         raise ValueError(issue)
                     accepted.append(dict(card, copy_stage="transcript_recovery"))
                     break
@@ -1113,16 +1133,17 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                     break
                 except (ValueError, KeyError, TypeError) as exc:
                     print(f"KC transcript recovery {a}–{b}s attempt={attempt+1}: {exc}", flush=True)
-                    if attempt == 1 and (long_seed or isinstance(exc, CardLengthError) and exc.category == "too_long"):
-                        # Spend the last existing attempt on a fresh, anchored paragraph.
-                        # Keeping a long opening can leave no room for a complete argument.
+                    if attempt == 1 and (long_seed or isinstance(exc, CardLengthError)):
+                        # A second identical short draft or an unusable opening can exhaust
+                        # the remaining attempt. Ask for whole alternatives in that one call.
                         long_seed = None
                         window.pop("retained_anchor", None)
                         prompt = (transcript_prompt + "\n上一稿未通过字数或内容校验。重新选取能支撑判断的当段原话，"
-                                  "用一句更短的前提完整重写三项正文。不要沿用旧首句或返回候选列表。"
-                                  f"前提约{round(target * .14)}字，分析约{round(target * .50)}字，"
-                                  f"收束约{round(target * .36)}字，合计以{target}字为目标。"
-                                  "保留原话中的主体、限制和不确定性，不得引入新的数字、日期或引文。")
+                                  "用一句更短的前提完整重写三项正文。不要沿用旧首句。"
+                                  "保留原话中的主体、限制和不确定性，不得引入新的数字、日期或引文。"
+                                  f"分别按约{(low+target)//2}、{target}、{(target+high)//2}字写三版独立完整的正文。"
+                                  '最终只返回 {"drafts":[第一版,第二版,第三版]}，每一版都按上面给的完整对象格式填写，'
+                                  "每版都要包含自己的 quote_index、三项正文和高亮词。")
                         continue
                     if isinstance(exc, CardLengthError):
                         if exc.category == "too_long":
