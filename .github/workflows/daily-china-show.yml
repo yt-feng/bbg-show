@@ -160,6 +160,12 @@ jobs:
             echo "No rendered clips found in $OUTPUT_DIR; continuing."
           fi
 
+      - name: Check DeepSeek account availability
+        if: steps.existing_clips.outputs.skip != 'true'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python tools/check_deepseek_balance.py
+
       - name: Cache Whisper model
         if: steps.existing_clips.outputs.skip != 'true'
         uses: actions/cache@v4
