@@ -170,6 +170,12 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ steps.recovery.outputs.artifact_run_id }}
 
+      - name: Check DeepSeek account availability
+        if: env.RECOVER_RUN_ID == ''
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python tools/check_deepseek_balance.py
+
       - name: Scrape Bloomberg Top Videos
         if: env.RECOVER_RUN_ID == ''
         env:
