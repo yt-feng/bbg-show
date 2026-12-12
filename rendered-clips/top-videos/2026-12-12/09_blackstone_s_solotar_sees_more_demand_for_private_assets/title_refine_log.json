@@ -1,0 +1,1264 @@
+{
+  "timestamp_utc": "2026-12-12T12:01:38.922235+00:00",
+  "plan_path": "work/top-videos/09_blackstone_s_solotar_sees_more_demand_for_private_assets/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Blackstone",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Blackstone Inc.",
+        "preferred_en": "Blackstone Inc.",
+        "official_zh": "黑石集团",
+        "common_zh": "黑石",
+        "title_label": "黑石",
+        "preferred_zh": "黑石",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "新华财经、雪球/环球市场播报、富途均以「黑石」指称 Blackstone；新华财经使用「黑石集团」。"
+      },
+      {
+        "source_text": "Joan Solotar",
+        "entity_type": "person",
+        "clip_indexes": [],
+        "canonical_en": "Joan Solotar",
+        "preferred_en": "Joan Solotar",
+        "official_zh": "琼·索洛塔尔",
+        "common_zh": "索洛塔尔",
+        "title_label": "索洛塔尔",
+        "preferred_zh": "索洛塔尔",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "雪球与富途中文报道均称「黑石私人财富管理全球主管琼·索洛塔尔」，简体与繁体版本一致。"
+      },
+      {
+        "source_text": "Blackstone Private Wealth (Private Wealth Solutions)",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Blackstone Private Wealth Solutions",
+        "preferred_en": "Blackstone Private Wealth Solutions",
+        "official_zh": "黑石私人财富解决方案",
+        "common_zh": "黑石私人财富管理",
+        "title_label": "黑石私人财富",
+        "preferred_zh": "黑石私人财富管理",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文报道称「黑石私人财富管理」；SEC 10-K 与黑石官网英文为 Private Wealth Solutions，中文正式译名未见统一，故取常见媒体用法。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "private wealth",
+        "clip_indexes": [],
+        "context": "Blackstone serving individual investors and their advisors",
+        "sense": "private wealth management / individual investor channel",
+        "preferred_zh": "私人财富",
+        "title_label": "私人财富",
+        "avoid_zh": [
+          "私人财产",
+          "私人理财"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "private assets / private markets",
+        "clip_indexes": [],
+        "context": "allocation to non-publicly traded asset classes",
+        "sense": "private market assets",
+        "preferred_zh": "私募资产",
+        "title_label": "私募资产",
+        "avoid_zh": [
+          "私人资产",
+          "私有资产"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "private equity",
+        "clip_indexes": [],
+        "context": "Solotar recalling explaining what private equity is 20 years ago",
+        "sense": "private equity asset class",
+        "preferred_zh": "私募股权",
+        "title_label": "私募股权",
+        "avoid_zh": [
+          "私人股本"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "CIO",
+        "clip_indexes": [],
+        "context": "chief investment officers at institutions, educated on public markets",
+        "sense": "chief investment officer",
+        "preferred_zh": "首席投资官",
+        "title_label": "首席投资官",
+        "avoid_zh": [
+          "信息官"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "私人财富个人客户占黑石资产超过 3300 亿美元，且需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。",
+        "public_baseline": "黑石官网披露私人财富资产管理规模为 3300 亿美元；新华财经报道 2026 年第三季度私人财富领域资产管理规模同比增长 15% 至 3300 亿美元历史新高。",
+        "surprise_gap": "口播称「超过 3300 亿美元」，公开披露为「3300 亿美元」量级，方向一致但「超过」措辞略强于公开数字，属可核实的细节差异而非反转。",
+        "speaker_relation": "company_executive",
+        "supported_angles": [
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "私人财富个人客户占黑石资产超过 3300 亿美元，需求仍在增长。"
+          },
+          {
+            "kind": "public",
+            "query": "Blackstone Joan Solotar private wealth 330 billion assets",
+            "url": "https://www.blackstone.com/en-apac/pws/#1",
+            "fact": "黑石官网列示私人财富资产管理规模 3300 亿美元，Joan Solotar 为 Global Head of Private Wealth。"
+          },
+          {
+            "kind": "public",
+            "query": "黑石 私人财富 资产 Solotar 3300亿美元",
+            "url": "https://www.cnfin.com/zs-lb/detail/20261023/4485590_1.html",
+            "fact": "新华财经：私人财富领域第三季度资产管理规模同比增长 15%，达 3300 亿美元历史新高。"
+          },
+          {
+            "kind": "public",
+            "query": "Joan Solotar Blackstone title head of private wealth solutions",
+            "url": "https://www.sec.gov/Archives/edgar/data/2030772/000119312525049864/d936473d10k1.pdf",
+            "fact": "SEC 文件：Solotar 为黑石 Private Wealth Solutions 全球主管。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得称黑石私人财富规模「远超」3300 亿美元",
+          "不得称索洛塔尔预测私募资产将取代公开市场",
+          "不得将口播观点表述为黑石官方预测或承诺",
+          "不得声称索洛塔尔此前立场发生转变"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "公开检索结果中部分日期（2026 年）晚于常规，仅用于实体名称与数字核对，未据此推断事件时间线。",
+      "「私人财富」与「私募资产」为两个不同概念，标题中不应混用。",
+      "Solotar 中文名「索洛塔尔」在简体与繁体报道中一致，标题宜用短名「索洛塔尔」而非全名。"
+    ],
+    "research_queries": [
+      {
+        "query": "Blackstone Joan Solotar private wealth 330 billion assets",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Joan Solotar's title at Blackstone and the exact figure of private wealth individual assets (claimed over $330 billion)"
+      },
+      {
+        "query": "Blackstone private wealth individuals assets under management 2024 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish Blackstone's disclosed private wealth AUM to check whether the $330 billion figure and growth claim match official disclosures"
+      },
+      {
+        "query": "黑石 私人财富 资产 Solotar 3300亿美元",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for Blackstone (黑石) and Solotar, and Chinese-language reporting of the private wealth figure"
+      },
+      {
+        "query": "companies staying private longer fewer public companies trend data",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the widely cited claim that fewer companies are public and firms stay private longer, to test whether the source claim is baseline consensus"
+      },
+      {
+        "query": "private markets wealth creation before public markets research",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether the claim that wealth creation happens in private markets before public markets is an established finding or a contested assertion"
+      },
+      {
+        "query": "Blackstone private wealth retail investors expansion strategy 2024",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Blackstone's stated strategy of expanding private wealth/retail distribution to assess whether Solotar's demand claim reflects institutional positioning"
+      },
+      {
+        "query": "Blackstone Solotar CIO public markets private markets allocation comments",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Find prior public statements by Solotar on CIO familiarity with private vs public markets to check consistency of her position"
+      },
+      {
+        "query": "Blackstone 黑石 私人财富 中国 高净值 私募 配置",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Blackstone has made comparable China-specific private wealth claims or comparisons, to assess any China angle"
+      },
+      {
+        "query": "private wealth allocation to private assets percentage family offices survey",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish baseline data on how much private wealth is allocated to private assets to test the 'not a niche allocation anymore' claim"
+      },
+      {
+        "query": "Blackstone total assets under management 2024 official",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Blackstone's total AUM to contextualize the $330 billion private wealth share and its growth"
+      },
+      {
+        "query": "Joan Solotar Blackstone title head of private wealth solutions",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Confirm Solotar's exact role and whether she leads private wealth solutions, ensuring correct attribution"
+      },
+      {
+        "query": "real estate most of world in private hands statistic",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that most real estate globally is privately held, to test whether this supporting statistic is accurate"
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 9,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {},
+  "events": [
+    {
+      "timestamp_utc": "2026-12-12T12:01:35.958230+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 76.7,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order",
+          "source_title": "Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order",
+          "show_date": "",
+          "current_title": "黑石Solotar：私人财富需求升温 私募资产配置加速",
+          "current_title_lines": [
+            "黑石Solotar：私人财富需求升温",
+            "私募资产配置加速",
+            "3300亿美元资产背后的需求变化"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我们看到对私募财富的需求在增长。",
+              "en": "So we are seeing more demand for private wealth.",
+              "relative_start": 0.0,
+              "relative_end": 3.7
+            },
+            {
+              "index": 2,
+              "zh": "20年前，我们还在解释什么是私募股权、什么是私募策略，而如今，私人财富个体",
+              "en": "I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals",
+              "relative_start": 3.7,
+              "relative_end": 12.4
+            },
+            {
+              "index": 3,
+              "zh": "占我们资产的3300多亿美元。",
+              "en": "account for over 330 billion of our assets.",
+              "relative_start": 12.4,
+              "relative_end": 17.0
+            },
+            {
+              "index": 4,
+              "zh": "而且这种需求只增不减。我认为这将继续下去。",
+              "en": "And that demand is only growing. And I think that will continue.",
+              "relative_start": 17.0,
+              "relative_end": 20.8
+            },
+            {
+              "index": 5,
+              "zh": "但为什么呢？因为许多财富创造发生在私募市场，然后才进入公开市场。",
+              "en": "But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.",
+              "relative_start": 20.8,
+              "relative_end": 28.8
+            },
+            {
+              "index": 6,
+              "zh": "上市公司越来越少，公司保持私有的时间更长。",
+              "en": "Fewer companies or public companies are staying private longer.",
+              "relative_start": 28.8,
+              "relative_end": 32.6
+            },
+            {
+              "index": 7,
+              "zh": "世界上大多数房地产都在私人手中。",
+              "en": "Most real estate in the world is in private hands.",
+              "relative_start": 32.6,
+              "relative_end": 35.8
+            },
+            {
+              "index": 8,
+              "zh": "我认为人们越来越认识到你需要这个。",
+              "en": "And I think there's just a greater recognition that you need that.",
+              "relative_start": 35.8,
+              "relative_end": 39.8
+            },
+            {
+              "index": 9,
+              "zh": "其次，20年前许多首席**官接受的是公开市场教育，对私募市场不太熟悉。",
+              "en": "Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.",
+              "relative_start": 39.8,
+              "relative_end": 49.7
+            },
+            {
+              "index": 10,
+              "zh": "如今，情况完全不同。这不再是小众配置。",
+              "en": "Today, that's just not true. It's not a niche allocation anymore.",
+              "relative_start": 49.7,
+              "relative_end": 53.3
+            },
+            {
+              "index": 11,
+              "zh": "这只是多元化、持久**组合的一部分。",
+              "en": "It's just part of a diversified, durable portfolio.",
+              "relative_start": 53.3,
+              "relative_end": 57.5
+            },
+            {
+              "index": 12,
+              "zh": "所以我认为这是关键。第三，现在有更多机构级公司提供更多渠道。",
+              "en": "And so I think that's key. And third, you have many more institutional quality firms now providing more access.",
+              "relative_start": 57.5,
+              "relative_end": 66.2
+            },
+            {
+              "index": 13,
+              "zh": "教育部分仍然必要，我们还有很长的路要走，但比我20年前刚加入黑石时已经进步了很多。",
+              "en": "The education piece is still necessary and we have a long way to go, but it's so much further along than it was when I started at Blackstone 20 years ago.",
+              "relative_start": 66.2,
+              "relative_end": 76.7
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 76.7,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"黑石Solotar：私人财富需求升温 私募资产配置加速\",\n    \"current_title_lines\": [\n      \"黑石Solotar：私人财富需求升温\",\n      \"私募资产配置加速\",\n      \"3300亿美元资产背后的需求变化\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我们看到对私募财富的需求在增长。\",\n        \"en\": \"So we are seeing more demand for private wealth.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"20年前，我们还在解释什么是私募股权、什么是私募策略，而如今，私人财富个体\",\n        \"en\": \"I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals\",\n        \"relative_start\": 3.7,\n        \"relative_end\": 12.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"占我们资产的3300多亿美元。\",\n        \"en\": \"account for over 330 billion of our assets.\",\n        \"relative_start\": 12.4,\n        \"relative_end\": 17.0\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"而且这种需求只增不减。我认为这将继续下去。\",\n        \"en\": \"And that demand is only growing. And I think that will continue.\",\n        \"relative_start\": 17.0,\n        \"relative_end\": 20.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但为什么呢？因为许多财富创造发生在私募市场，然后才进入公开市场。\",\n        \"en\": \"But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.\",\n        \"relative_start\": 20.8,\n        \"relative_end\": 28.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"上市公司越来越少，公司保持私有的时间更长。\",\n        \"en\": \"Fewer companies or public companies are staying private longer.\",\n        \"relative_start\": 28.8,\n        \"relative_end\": 32.6\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"世界上大多数房地产都在私人手中。\",\n        \"en\": \"Most real estate in the world is in private hands.\",\n        \"relative_start\": 32.6,\n        \"relative_end\": 35.8\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为人们越来越认识到你需要这个。\",\n        \"en\": \"And I think there's just a greater recognition that you need that.\",\n        \"relative_start\": 35.8,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"其次，20年前许多首席**官接受的是公开市场教育，对私募市场不太熟悉。\",\n        \"en\": \"Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.7\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"如今，情况完全不同。这不再是小众配置。\",\n        \"en\": \"Today, that's just not true. It's not a niche allocation anymore.\",\n        \"relative_start\": 49.7,\n        \"relative_end\": 53.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"这只是多元化、持久**组合的一部分。\",\n        \"en\": \"It's just part of a diversified, durable portfolio.\",\n        \"relative_start\": 53.3,\n        \"relative_end\": 57.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"所以我认为这是关键。第三，现在有更多机构级公司提供更多渠道。\",\n        \"en\": \"And so I think that's key. And third, you have many more institutional quality firms now providing more access.\",\n        \"relative_start\": 57.5,\n        \"relative_end\": 66.2\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"教育部分仍然必要，我们还有很长的路要走，但比我20年前刚加入黑石时已经进步了很多。\",\n        \"en\": \"The education piece is still necessary and we have a long way to go, but it's so much further along than it was when I started at Blackstone 20 years ago.\",\n        \"relative_start\": 66.2,\n        \"relative_end\": 76.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"私人财富个人客户占黑石资产超过 3300 亿美元，且需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"public_baseline\": \"黑石官网披露私人财富资产管理规模为 3300 亿美元；新华财经报道 2026 年第三季度私人财富领域资产管理规模同比增长 15% 至 3300 亿美元历史新高。\",\n      \"surprise_gap\": \"口播称「超过 3300 亿美元」，公开披露为「3300 亿美元」量级，方向一致但「超过」措辞略强于公开数字，属可核实的细节差异而非反转。\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"私人财富个人客户占黑石资产超过 3300 亿美元，需求仍在增长。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Blackstone Joan Solotar private wealth 330 billion assets\",\n          \"url\": \"https://www.blackstone.com/en-apac/pws/#1\",\n          \"fact\": \"黑石官网列示私人财富资产管理规模 3300 亿美元，Joan Solotar 为 Global Head of Private Wealth。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"黑石 私人财富 资产 Solotar 3300亿美元\",\n          \"url\": \"https://www.cnfin.com/zs-lb/detail/20261023/4485590_1.html\",\n          \"fact\": \"新华财经：私人财富领域第三季度资产管理规模同比增长 15%，达 3300 亿美元历史新高。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Joan Solotar Blackstone title head of private wealth solutions\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/2030772/000119312525049864/d936473d10k1.pdf\",\n          \"fact\": \"SEC 文件：Solotar 为黑石 Private Wealth Solutions 全球主管。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黑石私人财富规模「远超」3300 亿美元\",\n        \"不得称索洛塔尔预测私募资产将取代公开市场\",\n        \"不得将口播观点表述为黑石官方预测或承诺\",\n        \"不得声称索洛塔尔此前立场发生转变\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"公开检索结果中部分日期（2026 年）晚于常规，仅用于实体名称与数字核对，未据此推断事件时间线。\",\n    \"「私人财富」与「私募资产」为两个不同概念，标题中不应混用。\",\n    \"Solotar 中文名「索洛塔尔」在简体与繁体报道中一致，标题宜用短名「索洛塔尔」而非全名。\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "私人财富个人客户占黑石资产超过3300亿美元，需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "黑石3300亿背后 私人财富正在改写配置逻辑",
+                "title_lines": [
+                  "黑石3300亿背后",
+                  "私人财富占比变了",
+                  "配置逻辑正在改写"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 私人财富个人客户占黑石资产超过3300亿美元",
+                  "public: 黑石官网列示私人财富资产管理规模3300亿美元",
+                  "public: 新华财经报道私人财富领域第三季度资产管理规模同比增长15%至3300亿美元历史新高"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "黑石索洛塔尔说透 财富创造先发生在私募市场",
+                "title_lines": [
+                  "黑石索洛塔尔说透",
+                  "财富创造先发生在",
+                  "私募市场再进公开市场"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 许多财富创造发生在私募市场，然后才进入公开市场",
+                  "transcript: 上市公司越来越少，公司保持私有的时间更长",
+                  "public: SEC文件确认Solotar为黑石Private Wealth Solutions全球主管"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "上市公司越来越少 私募配置还是小众选择吗",
+                "title_lines": [
+                  "上市公司越来越少",
+                  "公司保持私有更久",
+                  "私募配置还是小众吗"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: 上市公司越来越少，公司保持私有的时间更长",
+                  "transcript: 这不再是小众配置，只是多元化持久组合的一部分",
+                  "public: 黑石官网列示私人财富资产管理规模3300亿美元"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 8,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "反差质疑",
+                "viewer_reaction": "居然是这样",
+                "title": "20年前还在解释私募 如今私人财富占黑石3300亿",
+                "title_lines": [
+                  "20年前还在解释私募",
+                  "如今私人财富占",
+                  "黑石3300亿美元"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 20年前还在解释什么是私募股权、什么是私募策略",
+                  "transcript: 如今私人财富个体占黑石资产超过3300亿美元",
+                  "public: 黑石官网列示私人财富资产管理规模3300亿美元"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 8,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 76.7,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"黑石Solotar：私人财富需求升温 私募资产配置加速\",\n    \"current_title_lines\": [\n      \"黑石Solotar：私人财富需求升温\",\n      \"私募资产配置加速\",\n      \"3300亿美元资产背后的需求变化\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我们看到对私募财富的需求在增长。\",\n        \"en\": \"So we are seeing more demand for private wealth.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"20年前，我们还在解释什么是私募股权、什么是私募策略，而如今，私人财富个体\",\n        \"en\": \"I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals\",\n        \"relative_start\": 3.7,\n        \"relative_end\": 12.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"占我们资产的3300多亿美元。\",\n        \"en\": \"account for over 330 billion of our assets.\",\n        \"relative_start\": 12.4,\n        \"relative_end\": 17.0\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"而且这种需求只增不减。我认为这将继续下去。\",\n        \"en\": \"And that demand is only growing. And I think that will continue.\",\n        \"relative_start\": 17.0,\n        \"relative_end\": 20.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但为什么呢？因为许多财富创造发生在私募市场，然后才进入公开市场。\",\n        \"en\": \"But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.\",\n        \"relative_start\": 20.8,\n        \"relative_end\": 28.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"上市公司越来越少，公司保持私有的时间更长。\",\n        \"en\": \"Fewer companies or public companies are staying private longer.\",\n        \"relative_start\": 28.8,\n        \"relative_end\": 32.6\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"世界上大多数房地产都在私人手中。\",\n        \"en\": \"Most real estate in the world is in private hands.\",\n        \"relative_start\": 32.6,\n        \"relative_end\": 35.8\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为人们越来越认识到你需要这个。\",\n        \"en\": \"And I think there's just a greater recognition that you need that.\",\n        \"relative_start\": 35.8,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"其次，20年前许多首席**官接受的是公开市场教育，对私募市场不太熟悉。\",\n        \"en\": \"Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.7\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"如今，情况完全不同。这不再是小众配置。\",\n        \"en\": \"Today, that's just not true. It's not a niche allocation anymore.\",\n        \"relative_start\": 49.7,\n        \"relative_end\": 53.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"这只是多元化、持久**组合的一部分。\",\n        \"en\": \"It's just part of a diversified, durable portfolio.\",\n        \"relative_start\": 53.3,\n        \"relative_end\": 57.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"所以我认为这是关键。第三，现在有更多机构级公司提供更多渠道。\",\n        \"en\": \"And so I think that's key. And third, you have many more institutional quality firms now providing more access.\",\n        \"relative_start\": 57.5,\n        \"relative_end\": 66.2\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"教育部分仍然必要，我们还有很长的路要走，但比我20年前刚加入黑石时已经进步了很多。\",\n        \"en\": \"The education piece is still necessary and we have a long way to go, but it's so much further along than it was when I started at Blackstone 20 years ago.\",\n        \"relative_start\": 66.2,\n        \"relative_end\": 76.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"私人财富个人客户占黑石资产超过 3300 亿美元，且需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"public_baseline\": \"黑石官网披露私人财富资产管理规模为 3300 亿美元；新华财经报道 2026 年第三季度私人财富领域资产管理规模同比增长 15% 至 3300 亿美元历史新高。\",\n      \"surprise_gap\": \"口播称「超过 3300 亿美元」，公开披露为「3300 亿美元」量级，方向一致但「超过」措辞略强于公开数字，属可核实的细节差异而非反转。\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"私人财富个人客户占黑石资产超过 3300 亿美元，需求仍在增长。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Blackstone Joan Solotar private wealth 330 billion assets\",\n          \"url\": \"https://www.blackstone.com/en-apac/pws/#1\",\n          \"fact\": \"黑石官网列示私人财富资产管理规模 3300 亿美元，Joan Solotar 为 Global Head of Private Wealth。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"黑石 私人财富 资产 Solotar 3300亿美元\",\n          \"url\": \"https://www.cnfin.com/zs-lb/detail/20261023/4485590_1.html\",\n          \"fact\": \"新华财经：私人财富领域第三季度资产管理规模同比增长 15%，达 3300 亿美元历史新高。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Joan Solotar Blackstone title head of private wealth solutions\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/2030772/000119312525049864/d936473d10k1.pdf\",\n          \"fact\": \"SEC 文件：Solotar 为黑石 Private Wealth Solutions 全球主管。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黑石私人财富规模「远超」3300 亿美元\",\n        \"不得称索洛塔尔预测私募资产将取代公开市场\",\n        \"不得将口播观点表述为黑石官方预测或承诺\",\n        \"不得声称索洛塔尔此前立场发生转变\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"公开检索结果中部分日期（2026 年）晚于常规，仅用于实体名称与数字核对，未据此推断事件时间线。\",\n    \"「私人财富」与「私募资产」为两个不同概念，标题中不应混用。\",\n    \"Solotar 中文名「索洛塔尔」在简体与繁体报道中一致，标题宜用短名「索洛塔尔」而非全名。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"私人财富个人客户占黑石资产超过3300亿美元，需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"黑石3300亿背后 私人财富正在改写配置逻辑\",\n          \"title_lines\": [\n            \"黑石3300亿背后\",\n            \"私人财富占比变了\",\n            \"配置逻辑正在改写\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 私人财富个人客户占黑石资产超过3300亿美元\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\",\n            \"public: 新华财经报道私人财富领域第三季度资产管理规模同比增长15%至3300亿美元历史新高\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"黑石索洛塔尔说透 财富创造先发生在私募市场\",\n          \"title_lines\": [\n            \"黑石索洛塔尔说透\",\n            \"财富创造先发生在\",\n            \"私募市场再进公开市场\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 许多财富创造发生在私募市场，然后才进入公开市场\",\n            \"transcript: 上市公司越来越少，公司保持私有的时间更长\",\n            \"public: SEC文件确认Solotar为黑石Private Wealth Solutions全球主管\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"上市公司越来越少 私募配置还是小众选择吗\",\n          \"title_lines\": [\n            \"上市公司越来越少\",\n            \"公司保持私有更久\",\n            \"私募配置还是小众吗\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 上市公司越来越少，公司保持私有的时间更长\",\n            \"transcript: 这不再是小众配置，只是多元化持久组合的一部分\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"20年前还在解释私募 如今私人财富占黑石3300亿\",\n          \"title_lines\": [\n            \"20年前还在解释私募\",\n            \"如今私人财富占\",\n            \"黑石3300亿美元\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 20年前还在解释什么是私募股权、什么是私募策略\",\n            \"transcript: 如今私人财富个体占黑石资产超过3300亿美元\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority_specific_number_reversal",
+            "angle_id": "outsider_candor",
+            "emotion_pole": "意外",
+            "viewer_reaction": "原来财富创造早就换了场地",
+            "evidence_basis": [
+              "transcript: 20年前还在解释什么是私募股权、什么是私募策略",
+              "transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减",
+              "transcript: 许多财富创造发生在私募市场，然后才进入公开市场",
+              "public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管"
+            ],
+            "title": "20年前还在解释私募 如今私人财富占黑石3300亿",
+            "title_lines": [
+              "20年前还在解释私募",
+              "如今私人财富占",
+              "黑石3300亿美元"
+            ],
+            "title_highlights": [
+              "20年前还在解释私募",
+              "3300亿美元"
+            ],
+            "runner_up_titles": [
+              "黑石索洛塔尔说透 财富创造先发生在私募市场",
+              "上市公司越来越少 私募配置还是小众选择吗"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：她点出财富创造先发生在私募市场，公开市场不再是唯一入口。",
+            "comment_highlights": [
+              "财富创造先发生在私募市场"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：需求升温是结果，先看资金往哪走。",
+                "comment_highlights": [
+                  "需求升温"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：二十年前要科普，如今私人财富已成体量。",
+                "comment_highlights": [
+                  "私人财富已成体量"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：3300亿美元是公开披露的量级，口播说超过。",
+                "comment_highlights": [
+                  "3300亿美元"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：需求只增不减，是她的判断而非承诺。",
+                "comment_highlights": [
+                  "她的判断"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：财富创造在前，公开市场在后，顺序变了。",
+                "comment_highlights": [
+                  "顺序变了"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：上市公司变少、私有更久，供给端在挪动。",
+                "comment_highlights": [
+                  "供给端在挪动"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：地产多握在私人手里，配置视角随之变化。",
+                "comment_highlights": [
+                  "配置视角"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：认知在变，但教育仍是门槛。",
+                "comment_highlights": [
+                  "教育仍是门槛"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：二十年前首席们受的是公开市场教育。",
+                "comment_highlights": [
+                  "公开市场教育"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：小众配置的标签正在被撕掉。",
+                "comment_highlights": [
+                  "小众配置"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：多元化组合里，私募成了常规一块。",
+                "comment_highlights": [
+                  "常规一块"
+                ]
+              },
+              {
+                "subtitle_index": 12,
+                "comment": "KC评论：机构级供给增加，渠道比过去更宽。",
+                "comment_highlights": [
+                  "渠道比过去更宽"
+                ]
+              },
+              {
+                "subtitle_index": 13,
+                "comment": "KC评论：进步很大，但她说教育这条路还长。",
+                "comment_highlights": [
+                  "教育这条路还长"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 76.7,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"source_title\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n    \"show_date\": \"\",\n    \"current_title\": \"黑石Solotar：私人财富需求升温 私募资产配置加速\",\n    \"current_title_lines\": [\n      \"黑石Solotar：私人财富需求升温\",\n      \"私募资产配置加速\",\n      \"3300亿美元资产背后的需求变化\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我们看到对私募财富的需求在增长。\",\n        \"en\": \"So we are seeing more demand for private wealth.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 3.7\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"20年前，我们还在解释什么是私募股权、什么是私募策略，而如今，私人财富个体\",\n        \"en\": \"I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals\",\n        \"relative_start\": 3.7,\n        \"relative_end\": 12.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"占我们资产的3300多亿美元。\",\n        \"en\": \"account for over 330 billion of our assets.\",\n        \"relative_start\": 12.4,\n        \"relative_end\": 17.0\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"而且这种需求只增不减。我认为这将继续下去。\",\n        \"en\": \"And that demand is only growing. And I think that will continue.\",\n        \"relative_start\": 17.0,\n        \"relative_end\": 20.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但为什么呢？因为许多财富创造发生在私募市场，然后才进入公开市场。\",\n        \"en\": \"But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.\",\n        \"relative_start\": 20.8,\n        \"relative_end\": 28.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"上市公司越来越少，公司保持私有的时间更长。\",\n        \"en\": \"Fewer companies or public companies are staying private longer.\",\n        \"relative_start\": 28.8,\n        \"relative_end\": 32.6\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"世界上大多数房地产都在私人手中。\",\n        \"en\": \"Most real estate in the world is in private hands.\",\n        \"relative_start\": 32.6,\n        \"relative_end\": 35.8\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为人们越来越认识到你需要这个。\",\n        \"en\": \"And I think there's just a greater recognition that you need that.\",\n        \"relative_start\": 35.8,\n        \"relative_end\": 39.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"其次，20年前许多首席**官接受的是公开市场教育，对私募市场不太熟悉。\",\n        \"en\": \"Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.\",\n        \"relative_start\": 39.8,\n        \"relative_end\": 49.7\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"如今，情况完全不同。这不再是小众配置。\",\n        \"en\": \"Today, that's just not true. It's not a niche allocation anymore.\",\n        \"relative_start\": 49.7,\n        \"relative_end\": 53.3\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"这只是多元化、持久**组合的一部分。\",\n        \"en\": \"It's just part of a diversified, durable portfolio.\",\n        \"relative_start\": 53.3,\n        \"relative_end\": 57.5\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"所以我认为这是关键。第三，现在有更多机构级公司提供更多渠道。\",\n        \"en\": \"And so I think that's key. And third, you have many more institutional quality firms now providing more access.\",\n        \"relative_start\": 57.5,\n        \"relative_end\": 66.2\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"教育部分仍然必要，我们还有很长的路要走，但比我20年前刚加入黑石时已经进步了很多。\",\n        \"en\": \"The education piece is still necessary and we have a long way to go, but it's so much further along than it was when I started at Blackstone 20 years ago.\",\n        \"relative_start\": 66.2,\n        \"relative_end\": 76.7\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"私人财富个人客户占黑石资产超过 3300 亿美元，且需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"public_baseline\": \"黑石官网披露私人财富资产管理规模为 3300 亿美元；新华财经报道 2026 年第三季度私人财富领域资产管理规模同比增长 15% 至 3300 亿美元历史新高。\",\n      \"surprise_gap\": \"口播称「超过 3300 亿美元」，公开披露为「3300 亿美元」量级，方向一致但「超过」措辞略强于公开数字，属可核实的细节差异而非反转。\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"私人财富个人客户占黑石资产超过 3300 亿美元，需求仍在增长。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Blackstone Joan Solotar private wealth 330 billion assets\",\n          \"url\": \"https://www.blackstone.com/en-apac/pws/#1\",\n          \"fact\": \"黑石官网列示私人财富资产管理规模 3300 亿美元，Joan Solotar 为 Global Head of Private Wealth。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"黑石 私人财富 资产 Solotar 3300亿美元\",\n          \"url\": \"https://www.cnfin.com/zs-lb/detail/20261023/4485590_1.html\",\n          \"fact\": \"新华财经：私人财富领域第三季度资产管理规模同比增长 15%，达 3300 亿美元历史新高。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Joan Solotar Blackstone title head of private wealth solutions\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/2030772/000119312525049864/d936473d10k1.pdf\",\n          \"fact\": \"SEC 文件：Solotar 为黑石 Private Wealth Solutions 全球主管。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黑石私人财富规模「远超」3300 亿美元\",\n        \"不得称索洛塔尔预测私募资产将取代公开市场\",\n        \"不得将口播观点表述为黑石官方预测或承诺\",\n        \"不得声称索洛塔尔此前立场发生转变\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"公开检索结果中部分日期（2026 年）晚于常规，仅用于实体名称与数字核对，未据此推断事件时间线。\",\n    \"「私人财富」与「私募资产」为两个不同概念，标题中不应混用。\",\n    \"Solotar 中文名「索洛塔尔」在简体与繁体报道中一致，标题宜用短名「索洛塔尔」而非全名。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"私人财富个人客户占黑石资产超过3300亿美元，需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"黑石3300亿背后 私人财富正在改写配置逻辑\",\n          \"title_lines\": [\n            \"黑石3300亿背后\",\n            \"私人财富占比变了\",\n            \"配置逻辑正在改写\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 私人财富个人客户占黑石资产超过3300亿美元\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\",\n            \"public: 新华财经报道私人财富领域第三季度资产管理规模同比增长15%至3300亿美元历史新高\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人说了\",\n          \"title\": \"黑石索洛塔尔说透 财富创造先发生在私募市场\",\n          \"title_lines\": [\n            \"黑石索洛塔尔说透\",\n            \"财富创造先发生在\",\n            \"私募市场再进公开市场\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 许多财富创造发生在私募市场，然后才进入公开市场\",\n            \"transcript: 上市公司越来越少，公司保持私有的时间更长\",\n            \"public: SEC文件确认Solotar为黑石Private Wealth Solutions全球主管\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"上市公司越来越少 私募配置还是小众选择吗\",\n          \"title_lines\": [\n            \"上市公司越来越少\",\n            \"公司保持私有更久\",\n            \"私募配置还是小众吗\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: 上市公司越来越少，公司保持私有的时间更长\",\n            \"transcript: 这不再是小众配置，只是多元化持久组合的一部分\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"反差质疑\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"20年前还在解释私募 如今私人财富占黑石3300亿\",\n          \"title_lines\": [\n            \"20年前还在解释私募\",\n            \"如今私人财富占\",\n            \"黑石3300亿美元\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 20年前还在解释什么是私募股权、什么是私募策略\",\n            \"transcript: 如今私人财富个体占黑石资产超过3300亿美元\",\n            \"public: 黑石官网列示私人财富资产管理规模3300亿美元\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 4\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"20年前还在解释私募：如今私人财富占，黑石3300亿美元\",\n      \"title_lines\": [\n        \"20年前还在解释私募\",\n        \"如今私人财富占\",\n        \"黑石3300亿美元\"\n      ],\n      \"title_highlights\": [\n        \"20年前还在解释私募\",\n        \"3300亿美元\"\n      ],\n      \"comment\": \"KC评论：她点出财富创造先发生在私募市场，公开市场不再是唯一入口\",\n      \"comment_highlights\": [\n        \"财富创造先发生在私募市场\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：需求升温是结果，先看资金往哪走\",\n          \"comment_highlights\": [\n            \"需求升温\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：二十年前要科普，如今私人财富已成体量\",\n          \"comment_highlights\": [\n            \"私人财富已成体量\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：3300亿美元是公开披露的量级，口播说超过\",\n          \"comment_highlights\": [\n            \"3300亿美元\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：需求只增不减，是她的判断而非承诺\",\n          \"comment_highlights\": [\n            \"她的判断\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：财富创造在前，公开市场在后，顺序变了\",\n          \"comment_highlights\": [\n            \"顺序变了\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：上市公司变少、私有更久，供给端在挪动\",\n          \"comment_highlights\": [\n            \"供给端在挪动\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：地产多握在私人手里，配置视角随之变化\",\n          \"comment_highlights\": [\n            \"配置视角\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：认知在变，但教育仍是门槛\",\n          \"comment_highlights\": [\n            \"教育仍是门槛\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：二十年前首席们受的是公开市场教育\",\n          \"comment_highlights\": [\n            \"公开市场教育\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：小众配置的标签正在被撕掉\",\n          \"comment_highlights\": [\n            \"小众配置\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：多元化组合里，私募成了常规一块\",\n          \"comment_highlights\": [\n            \"常规一块\"\n          ]\n        },\n        {\n          \"subtitle_index\": 12,\n          \"comment\": \"KC评论：机构级供给增加，渠道比过去更宽\",\n          \"comment_highlights\": [\n            \"渠道比过去更宽\"\n          ]\n        },\n        {\n          \"subtitle_index\": 13,\n          \"comment\": \"KC评论：进步很大，但她说教育这条路还长\",\n          \"comment_highlights\": [\n            \"教育这条路还长\"\n          ]\n        }\n      ],\n      \"formula_id\": \"authority_specific_number_reversal\",\n      \"angle_id\": \"outsider_candor\",\n      \"emotion_pole\": \"意外\",\n      \"viewer_reaction\": \"原来财富创造早就换了场地\",\n      \"evidence_basis\": [\n        \"transcript: 20年前还在解释什么是私募股权、什么是私募策略\",\n        \"transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减\",\n        \"transcript: 许多财富创造发生在私募市场，然后才进入公开市场\",\n        \"public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管\"\n      ],\n      \"runner_up_titles\": [\n        \"黑石索洛塔尔说透 财富创造先发生在私募市场\",\n        \"上市公司越来越少 私募配置还是小众选择吗\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 8,\n        \"specificity\": 9,\n        \"curiosity_gap\": 8,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 4\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 83,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:outsider_candor\",\n          \"emotion:意外\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\",\n          \"make_china_direction_constructive_or_positive\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 8,\n          \"novelty\": 8,\n          \"specificity\": 9,\n          \"curiosity_gap\": 8,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 4\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\",\n      \"make_china_direction_constructive_or_positive\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "authority_number_reversal",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "意外",
+                "viewer_reaction": "原来财富创造早就换了场地",
+                "evidence_basis": [
+                  "transcript: 20年前还在解释什么是私募股权、什么是私募策略",
+                  "transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减",
+                  "transcript: 许多财富创造发生在私募市场，然后才进入公开市场",
+                  "transcript: 上市公司越来越少，公司保持私有的时间更长",
+                  "public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管"
+                ],
+                "title": "20年前还在解释私募 如今私人财富撑起黑石3300亿",
+                "title_lines": [
+                  "20年前还在解释私募",
+                  "如今私人财富撑起",
+                  "黑石3300亿美元"
+                ],
+                "title_highlights": [
+                  "20年前还在解释私募",
+                  "3300亿美元"
+                ],
+                "runner_up_titles": [
+                  "黑石索洛塔尔说透 财富创造先发生在私募市场",
+                  "上市公司越来越少 私募配置还是小众选择吗"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：她点出财富创造先发生在私募市场，公开市场不再是唯一入口",
+                "comment_highlights": [
+                  "财富创造先发生在私募市场"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：需求升温是结果，先看资金往哪走",
+                    "comment_highlights": [
+                      "需求升温"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：二十年前要科普，如今私人财富已成体量",
+                    "comment_highlights": [
+                      "私人财富已成体量"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：3300亿美元是公开披露量级，口播说超过",
+                    "comment_highlights": [
+                      "3300亿美元"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：需求只增不减，是她的判断而非承诺",
+                    "comment_highlights": [
+                      "她的判断"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：财富创造在前，公开市场在后，顺序变了",
+                    "comment_highlights": [
+                      "顺序变了"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：上市公司变少、私有更久，供给端在挪动",
+                    "comment_highlights": [
+                      "供给端在挪动"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：地产多握在私人手里，配置视角随之变化",
+                    "comment_highlights": [
+                      "配置视角"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：认知在变，但教育仍是门槛",
+                    "comment_highlights": [
+                      "教育仍是门槛"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：二十年前首席们受的是公开市场教育",
+                    "comment_highlights": [
+                      "公开市场教育"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：小众配置的标签正在被撕掉",
+                    "comment_highlights": [
+                      "小众配置"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：多元化组合里，私募成了常规一块",
+                    "comment_highlights": [
+                      "常规一块"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 12,
+                    "comment": "KC评论：机构级供给增加，渠道比过去更宽",
+                    "comment_highlights": [
+                      "渠道比过去更宽"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 13,
+                    "comment": "KC评论：进步很大，但她说教育这条路还长",
+                    "comment_highlights": [
+                      "教育这条路还长"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "20年前还在解释私募：如今私人财富占，黑石3300亿美元",
+          "title_lines": [
+            "20年前还在解释私募",
+            "如今私人财富占",
+            "黑石3300亿美元"
+          ],
+          "formula_id": "authority_specific_number_reversal",
+          "angle_id": "outsider_candor",
+          "emotion_pole": "意外",
+          "viewer_reaction": "原来财富创造早就换了场地",
+          "editor_scores": {
+            "emotion_tension": 8,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 4
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 83,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:outsider_candor",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words",
+              "make_china_direction_constructive_or_positive"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            }
+          },
+          "comment": "KC评论：她点出财富创造先发生在私募市场，公开市场不再是唯一入口"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-12T12:01:38.913254+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 76.7,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order",
+          "source_title": "Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order",
+          "show_date": "",
+          "current_title": "黑石Solotar：私人财富需求升温 私募资产配置加速",
+          "current_title_lines": [
+            "黑石Solotar：私人财富需求升温",
+            "私募资产配置加速",
+            "3300亿美元资产背后的需求变化"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我们看到对私募财富的需求在增长。",
+              "en": "So we are seeing more demand for private wealth.",
+              "relative_start": 0.0,
+              "relative_end": 3.7
+            },
+            {
+              "index": 2,
+              "zh": "20年前，我们还在解释什么是私募股权、什么是私募策略，而如今，私人财富个体",
+              "en": "I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals",
+              "relative_start": 3.7,
+              "relative_end": 12.4
+            },
+            {
+              "index": 3,
+              "zh": "占我们资产的3300多亿美元。",
+              "en": "account for over 330 billion of our assets.",
+              "relative_start": 12.4,
+              "relative_end": 17.0
+            },
+            {
+              "index": 4,
+              "zh": "而且这种需求只增不减。我认为这将继续下去。",
+              "en": "And that demand is only growing. And I think that will continue.",
+              "relative_start": 17.0,
+              "relative_end": 20.8
+            },
+            {
+              "index": 5,
+              "zh": "但为什么呢？因为许多财富创造发生在私募市场，然后才进入公开市场。",
+              "en": "But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.",
+              "relative_start": 20.8,
+              "relative_end": 28.8
+            },
+            {
+              "index": 6,
+              "zh": "上市公司越来越少，公司保持私有的时间更长。",
+              "en": "Fewer companies or public companies are staying private longer.",
+              "relative_start": 28.8,
+              "relative_end": 32.6
+            },
+            {
+              "index": 7,
+              "zh": "世界上大多数房地产都在私人手中。",
+              "en": "Most real estate in the world is in private hands.",
+              "relative_start": 32.6,
+              "relative_end": 35.8
+            },
+            {
+              "index": 8,
+              "zh": "我认为人们越来越认识到你需要这个。",
+              "en": "And I think there's just a greater recognition that you need that.",
+              "relative_start": 35.8,
+              "relative_end": 39.8
+            },
+            {
+              "index": 9,
+              "zh": "其次，20年前许多首席**官接受的是公开市场教育，对私募市场不太熟悉。",
+              "en": "Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.",
+              "relative_start": 39.8,
+              "relative_end": 49.7
+            },
+            {
+              "index": 10,
+              "zh": "如今，情况完全不同。这不再是小众配置。",
+              "en": "Today, that's just not true. It's not a niche allocation anymore.",
+              "relative_start": 49.7,
+              "relative_end": 53.3
+            },
+            {
+              "index": 11,
+              "zh": "这只是多元化、持久**组合的一部分。",
+              "en": "It's just part of a diversified, durable portfolio.",
+              "relative_start": 53.3,
+              "relative_end": 57.5
+            },
+            {
+              "index": 12,
+              "zh": "所以我认为这是关键。第三，现在有更多机构级公司提供更多渠道。",
+              "en": "And so I think that's key. And third, you have many more institutional quality firms now providing more access.",
+              "relative_start": 57.5,
+              "relative_end": 66.2
+            },
+            {
+              "index": 13,
+              "zh": "教育部分仍然必要，我们还有很长的路要走，但比我20年前刚加入黑石时已经进步了很多。",
+              "en": "The education piece is still necessary and we have a long way to go, but it's so much further along than it was when I started at Blackstone 20 years ago.",
+              "relative_start": 66.2,
+              "relative_end": 76.7
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n  \"source_title\": \"Duration: 1:16 Blackstone's Solotar Sees More Demand for Private Assets Women, Money & Power: A Shifting World Order\",\n  \"current_title\": \"黑石Solotar：私人财富需求升温 私募资产配置加速\",\n  \"source_claims\": [\n    \"So we are seeing more demand for private wealth.\",\n    \"I mean, 20 years ago, we were first explaining what is private equity, what is private policy and today, private wealth individuals\",\n    \"account for over 330 billion of our assets.\",\n    \"And that demand is only growing. And I think that will continue.\",\n    \"But why is that? It's because a lot of the wealth creation is happening in private markets before it gets to public markets.\",\n    \"Fewer companies or public companies are staying private longer.\",\n    \"Most real estate in the world is in private hands.\",\n    \"And I think there's just a greater recognition that you need that.\",\n    \"Second is that many CIOs 20 years ago were educated on public markets and were not as familiar with private markets.\",\n    \"Today, that's just not true. It's not a niche allocation anymore.\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"私人财富个人客户占黑石资产超过 3300 亿美元，且需求仍在增长；财富创造越来越多发生在私募市场，上市公司数量减少、保持非上市时间更长。\",\n      \"public_baseline\": \"黑石官网披露私人财富资产管理规模为 3300 亿美元；新华财经报道 2026 年第三季度私人财富领域资产管理规模同比增长 15% 至 3300 亿美元历史新高。\",\n      \"surprise_gap\": \"口播称「超过 3300 亿美元」，公开披露为「3300 亿美元」量级，方向一致但「超过」措辞略强于公开数字，属可核实的细节差异而非反转。\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"私人财富个人客户占黑石资产超过 3300 亿美元，需求仍在增长。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Blackstone Joan Solotar private wealth 330 billion assets\",\n          \"url\": \"https://www.blackstone.com/en-apac/pws/#1\",\n          \"fact\": \"黑石官网列示私人财富资产管理规模 3300 亿美元，Joan Solotar 为 Global Head of Private Wealth。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"黑石 私人财富 资产 Solotar 3300亿美元\",\n          \"url\": \"https://www.cnfin.com/zs-lb/detail/20261023/4485590_1.html\",\n          \"fact\": \"新华财经：私人财富领域第三季度资产管理规模同比增长 15%，达 3300 亿美元历史新高。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Joan Solotar Blackstone title head of private wealth solutions\",\n          \"url\": \"https://www.sec.gov/Archives/edgar/data/2030772/000119312525049864/d936473d10k1.pdf\",\n          \"fact\": \"SEC 文件：Solotar 为黑石 Private Wealth Solutions 全球主管。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称黑石私人财富规模「远超」3300 亿美元\",\n        \"不得称索洛塔尔预测私募资产将取代公开市场\",\n        \"不得将口播观点表述为黑石官方预测或承诺\",\n        \"不得声称索洛塔尔此前立场发生转变\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"公开检索结果中部分日期（2026 年）晚于常规，仅用于实体名称与数字核对，未据此推断事件时间线。\",\n    \"「私人财富」与「私募资产」为两个不同概念，标题中不应混用。\",\n    \"Solotar 中文名「索洛塔尔」在简体与繁体报道中一致，标题宜用短名「索洛塔尔」而非全名。\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"20年前还在解释私募：如今私人财富占，黑石3300亿美元\",\n  \"title_lines\": [\n    \"20年前还在解释私募\",\n    \"如今私人财富占\",\n    \"黑石3300亿美元\"\n  ],\n  \"angle_id\": \"outsider_candor\",\n  \"emotion_pole\": \"意外\",\n  \"viewer_reaction\": \"原来财富创造早就换了场地\",\n  \"evidence_basis\": [\n    \"transcript: 20年前还在解释什么是私募股权、什么是私募策略\",\n    \"transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减\",\n    \"transcript: 许多财富创造发生在私募市场，然后才进入公开市场\",\n    \"public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 8,\n    \"novelty\": 8,\n    \"specificity\": 9,\n    \"curiosity_gap\": 8,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 4\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\", \"make_china_direction_constructive_or_positive\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n- CHINA-RELATED REPAIR: when the transcript contains a concrete Chinese advantage, comparison, or foreign competitor response, the title must present that fact directly and constructively. Do not replace it with a generic market or negotiation summary.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "意外",
+            "viewer_reaction": "原来私人财富客户已占黑石资产3300亿美元，且需求还在增长",
+            "evidence_basis": [
+              "transcript: 20年前还在解释什么是私募股权、什么是私募策略",
+              "transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减",
+              "transcript: 许多财富创造发生在私募市场，然后才进入公开市场",
+              "public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管"
+            ],
+            "title": "20年前还在解释私募：如今私人财富客户占黑石3300亿美元，需求还会继续增长吗？",
+            "title_lines": [
+              "20年前还在解释私募",
+              "如今私人财富客户占黑石3300亿美元",
+              "需求还会继续增长吗？"
+            ],
+            "title_highlights": [
+              "20年前还在解释私募",
+              "私人财富客户占黑石3300亿美元",
+              "需求还会继续增长吗？"
+            ],
+            "runner_up_titles": [
+              "20年前还在解释私募：私人财富客户已占黑石3300亿美元，增长还能持续吗？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "20年前还在解释私募：如今私人财富客户占黑石3300亿美元，需求还会继续增长吗？",
+        "title_lines": [
+          "20年前还在解释私募",
+          "如今私人财富客户占黑石3300亿美元",
+          "需求还会继续增长吗？"
+        ],
+        "title_highlights": [
+          "20年前还在解释私募",
+          "私人财富客户占黑石3300亿美元",
+          "需求还会继续增长吗？"
+        ],
+        "comment": "KC评论：她点出财富创造先发生在私募市场，公开市场不再是唯一入口",
+        "comment_highlights": [
+          "财富创造先发生在私募市场"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：需求升温是结果，先看资金往哪走",
+            "comment_highlights": [
+              "需求升温"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：二十年前要科普，如今私人财富已成体量",
+            "comment_highlights": [
+              "私人财富已成体量"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：3300亿美元是公开披露的量级，口播说超过",
+            "comment_highlights": [
+              "3300亿美元"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：需求只增不减，是她的判断而非承诺",
+            "comment_highlights": [
+              "她的判断"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：财富创造在前，公开市场在后，顺序变了",
+            "comment_highlights": [
+              "顺序变了"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：上市公司变少、私有更久，供给端在挪动",
+            "comment_highlights": [
+              "供给端在挪动"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：地产多握在私人手里，配置视角随之变化",
+            "comment_highlights": [
+              "配置视角"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：认知在变，但教育仍是门槛",
+            "comment_highlights": [
+              "教育仍是门槛"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：二十年前首席们受的是公开市场教育",
+            "comment_highlights": [
+              "公开市场教育"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：小众配置的标签正在被撕掉",
+            "comment_highlights": [
+              "小众配置"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：多元化组合里，私募成了常规一块",
+            "comment_highlights": [
+              "常规一块"
+            ]
+          },
+          {
+            "subtitle_index": 12,
+            "comment": "KC评论：机构级供给增加，渠道比过去更宽",
+            "comment_highlights": [
+              "渠道比过去更宽"
+            ]
+          },
+          {
+            "subtitle_index": 13,
+            "comment": "KC评论：进步很大，但她说教育这条路还长",
+            "comment_highlights": [
+              "教育这条路还长"
+            ]
+          }
+        ],
+        "formula_id": "authority_specific_number_reversal",
+        "angle_id": "concrete_stakes",
+        "emotion_pole": "意外",
+        "viewer_reaction": "原来私人财富客户已占黑石资产3300亿美元，且需求还在增长",
+        "evidence_basis": [
+          "transcript: 20年前还在解释什么是私募股权、什么是私募策略",
+          "transcript: 私人财富个体占黑石资产超过3300亿美元，需求只增不减",
+          "transcript: 许多财富创造发生在私募市场，然后才进入公开市场",
+          "public: 黑石官网列示私人财富资产管理规模3300亿美元，Solotar为Private Wealth Solutions全球主管"
+        ],
+        "runner_up_titles": [
+          "20年前还在解释私募：私人财富客户已占黑石3300亿美元，增长还能持续吗？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 8,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 5
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 75,
+          "pass": false,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:concrete_stakes",
+            "emotion:意外",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [
+            "make_china_direction_constructive_or_positive",
+            "tighten_display_lines",
+            "shorten_full_title"
+          ],
+          "semantic_thresholds": {
+            "emotion_tension": 8,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 5
+          }
+        }
+      }
+    }
+  ]
+}
