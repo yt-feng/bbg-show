@@ -38,6 +38,11 @@ on:
         required: false
         type: boolean
         default: false
+      recover_artifact_id:
+        description: "Restore a failed main run's show-recovery artifact ID. Requires the original show_date."
+        required: false
+        type: string
+        default: ""
       max_speakers:
         description: "Maximum keynote speakers to process."
         required: false
@@ -84,6 +89,7 @@ jobs:
       IS_SCHEDULED: ${{ github.event_name == 'schedule' }}
       URL_INPUT: ${{ github.event.inputs.url || '' }}
       REPAIR_FAILED_SPEAKERS: ${{ github.event.inputs.repair_failed_speakers || 'false' }}
+      RECOVER_ARTIFACT_ID: ${{ github.event.inputs.recover_artifact_id || '' }}
       MAX_SPEAKERS: ${{ github.event.inputs.max_speakers || '3' }}
       CLIPS_PER_SPEAKER: ${{ github.event.inputs.clips_per_speaker || '5' }}
       FONT_PRESET: ${{ github.event.inputs.font_preset || 'noto-serif-sc' }}
@@ -289,6 +295,12 @@ jobs:
             --recipient-cert config/transcript-archive-recipient-v1.pem \
             --output-dir "transcripts/shows/${SHOW_DATE}"
 
+      - name: Verify and restore failed show plan
+        if: steps.existing_clips.outputs.skip != 'true' && steps.download.outputs.source_ready == 'true' && steps.source_guard_initial.outputs.duplicate != 'true' && steps.source_guard_transcript.outputs.duplicate != 'true' && env.RECOVER_ARTIFACT_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/restore_show_plan.py
+
       - name: Select keynote speakers
         if: steps.existing_clips.outputs.skip != 'true' && steps.download.outputs.source_ready == 'true' && steps.source_guard_initial.outputs.duplicate != 'true' && steps.source_guard_transcript.outputs.duplicate != 'true'
         id: select_speakers
@@ -296,7 +308,9 @@ jobs:
           PYTHONUNBUFFERED: "1"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          if [ "$REPAIR_FAILED_SPEAKERS" = "true" ]; then
+          if [ -n "$RECOVER_ARTIFACT_ID" ]; then
+            test -s work/daily/speakers.json
+          elif [ "$REPAIR_FAILED_SPEAKERS" = "true" ]; then
             cp work/daily/repair_speakers.json work/daily/speakers.json
           else
             python tools/select_daily_speakers.py \
@@ -330,16 +344,20 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: |
-          python tools/plan_daily_highlights.py \
-            --transcript work/daily/transcript.json \
-            --speakers work/daily/speakers.json \
-            --out-dir work/daily/speaker_plans \
-            --combined-plan work/daily/highlight_plan.json \
-            --min-seconds 30 \
-            --max-seconds 150 \
-            --min-clips 3 \
-            --max-clips "$CLIPS_PER_SPEAKER" \
-            --allow-empty
+          if [ -n "$RECOVER_ARTIFACT_ID" ]; then
+            python tools/kc_commentary.py --plan work/daily/highlight_plan.json
+          else
+            python tools/plan_daily_highlights.py \
+              --transcript work/daily/transcript.json \
+              --speakers work/daily/speakers.json \
+              --out-dir work/daily/speaker_plans \
+              --combined-plan work/daily/highlight_plan.json \
+              --min-seconds 30 \
+              --max-seconds 150 \
+              --min-clips 3 \
+              --max-clips "$CLIPS_PER_SPEAKER" \
+              --allow-empty
+          fi
 
           if [ "$REPAIR_FAILED_SPEAKERS" = "true" ]; then
             python tools/repair_show_plan.py merge
@@ -371,8 +389,9 @@ jobs:
           render_args=()
           if [ "$REPAIR_FAILED_SPEAKERS" = "true" ]; then
             render_args+=(--append-after work/daily/previous_plan.json)
-          else
-            rm -rf "$OUTPUT_DIR"
+          elif [ -d "$OUTPUT_DIR" ]; then
+            # The date folder also holds independently published ARK material.
+            find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*.mp4' -size 0 -delete
           fi
           mkdir -p "$OUTPUT_DIR"
           python tools/render_clips_linux.py \
@@ -383,7 +402,7 @@ jobs:
             --threads 2 "${render_args[@]}"
 
       - name: Preserve show recovery files after rendering failure
-        if: ${{ (failure() || cancelled()) && steps.render_clips.outcome != 'skipped' && steps.plan_highlights.outputs.has_clips == 'true' }}
+        if: ${{ (failure() || cancelled()) && ((steps.render_clips.outcome != 'skipped' && steps.plan_highlights.outputs.has_clips == 'true') || (env.RECOVER_ARTIFACT_ID != '' && steps.plan_highlights.outcome == 'failure')) }}
         uses: actions/upload-artifact@v5
         with:
           name: show-recovery-${{ env.SHOW_DATE }}-${{ github.run_id }}
@@ -411,7 +430,7 @@ jobs:
       - name: Verify rendered clips
         if: steps.existing_clips.outputs.skip != 'true' && steps.download.outputs.source_ready == 'true' && steps.source_guard_initial.outputs.duplicate != 'true' && steps.source_guard_transcript.outputs.duplicate != 'true' && steps.plan_highlights.outputs.has_clips == 'true'
         run: |
-          CLIP_COUNT=$(find "$OUTPUT_DIR" -type f -name '*.mp4' | wc -l)
+          CLIP_COUNT=$(find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*.mp4' -size +0c | wc -l)
           echo "Rendered MP4 count: $CLIP_COUNT"
           if [ "$CLIP_COUNT" -lt 1 ]; then
             echo "No rendered clips produced" >&2
