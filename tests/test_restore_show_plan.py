@@ -10,7 +10,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from restore_show_plan import check_origin, restore
+from restore_show_plan import check_origin, restore, verify_timed_captions
 
 
 class ShowPlanRecoveryTests(unittest.TestCase):
@@ -53,12 +53,30 @@ class ShowPlanRecoveryTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check_origin(dict(artifact, **change), run, repo, "30", "2026-12-11")
 
+    def test_every_saved_window_needs_matching_phrases_in_order(self):
+        words = [f"word{i}" for i in range(180)]
+        clips = [dict(start=i * 60, end=i * 60 + 30, subtitles=[dict(en=" ".join(words[i*90:(i+1)*90]))])
+                 for i in range(2)]
+        segments = [dict(start=i * 60 + j * 10, end=i * 60 + j * 10 + 10,
+                         text=" ".join(words[i*90+j*30:i*90+(j+1)*30]))
+                    for i in range(2) for j in range(3)]
+        # Different cue boundaries and a handful of alternate words are fine.
+        segments[1]["text"] = segments[1]["text"].replace("word42", "alternate")
+        verify_timed_captions(clips, {"segments": segments})
+        for changed in ([dict(s, start=s["start"]+80, end=s["end"]+80) for s in segments],
+                        segments[:4] + [dict(segments[4], text="unrelated " * 20 + " ".join(words[140:150]))] + segments[5:],
+                        segments[:3] + [dict(s, text=" ".join(reversed(s["text"].split()))) for s in segments[3:]]):
+            with self.subTest(), self.assertRaises(ValueError):
+                verify_timed_captions(clips, {"segments": changed})
+
     def test_only_plan_and_speakers_restored_after_integrity_and_source_checks(self):
         date = "2026-12-11"
         identity = dict(identity_version=1, show_date=date, show_type="china", canonical_url="https://example.org",
                         asset_id="unique", manifest_title="", manifest_show_name="", duration=600,
                         word_count=1000, transcript_sha256="abc", transcript_simhash="0"*32)
-        plan = dict(show_date=date, planning_status="planned", clips=[dict(start=10, end=50)])
+        text = " ".join(f"phrase{i}" for i in range(80))
+        plan = dict(show_date=date, planning_status="planned", clips=[
+            dict(start=10, end=50, subtitles=[dict(en=text)])])
         speakers = dict(show_date=date, selection_status="selected", speakers=["Guest"])
         data = io.BytesIO()
         with ZipFile(data, "w") as archive:
@@ -69,16 +87,20 @@ class ShowPlanRecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             daily = Path(folder)
             source = daily / "source_identity.json"
+            transcript = daily / "transcript.json"
+            transcript.write_text('{"segments": []}')
             for changed in (dict(asset_id="other"), dict(duration=610), dict(canonical_url="other"),
                             dict(transcript_sha256="xyz", transcript_simhash="f"*32)):
                 source.write_text(json.dumps(dict(identity, **changed)))
                 with self.subTest(changed=changed), self.assertRaises(ValueError):
                     restore(data, digest, date, daily)
-            source.write_text(json.dumps(identity))
+            source.write_text(json.dumps(dict(identity, duration=610, transcript_sha256="new")))
+            original = json.dumps({"segments": [dict(start=10, end=50, text=text)]})
+            transcript.write_text(original)
             with self.assertRaisesRegex(ValueError, "digest"):
                 restore(data, "sha256:" + "0"*64, date, daily)
-            self.assertEqual(list(daily.iterdir()), [source])
+            self.assertEqual(set(daily.iterdir()), {source, transcript})
             restore(data, digest, date, daily)
             self.assertEqual(json.loads((daily / "highlight_plan.json").read_text()), plan)
             self.assertEqual(json.loads((daily / "speakers.json").read_text()), speakers)
-            self.assertFalse((daily / "transcript.json").exists())
+            self.assertEqual(transcript.read_text(), original)
