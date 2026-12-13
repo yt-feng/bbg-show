@@ -19,7 +19,7 @@ from typing import List, Optional, Sequence, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
 from wording_guard import placeholder_comment
-from kc_layout import CAPTION_Y, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP
+from kc_layout import CAPTION_Y, COMMENT_BODY_TOP, COMMENT_Y, FOOTER_Y, MAIN_Y, TITLE_SAFE_TOP, reference_credit
 
 # Colors
 WHITE = (255, 255, 255, 255)
@@ -659,10 +659,18 @@ def render_static_overlay(job: dict) -> Image.Image:
     )
     disclaimer = job.get("disclaimer") or DEFAULT_DISCLAIMER
     credit = job.get("sourceCredit")
-    if credit and credit not in disclaimer:
+    opening = job.get("openingCredit") or ""
+    if credit and credit not in disclaimer and reference_credit(credit) != opening:
         disclaimer += f"原片来源：{credit}。"
     references = [domain for domain in job.get("referenceDomains", []) if domain and domain not in disclaimer]
-    if references:
+    if opening:
+        # Start the grey block with the complete credit so it cannot wrap across lines.
+        attribution = "、".join([opening, *dict.fromkeys(references)])
+        if opening in disclaimer:
+            disclaimer = disclaimer.replace(opening, attribution, 1)
+        else:
+            disclaimer = attribution + "。" + disclaimer
+    elif references:
         disclaimer += "参考资料：" + "、".join(references) + "。"
     if not re.search(r"AI\s*(?:辅助)?生成", disclaimer, re.IGNORECASE):
         disclaimer += "部分内容及画面由AI辅助生成。"
