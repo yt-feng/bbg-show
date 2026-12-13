@@ -101,6 +101,17 @@ class OpeningCopyTests(unittest.TestCase):
         self.assertNotRegex(str(result), r"新厂|固定成本|银行|\d")
 
     @patch.dict(os.environ, DEEPSEEK_API_KEY="")
+    def test_opening_is_understandable_without_preceding_commentary(self):
+        clip = {"title": "AI跑太快，物理世界跟得上吗？", "title_highlights": ["AI", "物理世界"],
+                "subtitles": [{"zh": "若同类问题反复出现，则需重新评估人工智能介入的净收益。",
+                               "zh_highlights": ["同类问题", "净收益"]}]}
+        result = opening.build_opening(clip)
+        self.check_layout(result)
+        self.assertEqual("".join(result["phrases"]), "人工智能跑太快，物理世界跟得上吗？")
+        self.assertNotIn("同类问题", str(result))
+        self.assertNotEqual(result["headline"], clip["title"])
+
+    @patch.dict(os.environ, DEEPSEEK_API_KEY="")
     def test_no_source_does_not_produce_generic_voiceover(self):
         with self.assertRaises(ValueError):
             opening.build_opening({"title": "盯住运费这个信号"})

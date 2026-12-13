@@ -22,7 +22,9 @@ phrases 是三个非空短语的数组，直接连读成一句16至28字的新�
 kind 取 focus、compare 或 flow。labels 为三个不同的关键词，每个2至7字，须逐字摘自资料。
 focus 展示三个要点。compare 展示两个对象及比较维度。flow 展示确有证据的三个连续步骤，
 且三个标签必须在同一条资料里依次出现。没有清楚的比较或步骤就选 focus。
-detail 用一句不超过22字的具体解析补充图解，不重复旁白或标题。"""
+detail 用一句不超过22字的具体解析补充图解，不重复旁白或标题。
+写得像观众第一次听到这个话题。不要以“若同类问题”“这种做法”等依赖上文的指代开场。
+格式为 {"headline":"…","phrases":["…，","…","…？"],"kind":"focus","labels":["…","…","…"],"detail":"…"}。"""
 
 HAN = re.compile(r"[\u3400-\u9fff]")
 QUANTITY = re.compile(
@@ -32,7 +34,8 @@ QUANTITY = re.compile(
 )
 DEPENDENT = re.compile(
     r"^(?:这|那|它|其|该|他|她|我们|你|我|您|好了|前者|后者|[一二三]是|但|而|则|因此|所以|"
-    r"否则|若仅|若仍|如果仅|不过|还要|就能|就会|对.{1,6}，意味着)|判断成立|判断需修正|他们|我|这里|该观点"
+    r"否则|若仅|若仍|如果仅|不过|还要|就能|就会|对.{1,6}，意味着|(?:若|如果|一旦)?(?:同类问题|此类|类似问题|上述|该项))"
+    r"|判断成立|判断需修正|他们|我|这里|该观点|这些|那些|这种|那种|其策略|^新做法|^实际重心"
 )
 UNSPOKEN = re.compile(r"跨行|同行|重仓|行长|露馅|露了馅|调价|还款|还债|长大")
 ABBREVIATIONS = {"AI": "人工智能", "CEO": "首席执行官", "ETF": "交易型基金"}
@@ -71,7 +74,7 @@ def _spoken(value):
 
 def _can_speak(sentence):
     return (16 <= len(sentence) <= 28 and re.fullmatch(r"[\u3400-\u9fff，、]+[。？]", sentence)
-            and not UNSPOKEN.search(sentence))
+            and not UNSPOKEN.search(sentence) and not DEPENDENT.search(sentence))
 
 
 def _review(raw, lines):
@@ -169,14 +172,21 @@ def _fallback(lines, highlights):
                  if not DEPENDENT.search(s)]
     def relevance(line):
         return sum(_spoken(w) in _spoken(line) for w in words[:10])
+    question = _spoken(title).replace("：", "，")
+    title_question = question.endswith("？") and _can_speak(question)
+    if title_question:
+        sentences = [s for s in sentences if any(_spoken(w) in question and _spoken(w) in s for w in words)]
     for line in sorted(sentences, key=relevance, reverse=True):
         if _can_speak(line) and relevance(line) and line != headline and (phrases := _split(line)):
             break
     else:
-        spoken = [_spoken(w) for w in words if re.fullmatch(r"[\u3400-\u9fff]{2,7}", _spoken(w))
-                  and not UNSPOKEN.search(w)]
-        first, second = (spoken + ["这段访谈", "相关细节"])[:2]
-        phrases = [f"讨论{first}时，", "为什么还要考虑", f"{second}？"]
+        if title_question and (phrases := _split(question)):
+            headline = _clean("与".join(labels[:2]), True)
+        else:
+            spoken = [_spoken(w) for w in words if re.fullmatch(r"[\u3400-\u9fff]{2,7}", _spoken(w))
+                      and not UNSPOKEN.search(w)]
+            first, second = (spoken + ["这段访谈", "相关细节"])[:2]
+            phrases = [f"讨论{first}时，", "为什么还要考虑", f"{second}？"]
     clauses = [s for line in lines[1:] for s in re.split(r"[。！？；]", line)
                if 8 <= len(s) <= 22 and not DEPENDENT.search(s) and not re.match(r"^.{1,2}，", s) and relevance(s)
                and s not in headline+"".join(phrases)]
@@ -196,13 +206,20 @@ def build_opening(clip: dict) -> dict:
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if key and lines:
         try:
-            revision = "\n请改用 focus，标签逐字摘录，标题、解说和解析各保留至少两个原词。写成具体的口语问句。"
-            for instruction in ("", revision):
+            instruction = ""
+            material = lines
+            for attempt in range(2):
                 raw = request_deepseek_json(key, PROMPT+"\n"+WORDING_GUARD_PROMPT+instruction,
-                                            json.dumps(lines, ensure_ascii=False),
+                                            json.dumps(material, ensure_ascii=False),
                                             temperature=.25, timeout=35, attempts=1)
                 if result := _review(raw, lines):
                     return result
+                if attempt == 0:
+                    options = list(dict.fromkeys(w for w in highlights if 2 <= len(w) <= 7 and w not in FILLER))
+                    instruction = "\n请改用 focus，标题、解说和解析各保留至少两个原词。写成具体的口语问句。"
+                    if len(options) >= 3:
+                        instruction += "三个标签可从资料中的候选词里选取。"
+                        material = {"资料": lines, "候选词": options[:24]}
         except DeepSeekAPIError:
             pass
         print("Using reviewed clip wording for the Mandarin opening.", flush=True)
