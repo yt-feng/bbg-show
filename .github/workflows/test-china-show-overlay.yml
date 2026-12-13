@@ -1,9 +1,13 @@
 name: Test China Show Overlay
-run-name: ${{ inputs.published_plan_date && format('KC preview {0} clip {1}', inputs.published_plan_date, inputs.clip_index) || 'Test China Show Overlay' }}
+run-name: ${{ inputs.mandarin_opening && 'KC Weekend Mandarin opening preview' || inputs.published_plan_date && format('KC preview {0} clip {1}', inputs.published_plan_date, inputs.clip_index) || 'Test China Show Overlay' }}
 
 on:
   workflow_dispatch:
     inputs:
+      mandarin_opening:
+        description: "Preview the Mandarin opening on the Dec 12 Weekend interview, clip 1."
+        type: boolean
+        default: false
       show_date:
         description: "China Show date in YYYY-MM-DD."
         required: false
@@ -62,12 +66,60 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  opening-preview:
+    name: Render a Mandarin opening on the archived Weekend interview
+    if: inputs.mandarin_opening
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/*.py
+            /rendered-clips/2026-12-12/01_*.mp4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Set up the video renderer and offline Mandarin voice
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
+          python -m pip install 'Pillow>=10,<13' 'numpy>=1.26,<3' 'sherpa-onnx==1.12.26'
+          curl -fsSL --retry 3 --max-time 300 \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 \
+            -o voice.tar.bz2
+          echo '60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4  voice.tar.bz2' | sha256sum -c -
+          tar xjf voice.tar.bz2
+      - name: Freeze frame zero, narrate the graphic and join the original clip
+        env:
+          BBG_OVERLAY_FONT_PRESET: noto-sc
+        run: |
+          sources=(rendered-clips/2026-12-12/01_*.mp4)
+          test "${#sources[@]}" -eq 1
+          original="${sources[0]}"
+          test "$(git hash-object "$original")" = "74dbb30dd5a286520fd96f56cc1d870975963888"
+          python tools/kc_opening_preview.py --source "$original" \
+            --model-dir kokoro-multi-lang-v1_0 --out work/preview
+          python tools/verify_opening_preview.py --source "$original" \
+            --preview work/preview/preview.mp4 --frames "$(jq -er .intro_frames work/preview/opening.json)" \
+            | tee work/preview/verification.json
+          ffmpeg -v error -i work/preview/preview.mp4 -frames:v 1 work/preview/cover.png
+      - uses: actions/upload-artifact@v5
+        with:
+          name: kc-mandarin-opening
+          path: work/preview/
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+
   render-published-clip:
     name: Render a published show sample
     permissions:
       contents: read
       actions: read
-    if: inputs.published_plan_date != ''
+    if: inputs.mandarin_opening != true && inputs.published_plan_date != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -142,7 +194,7 @@ jobs:
           compression-level: 0
 
   test-overlay:
-    if: inputs.published_plan_date == ''
+    if: inputs.mandarin_opening != true && inputs.published_plan_date == ''
     name: Render One Test Clip
     runs-on: ubuntu-latest
     timeout-minutes: 180
