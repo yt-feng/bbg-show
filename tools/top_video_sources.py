@@ -312,7 +312,7 @@ def retained_source_exclusions(path: Path) -> set[str]:
         if isinstance(raw, dict) and (
             raw.get("status") == "success"
             or (raw.get("status") == "skipped"
-                and raw.get("skip_reason") in ("sensitive_topic", "duplicate_content"))
+                and raw.get("skip_reason") in ("sensitive_topic", "duplicate_content", "no_speech"))
         )
         if (key := item_source_key(raw))
     }

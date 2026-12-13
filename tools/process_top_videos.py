@@ -39,6 +39,7 @@ SENSITIVE_SKIP_MARKERS = (
     "no non-sensitive-topic clips remained after filtering",
     "no non-sensitive-topic clips found in plan",
     "no non-sensitive-topic clips remained after title refinement",
+    "no non-sensitive-topic clips to render",
 )
 
 
@@ -148,11 +149,9 @@ def transcript_text(path: Path) -> str:
     segments = payload.get("segments") if isinstance(payload, dict) else None
     if not isinstance(segments, list):
         raise ValueError(f"Transcript has no segments array: {path}")
-    return " ".join(
-        str(segment.get("text", "")).strip()
-        for segment in segments
-        if isinstance(segment, dict) and str(segment.get("text", "")).strip()
-    )
+    if any(not isinstance(s, dict) or not isinstance(s.get("text"), str) for s in segments):
+        raise ValueError(f"Transcript contains malformed segments: {path}")
+    return " ".join(s["text"].strip() for s in segments).strip()
 
 
 def clip_fingerprint_records(
@@ -296,7 +295,20 @@ def process_one(
         "--force",
     ])
 
-    source_fingerprint = validate_fingerprint(fingerprint_text(transcript_text(transcript_path)))
+    speech = transcript_text(transcript_path)
+    if not speech:
+        print(f"[top-video {index:02d}] No speech recognized. Skipping clip planning.", flush=True)
+        return {
+            "status": "skipped",
+            "skip_reason": "no_speech",
+            "index": index,
+            "url": url,
+            "title": title,
+            "source": item.get("source", "bloomberg"),
+            "youtube_id": item.get("youtube_id", ""),
+            "source_duration": round(duration, 2),
+        }
+    source_fingerprint = validate_fingerprint(fingerprint_text(speech))
     duplicate = find_duplicate_content(
         args.processed_sources,
         source_fingerprint=source_fingerprint,
@@ -386,7 +398,7 @@ def process_one(
         "--work-dir", str(work_dir / "render"),
         "--threads", str(args.threads),
         "--force",
-    ])
+    ], detect_sensitive_skip=True)
 
     rendered = sorted(path for path in render_dir.glob("*.mp4"))
     if not rendered:

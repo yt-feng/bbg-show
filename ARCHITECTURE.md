@@ -326,8 +326,9 @@ Bloomberg Television YouTube backup candidates, and processes candidates in a bo
   Manual dispatch remains available regardless of the count.
 - At the default size, a same-day refill can use eligible Bloomberg candidates for
   the three backup slots before trying YouTube. The matrix remains capped at 12.
-  Sources excluded for topic or duplicate content stay out of the pool while their
-  summaries are retained. Download errors remain retryable.
+  Topic exclusions, duplicate content and sources with no recognized speech stay out
+  of the pool while their summaries are retained. Download and transcription errors
+  remain retryable.
 - Candidate discovery uses direct HTTP and Bloomberg's BRP page. It scans up to six times the
   requested primary quota (capped at 72), applies the existing semantic content filter, and
   fills the quota from eligible later candidates. Rejections are saved in the scrape manifest.
@@ -341,7 +342,8 @@ Bloomberg Television YouTube backup candidates, and processes candidates in a bo
   and publishes whenever at least one candidate succeeds.
 - One successful video is a publishable batch: other candidate failures are warnings and do not
   turn the Action red. New batches append to the daily manifest, summaries and files with
-  fresh indices. All-filtered reruns restore the previous delivery.
+  fresh indices. All-filtered reruns preserve earlier clips and append the new
+  exclusions. A completely empty scrape restores the previous delivery unchanged.
   After committing diagnostics and attempting storage sync, the final delivery check
   fails if the output directory still has zero MP4s, including an all-filtered empty batch.
 

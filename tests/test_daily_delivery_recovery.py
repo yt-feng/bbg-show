@@ -118,6 +118,16 @@ class DailyDeliveryRecoveryTests(unittest.TestCase):
                 item = json.loads((output / f"summary_{index:02d}.json").read_text())["videos"][0]
                 self.assertEqual(item, result["videos"][index-1])
                 self.assertEqual((Path(item["output_dir"]) / "clip.mp4").read_bytes(), bytes([batch]))
+            output.rename(previous)
+            output.mkdir()
+            skipped = [dict(candidate(99), index=1, status="skipped", skip_reason="no_speech")]
+            summary = dict(run_date=output.name, videos=skipped, **collector.summary_counts(skipped))
+            (output / "summary.json").write_text(json.dumps(summary))
+            (output / "top_videos.json").write_text(json.dumps(dict(count=1, videos=[candidate(99)])))
+            collector.merge_previous_delivery(output, previous)
+            merged = json.loads((output / "summary.json").read_text())
+            self.assertEqual((merged["rendered_mp4_count"], merged["skipped"]), (3, 4))
+            self.assertEqual(merged["videos"][-1]["skip_reason"], "no_speech")
 
     def test_final_delivery_check_fails_on_zero_mp4(self):
         workflow = (ROOT / ".github/workflows/daily-top-videos.yml").read_text()
