@@ -43,4 +43,4 @@ def reference_credit(publisher: str) -> str:
     name = (publisher or "").strip()
     if name.casefold() in {"彭博社", "bloomberg"}:
         name = "彭博"
-    return f"参考资料【{name}】" if name else ""
+    return f"参考资料：{name}" if name else ""

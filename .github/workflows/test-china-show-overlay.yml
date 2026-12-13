@@ -121,7 +121,7 @@ jobs:
           from kc_opening import configure, opening_copy
           plan = json.loads(Path("fixture/rendered-clips/2026-12-12/highlight_plan.json").read_text())
           result = opening_copy(configure(plan["clips"][-1], "weekend"))
-          assert result["kind"] in ("compare", "flow", "focus") and result["credit"] == "参考资料【彭博】"
+          assert result["kind"] in ("compare", "flow", "focus") and result["credit"] == "参考资料：彭博"
           print("Daily opening:", result["source"], result["kind"], "".join(result["phrases"]))
           PY
       - uses: actions/upload-artifact@v5

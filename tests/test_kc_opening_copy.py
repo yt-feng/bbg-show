@@ -68,6 +68,12 @@ class OpeningCopyTests(unittest.TestCase):
                 self.assertEqual(result["source"], "reviewed_copy")
                 self.check_layout(result)
 
+    @patch.dict(os.environ, DEEPSEEK_API_KEY="test")
+    def test_one_revision_when_draft_cannot_be_used(self):
+        with patch.object(opening, "request_deepseek_json", side_effect=[{}, COPY]) as api:
+            self.assertEqual(opening.build_opening(CLIP)["source"], "deepseek")
+        self.assertEqual(api.call_count, 2)
+
     def test_flow_requires_three_points_in_order_in_the_same_line(self):
         lines, _ = opening._material(CLIP)
         result = opening._review(dict(COPY, kind="flow", labels=["建厂", "运输距离", "固定成本"]), lines)

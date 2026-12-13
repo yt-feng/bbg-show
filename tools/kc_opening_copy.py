@@ -88,7 +88,10 @@ def _review(raw, lines):
     headline, detail = _clean(raw["headline"], True), _clean(raw["detail"])
     labels = [_clean(word) for word in labels]
     phrases = [_clean(word) for word in phrases]
-    sentence = "".join(phrases)
+    sentence = _spoken("".join(phrases)).replace(",", "，").replace("?", "？")
+    if sentence != "".join(phrases) or len(phrases[0]) > 14 or len(phrases[1]+phrases[2]) > 15:
+        if not _can_speak(sentence) or not (phrases := _split(sentence)):
+            return None
     if (not 4 <= len(headline) <= 17 or not 6 <= len(detail) <= 22
             or not _can_speak(sentence) or len(phrases[0]) > 14 or len(phrases[1]+phrases[2]) > 15
             or not all(HAN.match(p) for p in phrases) or not HAN.search(headline) or not HAN.search(detail)):
@@ -110,7 +113,7 @@ def _review(raw, lines):
     # the diagram labels themselves are accurate.
     evidence = _spoken(source)
     for text in (headline, sentence, detail):
-        matches = {text[i:i+2] for i in range(len(text)-1) if text[i:i+2] in evidence}
+        matches = {text[i:i+2] for i in range(len(text)-1) if text[i:i+2] in evidence or text[i:i+2] in source}
         if len(matches) < (2 if len(text) >= 9 else 1):
             return None
     return dict(headline=headline, phrases=phrases, kind=raw["kind"], labels=labels,
@@ -193,11 +196,13 @@ def build_opening(clip: dict) -> dict:
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if key and lines:
         try:
-            raw = request_deepseek_json(key, PROMPT+"\n"+WORDING_GUARD_PROMPT,
-                                        json.dumps(lines, ensure_ascii=False),
-                                        temperature=.25, timeout=35, attempts=1)
-            if result := _review(raw, lines):
-                return result
+            revision = "\n请改用 focus，标签逐字摘录，标题、解说和解析各保留至少两个原词。写成具体的口语问句。"
+            for instruction in ("", revision):
+                raw = request_deepseek_json(key, PROMPT+"\n"+WORDING_GUARD_PROMPT+instruction,
+                                            json.dumps(lines, ensure_ascii=False),
+                                            temperature=.25, timeout=35, attempts=1)
+                if result := _review(raw, lines):
+                    return result
         except DeepSeekAPIError:
             pass
         print("Using reviewed clip wording for the Mandarin opening.", flush=True)

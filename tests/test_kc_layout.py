@@ -123,7 +123,7 @@ class KCLayoutTests(unittest.TestCase):
         self.assertEqual(2 * cta.args[2] + cta.args[4], layout.OUT_W)
         self.assertGreaterEqual(footer.args[3] - (cta.args[3] + cta.args[5]), 8)
         self.assertIn(overlays.DEFAULT_DISCLAIMER, footer.args[1])
-        self.assertNotIn("参考资料【", footer.args[1])
+        self.assertNotIn("参考资料：彭博", footer.args[1])
         for fragment in ("原片来源：彭博社", *domains, "AI辅助生成"):
             self.assertIn(fragment, footer.args[1])
         self.assertEqual(image.getpixel((0, layout.FOOTER_Y)), overlays.BLACK)
@@ -131,8 +131,8 @@ class KCLayoutTests(unittest.TestCase):
 
     def test_new_footer_names_publisher_once_and_fits_with_the_cited_domains(self):
         domains = [f"research-publisher-{i}.example.org" for i in range(8)]
-        for publisher, expected in [("彭博社", "参考资料【彭博】"), ("Bloomberg", "参考资料【彭博】"),
-                                    ("ARK Invest", "参考资料【ARK Invest】"), ("CNN", "参考资料【CNN】")]:
+        for publisher, expected in [("彭博社", "参考资料：彭博"), ("Bloomberg", "参考资料：彭博"),
+                                    ("ARK Invest", "参考资料：ARK Invest"), ("CNN", "参考资料：CNN")]:
             with self.subTest(publisher=publisher), patch.object(
                 overlays, "draw_line_segments", wraps=overlays.draw_line_segments
             ) as draw:
@@ -146,6 +146,7 @@ class KCLayoutTests(unittest.TestCase):
                 self.assertTrue(overlays.line_text(lines[0][1]).startswith(expected))
                 text = "".join(overlays.line_text(line[1]) for line in lines)
                 self.assertNotIn("原片来源", text)
+                self.assertNotRegex(text, r"[【】\[\]]")
                 for fragment in (expected, "参考资料", *domains, overlays.DEFAULT_DISCLAIMER, "AI辅助生成"):
                     self.assertEqual(text.count(fragment), 1)
                 self.assertGreaterEqual(lines[0][3], layout.FOOTER_Y + 63)
@@ -158,11 +159,11 @@ class KCLayoutTests(unittest.TestCase):
         with patch.object(overlays, "draw_wrapped_text_with_highlights") as draw:
             overlays.render_static_overlay({
                 "width": layout.OUT_W, "height": layout.OUT_H, "sourceCredit": "CNN",
-                "openingCredit": "参考资料【彭博】", "referenceDomains": ["example.org"],
-                "disclaimer": "参考资料【彭博】。部分内容由AI辅助生成。",
+                "openingCredit": "参考资料：彭博", "referenceDomains": ["example.org"],
+                "disclaimer": "参考资料：彭博。部分内容由AI辅助生成。",
             })
         text = draw.call_args.args[1]
-        for fragment in ("原片来源：CNN", "参考资料【彭博】", "AI辅助生成", "example.org"):
+        for fragment in ("原片来源：CNN", "参考资料：彭博", "AI辅助生成", "example.org"):
             self.assertEqual(text.count(fragment), 1)
 
     def test_only_cited_publishers_are_in_the_static_footer_and_never_in_comment_jobs(self):

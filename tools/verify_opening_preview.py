@@ -96,12 +96,17 @@ def verify(source: Path, preview: Path, frames: int):
     require(max(body) < 1, "Interview frames changed at the handoff or later in the clip")
     x0, y0, x1, y1 = FREEZE_BOX
     portrait = np.s_[y0:y1, x0:x1]
-    expected = Image.fromarray(old[0]).crop(SOURCE_BOX).resize((x1-x0, y1-y0), Image.Resampling.LANCZOS)
-    still = mean_error(np.asarray(expected), new[0][portrait])
+    # Inputs can use BT.601 or BT.709. Match the actual RGB to limited-range
+    # BT.709 conversion used for the inset before comparing the Y planes.
+    rgb = decode(source, "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo")
+    scaled = Image.frombytes("RGB", (W, H), rgb).crop(SOURCE_BOX).resize((x1-x0, y1-y0), Image.Resampling.LANCZOS)
+    def luma(image):
+        return 16 + (219 / 255) * (np.asarray(image) @ [0.2126, 0.7152, 0.0722])
+    still = mean_error(luma(scaled), new[0][portrait])
     frozen = mean_error(new[0][portrait], new[hold][portrait])
     # Match the actual replacement rather than accepting a blank screen or a cut to a different guest.
     # The intro encoder uses limited-range BT.709, and pictures() returns its Y plane.
-    lens = 16 + (219 / 255) * (np.asarray(_lens()) @ [0.2126, 0.7152, 0.0722])
+    lens = luma(_lens())
     replaced = max(mean_error(new[i][portrait], lens) for i in (gone, frames - 1))
     require(still < 8, "Opening inset differs from the scaled first interview frame")
     require(frozen < 4, "The portrait moved before the dissolve")

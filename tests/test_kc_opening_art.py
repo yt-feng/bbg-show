@@ -23,7 +23,7 @@ class OpeningArtTests(unittest.TestCase):
             "labels": ["甲银行", "乙银行", "丙银行"],
             "detail": "比对收款人，找出跨行交易的联系。",
             "kind": "banks", "series": "彭博周末", "speaker": "Adena Friedman",
-            "credit": "参考资料【彭博】",
+            "credit": "参考资料：彭博",
         }
 
     def background(self, **overrides):
@@ -56,7 +56,7 @@ class OpeningArtTests(unittest.TestCase):
 
     def test_footer_follows_publisher_without_altering_diagram(self):
         frames = [art.opening_frame(self.background(credit=credit), 0, [1.8, 2.9])
-                  for credit in ("参考资料【彭博】", "参考资料【ARK Invest】")]
+                  for credit in ("参考资料：彭博", "参考资料：ARK Invest")]
         bounds = ImageChops.difference(*frames).getbbox()
         self.assertIsNotNone(bounds)
         self.assertGreater(bounds[1], 1798)
