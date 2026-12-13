@@ -4,7 +4,7 @@ on:
   schedule:
     # 06:00 Asia/Shanghai = 22:00 UTC on the previous calendar day.
     - cron: "0 22 * * *"
-    # 13:30 Beijing: retry only when the morning batch delivered no video.
+    # 13:30 Beijing. Either schedule may arrive first or cross midnight.
     - cron: "30 5 * * *"
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ on:
         type: string
         default: "https://www.bloomberg.com/videos"
       max_videos:
-        description: "Maximum Bloomberg.com Top Videos to process; three YouTube backups are appended."
+        description: "Primary slots. On same-day refills at the default size, prefer Bloomberg for the three backup slots."
         required: false
         type: number
         default: 9
@@ -52,18 +52,24 @@ concurrency:
 
 jobs:
   delivery:
-    name: Check whether the backup is needed
+    name: Check today’s Top Videos delivery
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       needed: ${{ steps.check.outputs.needed }}
+      run_date: ${{ steps.check.outputs.run_date }}
+      revision: ${{ steps.checkout.outputs.commit }}
     steps:
       - uses: actions/checkout@v6
+        id: checkout
         with:
+          # Read the branch after entering the concurrency group, then pin every job.
+          ref: ${{ github.ref }}
           sparse-checkout: rendered-clips/top-videos
       - id: check
         env:
-          IS_BACKUP: ${{ github.event.schedule == '30 5 * * *' }}
+          IS_SCHEDULED: ${{ github.event_name == 'schedule' }}
+          RUN_DATE_INPUT: ${{ github.event.inputs.run_date || '' }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import os
@@ -71,10 +77,16 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
-          today = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
-          delivered = any((Path("rendered-clips/top-videos") / today).rglob("*.mp4"))
-          skip = os.environ["IS_BACKUP"] == "true" and delivered
-          print("needed=" + ("false" if skip else "true"))
+          run_date = os.environ.get("RUN_DATE_INPUT") or datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+          if datetime.strptime(run_date, "%Y-%m-%d").date().isoformat() != run_date:
+              raise SystemExit("run_date must use strict YYYY-MM-DD format")
+          folder = Path("rendered-clips/top-videos") / run_date
+          delivered = sum(1 for p in folder.rglob("*.mp4") if p.is_file() and p.stat().st_size)
+          needed = os.environ["IS_SCHEDULED"] != "true" or delivered < 5
+          print(f"run_date={run_date}")
+          print(f"needed={str(needed).lower()}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+              print(f"Top Videos {run_date} already has {delivered} MP4(s). Run batch: {needed}.", file=report)
           PY
 
   scrape:
@@ -84,7 +96,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      run_date: ${{ steps.resolve.outputs.run_date }}
+      run_date: ${{ needs.delivery.outputs.run_date }}
+      revision: ${{ needs.delivery.outputs.revision }}
       max_videos: ${{ steps.resolve.outputs.max_videos }}
       total_videos: ${{ steps.manifest.outputs.total_videos }}
       video_count: ${{ steps.manifest.outputs.video_count }}
@@ -93,7 +106,7 @@ jobs:
       recovery_mode: ${{ steps.recovery.outputs.recovery_mode || 'false' }}
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-      RUN_DATE_INPUT: ${{ github.event.inputs.run_date || '' }}
+      RUN_DATE: ${{ needs.delivery.outputs.run_date }}
       RECOVER_RUN_ID: ${{ github.event.inputs.recover_run_id || '' }}
       PAGE_URL: ${{ github.event.inputs.page_url || 'https://www.bloomberg.com/videos' }}
       MAX_VIDEOS_INPUT: ${{ github.event.inputs.max_videos || '9' }}
@@ -102,29 +115,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.delivery.outputs.revision }}
 
       - name: Resolve run settings
         id: resolve
         run: |
-          if [ -n "$RUN_DATE_INPUT" ]; then
-            RUN_DATE="$RUN_DATE_INPUT"
-          else
-            RUN_DATE=$(TZ=Asia/Shanghai date +%F)
-          fi
-
-          python - "$RUN_DATE" <<'PY'
-          from datetime import datetime
-          import sys
-
-          value = sys.argv[1]
-          try:
-              parsed = datetime.strptime(value, "%Y-%m-%d").date()
-          except ValueError as exc:
-              raise SystemExit("run_date must use strict YYYY-MM-DD format") from exc
-          if parsed.isoformat() != value:
-              raise SystemExit("run_date must use strict YYYY-MM-DD format")
-          PY
-
           MAX_VIDEOS="$MAX_VIDEOS_INPUT"
           if [ -z "$MAX_VIDEOS" ]; then
             MAX_VIDEOS=9
@@ -143,7 +139,6 @@ jobs:
           echo "RUN_DATE=$RUN_DATE" >> "$GITHUB_ENV"
           echo "MAX_VIDEOS=$MAX_VIDEOS" >> "$GITHUB_ENV"
           echo "TOTAL_VIDEOS=$TOTAL_VIDEOS" >> "$GITHUB_ENV"
-          echo "run_date=$RUN_DATE" >> "$GITHUB_OUTPUT"
           echo "max_videos=$MAX_VIDEOS" >> "$GITHUB_OUTPUT"
           echo "total_videos=$TOTAL_VIDEOS" >> "$GITHUB_OUTPUT"
           echo "RUN_DATE=$RUN_DATE"
@@ -184,7 +179,11 @@ jobs:
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
         run: |
           mkdir -p work/top-videos
-          python tools/scrape_top_videos.py \
+          extra_args=()
+          if [ "$MAX_VIDEOS" = 9 ] && [ -f "rendered-clips/top-videos/$RUN_DATE/summary.json" ]; then
+            extra_args+=(--prefer-bloomberg)
+          fi
+          python tools/scrape_top_videos.py "${extra_args[@]}" \
             --url "$PAGE_URL" \
             --max-videos "$MAX_VIDEOS" \
             --youtube-backup-videos "$YOUTUBE_BACKUP_VIDEOS" \
@@ -268,6 +267,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.scrape.outputs.revision }}
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -426,6 +427,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         with:
+          ref: ${{ needs.scrape.outputs.revision }}
           fetch-depth: 0
 
       - name: Seed content ledger from complete Git history
@@ -562,11 +564,11 @@ jobs:
             --processed-sources rendered-clips/top-videos/processed_sources.json \
             --history-root rendered-clips/top-videos
 
-      - name: Restore existing output when rerun has no successful candidates
+      - name: Merge previous Top Videos delivery
         run: |
           python tools/collect_top_video_outputs.py \
             --output-dir "$OUTPUT_DIR" \
-            --restore-previous "$PREVIOUS_OUTPUT_DIR"
+            --merge-previous "$PREVIOUS_OUTPUT_DIR"
 
       - name: Verify rendered clips
         run: |

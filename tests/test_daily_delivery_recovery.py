@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import resolve_china_show_url as resolver
 import scrape_top_videos as scraper
+import collect_top_video_outputs as collector
 
 
 def candidate(index):
@@ -45,18 +46,78 @@ class DailyDeliveryRecoveryTests(unittest.TestCase):
             subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True, check=True)
             self.assertEqual(result_file.read_text(), "skip=true\n")
 
-    def test_scheduled_backup_preserves_existing_delivery_and_manual_recovery_still_runs(self):
+    def test_both_schedules_refill_partial_deliveries_and_manual_recovery_still_runs(self):
         workflow = (ROOT / ".github/workflows/daily-top-videos.yml").read_text()
         script = textwrap.dedent(re.search(r'python - <<\'PY\' >> "\$GITHUB_OUTPUT"\n(.*?)\n          PY', workflow, re.S).group(1))
         with tempfile.TemporaryDirectory() as tmp:
             today = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
             output = Path(tmp) / "rendered-clips/top-videos" / today
             output.mkdir(parents=True)
-            for existing, backup, expected in [(False, "true", "true"), (True, "true", "false"), (True, "false", "true")]:
-                if existing:
-                    (output / "delivered.mp4").touch()
-                result = subprocess.run([sys.executable, "-c", script], cwd=tmp, env={**os.environ, "IS_BACKUP": backup}, capture_output=True, text=True, check=True)
-                self.assertEqual(result.stdout.strip(), f"needed={expected}")
+            (output / "empty.mp4").touch()
+            for count, scheduled, expected in [(0, "true", "true"), (2, "true", "true"), (4, "true", "true"),
+                                               (5, "true", "false"), (5, "false", "true")]:
+                for i in range(count):
+                    (output / f"{i}.mp4").write_bytes(b"movie")
+                env = {**os.environ, "IS_SCHEDULED": scheduled, "RUN_DATE_INPUT": "",
+                       "GITHUB_STEP_SUMMARY": str(Path(tmp) / "report")}
+                result = subprocess.run([sys.executable, "-c", script], cwd=tmp, env=env,
+                                        capture_output=True, text=True, check=True)
+                self.assertEqual(result.stdout.splitlines(), [f"run_date={today}", f"needed={expected}"])
+
+    def test_refill_passes_over_terminal_skips_but_retries_downloads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dated = root / "2026-11-01"
+            dated.mkdir()
+            recent = [
+                dict(candidate(1), status="skipped", skip_reason="sensitive_topic"),
+                dict(candidate(2), status="skipped", skip_reason="duplicate_content"),
+                dict(candidate(3), status="success"),
+                dict(candidate(4), status="failed"),
+            ]
+            summary = dated / "summary.json"
+            summary.write_text(json.dumps({"videos": recent}))
+            out = root / "manifest.json"
+            argv = ["scraper", "--semantic-prefilter", "--prefer-bloomberg", "--youtube-backup-videos", "3",
+                    "--processed-sources", str(root / "ledger.json"), "--history-root", str(root), "--out", str(out)]
+            with (patch.object(sys, "argv", argv), patch.object(scraper, "fetch_youtube_feed") as youtube,
+                  patch.object(scraper, "scrape", return_value=("brp", [candidate(i) for i in range(1, 20)])),
+                  patch.object(scraper, "excluded_topic_decision", return_value={"exclude": False})):
+                scraper.main()
+                youtube.assert_not_called()
+            self.assertEqual(json.loads(out.read_text())["videos"], [candidate(i) for i in range(4, 16)])
+            summary.unlink()
+            self.assertEqual(scraper.load_processed_source_keys(root / "ledger.json", root), set())
+
+    def test_multiple_refills_append_without_overwriting_an_earlier_matrix_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "2026-11-02"
+            previous = Path(tmp) / "previous"
+            for batch in range(3):
+                if output.exists():
+                    output.rename(previous)
+                movie = output / "01_story"
+                movie.mkdir(parents=True)
+                (movie / "clip.mp4").write_bytes(bytes([batch]))
+                (movie / "video.json").write_text('{"index": 1}')
+                videos = [dict(candidate(batch), index=1, status="success", output_dir=str(movie)),
+                          dict(candidate(10+batch), index=2, status="skipped", skip_reason="sensitive_topic")]
+                summary = dict(run_date=output.name, videos=videos, **collector.summary_counts(videos))
+                (output / "summary.json").write_text(json.dumps(summary))
+                (output / "top_videos.json").write_text(json.dumps(dict(count=2, videos=[candidate(batch), candidate(10+batch)])))
+                for item in videos:
+                    (output / f"summary_{item['index']:02d}.json").write_text(json.dumps({"videos": [item]}))
+                collector.merge_previous_delivery(output, previous)
+            result = json.loads((output / "summary.json").read_text())
+            manifest = json.loads((output / "top_videos.json").read_text())
+            self.assertEqual((result["succeeded"], result["skipped"], result["rendered_mp4_count"]), (3, 3, 3))
+            self.assertEqual([v["index"] for v in result["videos"]], list(range(1, 7)))
+            self.assertEqual([v["url"] for v in result["videos"]], [v["url"] for v in manifest["videos"]])
+            self.assertEqual((manifest["count"], len(manifest["batches"])), (6, 3))
+            for batch, index in enumerate((1, 3, 5)):
+                item = json.loads((output / f"summary_{index:02d}.json").read_text())["videos"][0]
+                self.assertEqual(item, result["videos"][index-1])
+                self.assertEqual((Path(item["output_dir"]) / "clip.mp4").read_bytes(), bytes([batch]))
 
     def test_final_delivery_check_fails_on_zero_mp4(self):
         workflow = (ROOT / ".github/workflows/daily-top-videos.yml").read_text()

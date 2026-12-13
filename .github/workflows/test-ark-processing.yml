@@ -35,6 +35,7 @@ jobs:
             tools
             tests
             .github/workflows
+            rendered-clips/weekend
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -42,13 +43,15 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
-          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1' 'opencv-python-headless>=4.10,<5'
+          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1' 'opencv-python-headless>=4.10,<5' 'PyYAML>=6'
       - name: Verify delivery recovery, exclusions, and processing failures
         run: >-
           python -m unittest tests.test_ark_processing_outcomes tests.test_ark_title_refinement_fallback
           tests.test_ark_wistia_source tests.test_sensitive_topic_filter
           tests.test_daily_delivery_recovery tests.test_china_show_resolution tests.test_restore_show_plan
           tests.test_top_video_youtube_backup tests.test_top_video_source_dedup
+          tests.test_top_content_dedup_pipeline tests.test_top_video_recovery tests.test_weekend_processing
+          tests.test_encrypted_transcript_workflows
       - name: Verify KC commentary, layout and timed inserts
         run: >-
           python -m unittest tests.test_kc_commentary tests.test_kc_layout tests.test_kc_framing

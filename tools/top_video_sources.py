@@ -296,7 +296,8 @@ def find_duplicate_content(
     return None
 
 
-def successful_source_keys_from_summary(path: Path) -> set[str]:
+def retained_source_exclusions(path: Path) -> set[str]:
+    """Keep terminal skips out of selection only while their dated summary exists."""
     if not path.is_file():
         return set()
     try:
@@ -308,17 +309,21 @@ def successful_source_keys_from_summary(path: Path) -> set[str]:
     return {
         key
         for raw in payload["videos"]
-        if isinstance(raw, dict) and raw.get("status") == "success"
+        if isinstance(raw, dict) and (
+            raw.get("status") == "success"
+            or (raw.get("status") == "skipped"
+                and raw.get("skip_reason") in ("sensitive_topic", "duplicate_content"))
+        )
         if (key := item_source_key(raw))
     }
 
 
 def load_processed_source_keys(ledger_path: Path, history_root: Path) -> set[str]:
-    """Load durable identities plus successful items retained in dated summaries."""
+    """Load published identities and temporary exclusions. Failed downloads can retry."""
     keys = set(_ledger_records(ledger_path))
     if history_root.is_dir():
         for summary_path in sorted(history_root.glob("*/summary.json")):
-            keys.update(successful_source_keys_from_summary(summary_path))
+            keys.update(retained_source_exclusions(summary_path))
     return keys
 
 

@@ -272,7 +272,10 @@ ordering makes a missed or interrupted upload recoverable without rendering the 
 Weekend clips on weekend dates.
 
 - The primary run is 03:00 `Asia/Shanghai`; a second run at 07:30 retries sources that Bloomberg
-  published late. `workflow_dispatch` supports explicit `show_date`, `show_type`, and source URL
+  published late. The Sunday and Monday 09:17 catch-up is limited to the Weekend
+  episode due on that delivery date. It derives the date from the most recent
+  scheduled slot and ignores empty files and nested ARK movies.
+  `workflow_dispatch` supports explicit `show_date`, `show_type`, and source URL
   overrides.
 - Weekday catch-up runs at 13:15 and 15:15 select the current Beijing date using
   `--current-weekday`, so Monday no longer has to wait until Tuesday for its China Show.
@@ -317,9 +320,14 @@ Show duplicate state is durable:
 `.github/workflows/daily-top-videos.yml` scrapes Bloomberg Top Videos, appends the configured
 Bloomberg Television YouTube backup candidates, and processes candidates in a bounded matrix.
 
-- The normal run is 06:00 `Asia/Shanghai`. `RUN_DATE` is both output date and delivery date,
-  denoted `D`. A 13:30 backup runs only if that date has no committed MP4, preserving a
-  successful morning batch instead of replacing it with a new selection.
+- The 06:00 and 13:30 `Asia/Shanghai` runs check the latest branch state after queuing.
+  Each reads the delivery date once and pins the same commit for all subsequent jobs.
+  Both skip generation if five or more nonempty MP4s already exist for that date.
+  Manual dispatch remains available regardless of the count.
+- At the default size, a same-day refill can use eligible Bloomberg candidates for
+  the three backup slots before trying YouTube. The matrix remains capped at 12.
+  Sources excluded for topic or duplicate content stay out of the pool while their
+  summaries are retained. Download errors remain retryable.
 - Candidate discovery uses direct HTTP and Bloomberg's BRP page. It scans up to six times the
   requested primary quota (capped at 72), applies the existing semantic content filter, and
   fills the quota from eligible later candidates. Rejections are saved in the scrape manifest.
@@ -332,8 +340,9 @@ Bloomberg Television YouTube backup candidates, and processes candidates in a bo
   undeclared files, deduplicates successful results, records summaries, commits all usable clips,
   and publishes whenever at least one candidate succeeds.
 - One successful video is a publishable batch: other candidate failures are warnings and do not
-  turn the Action red. All-filtered batches may restore an already-published directory during a
-  rerun. After committing diagnostics and attempting storage sync, the final delivery check
+  turn the Action red. New batches append to the daily manifest, summaries and files with
+  fresh indices. All-filtered reruns restore the previous delivery.
+  After committing diagnostics and attempting storage sync, the final delivery check
   fails if the output directory still has zero MP4s, including an all-filtered empty batch.
 
 Top Videos duplicate state lives in
