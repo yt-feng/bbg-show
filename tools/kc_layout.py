@@ -36,3 +36,11 @@ def source_publisher(url: str | None) -> str:
         if host == domain or host.endswith("." + domain):
             return name
     return ""
+
+
+def reference_credit(publisher: str) -> str:
+    """Format the verified publisher for the opening and the small grey footer."""
+    name = (publisher or "").strip()
+    if name.casefold() in {"彭博社", "bloomberg"}:
+        name = "彭博"
+    return f"参考资料【{name}】" if name else ""

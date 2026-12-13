@@ -53,7 +53,7 @@ jobs:
   render-clips:
     name: Download → Transcribe → Plan → Render
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
@@ -180,11 +180,17 @@ jobs:
       - name: Render clips (Pillow overlays + ffmpeg)
         env:
           PYTHONUNBUFFERED: "1"
+          KC_OPENING_FROM: "2026-12-14"
+          KC_OPENING_SERIES: speaker
+          KC_OPENING_URL: ${{ inputs.url }}
+          KC_JIANYING_CLIENT: ${{ secrets.KC_JIANYING_CLIENT }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          RENDER_ONLY: ${{ inputs.render_only }}
           BBG_OVERLAY_FONT_PRESET: ${{ inputs.font_preset }}
         run: |
           RENDER_ARGS=()
-          if [ -n "${{ inputs.render_only }}" ]; then
-            RENDER_ARGS+=(--only "${{ inputs.render_only }}")
+          if [ -n "$RENDER_ONLY" ]; then
+            RENDER_ARGS+=(--only "$RENDER_ONLY")
           fi
           if [ "${BBG_OVERLAY_FONT_PRESET}" = "compare" ]; then
             for PRESET in noto-sc noto-serif-sc wqy-zenhei wqy-microhei; do

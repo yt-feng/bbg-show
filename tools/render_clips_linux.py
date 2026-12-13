@@ -13,6 +13,7 @@ import math
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -124,7 +125,7 @@ def run_render_command(
     raise AssertionError("unreachable render retry state")
 
 
-def validate_video(path: Path, duration: float) -> None:
+def validate_video(path: Path, duration: float, *, published=False) -> None:
     """Require readable audio/video packets and the planned duration before publishing."""
     stage_timeout(duration)
     if not path.is_file() or path.stat().st_size == 0:
@@ -132,7 +133,7 @@ def validate_video(path: Path, duration: float) -> None:
     result = run_render_command(
         [
             "ffprobe", "-v", "error", "-count_packets",
-            "-show_entries", "format=duration:stream=codec_type,duration,width,height,nb_read_packets",
+            "-show_entries", "format=duration:format_tags=comment:stream=codec_type,duration,width,height,nb_read_packets",
             "-of", "json", str(path),
         ],
         stage=f"validate {path.name}", duration=duration,
@@ -140,6 +141,15 @@ def validate_video(path: Path, duration: float) -> None:
     )
     try:
         payload = json.loads(result.stdout)
+        if published:
+            # A speaker repair retains the original MP4, including any existing
+            # opener. The archived plan stays on the source interview clock.
+            tag = payload.get("format", {}).get("tags", {}).get("comment", "")
+            if tag.startswith("kc-opening-v1="):
+                offset = float(tag.split("=", 1)[1])
+                if not 1.8 < offset < 13:
+                    raise ValueError("invalid opening duration")
+                duration += offset
         streams = payload["streams"]
         video = next(item for item in streams if item.get("codec_type") == "video")
         audio = next(item for item in streams if item.get("codec_type") == "audio")
@@ -187,7 +197,7 @@ def main() -> None:
         if args.only or args.force or not previous or clips[:len(previous)] != previous:
             raise RenderError("Speaker repair must append to the exact published plan")
         for index, retained in enumerate(previous, 1):
-            validate_video(args.out_dir / output_name(index, retained), duration_of(retained))
+            validate_video(args.out_dir / output_name(index, retained), duration_of(retained), published=True)
         selected = [index for index in selected if index > len(previous)]
         if not selected:
             print("Speaker repair retained all published clips and added no new clips.")
@@ -218,16 +228,20 @@ def main() -> None:
                                   f"Repair the plan with tools/kc_commentary.py --plan {args.plan}")
         renderable.append((one_based, clip))
 
+    from kc_opening import active_series, configure
+    series = active_series()
     mode = framing_mode()
     rendered_count = 0
     for one_based, clip in renderable:
+        if series:
+            clip = configure(clip, series)
         output = args.out_dir / output_name(one_based, clip)
         clip_dir = args.work_dir / f"clip_{one_based:02d}"
         receipt = clip_dir / "rendered-commentary.json"
         plan_sha = hashlib.sha256(json.dumps(clip, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         if output.exists() and not args.force:
             try:
-                validate_video(output, duration_of(clip))
+                validate_video(output, duration_of(clip), published=True)
             except RenderTimeoutError:
                 # A slow probe does not prove that an existing published file is bad.
                 raise
@@ -346,6 +360,7 @@ def render_overlay_images(
             "titleLines": title_lines,
             "speaker": clean_display_text(str(clip.get("speaker_display") or clip.get("speaker") or "")),
             "sourceCredit": clip.get("source_publisher") or source_publisher(clip.get("source_url")),
+            "openingCredit": clip.get("opening_credit", ""),
             "referenceDomains": domains,
             "titleHighlights": title_highlights,
             "cta": "关注「KC桌面」，追踪国际热点",
@@ -522,7 +537,19 @@ def render_clip(
             timed_overlays=timed_overlays, output=temporary_output, threads=threads,
         )
         validate_video(temporary_output, duration_of(clip))
-        verified = verify_cutaways(temporary_output, [item for item in timed_overlays if item[3] == MAIN_Y])
+        layers = [item for item in timed_overlays if item[3] == MAIN_Y]
+        verified = []
+        if clip.get("opening_series"):
+            from kc_opening import opening_copy, render
+            with tempfile.TemporaryDirectory(dir=output.parent) as folder:
+                body = Path(folder) / "body.mp4"
+                temporary_output.replace(body)
+                opening = render(body, temporary_output, opening_copy(clip))
+                offset = opening["intro_seconds"]
+                validate_video(temporary_output, duration_of(clip) + offset)
+            layers = [(p, start + offset, end + offset, y) for p, start, end, y in layers]
+            verified.append(dict(start=0, end=offset, kind="opening", opening=opening))
+        verified.extend(verify_cutaways(temporary_output, layers))
         temporary_output.replace(output)
         return verified
     finally:
@@ -804,6 +831,7 @@ def build_ffmpeg_command(
 
     filter_complex = build_filter_complex(
         duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip), shots=shots,
+        has_opening=bool(clip.get("opening_series")),
     )
     return [
         "ffmpeg",
@@ -828,6 +856,7 @@ def build_ffmpeg_command(
 
 def build_filter_complex(
     duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False, shots=(),
+    has_opening: bool = False,
 ) -> str:
     parts = [base_video_filter(bloomberg_source=bloomberg_source, shots=shots, duration=duration)]
 
@@ -840,10 +869,8 @@ def build_filter_complex(
 
     parts.append(f"[{previous}]format=yuv420p[vout]")
 
-    fade_out_start = max(0.0, duration - 5.0)
-    fade_out_duration = min(5.0, duration)
     parts.append(
-        f"[0:a]asetpts=PTS-STARTPTS,{build_audio_filter(duration)}[aout]"
+        f"[0:a]asetpts=PTS-STARTPTS,{build_audio_filter(duration, has_opening)}[aout]"
     )
     return ";".join(parts)
 
@@ -862,18 +889,18 @@ def build_audio_command(
         "-t", f"{duration:.3f}",
         "-i", str(source),
         "-vn",
-        "-af", f"asetpts=PTS-STARTPTS,{build_audio_filter(duration)}",
+        "-af", f"asetpts=PTS-STARTPTS,{build_audio_filter(duration, bool(clip.get('opening_series')))}",
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         str(output),
     ]
 
 
-def build_audio_filter(duration: float) -> str:
+def build_audio_filter(duration: float, has_opening=False) -> str:
     fade_out_start = max(0.0, duration - 5.0)
     fade_out_duration = min(5.0, duration)
+    fade_in = "" if has_opening else "afade=t=in:st=0:d=3,"
     return (
-        f"{AUDIO_DEDUPE_FILTER},"
-        "afade=t=in:st=0:d=3,"
+        f"{AUDIO_DEDUPE_FILTER},{fade_in}"
         f"afade=t=out:st={fade_out_start:.3f}:d={fade_out_duration:.3f}"
     )
 

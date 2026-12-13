@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
-FPS = 30000 / 1001
+from kc_opening_art import FADE_END, FREEZE_BOX, H, HOLD, SOURCE_BOX, W, _lens
+
 RATE = 8000  # Downmix for speech correlation only.
 
 
@@ -22,7 +26,7 @@ def probe(path):
     info = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)])
     streams = {s["codec_type"]: s for s in json.loads(info)["streams"]}
     video, audio = streams["video"], streams["audio"]
-    require((video["width"], video["height"]) == (1080, 1920), "Expected a 1080x1920 movie")
+    require((video["width"], video["height"]) == (W, H), f"Expected a {W}x{H} movie")
     return video, audio
 
 
@@ -35,7 +39,7 @@ def pictures(path, indices):
     select = "+".join(f"eq(n\\,{i})" for i in indices)
     raw = decode(path, "-map", "0:v:0", "-vf", f"select={select},extractplanes=y",
                  "-vsync", "0", "-frames:v", str(len(indices)), "-f", "rawvideo")
-    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 1920, 1080)
+    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, H, W)
     require(len(frames) == len(indices), "Missing sampled frames")
     return dict(zip(indices, frames))
 
@@ -75,26 +79,42 @@ def verify(source: Path, preview: Path, frames: int):
     count = int(v0["nb_frames"])
     require(int(v1["nb_frames"]) == count + frames, "Frame count differs from original plus opening")
     require((int(a1["sample_rate"]), a1["channels"]) == (48000, 2), "Expected 48 kHz stereo")
-    seconds = frames / FPS
+    fps = Fraction(v0["r_frame_rate"])
+    require(fps > 0, "Missing source frame rate")
+    seconds = float(frames / fps)
+    hold = math.floor(HOLD * fps)
+    gone = math.ceil(FADE_END * fps)
+    require(0 < hold < gone < frames, "Opening too short to verify the freeze and dissolve")
     for original, output in ((v0, v1), (a0, a1)):
         delta = float(output["duration"]) - float(original["duration"])
         require(abs(delta - seconds) < 0.12, "Track duration differs from original plus opening")
 
     later = count * 2 // 3
     old = pictures(source, [0, later])
-    new = pictures(preview, [0, frames // 2, frames - 1, frames, frames + later])
+    new = pictures(preview, [0, hold, gone, frames // 2, frames - 1, frames, frames + later])
     body = [mean_error(old[i], new[frames + i]) for i in (0, later)]
     require(max(body) < 1, "Interview frames changed at the handoff or later in the clip")
-    portrait = np.s_[580:820, 480:740]
-    graphic = np.s_[1100:1510, 60:1010]
-    still = mean_error(old[0][portrait], new[0][portrait])
-    frozen = max(mean_error(new[0][portrait], new[i][portrait]) for i in (frames // 2, frames - 1))
+    x0, y0, x1, y1 = FREEZE_BOX
+    portrait = np.s_[y0:y1, x0:x1]
+    expected = Image.fromarray(old[0]).crop(SOURCE_BOX).resize((x1-x0, y1-y0), Image.Resampling.LANCZOS)
+    still = mean_error(np.asarray(expected), new[0][portrait])
+    frozen = mean_error(new[0][portrait], new[hold][portrait])
+    # Match the actual replacement rather than accepting a blank screen or a cut to a different guest.
+    # The intro encoder uses limited-range BT.709, and pictures() returns its Y plane.
+    lens = 16 + (219 / 255) * (np.asarray(_lens()) @ [0.2126, 0.7152, 0.0722])
+    replaced = max(mean_error(new[i][portrait], lens) for i in (gone, frames - 1))
+    require(still < 8, "Opening inset differs from the scaled first interview frame")
+    require(frozen < 4, "The portrait moved before the dissolve")
+    require(replaced < 5, "The original portrait was not replaced by the editorial graphic")
+
+    graphic = np.s_[780:1540, 60:1020]
     changed = mean_error(old[0][graphic], new[0][graphic])
-    animation = max(mean_error(new[0][graphic], new[i][graphic]) for i in (frames // 2, frames - 1))
-    require(still < 8, "Opening portrait differs from the first interview frame")
-    require(frozen < 4, "The portrait moved during the introduction")
-    require(changed > 3, "Opening artwork missing on frame zero")
-    require(animation > 0.08, "Opening graphic did not change")
+    require(changed > 3 and np.mean(new[0][graphic] > 125) > .005, "Opening artwork missing on frame zero")
+    # Count visibly changed pixels so ordinary inter-frame compression does not look like animation.
+    diffs = [np.abs(new[0][graphic].astype(np.int16) - new[i][graphic])
+             for i in (hold, frames // 2, frames - 1)]
+    animation = max(diff.mean() for diff in diffs)
+    require(max(np.mean(diff > 30) for diff in diffs) > .0005, "Opening graphic did not change")
 
     original, output = speech(source), speech(preview)
     level = 10 * np.log10(max(1e-12, np.mean(output[:round(seconds * RATE)] ** 2)))
@@ -105,8 +125,8 @@ def verify(source: Path, preview: Path, frames: int):
     correlation, shift = compare_audio(original, output, offset)
     return {"opening_frames": frames, "opening_seconds": round(seconds, 4),
             "opening_dbfs": round(float(level), 1), "portrait_mae": round(still, 3),
-            "freeze_mae": round(frozen, 3),
-            "artwork_mae": round(changed, 3), "animation_mae": round(animation, 3),
+            "freeze_mae": round(frozen, 3), "replacement_mae": round(replaced, 3),
+            "artwork_mae": round(changed, 3), "animation_mae": round(float(animation), 3),
             "body_mae": [round(x, 3) for x in body], "audio_correlation": correlation,
             "audio_shift_ms": shift}
 

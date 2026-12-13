@@ -78,31 +78,52 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/*.py
+      - uses: actions/checkout@v6
+        with:
+          ref: 3910287e0f9e314e69d22b2f30c50037afe56ee7
+          path: fixture
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
             /rendered-clips/2026-12-12/01_*.mp4
+            /rendered-clips/2026-12-12/highlight_plan.json
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Set up the video renderer and offline Mandarin voice
+      - name: Set up video rendering and both Mandarin voices
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
           python -m pip install 'Pillow>=10,<13' 'numpy>=1.26,<3' 'sherpa-onnx==1.12.26'
-          python -m pip install 'websocket-client>=1.8,<2'
+          python -m pip install 'websocket-client>=1.8,<2' 'jieba==0.42.1'
       - name: Freeze frame zero, narrate the graphic and join the original clip
         env:
           KC_JIANYING_CLIENT: ${{ secrets.KC_JIANYING_CLIENT }}
           BBG_OVERLAY_FONT_PRESET: noto-sc
         run: |
-          sources=(rendered-clips/2026-12-12/01_*.mp4)
+          sources=(fixture/rendered-clips/2026-12-12/01_*.mp4)
           test "${#sources[@]}" -eq 1
           original="${sources[0]}"
           test "$(git hash-object "$original")" = "74dbb30dd5a286520fd96f56cc1d870975963888"
           python tools/kc_opening_preview.py --source "$original" \
-            --model-dir kokoro-multi-lang-v1_0 --out work/preview
-          python tools/verify_opening_preview.py --source "$original" \
+            --out work/preview
+          python tools/verify_opening_preview.py --source work/weekend-new-footer.mp4 \
             --preview work/preview/preview.mp4 --frames "$(jq -er .intro_frames work/preview/opening.json)" \
             | tee work/preview/verification.json
           ffmpeg -v error -i work/preview/preview.mp4 -frames:v 1 work/preview/cover.png
+      - name: Check the daily writing path with a different archived topic
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json
+          from pathlib import Path
+          from kc_opening import configure, opening_copy
+          plan = json.loads(Path("fixture/rendered-clips/2026-12-12/highlight_plan.json").read_text())
+          result = opening_copy(configure(plan["clips"][-1], "weekend"))
+          assert result["kind"] in ("compare", "flow", "focus") and result["credit"] == "参考资料【彭博】"
+          print("Daily opening:", result["source"], result["kind"], "".join(result["phrases"]))
+          PY
       - uses: actions/upload-artifact@v5
         with:
           name: kc-mandarin-opening
