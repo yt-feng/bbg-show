@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Top Video artifacts and preserve prior output on all-skipped reruns."""
+"""Validate Top Video artifacts and append same-day deliveries."""
 
 from __future__ import annotations
 
@@ -484,6 +484,75 @@ def restore_previous_if_no_success(output_dir: Path, previous_dir: Path) -> bool
     return True
 
 
+def merge_previous_delivery(output_dir: Path, previous_dir: Path) -> None:
+    """Append one validated batch, leaving all earlier files and indices in place."""
+    if not previous_dir.is_dir() or restore_previous_if_no_success(output_dir, previous_dir):
+        return
+    if not (previous_dir / "summary.json").exists() and not any(previous_dir.rglob("*.mp4")):
+        return
+
+    def read(path: Path) -> dict[str, Any]:
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def write(path: Path, payload: dict[str, Any]) -> None:
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    earlier = read(previous_dir / "summary.json")
+    batch = read(output_dir / "summary.json")
+    old_manifest = read(previous_dir / "top_videos.json")
+    manifest = read(output_dir / "top_videos.json")
+    if earlier["run_date"] != batch["run_date"]:
+        raise ValueError("Cannot combine Top Videos from different delivery dates")
+    for summary, sources in ((earlier, old_manifest), (batch, manifest)):
+        if [v["index"] for v in summary["videos"]] != list(range(1, len(sources["videos"]) + 1)):
+            raise ValueError("Top Videos summary indices differ from the scrape manifest")
+
+    offset = len(earlier["videos"])
+    for item in batch["videos"]:
+        original = item["index"]
+        index = original + offset
+        item.update(index=index, matrix_index=original)
+        if item["status"] == "success":
+            label = Path(item["output_dir"]).name
+            if not label.startswith(f"{original:02d}_"):
+                raise ValueError("Cannot append an unvalidated Top Video directory")
+            new_label = f"{index:02d}_" + label.split("_", 1)[1]
+            destination = previous_dir / new_label
+            if destination.exists():
+                raise ValueError(f"Top Video directory already exists: {new_label}")
+            (output_dir / label).rename(destination)
+            item["output_dir"] = str(output_dir / new_label)
+            # video.json retains its original matrix index for replay from job logs.
+        source = output_dir / f"summary_{original:02d}.json"
+        if source.is_file():
+            details = read(source)
+            details.update(video_index=index, videos=[item])
+            write(previous_dir / f"summary_{index:02d}.json", details)
+
+    videos = earlier["videos"] + batch["videos"]
+    movies = sorted(str(path.relative_to(previous_dir)) for path in previous_dir.rglob("*.mp4"))
+    earlier.update(summary_counts(videos), videos=videos,
+                   rendered_mp4_count=len(movies), rendered_mp4_files=movies)
+    write(previous_dir / "summary.json", earlier)
+
+    # Preserve the provenance of each scrape even after multiple manual refills.
+    def batches(data: dict[str, Any]) -> list[dict[str, Any]]:
+        return data.get("batches") or [{k: v for k, v in data.items() if k != "videos"}]
+
+    combined = {
+        "batches": batches(old_manifest) + batches(manifest),
+        "videos": old_manifest["videos"] + manifest["videos"],
+        "selection_status": "selected",
+        "prefilter_rejected": old_manifest.get("prefilter_rejected", []) + manifest.get("prefilter_rejected", []),
+    }
+    for key in ("count", "candidate_count", "primary_count", "youtube_backup_count", "youtube_backup_requested"):
+        combined[key] = old_manifest.get(key, 0) + manifest.get(key, 0)
+    write(previous_dir / "top_videos.json", combined)
+    shutil.rmtree(output_dir)
+    previous_dir.rename(output_dir)
+    print(f"Appended {batch['succeeded']} Top Videos. Daily total: {len(movies)} MP4(s).", flush=True)
+
+
 def record_successful_source_history(
     ledger_path: Path,
     history_root: Path,
@@ -510,10 +579,10 @@ def main() -> None:
         help="Reject per-video summaries whose index exceeds this manifest count.",
     )
     parser.add_argument(
-        "--restore-previous",
+        "--merge-previous",
         type=Path,
         default=None,
-        help="Restore this previous output directory when the current summary has no successful candidates.",
+        help="Append the current batch to this preserved output, or restore it if all candidates were skipped.",
     )
     parser.add_argument(
         "--evaluate",
@@ -558,7 +627,7 @@ def main() -> None:
         raise SystemExit(f"Output directory does not exist: {args.output_dir}")
     selected_modes = sum(
         (
-            args.restore_previous is not None,
+            args.merge_previous is not None,
             args.evaluate,
             args.record_successes,
             args.backfill_git_history,
@@ -566,7 +635,7 @@ def main() -> None:
     )
     if selected_modes > 1:
         raise SystemExit(
-            "--restore-previous, --evaluate, --record-successes, and "
+            "--merge-previous, --evaluate, --record-successes, and "
             "--backfill-git-history cannot be used together"
         )
     if args.deduplicate_content and selected_modes:
@@ -600,8 +669,8 @@ def main() -> None:
             f"{args.processed_sources}",
             flush=True,
         )
-    elif args.restore_previous is not None:
-        restore_previous_if_no_success(args.output_dir, args.restore_previous)
+    elif args.merge_previous is not None:
+        merge_previous_delivery(args.output_dir, args.merge_previous)
     else:
         prune_unsuccessful_outputs(args.output_dir, expected_total=args.expected_total)
         if args.deduplicate_content:

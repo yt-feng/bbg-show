@@ -57,20 +57,30 @@ def current_weekday_show_date() -> str:
     return today.isoformat()
 
 
-def scheduled_weekday_show_date(schedule: str, run_created_at: str) -> str:
-    hour = AFTERNOON_SCHEDULE_HOURS.get(schedule)
-    if hour is None:
-        raise SystemExit("Unrecognized China Show afternoon schedule")
+def latest_slot_date(run_created_at: str, *, hour: int, minute: int, weekdays: tuple[int, ...]) -> date:
+    """Resolve the most recent matching UTC slot even if the runner starts a day later."""
     try:
         created = datetime.strptime(run_created_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except ValueError:
         raise SystemExit("Invalid GitHub workflow creation time") from None
-    slot = created.replace(hour=hour, minute=15, second=0)
+    slot = created.replace(hour=hour, minute=minute, second=0)
     if slot > created:
         slot -= timedelta(days=1)
-    while slot.weekday() >= 5:
+    while slot.weekday() not in weekdays:
         slot -= timedelta(days=1)
-    return slot.astimezone(ZoneInfo("Asia/Shanghai")).date().isoformat()
+    return slot.astimezone(ZoneInfo("Asia/Shanghai")).date()
+
+
+def scheduled_weekday_show_date(schedule: str, run_created_at: str) -> str:
+    hour = AFTERNOON_SCHEDULE_HOURS.get(schedule)
+    if hour is None:
+        raise SystemExit("Unrecognized China Show afternoon schedule")
+    return latest_slot_date(run_created_at, hour=hour, minute=15, weekdays=(0, 1, 2, 3, 4)).isoformat()
+
+
+def scheduled_weekend_show_date(run_created_at: str) -> str:
+    delivery_date = latest_slot_date(run_created_at, hour=1, minute=17, weekdays=(6, 0))
+    return (delivery_date - timedelta(days=1)).isoformat()
 
 
 def resolve_show_type(show_date: str, show_type: str, url: str = "") -> str:
@@ -243,15 +253,12 @@ def load_weekend_backlog(path: Path) -> list[dict[str, str]]:
 
 
 def has_rendered_mp4(rendered_root: Path, show_date: str) -> bool:
-    output_dir = rendered_root / show_date
-    if not output_dir.is_dir():
-        return False
-    return any(output_dir.rglob("*.mp4"))
+    # ARK outputs share the date directory but live under ark-invest/.
+    return any(path.is_file() and path.stat().st_size > 0 for path in (rendered_root / show_date).glob("*.mp4"))
 
 
 def has_rendered_china_clips(rendered_root: Path, show_date: str) -> bool:
-    # ARK outputs share the date directory but live under ark-invest/.
-    return any(path.is_file() and path.stat().st_size > 0 for path in (rendered_root / show_date).glob("*.mp4"))
+    return has_rendered_mp4(rendered_root, show_date)
 
 
 def probe_weekend_url(show_date: str, timeout: int) -> tuple[bool, str]:
@@ -363,6 +370,7 @@ def choose_weekend_backlog_item(
     probe_availability: bool,
     max_history_probes: int,
     processed_dates: set[str] | None = None,
+    current_only: bool = False,
 ) -> dict[str, str] | None:
     processed_dates = processed_dates or set()
     current_date = parse_date(cutoff_date)
@@ -382,8 +390,11 @@ def choose_weekend_backlog_item(
             return current_item
         available, reason = probe_weekend_url(current_show_date, probe_timeout)
         print(f"Weekend current candidate {current_show_date}: {reason}", flush=True)
-        if available:
+        if available or (current_only and not permanent_weekend_probe_failure(reason)):
             return current_item
+
+    if current_only:
+        return None
 
     history_probes = 0
     for item in weekend_candidate_items(
@@ -440,6 +451,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show-date", default="", help="YYYY-MM-DD. Defaults to yesterday in Asia/Shanghai.")
     parser.add_argument("--current-weekday", action="store_true", help="Afternoon catch-up: resolve today's China Show in Asia/Shanghai.")
+    parser.add_argument("--weekend-catch-up", action="store_true", help="09:17 Beijing catch-up: check only the Weekend episode due for delivery.")
     parser.add_argument("--weekday-schedule", default="", help="GitHub cron for an afternoon catch-up.")
     parser.add_argument("--run-created-at", default="", help="UTC creation time of the original scheduled GitHub run.")
     parser.add_argument(
@@ -506,7 +518,13 @@ def main() -> None:
     explicit_url = bool(args.url.strip())
     if args.current_weekday and (explicit_show_date or explicit_url or args.show_type != SHOW_AUTO):
         raise SystemExit("--current-weekday cannot be combined with explicit show settings")
-    if args.weekday_schedule or args.run_created_at:
+    if args.weekend_catch_up:
+        if args.current_weekday or args.weekday_schedule or explicit_show_date or explicit_url or args.show_type != SHOW_AUTO:
+            parser.error("--weekend-catch-up cannot be combined with other show settings")
+        if not args.run_created_at:
+            parser.error("--weekend-catch-up requires the run creation time")
+        fallback_show_date = scheduled_weekend_show_date(args.run_created_at)
+    elif args.weekday_schedule or args.run_created_at:
         if not (args.current_weekday and args.weekday_schedule and args.run_created_at):
             parser.error("Scheduled weekday selection requires the afternoon cron and the run creation time")
         fallback_show_date = scheduled_weekday_show_date(args.weekday_schedule, args.run_created_at)
@@ -545,6 +563,7 @@ def main() -> None:
             weekend_ledger = load_processed_shows(processed_shows_path)
         except WeekendProcessedShowsError as exc:
             raise SystemExit(str(exc)) from exc
+        processed_dates = processed_show_dates(weekend_ledger)
         backlog_item = choose_weekend_backlog_item(
             args.weekend_backlog,
             args.rendered_root,
@@ -553,13 +572,22 @@ def main() -> None:
             probe_timeout=args.weekend_probe_timeout,
             probe_availability=not args.no_weekend_availability_probe,
             max_history_probes=args.weekend_max_history_probes,
-            processed_dates=processed_show_dates(weekend_ledger),
+            processed_dates=processed_dates,
+            current_only=args.weekend_catch_up,
         )
         if backlog_item:
             show_date = backlog_item["date"]
             resolution_source = backlog_item.get("source", "weekend-backlog")
             backlog_title = backlog_item.get("title", "")
             backlog_duration = backlog_item.get("duration", "")
+        elif args.weekend_catch_up:
+            skip_show = True
+            if show_date in processed_dates or has_rendered_mp4(args.rendered_root, show_date):
+                show_status = "already-processed"
+                skip_reason = f"Bloomberg Weekend {show_date} has already been processed."
+            else:
+                show_status = "pending-publication"
+                skip_reason = f"Bloomberg Weekend {show_date} is not available yet."
         else:
             skip_show = True
             show_status = "no-available-weekend"

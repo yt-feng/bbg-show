@@ -77,8 +77,9 @@ encrypted streams.
 `.github/workflows/daily-china-show.yml` runs at 03:00 Beijing time. Tuesday
 through Saturday Beijing runs clip the previous day's Bloomberg China Show;
 Sunday and Monday Beijing runs clip the previous day's Bloomberg Weekend. The
-workflow checks the current Weekend episode first, then drains older unprocessed
-episodes. A committed terminal-state ledger prevents a rendered or intentionally
+03:00 and 07:30 runs check the current Weekend episode first, then drain older
+unprocessed episodes. A Sunday and Monday 09:17 catch-up checks only the
+episode due that morning. A committed terminal-state ledger prevents a rendered or intentionally
 skipped Weekend episode from being downloaded again after its clips expire. It
 resolves China Show URLs from the official series page by publication date, with
 verified long/short-year URLs as a fallback, then downloads the
@@ -132,10 +133,14 @@ incomplete show as successful; intentional content exclusions remain valid.
 
 ## Daily Bloomberg Top Videos
 
-`.github/workflows/daily-top-videos.yml` runs at 06:00 Beijing time every day.
+`.github/workflows/daily-top-videos.yml` is scheduled at 06:00 and 13:30 Beijing
+time. Either run can start first. Both check the current delivery date and
+skip generation when it already contains at least five nonempty videos.
 It opens `https://www.bloomberg.com/videos`, extracts up to nine current Top
 Videos, and appends up to three fresh, eligible backup candidates from Bloomberg
-Television's official YouTube feed. Shorts, live/full episodes, duplicates, and
+Television's official YouTube feed. A same-day refill at the default batch size
+uses additional Bloomberg candidates first for those three slots. Each refill
+appends new clips and preserves earlier deliveries. Shorts, live/full episodes, duplicates, and
 sensitive-topic items are excluded. Each source is downloaded, transcribed, and
 rendered as a KC Desktop vertical clip. If at least one candidate succeeds, all
 successful clips are committed and individual failures are reported as warnings;

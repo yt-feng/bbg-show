@@ -762,6 +762,8 @@ def main() -> None:
     parser.add_argument("--max-videos", type=int, default=9)
     parser.add_argument("--method", choices=("auto", "http", "direct", "brp", "proxy", "chrome"), default="auto")
     parser.add_argument("--semantic-prefilter", action="store_true", help="Screen a larger candidate pool before filling video slots.")
+    parser.add_argument("--prefer-bloomberg", action="store_true",
+                        help="On a refill, use spare backup slots for eligible Bloomberg videos first.")
     parser.add_argument("--wait-seconds", type=int, default=8)
     parser.add_argument("--work-dir", type=Path, default=Path("work/top-videos/scrape"))
     parser.add_argument(
@@ -804,10 +806,11 @@ def main() -> None:
         processed_keys = load_processed_source_keys(args.processed_sources, args.history_root)
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
-    log(f"Loaded {len(processed_keys)} previously successful source identity/identities")
+    log(f"Excluding {len(processed_keys)} published or recently filtered sources")
 
     primary_error = ""
-    candidate_limit = min(72, args.max_videos * 6) if args.semantic_prefilter else args.max_videos
+    primary_limit = args.max_videos + (args.youtube_backup_videos if args.prefer_bloomberg else 0)
+    candidate_limit = min(72, primary_limit * 6) if args.semantic_prefilter else primary_limit
     try:
         method, links = scrape(
             args.url,
@@ -829,12 +832,13 @@ def main() -> None:
 
     links = [item for item in links if item_source_key(item) not in processed_keys]
     candidate_count = len(links)
-    links, rejected = select_eligible_candidates(links, args.max_videos, use_ai=args.semantic_prefilter)
+    links, rejected = select_eligible_candidates(links, primary_limit, use_ai=args.semantic_prefilter)
     primary_count = len(links)
+    backup_limit = args.youtube_backup_videos - max(0, primary_count - args.max_videos)
     youtube_links: list[dict[str, str]] = []
     youtube_error = ""
     youtube_feed_available = False
-    if args.youtube_backup_videos:
+    if backup_limit:
         try:
             xml_bytes = fetch_youtube_feed(args.youtube_feed_url)
             youtube_feed_available = True
@@ -845,7 +849,7 @@ def main() -> None:
             }
             youtube_links = parse_youtube_feed(
                 xml_bytes,
-                max_videos=args.youtube_backup_videos,
+                max_videos=backup_limit,
                 existing_title_keys=existing_title_keys,
                 max_age_hours=args.youtube_max_age_hours,
                 processed_source_keys=processed_keys,
@@ -868,8 +872,8 @@ def main() -> None:
         "primary_count": primary_count,
         "candidate_count": candidate_count,
         "prefilter_rejected": rejected,
-        "youtube_backup_feed_url": args.youtube_feed_url if args.youtube_backup_videos else "",
-        "youtube_backup_requested": args.youtube_backup_videos,
+        "youtube_backup_feed_url": args.youtube_feed_url if backup_limit else "",
+        "youtube_backup_requested": backup_limit,
         "youtube_backup_count": len(youtube_links),
         "selection_status": "selected" if links else "no_eligible_videos",
         "count": len(links),

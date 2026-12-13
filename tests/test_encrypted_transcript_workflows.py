@@ -56,7 +56,7 @@ class EncryptedTranscriptWorkflowTests(unittest.TestCase):
         promote = workflow.index("      - name: Promote encrypted top video transcripts")
         record = workflow.index("      - name: Record successful source identities")
         restore = workflow.index(
-            "      - name: Restore existing output when rerun has no successful candidates"
+            "      - name: Merge previous Top Videos delivery"
         )
         self.assertLess(evaluate, promote)
         self.assertLess(promote, record)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -218,6 +219,65 @@ class WeekendResolverTests(unittest.TestCase):
         self.assertEqual(selected["source"], "weekend-current")
         probe.assert_called_once_with("2026-07-11", 1)
 
+    def test_weekend_catch_up_uses_most_recent_sunday_or_monday_slot(self) -> None:
+        for created, expected in [
+            ("2026-12-13T01:17:00Z", "2026-12-12"),
+            ("2026-12-13T19:45:00Z", "2026-12-12"),  # Beijing Monday before 09:17
+            ("2026-12-14T01:16:59Z", "2026-12-12"),
+            ("2026-12-14T01:17:00Z", "2026-12-13"),
+            ("2026-12-15T02:00:00Z", "2026-12-13"),
+        ]:
+            with self.subTest(created=created):
+                self.assertEqual(resolver.scheduled_weekend_show_date(created), expected)
+
+    def weekend_catch_up(self, root: Path) -> dict[str, str]:
+        metadata = root / "show.json"
+        argv = [
+            "resolver", "--weekend-catch-up", "--run-created-at", "2026-12-13T01:20:00Z",
+            "--rendered-root", str(root), "--metadata", str(metadata),
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.dict(os.environ, {"GITHUB_ENV": ""}),
+            patch.object(resolver, "weekend_candidate_items", side_effect=AssertionError("unexpected backlog scan")),
+        ):
+            resolver.main()
+        payload = json.loads(metadata.read_text())
+        self.assertEqual(payload["SHOW_TYPE"], "weekend")
+        self.assertEqual(payload["SHOW_DATE"], "2026-12-12")
+        return payload
+
+    def test_weekend_catch_up_ignores_ark_and_empty_files_and_retries_after_404(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = root / "2026-12-12"
+            (output / "ark-invest").mkdir(parents=True)
+            (output / "ark-invest" / "clip.mp4").write_bytes(b"ARK")
+            (output / "partial.mp4").touch()
+            with patch.object(resolver, "probe_weekend_url", side_effect=[
+                (False, "HTTP 404"), (True, "available"), (False, "timeout"),
+            ]) as probe:
+                pending = self.weekend_catch_up(root)
+                self.assertEqual(pending["SHOW_STATUS"], "pending-publication")
+                self.assertEqual(pending["SKIP_SHOW"], "true")
+                for _ in range(2):
+                    selected = self.weekend_catch_up(root)
+                    self.assertEqual(selected["SHOW_RESOLUTION_SOURCE"], "weekend-current")
+                    self.assertEqual(selected["SKIP_SHOW"], "false")
+                self.assertEqual(probe.call_args_list, [call("2026-12-12", 8)] * 3)
+
+    def test_weekend_catch_up_respects_rendered_clips_and_terminal_ledger(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(resolver, "probe_weekend_url") as probe:
+            root = Path(tmp)
+            clip = root / "2026-12-12" / "show.mp4"
+            clip.parent.mkdir()
+            clip.write_bytes(b"show")
+            self.assertEqual(self.weekend_catch_up(root)["SKIP_SHOW"], "true")
+            clip.unlink()
+            record_processed_show(root / "weekend" / "processed_shows.json", "2026-12-12", "no_eligible_clips")
+            self.assertEqual(self.weekend_catch_up(root)["SKIP_SHOW"], "true")
+            probe.assert_not_called()
+
     def test_terminal_ledger_dates_are_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -240,7 +300,7 @@ class WeekendResolverTests(unittest.TestCase):
             root = Path(tmp)
             rendered_root = root / "rendered"
             (rendered_root / "2026-05-10").mkdir(parents=True)
-            (rendered_root / "2026-05-10" / "clip.mp4").touch()
+            (rendered_root / "2026-05-10" / "clip.mp4").write_bytes(b"rendered")
             backlog = self.write_backlog(root)
             with patch.object(resolver, "probe_weekend_url", return_value=(True, "available")):
                 selected = self.choose(

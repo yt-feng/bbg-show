@@ -9,6 +9,8 @@ on:
     - cron: "0 19 * * 6,0"
     # Backup run for delayed Bloomberg publishes: 07:30 Asia/Shanghai = 23:30 UTC.
     - cron: "30 23 * * *"
+    # 09:17 Beijing Sunday/Monday: retry only the latest Weekend episode.
+    - cron: "17 1 * * 0,1"
     # 13:15 and 15:15 Beijing: catch today's weekday episode after publication.
     - cron: "15 5 * * 1-5"
     - cron: "15 7 * * 1-5"
@@ -100,6 +102,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         with:
+          # A preceding run may have published while this scheduled job was queued.
+          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
           fetch-depth: 1
 
       - name: Set up Python
@@ -113,7 +117,7 @@ jobs:
         run: |
           mkdir -p work/daily
           date_args=()
-          if [ "$CURRENT_WEEKDAY" = "true" ]; then
+          if [ "$CURRENT_WEEKDAY" = "true" ] || [ "$SCHEDULE_CRON" = "17 1 * * 0,1" ]; then
             for attempt in 1 2 3; do
               if run_created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"; then
                 break
@@ -123,7 +127,12 @@ jobs:
               fi
               sleep "$((attempt * 2))"
             done
-            date_args+=(--current-weekday --weekday-schedule "$SCHEDULE_CRON" --run-created-at "$run_created_at")
+            date_args+=(--run-created-at "$run_created_at")
+            if [ "$CURRENT_WEEKDAY" = "true" ]; then
+              date_args+=(--current-weekday --weekday-schedule "$SCHEDULE_CRON")
+            else
+              date_args+=(--weekend-catch-up)
+            fi
           fi
           if [ "$IS_SCHEDULED" = "true" ]; then
             date_args+=(--allow-unpublished)
