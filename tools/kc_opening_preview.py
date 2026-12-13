@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from kc_layout import MAIN_Y, OUT_W as W, OUT_H as H
 from render_overlays_pillow import get_font
 
-PHRASES = ("一笔转账看着正常，", "跨行一比，", "可能就露了馅。")
+PHRASES = ("几笔看似无关的转账，", "可能都流向了", "同一个账户。")
 GOLD = "#ffcf48"
 PAPER = "#fffaf0"
 TEAL = "#7ddacd"
@@ -103,6 +103,9 @@ def opening_frame(base, t, beats):
     # Three schematic senders. The original still and the complete diagram are
     # present from frame 0. Only the flow and the spoken emphasis change.
     center = 540
+    # Supersample the moving lines, so the diagonals stay smooth on a phone.
+    flow = Image.new("RGBA", (W*3, 180*3))
+    pen = ImageDraw.Draw(flow)
     for index, (x, name) in enumerate(((196, "甲银行"), (540, "乙银行"), (884, "丙银行"))):
         launch = (0, beats[0]-.27, beats[0]+.12)[index]
         elapsed = t-launch
@@ -110,14 +113,16 @@ def opening_frame(base, t, beats):
         bank(draw, x, 1145, shade)
         label(draw, (x, 1238), name, font(37), shade)
         end_x = center + (index-1)*96
-        path = [(round(x+(end_x-x)*ease(k/100)), round(1288+139*k/100)) for k in range(101)]
-        draw.line(path, fill="#4c797a", width=5)
+        path = [(round(3*(x+(end_x-x)*ease(k/200))), round(3*(23+139*k/200))) for k in range(201)]
+        pen.line(path, fill="#4c797a", width=15, joint="curve")
         if elapsed >= 0:
-            p = min(100, int(100*(elapsed+.10)/max(.62, beats[1]-launch)))
-            draw.line(path[:p+1], fill=GOLD, width=6, joint="curve")
+            p = min(200, int(200*(elapsed+.10)/max(.62, beats[1]-launch)))
+            pen.line(path[:p+1], fill=GOLD, width=18, joint="curve")
             px, py = path[p]
-            draw.ellipse((px-16, py-16, px+16, py+16), fill="#705935")
-            draw.ellipse((px-9, py-9, px+9, py+9), fill=GOLD)
+            pen.ellipse((px-48, py-48, px+48, py+48), fill="#705935")
+            pen.ellipse((px-27, py-27, px+27, py+27), fill=GOLD)
+    flow = flow.resize((W, 180), Image.Resampling.LANCZOS)
+    canvas.paste(flow, (0, 1265), flow)
     arrived = t >= beats[1]-.08
     shade = GOLD if arrived else TEAL
     draw.rounded_rectangle((331, 1424, 749, 1515), radius=45, fill=shade if arrived else INK,
@@ -160,10 +165,10 @@ def prepare_voice(samples, rate, dest):
     length = len(samples)/rate
     if not 2.4 < length < 8.5:
         raise ValueError(f"Unexpected narration length {length}")
-    # Keep prosody continuous. Locate the two commas in one recording.
+    # Locate low-energy boundaries near the two phrase changes in one reading.
     energy = np.convolve(samples**2, np.ones(round(rate*.085))/round(rate*.085), mode="same")
     beats = []
-    for expected in (.424, .674):
+    for expected in (.438, .724):
         a, b = (round(len(samples)*(expected+dt)) for dt in (-.079, .079))
         beats.append(round((a+int(np.argmin(energy[a:b])))/rate, 3))
     with wave.open(str(dest), "wb") as out:
