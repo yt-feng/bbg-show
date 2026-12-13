@@ -316,6 +316,7 @@ jobs:
           PY
 
       - name: Download, transcribe, plan, and render
+        id: render
         env:
           PYTHONUNBUFFERED: "1"
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -325,6 +326,8 @@ jobs:
           BBG_OVERLAY_FONT_PRESET: ${{ env.FONT_PRESET }}
           VIDEO_INDEX: ${{ matrix.index }}
         run: |
+          # Never send a checked-out earlier batch as this worker's artifact.
+          rm -rf -- "rendered-clips/top-videos/${RUN_DATE:?}"
           set +e
           python tools/process_top_videos.py \
             --manifest work/top-videos/top_videos.json \
@@ -399,7 +402,7 @@ jobs:
           PY
 
       - name: Upload top video output
-        if: ${{ always() }}
+        if: steps.render.outcome == 'success'
         uses: actions/upload-artifact@v5
         with:
           name: top-video-${{ needs.scrape.outputs.run_date }}-${{ matrix.index }}

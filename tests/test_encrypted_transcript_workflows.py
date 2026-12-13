@@ -47,6 +47,10 @@ class EncryptedTranscriptWorkflowTests(unittest.TestCase):
         workflow = workflow_text(TOP_WORKFLOW)
         processing = step_block(workflow, "Download, transcribe, plan, and render")
         self.assertIn(f"--transcript-recipient-cert {TRANSCRIPT_CERT}", processing)
+        self.assertLess(processing.index('rm -rf -- "rendered-clips/top-videos/${RUN_DATE:?}"'),
+                        processing.index("python tools/process_top_videos.py"))
+        upload = step_block(workflow, "Upload top video output")
+        self.assertIn("if: steps.render.outcome == 'success'", upload)
 
         process_step = workflow.index("      - name: Download, transcribe, plan, and render")
         upload_step = workflow.index("      - name: Upload top video output")

@@ -475,12 +475,13 @@ def restore_previous_if_no_success(output_dir: Path, previous_dir: Path) -> bool
         (previous_dir / "summary.json").is_file()
         or any(previous_dir.rglob("*.mp4"))
     )
-    if not no_successful_candidates or not previous_has_content:
+    # A nonempty all-skipped batch still carries exclusions that the next scrape needs.
+    if summary.get("videos") or not no_successful_candidates or not previous_has_content:
         return False
 
     shutil.rmtree(output_dir)
     shutil.copytree(previous_dir, output_dir)
-    print("Restored the previously published output; this all-skipped rerun is a no-op.", flush=True)
+    print("Restored the previously published output after an empty selection.", flush=True)
     return True
 
 
@@ -582,7 +583,7 @@ def main() -> None:
         "--merge-previous",
         type=Path,
         default=None,
-        help="Append the current batch to this preserved output, or restore it if all candidates were skipped.",
+        help="Append the current batch to this preserved output, or restore it if no candidates were found.",
     )
     parser.add_argument(
         "--evaluate",

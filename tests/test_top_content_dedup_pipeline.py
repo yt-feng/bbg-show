@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,6 +18,7 @@ if str(TOOLS) not in sys.path:
 import collect_top_video_outputs  # noqa: E402
 import process_top_videos  # noqa: E402
 from content_fingerprint import fingerprint_text  # noqa: E402
+from top_video_sources import item_source_key, retained_source_exclusions
 
 
 def substantial_text(prefix: str, count: int = 320) -> str:
@@ -35,6 +37,36 @@ def clip_record(text: str, *, title: str = "Clip") -> dict[str, object]:
 
 
 class TopContentDedupPipelineTests(unittest.TestCase):
+    def test_empty_recognition_is_a_temporary_exclusion_but_broken_transcripts_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = argparse.Namespace(work_root=root, download_backend="auto", workers=1,
+                                      min_video_seconds=15, whisper_model="base")
+            item = dict(url="https://www.bloomberg.com/news/videos/short-video", title="Short", slug="short")
+            path = root / "01_short" / "transcript.json"
+            path.parent.mkdir()
+            path.write_text('{"segments": []}')
+            with (mock.patch.object(process_top_videos, "is_trump_related", return_value=False),
+                  mock.patch.object(process_top_videos, "run") as run,
+                  mock.patch.object(process_top_videos, "ffprobe_duration", return_value=18.4)):
+                result = process_top_videos.process_one(item, 1, args, root / "output")
+                self.assertEqual(run.call_count, 2)
+                self.assertEqual(result["skip_reason"], "no_speech")
+                summary = root / "summary.json"
+                summary.write_text(json.dumps({"videos": [result]}))
+                self.assertEqual(retained_source_exclusions(summary), {item_source_key(item)})
+                for malformed in ('{}', '{"segments": [null]}'):
+                    path.write_text(malformed)
+                    with self.assertRaises(ValueError):
+                        process_top_videos.process_one(item, 1, args, root / "output")
+
+    def test_final_topic_exclusion_is_distinct_from_an_encoder_failure(self):
+        for reason, error in [("No non-sensitive-topic clips to render", RuntimeError),
+                              ("No clips rendered", subprocess.CalledProcessError)]:
+            result = subprocess.CompletedProcess(["renderer"], 1, stdout=reason)
+            with mock.patch.object(subprocess, "run", return_value=result), self.assertRaises(error):
+                process_top_videos.run(["renderer"], detect_sensitive_skip=True)
+
     def write_success(
         self,
         output_dir: Path,
