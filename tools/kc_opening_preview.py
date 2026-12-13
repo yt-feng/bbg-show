@@ -141,20 +141,6 @@ def opening_frame(base, t, beats):
     return canvas
 
 
-def synthesize(model_dir):
-    import sherpa_onnx as so
-    model = so.OfflineTtsKokoroModelConfig(
-        model=str(model_dir / "model.onnx"), voices=str(model_dir / "voices.bin"),
-        tokens=str(model_dir / "tokens.txt"), data_dir=str(model_dir / "espeak-ng-data"),
-        lexicon=f"{model_dir}/lexicon-us-en.txt,{model_dir}/lexicon-zh.txt",
-    )
-    config = so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=model, num_threads=2))
-    if not config.validate():
-        raise ValueError("Check the Kokoro Mandarin model and lexicon")
-    voice = so.OfflineTts(config).generate("".join(PHRASES), sid=47, speed=1.02)
-    return np.asarray(voice.samples, dtype=np.float32), voice.sample_rate
-
-
 def prepare_voice(samples, rate, dest):
     threshold = np.max(np.abs(samples)) * .012
     active = np.flatnonzero(np.abs(samples) > threshold)
@@ -221,7 +207,8 @@ def render(source, target, model_dir, test_voice=None):
                 samples = np.frombuffer(audio.readframes(audio.getnframes()), dtype="<i2") / 32768.
                 rate = audio.getframerate()
         else:
-            samples, rate = synthesize(model_dir)
+            from kc_opening_voice import narrate
+            samples, rate, engine = narrate("".join(PHRASES))
         length, beats = prepare_voice(samples, rate, voice)
         frames = math.ceil(length*fps)
         duration = float(frames/fps)
@@ -243,7 +230,7 @@ def render(source, target, model_dir, test_voice=None):
             "-i", voice, "-i", source, "-filter_complex", graph, "-map", "0:v", "-map", "[audio]",
             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-video_track_timescale", str(fps.numerator), "-movflags", "+faststart", output)
-        receipt = {"narration": "".join(PHRASES), "intro_frames": frames, "intro_seconds": duration,
+        receipt = {"voice": engine if not test_voice else "test", "narration": "".join(PHRASES), "intro_frames": frames, "intro_seconds": duration,
                    "phrase_changes": beats, "body_frames": int(video["nb_frames"])}
         (target/"opening.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+"\n")
 

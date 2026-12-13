@@ -87,13 +87,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core
           python -m pip install 'Pillow>=10,<13' 'numpy>=1.26,<3' 'sherpa-onnx==1.12.26'
-          curl -fsSL --retry 3 --max-time 300 \
-            https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 \
-            -o voice.tar.bz2
-          echo '60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4  voice.tar.bz2' | sha256sum -c -
-          tar xjf voice.tar.bz2
+          python -m pip install 'websocket-client>=1.8,<2'
       - name: Freeze frame zero, narrate the graphic and join the original clip
         env:
+          KC_JIANYING_CLIENT: ${{ secrets.KC_JIANYING_CLIENT }}
           BBG_OVERLAY_FONT_PRESET: noto-sc
         run: |
           sources=(rendered-clips/2026-12-12/01_*.mp4)
