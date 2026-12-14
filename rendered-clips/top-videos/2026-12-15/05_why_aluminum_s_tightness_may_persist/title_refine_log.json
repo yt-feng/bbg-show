@@ -1,0 +1,1018 @@
+{
+  "timestamp_utc": "2026-12-14T23:21:12.933022+00:00",
+  "plan_path": "work/top-videos/05_why_aluminum_s_tightness_may_persist/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 2,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "London Metal Exchange",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "London Metal Exchange",
+        "preferred_en": "London Metal Exchange",
+        "official_zh": "伦敦金属交易所",
+        "common_zh": "伦敦金属交易所",
+        "title_label": "伦敦金属交易所",
+        "preferred_zh": "伦敦金属交易所",
+        "aliases": [
+          "伦敦金属交易中心"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Bloomberg and Chinese financial media both use 伦敦金属交易所 for LME; the exchange's established Chinese name is standard in metals coverage."
+      },
+      {
+        "source_text": "LME",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "London Metal Exchange",
+        "preferred_en": "London Metal Exchange",
+        "official_zh": "伦敦金属交易所",
+        "common_zh": "伦敦金属交易所",
+        "title_label": "LME",
+        "preferred_zh": "伦敦金属交易所",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "LME is the standard abbreviation for London Metal Exchange and is widely retained in Chinese financial headlines."
+      },
+      {
+        "source_text": "Amy Gower",
+        "entity_type": "person",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Amy Gower",
+        "preferred_en": "Amy Gower",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Amy Gower",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 2,
+        "evidence_urls": [
+          "https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1",
+          "https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1"
+        ],
+        "evidence": "Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist; Chinese coverage retains the English name Amy Gower. No established Chinese transliteration is shown, so the title label stays in English."
+      },
+      {
+        "source_text": "Morgan Stanley",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Morgan Stanley",
+        "preferred_en": "Morgan Stanley",
+        "official_zh": "摩根士丹利",
+        "common_zh": "摩根士丹利",
+        "title_label": "摩根士丹利",
+        "preferred_zh": "摩根士丹利",
+        "aliases": [
+          "摩根斯坦利"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese financial media use 摩根士丹利; Morningstar also identifies Morgan Stanley as the institution behind the commodity outlook."
+      },
+      {
+        "source_text": "Metals and mining commodity strategies at Morgan Stanley",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Morgan Stanley Metals and Mining Commodity Strategies",
+        "preferred_en": "Morgan Stanley Metals and Mining Commodity Strategies",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "摩根士丹利金属与矿业策略",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Bloomberg and Morningstar describe Gower's role in Morgan Stanley's metals and mining strategy; the Chinese label is a descriptive rendering rather than a verified official department name."
+      },
+      {
+        "source_text": "Middle East",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Middle East",
+        "preferred_en": "Middle East",
+        "official_zh": "中东",
+        "common_zh": "中东",
+        "title_label": "中东",
+        "preferred_zh": "中东",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese metals coverage uses 中东 for the region and discusses Middle East aluminum supply disruptions."
+      },
+      {
+        "source_text": "Indonesia",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Indonesia",
+        "preferred_en": "Indonesia",
+        "official_zh": "印度尼西亚",
+        "common_zh": "印尼",
+        "title_label": "印尼",
+        "preferred_zh": "印尼",
+        "aliases": [
+          "印度尼西亚共和国"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese financial and commodities sources commonly use 印尼 for Indonesia; 印度尼西亚 is the formal form."
+      },
+      {
+        "source_text": "Europe",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Europe",
+        "preferred_en": "Europe",
+        "official_zh": "欧洲",
+        "common_zh": "欧洲",
+        "title_label": "欧洲",
+        "preferred_zh": "欧洲",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese commodities coverage uses 欧洲 for Europe in aluminum supply discussions."
+      },
+      {
+        "source_text": "US",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "United States",
+        "preferred_en": "United States",
+        "official_zh": "美国",
+        "common_zh": "美国",
+        "title_label": "美国",
+        "preferred_zh": "美国",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "Chinese financial media use 美国 for the United States; the English source uses US."
+      },
+      {
+        "source_text": "Angoda",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Angola",
+        "preferred_en": "Angola",
+        "official_zh": "安哥拉",
+        "common_zh": "安哥拉",
+        "title_label": "安哥拉",
+        "preferred_zh": "安哥拉",
+        "aliases": [
+          "Angoda"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "The transcript's 'Angoda' is most plausibly a transcription error for Angola, which appears in Chinese aluminum-capacity tables as 安哥拉 with a 2026 project; the identification is inferred rather than explicitly confirmed by the clip."
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "short squeeze",
+        "clip_indexes": [],
+        "context": "LME aluminum market intervention to rein in a squeeze",
+        "sense": "a market condition in which short positions are forced to cover, pushing prices higher",
+        "preferred_zh": "逼空",
+        "title_label": "逼空",
+        "avoid_zh": [
+          "空头挤压",
+          "短挤压"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "backwardation",
+        "clip_indexes": [],
+        "context": "LME controls to limit short-term backwardations in aluminum spreads",
+        "sense": "a futures market structure where near-dated prices trade above later-dated prices",
+        "preferred_zh": "现货升水",
+        "title_label": "现货升水",
+        "avoid_zh": [
+          "逆价差",
+          "倒挂"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "one-month spread",
+        "clip_indexes": [],
+        "context": "a key one-month spread surged to fresh highs before LME intervention",
+        "sense": "the price difference between nearby and one-month LME aluminum contracts",
+        "preferred_zh": "一个月期价差",
+        "title_label": "一个月期价差",
+        "avoid_zh": [
+          "一个月价差"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "smelter",
+        "clip_indexes": [],
+        "context": "Middle East smelters affected by conflict are ramping up",
+        "sense": "an aluminum smelting plant",
+        "preferred_zh": "冶炼厂",
+        "title_label": "冶炼厂",
+        "avoid_zh": [
+          "熔炼厂"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "ramping up",
+        "clip_indexes": [],
+        "context": "Middle East smelters are on their way to ramping up",
+        "sense": "increasing production toward full capacity",
+        "preferred_zh": "提产",
+        "title_label": "提产",
+        "avoid_zh": [
+          "爬坡"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "restarts",
+        "clip_indexes": [],
+        "context": "some restarts in Europe and the US",
+        "sense": "restarting idled aluminum production capacity",
+        "preferred_zh": "复产",
+        "title_label": "复产",
+        "avoid_zh": [
+          "重启"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "The LME is intervening for a third time to rein in the aluminum squeeze, imposing stricter controls effective tomorrow to limit short-term backwardations after a key one-month spread surged to fresh highs.",
+        "public_baseline": "Public coverage describes LME aluminum market tightness and Morgan Stanley's view that aluminum may move into surplus in 2027 as Middle East, Indonesian, European, US and Angolan supply grows.",
+        "surprise_gap": "The clip frames the LME's third intervention as evidence of an acute nearby squeeze even as Morgan Stanley expects additional supply to arrive by 2027, creating a tension between immediate market tightness and a looser forward outlook.",
+        "speaker_relation": "foreign_expert",
+        "supported_angles": [
+          "surprise_reversal",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "The LME is intervening for a third time and will impose stricter controls effective tomorrow to limit short-term backwardations."
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "A key one-month spread surged to fresh highs before the intervention."
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "Amy Gower says aluminum supply should increase into 2027 from Middle East smelters, Indonesia, Europe, the US and 'Angoda'."
+          },
+          {
+            "kind": "public",
+            "query": "Amy Gower Morgan Stanley metals mining commodity strategies",
+            "url": "https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1",
+            "fact": "Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist."
+          },
+          {
+            "kind": "public",
+            "query": "Amy Gower Morgan Stanley metals mining commodity strategies",
+            "url": "https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1",
+            "fact": "Chinese coverage cites Morgan Stanley's Amy Gower and says aluminum is expected to move into an 860,000-ton surplus in 2027."
+          },
+          {
+            "kind": "public",
+            "query": "Angoda aluminum supply growth",
+            "url": "https://www.ccbfutures.com/upload/20260813/20260813111351702.pdf#2",
+            "fact": "A Chinese aluminum-capacity table lists an Angola project with 2026 and 2027 capacity additions, supporting the inference that 'Angoda' means Angola."
+          }
+        ],
+        "forbidden_claims": [
+          "Do not state that the LME has confirmed a specific third intervention date or rule text beyond the transcript.",
+          "Do not claim that Morgan Stanley predicts an immediate aluminum surplus; the public snippet points to 2027.",
+          "Do not treat 'Angoda' as a verified place name without noting it is likely a transcription error for Angola.",
+          "Do not claim that Amy Gower or Morgan Stanley changed their position without an exact prior statement.",
+          "Do not claim a China advantage from this clip; no concrete favorable comparison is made."
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "The transcript's 'Angoda' is not a recognized country name; the evidence card treats it as a likely transcription error for Angola, but the clip itself does not confirm the correct",
+      "Amy Gower has no established Chinese transliteration in the supplied sources, so the title label remains in English.",
+      "The LME intervention claim is taken from the transcript; the public snippets do not independently verify the third intervention or the effective date."
+    ],
+    "research_queries": [
+      {
+        "query": "Amy Gower Morgan Stanley metals mining commodity strategies",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Amy Gower's exact name, title, and affiliation at Morgan Stanley Metals and Mining Commodity Strategies."
+      },
+      {
+        "query": "LME aluminum squeeze third intervention stricter controls backwardation one-month spread",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the LME's third intervention to curb the aluminum squeeze, the stricter controls effective the next day, and the one-month spread surge to fresh highs."
+      },
+      {
+        "query": "LME aluminium market intervention 2025 backwardation controls short squeeze",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the public baseline on LME aluminum market tightness and whether repeated interventions are unusual or expected."
+      },
+      {
+        "query": "Morgan Stanley aluminum supply outlook 2027 Middle East smelters restart Indonesia growth",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Morgan Stanley's public aluminum supply forecast for 2027, including Middle East smelter ramps, Indonesian growth, and European/US restarts."
+      },
+      {
+        "query": "Indonesia aluminum smelter capacity growth export data 2025 2026",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that Indonesia is on a growth trajectory visible in export data and that more supply is coming."
+      },
+      {
+        "query": "Middle East aluminum smelters conflict 2025 ramp up production updates",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify that Middle East smelters affected by conflict earlier in the year are ramping up with regular progress updates."
+      },
+      {
+        "query": "Europe US aluminum smelter restarts 2025 2026 supply",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim of aluminum smelter restarts in Europe and the US contributing to future supply."
+      },
+      {
+        "query": "Angoda aluminum supply growth",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Identify the exact entity or country referred to as 'Angoda' in the transcript and verify its aluminum supply growth."
+      },
+      {
+        "query": "LME aluminum physical market tightness short squeeze supply issues 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish whether the physical aluminum market is widely described as tight and whether the squeeze signals deeper supply issues."
+      },
+      {
+        "query": "Morgan Stanley Amy Gower aluminum 2027 supply forecast prior statements",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Amy Gower or Morgan Stanley previously made consistent or contradictory public statements on aluminum supply."
+      },
+      {
+        "query": "LME aluminum controls short-term backwardations official notice",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the LME's official notice on stricter controls to limit short-term backwardations in aluminum."
+      },
+      {
+        "query": "China aluminum supply 2027 Indonesia Middle East smelter growth comparison",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify any China comparative advantage or contrast in aluminum supply growth versus Indonesia and the Middle East."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 10,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 2
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "LME三度出手压铝价：2027年供应却要来了，眼下为何还紧",
+      "title_lines": [
+        "LME三度出手压铝价",
+        "2027年供应却要来了",
+        "眼下为何还紧"
+      ],
+      "formula_id": "authority-contrast-tightness",
+      "angle_id": "surprise_reversal",
+      "emotion_pole": "意外",
+      "viewer_reaction": "居然是这样",
+      "evidence_basis": [
+        "transcript: LME第三次干预市场以抑制铝价逼空",
+        "transcript: 自明日起LME将实施更严格管控限制短期现货升水",
+        "transcript: 关键的一个月价差飙升至新高",
+        "transcript: 摩根士丹利Amy Gower表示展望2027年应有更多供应到来",
+        "transcript: 但眼下供应尚未到位，印尼发货波动，中东金属未必能快速运出"
+      ],
+      "runner_up_titles": [
+        "铝价逼空逼出LME三度干预 关键价差刚创新高 明日管控生效",
+        "中东增产却运不出 印尼发货又波动 LME三度出手铝市"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 8,
+        "curiosity_gap": 9,
+        "factual_fidelity": 9,
+        "china_resonance": 6
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:surprise_reversal",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 6
+        }
+      },
+      "comment": "KC评论：LME第三次出手限制短期现货升水，但2027年供应预期与眼下发货波动"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-14T23:21:12.307721+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 82.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest",
+          "source_title": "Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest",
+          "show_date": "",
+          "current_title": "LME三度出手收紧铝市挤仓",
+          "current_title_lines": [
+            "LME三度出手干预铝市",
+            "铝现货偏紧与价差飙升",
+            "供应增量未至紧俏或延续"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "今日金属焦点：伦敦金属交易所第三次干预市场，以抑制铝价逼空。",
+              "en": "In today's Metals Spotlight, the London Metal Exchange intervening in the market for a third time to rein in the aluminum squeeze.",
+              "relative_start": 0.0,
+              "relative_end": 6.4
+            },
+            {
+              "index": 2,
+              "zh": "自明日起，LME将实施更严格管控，限制短期现货升水。",
+              "en": "Effective tomorrow, the LME will impose stricter controls to limit short-term backwardations.",
+              "relative_start": 6.4,
+              "relative_end": 12.0
+            },
+            {
+              "index": 3,
+              "zh": "此举出台前，关键的一个月价差飙升至新高。",
+              "en": "The move comes after a key one-month spread surge to fresh highs.",
+              "relative_start": 12.0,
+              "relative_end": 15.9
+            },
+            {
+              "index": 4,
+              "zh": "摩根士丹利金属与矿业大宗商品策略师Amy Gower加入我们。",
+              "en": "Joining us now is Amy Gower at Metals and mining commodity strategies at Morgan Stanley.",
+              "relative_start": 15.9,
+              "relative_end": 19.9
+            },
+            {
+              "index": 5,
+              "zh": "Amy，我们知道这次逼空恰恰反映了现货市场有多紧张。",
+              "en": "Amy, we know that this short squeeze just symbolizes how tight the physical market is.",
+              "relative_start": 19.9,
+              "relative_end": 24.8
+            },
+            {
+              "index": 6,
+              "zh": "你认为这是短期局部现象，还是更深层供应问题的信号？",
+              "en": "Do you think this is a short-term, this location, or do you think this is a sign of deeper supply issues?",
+              "relative_start": 24.8,
+              "relative_end": 29.0
+            },
+            {
+              "index": 7,
+              "zh": "是的，我认为铝市场目前非常有意思，因为展望2027年，应该有更多供应到来。",
+              "en": "Yeah, look, I think the aluminum market is really interesting at the moment because as we look into 2027, there should be more supply coming.",
+              "relative_start": 30.4,
+              "relative_end": 38.2
+            },
+            {
+              "index": 8,
+              "zh": "我们知道，今年早些时候受冲突影响的中东许多冶炼厂正在逐步复产，并且我们定期获得关于进展的良好更新。",
+              "en": "So we know that a lot of the smelters in the Middle East that were affected by the conflict earlier this year are on their way to ramping up, and we're getting nice, regular updates",
+              "relative_start": 38.2,
+              "relative_end": 47.3
+            },
+            {
+              "index": 9,
+              "zh": "我们知道印尼继续其增长轨迹，从一些出口数据中已经可以看到，但未来还有更多。",
+              "en": "about how they're progressing. We know Indonesia is continuing its growth trajectory, and we can already see that again in some of the export data, but much more to come.",
+              "relative_start": 47.3,
+              "relative_end": 56.5
+            },
+            {
+              "index": 10,
+              "zh": "欧洲和美国也有一些重启，安哥拉也有增长，所以展望未来，我们可以看到供应正在到来。",
+              "en": "We've got some restarts as well in Europe and the US, and we've got some growth in Angoda, so we look forward, we can see supply coming.",
+              "relative_start": 56.5,
+              "relative_end": 63.7
+            },
+            {
+              "index": 11,
+              "zh": "但眼下供应尚未到位，印尼的发货量波动较大。",
+              "en": "But in the right here right now, that supply hasn't arrived yet, so Indonesia, the shipments have been quite volatile.",
+              "relative_start": 63.7,
+              "relative_end": 71.4
+            },
+            {
+              "index": 12,
+              "zh": "中东确实在增产，但金属未必能运出，或者速度不快。",
+              "en": "In the Middle East, yes, they're ramping, but that Metals not necessarily getting out or not very rapidly.",
+              "relative_start": 71.4,
+              "relative_end": 76.6
+            },
+            {
+              "index": 13,
+              "zh": "甚至中国作为全球最大生产国，也生产大量金属。",
+              "en": "And then even China, which is the globally largest producer, was they produce a lot of metal.",
+              "relative_start": 76.6,
+              "relative_end": 82.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 82.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest\",\n    \"source_title\": \"Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest\",\n    \"show_date\": \"\",\n    \"current_title\": \"LME三度出手收紧铝市挤仓\",\n    \"current_title_lines\": [\n      \"LME三度出手干预铝市\",\n      \"铝现货偏紧与价差飙升\",\n      \"供应增量未至紧俏或延续\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"今日金属焦点：伦敦金属交易所第三次干预市场，以抑制铝价逼空。\",\n        \"en\": \"In today's Metals Spotlight, the London Metal Exchange intervening in the market for a third time to rein in the aluminum squeeze.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 6.4\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"自明日起，LME将实施更严格管控，限制短期现货升水。\",\n        \"en\": \"Effective tomorrow, the LME will impose stricter controls to limit short-term backwardations.\",\n        \"relative_start\": 6.4,\n        \"relative_end\": 12.0\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"此举出台前，关键的一个月价差飙升至新高。\",\n        \"en\": \"The move comes after a key one-month spread surge to fresh highs.\",\n        \"relative_start\": 12.0,\n        \"relative_end\": 15.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"摩根士丹利金属与矿业大宗商品策略师Amy Gower加入我们。\",\n        \"en\": \"Joining us now is Amy Gower at Metals and mining commodity strategies at Morgan Stanley.\",\n        \"relative_start\": 15.9,\n        \"relative_end\": 19.9\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"Amy，我们知道这次逼空恰恰反映了现货市场有多紧张。\",\n        \"en\": \"Amy, we know that this short squeeze just symbolizes how tight the physical market is.\",\n        \"relative_start\": 19.9,\n        \"relative_end\": 24.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"你认为这是短期局部现象，还是更深层供应问题的信号？\",\n        \"en\": \"Do you think this is a short-term, this location, or do you think this is a sign of deeper supply issues?\",\n        \"relative_start\": 24.8,\n        \"relative_end\": 29.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"是的，我认为铝市场目前非常有意思，因为展望2027年，应该有更多供应到来。\",\n        \"en\": \"Yeah, look, I think the aluminum market is really interesting at the moment because as we look into 2027, there should be more supply coming.\",\n        \"relative_start\": 30.4,\n        \"relative_end\": 38.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我们知道，今年早些时候受冲突影响的中东许多冶炼厂正在逐步复产，并且我们定期获得关于进展的良好更新。\",\n        \"en\": \"So we know that a lot of the smelters in the Middle East that were affected by the conflict earlier this year are on their way to ramping up, and we're getting nice, regular updates\",\n        \"relative_start\": 38.2,\n        \"relative_end\": 47.3\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"我们知道印尼继续其增长轨迹，从一些出口数据中已经可以看到，但未来还有更多。\",\n        \"en\": \"about how they're progressing. We know Indonesia is continuing its growth trajectory, and we can already see that again in some of the export data, but much more to come.\",\n        \"relative_start\": 47.3,\n        \"relative_end\": 56.5\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"欧洲和美国也有一些重启，安哥拉也有增长，所以展望未来，我们可以看到供应正在到来。\",\n        \"en\": \"We've got some restarts as well in Europe and the US, and we've got some growth in Angoda, so we look forward, we can see supply coming.\",\n        \"relative_start\": 56.5,\n        \"relative_end\": 63.7\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"但眼下供应尚未到位，印尼的发货量波动较大。\",\n        \"en\": \"But in the right here right now, that supply hasn't arrived yet, so Indonesia, the shipments have been quite volatile.\",\n        \"relative_start\": 63.7,\n        \"relative_end\": 71.4\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"中东确实在增产，但金属未必能运出，或者速度不快。\",\n        \"en\": \"In the Middle East, yes, they're ramping, but that Metals not necessarily getting out or not very rapidly.\",\n        \"relative_start\": 71.4,\n        \"relative_end\": 76.6\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"甚至中国作为全球最大生产国，也生产大量金属。\",\n        \"en\": \"And then even China, which is the globally largest producer, was they produce a lot of metal.\",\n        \"relative_start\": 76.6,\n        \"relative_end\": 82.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Amy Gower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Amy Gower\",\n      \"preferred_en\": \"Amy Gower\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Amy Gower\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1\",\n        \"https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1\"\n      ],\n      \"evidence\": \"Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist; Chinese coverage retains the English name Amy Gower. No established Chinese transliteration is shown, so the title label stays in English.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"The LME is intervening for a third time to rein in the aluminum squeeze, imposing stricter controls effective tomorrow to limit short-term backwardations after a key one-month spread surged to fresh highs.\",\n      \"public_baseline\": \"Public coverage describes LME aluminum market tightness and Morgan Stanley's view that aluminum may move into surplus in 2027 as Middle East, Indonesian, European, US and Angolan supply grows.\",\n      \"surprise_gap\": \"The clip frames the LME's third intervention as evidence of an acute nearby squeeze even as Morgan Stanley expects additional supply to arrive by 2027, creating a tension between immediate market tightness and a looser forward outlook.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"The LME is intervening for a third time and will impose stricter controls effective tomorrow to limit short-term backwardations.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"A key one-month spread surged to fresh highs before the intervention.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Amy Gower says aluminum supply should increase into 2027 from Middle East smelters, Indonesia, Europe, the US and 'Angoda'.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Amy Gower Morgan Stanley metals mining commodity strategies\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1\",\n          \"fact\": \"Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Amy Gower Morgan Stanley metals mining commodity strategies\",\n          \"url\": \"https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1\",\n          \"fact\": \"Chinese coverage cites Morgan Stanley's Amy Gower and says aluminum is expected to move into an 860,000-ton surplus in 2027.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Angoda aluminum supply growth\",\n          \"url\": \"https://www.ccbfutures.com/upload/20260813/20260813111351702.pdf#2\",\n          \"fact\": \"A Chinese aluminum-capacity table lists an Angola project with 2026 and 2027 capacity additions, supporting the inference that 'Angoda' means Angola.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not state that the LME has confirmed a specific third intervention date or rule text beyond the transcript.\",\n        \"Do not claim that Morgan Stanley predicts an immediate aluminum surplus; the public snippet points to 2027.\",\n        \"Do not treat 'Angoda' as a verified place name without noting it is likely a transcription error for Angola.\",\n        \"Do not claim that Amy Gower or Morgan Stanley changed their position without an exact prior statement.\",\n        \"Do not claim a China advantage from this clip; no concrete favorable comparison is made.\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript's 'Angoda' is not a recognized country name; the evidence card treats it as a likely transcription error for Angola, but the clip itself does not confirm the correct\",\n    \"Amy Gower has no established Chinese transliteration in the supplied sources, so the title label remains in English.\",\n    \"The LME intervention claim is taken from the transcript; the public snippets do not independently verify the third intervention or the effective date.\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "LME第三次干预铝市以抑制逼空，明日实施更严格管控限制短期现货升水，此前关键一个月价差飙升至新高；摩根士丹利Amy Gower表示2027年应有更多供应到来，但眼下供应尚未到位，印尼发货波动，中东增产但金属未必能快速运出。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "LME三度出手压铝价 2027年供应却要来了 眼下为何还紧",
+                "title_lines": [
+                  "LME三度出手压铝价",
+                  "2027年供应却要来了",
+                  "眼下为何还紧"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: LME第三次干预市场以抑制铝价逼空",
+                  "transcript: 摩根士丹利Amy Gower表示展望2027年应有更多供应到来",
+                  "transcript: 但眼下供应尚未到位，印尼发货波动，中东金属未必能快速运出"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "铝价逼空逼出LME三度干预 关键价差刚创新高 明日管控生效",
+                "title_lines": [
+                  "铝价逼空逼出LME三度干预",
+                  "关键价差刚创新高",
+                  "明日管控生效"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: LME第三次干预市场以抑制铝价逼空",
+                  "transcript: 关键的一个月价差飙升至新高",
+                  "transcript: 自明日起LME将实施更严格管控限制短期现货升水"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "摩根士丹利Amy Gower：2027年铝供应会来 但眼下还没到",
+                "title_lines": [
+                  "摩根士丹利Amy Gower",
+                  "2027年铝供应会来",
+                  "但眼下还没到"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "public: Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist",
+                  "transcript: Amy Gower表示展望2027年应有更多供应到来",
+                  "transcript: 但眼下供应尚未到位"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "中东增产却运不出 印尼发货又波动 LME三度出手铝市",
+                "title_lines": [
+                  "中东增产却运不出",
+                  "印尼发货又波动",
+                  "LME三度出手铝市"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 中东冶炼厂在增产但金属未必能运出或速度不快",
+                  "transcript: 印尼发货量波动较大",
+                  "transcript: LME第三次干预市场以抑制铝价逼空"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 82.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest\",\n    \"source_title\": \"Duration: 5:25 LME Puts the Squeeze on Aluminum Prices Bloomberg Open Interest\",\n    \"show_date\": \"\",\n    \"current_title\": \"LME三度出手收紧铝市挤仓\",\n    \"current_title_lines\": [\n      \"LME三度出手干预铝市\",\n      \"铝现货偏紧与价差飙升\",\n      \"供应增量未至紧俏或延续\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"今日金属焦点：伦敦金属交易所第三次干预市场，以抑制铝价逼空。\",\n        \"en\": \"In today's Metals Spotlight, the London Metal Exchange intervening in the market for a third time to rein in the aluminum squeeze.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 6.4\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"自明日起，LME将实施更严格管控，限制短期现货升水。\",\n        \"en\": \"Effective tomorrow, the LME will impose stricter controls to limit short-term backwardations.\",\n        \"relative_start\": 6.4,\n        \"relative_end\": 12.0\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"此举出台前，关键的一个月价差飙升至新高。\",\n        \"en\": \"The move comes after a key one-month spread surge to fresh highs.\",\n        \"relative_start\": 12.0,\n        \"relative_end\": 15.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"摩根士丹利金属与矿业大宗商品策略师Amy Gower加入我们。\",\n        \"en\": \"Joining us now is Amy Gower at Metals and mining commodity strategies at Morgan Stanley.\",\n        \"relative_start\": 15.9,\n        \"relative_end\": 19.9\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"Amy，我们知道这次逼空恰恰反映了现货市场有多紧张。\",\n        \"en\": \"Amy, we know that this short squeeze just symbolizes how tight the physical market is.\",\n        \"relative_start\": 19.9,\n        \"relative_end\": 24.8\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"你认为这是短期局部现象，还是更深层供应问题的信号？\",\n        \"en\": \"Do you think this is a short-term, this location, or do you think this is a sign of deeper supply issues?\",\n        \"relative_start\": 24.8,\n        \"relative_end\": 29.0\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"是的，我认为铝市场目前非常有意思，因为展望2027年，应该有更多供应到来。\",\n        \"en\": \"Yeah, look, I think the aluminum market is really interesting at the moment because as we look into 2027, there should be more supply coming.\",\n        \"relative_start\": 30.4,\n        \"relative_end\": 38.2\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我们知道，今年早些时候受冲突影响的中东许多冶炼厂正在逐步复产，并且我们定期获得关于进展的良好更新。\",\n        \"en\": \"So we know that a lot of the smelters in the Middle East that were affected by the conflict earlier this year are on their way to ramping up, and we're getting nice, regular updates\",\n        \"relative_start\": 38.2,\n        \"relative_end\": 47.3\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"我们知道印尼继续其增长轨迹，从一些出口数据中已经可以看到，但未来还有更多。\",\n        \"en\": \"about how they're progressing. We know Indonesia is continuing its growth trajectory, and we can already see that again in some of the export data, but much more to come.\",\n        \"relative_start\": 47.3,\n        \"relative_end\": 56.5\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"欧洲和美国也有一些重启，安哥拉也有增长，所以展望未来，我们可以看到供应正在到来。\",\n        \"en\": \"We've got some restarts as well in Europe and the US, and we've got some growth in Angoda, so we look forward, we can see supply coming.\",\n        \"relative_start\": 56.5,\n        \"relative_end\": 63.7\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"但眼下供应尚未到位，印尼的发货量波动较大。\",\n        \"en\": \"But in the right here right now, that supply hasn't arrived yet, so Indonesia, the shipments have been quite volatile.\",\n        \"relative_start\": 63.7,\n        \"relative_end\": 71.4\n      },\n      {\n        \"index\": 12,\n        \"zh\": \"中东确实在增产，但金属未必能运出，或者速度不快。\",\n        \"en\": \"In the Middle East, yes, they're ramping, but that Metals not necessarily getting out or not very rapidly.\",\n        \"relative_start\": 71.4,\n        \"relative_end\": 76.6\n      },\n      {\n        \"index\": 13,\n        \"zh\": \"甚至中国作为全球最大生产国，也生产大量金属。\",\n        \"en\": \"And then even China, which is the globally largest producer, was they produce a lot of metal.\",\n        \"relative_start\": 76.6,\n        \"relative_end\": 82.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Amy Gower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Amy Gower\",\n      \"preferred_en\": \"Amy Gower\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Amy Gower\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 2,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1\",\n        \"https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1\"\n      ],\n      \"evidence\": \"Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist; Chinese coverage retains the English name Amy Gower. No established Chinese transliteration is shown, so the title label stays in English.\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"The LME is intervening for a third time to rein in the aluminum squeeze, imposing stricter controls effective tomorrow to limit short-term backwardations after a key one-month spread surged to fresh highs.\",\n      \"public_baseline\": \"Public coverage describes LME aluminum market tightness and Morgan Stanley's view that aluminum may move into surplus in 2027 as Middle East, Indonesian, European, US and Angolan supply grows.\",\n      \"surprise_gap\": \"The clip frames the LME's third intervention as evidence of an acute nearby squeeze even as Morgan Stanley expects additional supply to arrive by 2027, creating a tension between immediate market tightness and a looser forward outlook.\",\n      \"speaker_relation\": \"foreign_expert\",\n      \"supported_angles\": [\n        \"surprise_reversal\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"The LME is intervening for a third time and will impose stricter controls effective tomorrow to limit short-term backwardations.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"A key one-month spread surged to fresh highs before the intervention.\"\n        },\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"Amy Gower says aluminum supply should increase into 2027 from Middle East smelters, Indonesia, Europe, the US and 'Angoda'.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Amy Gower Morgan Stanley metals mining commodity strategies\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-11-25/copper-can-t-escape-the-ai-trade-yet-gower-video?srnd=phx-ai#1\",\n          \"fact\": \"Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Amy Gower Morgan Stanley metals mining commodity strategies\",\n          \"url\": \"https://www.sohu.com/a/1113069720_313170?scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.7.179690701952432xld3t_7746#1\",\n          \"fact\": \"Chinese coverage cites Morgan Stanley's Amy Gower and says aluminum is expected to move into an 860,000-ton surplus in 2027.\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Angoda aluminum supply growth\",\n          \"url\": \"https://www.ccbfutures.com/upload/20260813/20260813111351702.pdf#2\",\n          \"fact\": \"A Chinese aluminum-capacity table lists an Angola project with 2026 and 2027 capacity additions, supporting the inference that 'Angoda' means Angola.\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"Do not state that the LME has confirmed a specific third intervention date or rule text beyond the transcript.\",\n        \"Do not claim that Morgan Stanley predicts an immediate aluminum surplus; the public snippet points to 2027.\",\n        \"Do not treat 'Angoda' as a verified place name without noting it is likely a transcription error for Angola.\",\n        \"Do not claim that Amy Gower or Morgan Stanley changed their position without an exact prior statement.\",\n        \"Do not claim a China advantage from this clip; no concrete favorable comparison is made.\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"The transcript's 'Angoda' is not a recognized country name; the evidence card treats it as a likely transcription error for Angola, but the clip itself does not confirm the correct\",\n    \"Amy Gower has no established Chinese transliteration in the supplied sources, so the title label remains in English.\",\n    \"The LME intervention claim is taken from the transcript; the public snippets do not independently verify the third intervention or the effective date.\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"LME第三次干预铝市以抑制逼空，明日实施更严格管控限制短期现货升水，此前关键一个月价差飙升至新高；摩根士丹利Amy Gower表示2027年应有更多供应到来，但眼下供应尚未到位，印尼发货波动，中东增产但金属未必能快速运出。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"LME三度出手压铝价 2027年供应却要来了 眼下为何还紧\",\n          \"title_lines\": [\n            \"LME三度出手压铝价\",\n            \"2027年供应却要来了\",\n            \"眼下为何还紧\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: LME第三次干预市场以抑制铝价逼空\",\n            \"transcript: 摩根士丹利Amy Gower表示展望2027年应有更多供应到来\",\n            \"transcript: 但眼下供应尚未到位，印尼发货波动，中东金属未必能快速运出\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"铝价逼空逼出LME三度干预 关键价差刚创新高 明日管控生效\",\n          \"title_lines\": [\n            \"铝价逼空逼出LME三度干预\",\n            \"关键价差刚创新高\",\n            \"明日管控生效\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: LME第三次干预市场以抑制铝价逼空\",\n            \"transcript: 关键的一个月价差飙升至新高\",\n            \"transcript: 自明日起LME将实施更严格管控限制短期现货升水\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"摩根士丹利Amy Gower：2027年铝供应会来 但眼下还没到\",\n          \"title_lines\": [\n            \"摩根士丹利Amy Gower\",\n            \"2027年铝供应会来\",\n            \"但眼下还没到\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"public: Bloomberg identifies Amy Gower as Morgan Stanley's lead metals and mining strategist\",\n            \"transcript: Amy Gower表示展望2027年应有更多供应到来\",\n            \"transcript: 但眼下供应尚未到位\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"中东增产却运不出 印尼发货又波动 LME三度出手铝市\",\n          \"title_lines\": [\n            \"中东增产却运不出\",\n            \"印尼发货又波动\",\n            \"LME三度出手铝市\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 中东冶炼厂在增产但金属未必能运出或速度不快\",\n            \"transcript: 印尼发货量波动较大\",\n            \"transcript: LME第三次干预市场以抑制铝价逼空\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority-contrast-tightness",
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "居然是这样",
+            "evidence_basis": [
+              "transcript: LME第三次干预市场以抑制铝价逼空",
+              "transcript: 自明日起LME将实施更严格管控限制短期现货升水",
+              "transcript: 关键的一个月价差飙升至新高",
+              "transcript: 摩根士丹利Amy Gower表示展望2027年应有更多供应到来",
+              "transcript: 但眼下供应尚未到位，印尼发货波动，中东金属未必能快速运出"
+            ],
+            "title": "LME三度出手压铝价 2027年供应却要来了 眼下为何还紧",
+            "title_lines": [
+              "LME三度出手压铝价",
+              "2027年供应却要来了",
+              "眼下为何还紧"
+            ],
+            "title_highlights": [
+              "LME三度出手",
+              "2027年供应却要来了",
+              "眼下为何还紧"
+            ],
+            "runner_up_titles": [
+              "铝价逼空逼出LME三度干预 关键价差刚创新高 明日管控生效",
+              "中东增产却运不出 印尼发货又波动 LME三度出手铝市"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：LME第三次出手限制短期现货升水，但2027年供应预期与眼下发货波动形成反差，关注印尼与中东出货节奏。",
+            "comment_highlights": [
+              "LME第三次出手",
+              "2027年供应预期",
+              "印尼与中东出货节奏"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：LME第三次干预，直接针对铝价逼空。",
+                "comment_highlights": [
+                  "LME第三次干预",
+                  "铝价逼空"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：明日生效的更严管控，意在压住短期现货升水。",
+                "comment_highlights": [
+                  "明日生效",
+                  "短期现货升水"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：关键一个月价差刚创新高，干预时点值得留意。",
+                "comment_highlights": [
+                  "关键一个月价差",
+                  "创新高"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：摩根士丹利Amy Gower带来机构视角。",
+                "comment_highlights": [
+                  "摩根士丹利Amy Gower"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：逼空背后是现货市场偏紧，这是讨论起点。",
+                "comment_highlights": [
+                  "现货市场偏紧"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：短期局部还是深层供应问题，决定后续关注点。",
+                "comment_highlights": [
+                  "短期局部",
+                  "深层供应问题"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：2027年更多供应到来，是远期预期。",
+                "comment_highlights": [
+                  "2027年更多供应"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：中东冶炼厂逐步复产，但进度仍需跟踪。",
+                "comment_highlights": [
+                  "中东冶炼厂",
+                  "逐步复产"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：印尼出口数据已见增长，后续还有增量。",
+                "comment_highlights": [
+                  "印尼出口数据",
+                  "后续还有增量"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：欧美重启与安哥拉增长，构成远期供应来源。",
+                "comment_highlights": [
+                  "欧美重启",
+                  "安哥拉增长"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：眼下供应尚未到位，印尼发货波动较大。",
+                "comment_highlights": [
+                  "供应尚未到位",
+                  "印尼发货波动"
+                ]
+              },
+              {
+                "subtitle_index": 12,
+                "comment": "KC评论：中东在增产，但金属运出速度不快。",
+                "comment_highlights": [
+                  "中东在增产",
+                  "运出速度不快"
+                ]
+              },
+              {
+                "subtitle_index": 13,
+                "comment": "KC评论：中国是全球最大生产国，产量变化影响全球铝市。",
+                "comment_highlights": [
+                  "中国是全球最大生产国",
+                  "产量变化"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "LME三度出手压铝价：2027年供应却要来了，眼下为何还紧",
+          "title_lines": [
+            "LME三度出手压铝价",
+            "2027年供应却要来了",
+            "眼下为何还紧"
+          ],
+          "formula_id": "authority-contrast-tightness",
+          "angle_id": "surprise_reversal",
+          "emotion_pole": "意外",
+          "viewer_reaction": "居然是这样",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 6
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:surprise_reversal",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            }
+          },
+          "comment": "KC评论：LME第三次出手限制短期现货升水，但2027年供应预期与眼下发货波动"
+        }
+      }
+    }
+  ]
+}
