@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import os
 import time
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -19,6 +19,10 @@ MAX_ERROR_BODY_CHARS = 2000
 
 class DeepSeekAPIError(RuntimeError):
     """Raised when a DeepSeek request cannot produce valid JSON."""
+
+
+class InvalidJSONResponse(ValueError):
+    """A model reply that fails the caller's JSON contract."""
 
 
 def get_deepseek_model() -> str:
@@ -80,6 +84,8 @@ def request_deepseek_json(
     log_prefix: str = "  ",
     model: str | None = None,
     thinking: bool = False,
+    validate: Callable[[dict[str, Any]], None] | None = None,
+    json_retry_hints: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Call DeepSeek Chat Completions and parse the JSON object in message.content."""
     max_attempts = max(1, int(attempts))
@@ -92,27 +98,38 @@ def request_deepseek_json(
         payload["thinking"] = {"type": "enabled"}
     if model:
         payload["model"] = model
-    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    request = Request(
-        DEEPSEEK_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
-    )
     last_error = "unknown error"
 
     for attempt_index in range(max_attempts):
         retryable = True
+        request = Request(
+            DEEPSEEK_URL,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+        )
         try:
             with urlopen(request, timeout=timeout) as response:
                 result = json.loads(response.read())
-            content = result["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            if not isinstance(parsed, dict):
-                raise TypeError("DeepSeek message.content was not a JSON object")
-            return parsed
+            choice = result["choices"][0]
+            content = choice["message"]["content"]
+            try:
+                if validate is not None and choice.get("finish_reason") == "length":
+                    raise InvalidJSONResponse("Truncated model response")
+                if not isinstance(content, str):
+                    raise InvalidJSONResponse("Missing model response text")
+                parsed = json.loads(content)
+                if not isinstance(parsed, dict):
+                    raise InvalidJSONResponse("DeepSeek message.content was not a JSON object")
+                if validate is not None:
+                    validate(parsed)
+                return parsed
+            except (json.JSONDecodeError, InvalidJSONResponse) as exc:
+                last_error = str(exc)
+                if json_retry_hints and attempt_index + 1 < max_attempts:
+                    # Regenerate from the original input. Never echo untrusted model text.
+                    hint = json_retry_hints[min(attempt_index, len(json_retry_hints) - 1)]
+                    payload["messages"][-1]["content"] = user_prompt + "\n" + hint
+                    payload["temperature"] = 0.0
         except HTTPError as exc:
             last_error = _http_error_message(exc)
             retryable = exc.code in RETRYABLE_HTTP_STATUSES

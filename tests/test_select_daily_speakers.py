@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import json
 import os
 import sys
@@ -14,6 +15,7 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import deepseek_api  # noqa: E402
 import select_daily_speakers as selector  # noqa: E402
 
 
@@ -69,6 +71,74 @@ class SelectDailySpeakersTest(unittest.TestCase):
 
     def read_output(self) -> dict[str, object]:
         return json.loads(self.output.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def reply(content, finish="stop"):
+        return io.BytesIO(json.dumps({"choices": [{
+            "finish_reason": finish, "message": {"content": content},
+        }]}).encode())
+
+    def test_malformed_window_retries_with_numeric_times_and_compact_json(self) -> None:
+        segments = [{"start": 2520.25, "end": 2680.5, "text": "A guest interview."}]
+        broken = '{"candidates":[{"speaker":"Private draft","start":42:00.25,"end":2680.5}]}'
+        valid = '{"candidates":[{"speaker":"Jane Doe","context":"Analyst","start":2520.25,"end":2680.5}]}'
+        with (
+            patch.object(deepseek_api, "urlopen", side_effect=[
+                self.reply(broken), self.reply('{"candidates":null}'), self.reply(valid)
+            ]) as request,
+            patch.object(deepseek_api.time, "sleep"),
+        ):
+            selected = selector.find_candidates_in_window("key", segments, 2520, 3240)
+        self.assertEqual([(c.speaker, c.start, c.end) for c in selected], [("Jane Doe", 2520.25, 2680.5)])
+        payloads = [json.loads(call.args[0].data) for call in request.call_args_list]
+        prompts = [p["messages"][-1]["content"] for p in payloads]
+        self.assertEqual(len(set(prompts)), 3)
+        self.assertEqual([p["temperature"] for p in payloads], [0.2, 0.0, 0.0])
+        self.assertIn("start=2520.25 end=2680.50", prompts[0])
+        self.assertNotIn("42:00", prompts[0])
+        self.assertNotIn("Private draft", "".join(prompts))
+        self.assertIn("Omit reason and scores", prompts[2])
+
+    def test_invalid_window_is_never_recorded_as_no_speakers(self) -> None:
+        with (
+            patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-key"}),
+            patch.object(sys, "argv", ["select_daily_speakers.py", "--transcript", str(self.transcript),
+                                      "--out", str(self.output), "--show-date", "2026-12-16", "--allow-empty"]),
+            patch.object(deepseek_api, "urlopen", side_effect=[
+                self.reply('{"candidates":['), self.reply('{}'), self.reply('{"candidates":[]}', "length"),
+            ]) as request,
+            patch.object(deepseek_api.time, "sleep"),
+            self.assertRaisesRegex(SystemExit, "DeepSeek API failed"),
+        ):
+            selector.main()
+        self.assertEqual(request.call_count, 3)
+        self.assertFalse(self.output.exists())
+
+    def test_bad_candidate_fields_cannot_silently_disappear(self) -> None:
+        good = {"speaker": "Jane Doe", "start": 5, "end": 110}
+        selector.validate_candidates({"candidates": [good]}, 0, 120)
+        for change in ({"speaker": ""}, {"start": "00:05"}, {"start": True}, {"end": 2},
+                       {"speaker": "Full name"}, {"importance": 1e308},
+                       {"end": None}, {"importance": "NaN"}, {"confidence": float("inf")}):
+            with self.subTest(change=change), self.assertRaises(deepseek_api.InvalidJSONResponse):
+                selector.validate_candidates({"candidates": [good, {**good, **change}]}, 0, 120)
+
+    def test_timestamps_must_overlap_the_window_but_may_span_boundaries(self) -> None:
+        item = {"speaker": "Jane Doe", "start": 20, "end": 150}
+        with self.assertRaisesRegex(deepseek_api.InvalidJSONResponse, "absolute times"):
+            selector.validate_candidates({"candidates": [item]}, 2520, 3240)
+        selector.validate_candidates({"candidates": [item]}, 60, 120)
+
+    def test_editorial_pass_distinguishes_an_invalid_reply_from_an_explicit_empty_list(self) -> None:
+        with (
+            patch.object(deepseek_api, "urlopen", side_effect=[
+                self.reply("[]"), self.reply('{"candidates":[]}'),
+            ]) as request,
+            patch.object(deepseek_api.time, "sleep"),
+        ):
+            self.assertEqual(selector.find_editorial_candidates_in_window(
+                "key", [{"start": 0, "end": 120, "text": "Headlines"}], 0, 120), [])
+        self.assertEqual(request.call_count, 2)
 
     def test_empty_selection_is_strict_by_default(self) -> None:
         with self.assertRaisesRegex(SystemExit, "No keynote speakers selected"):
