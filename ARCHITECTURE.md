@@ -112,7 +112,9 @@ The workflow should interrupt the operator only when the URL cannot be classifie
 
 - `tools/select_daily_speakers.py`
   - Reads the full-show transcript and asks DeepSeek to identify non-anchor guest/keynote interview segments.
-  - Processes the show in overlapping transcript windows so the prompt stays bounded.
+  - Processes overlapping transcript windows using absolute video seconds for both inputs and responses.
+  - Validates guest names, scores and time ranges before accepting a window. Invalid JSON or malformed candidates trigger a corrected prompt within the same three attempts. An explicit empty list is valid. Exhausted attempts stop the run even with `--allow-empty`.
+  - To check a dated episode without rendering or uploading clips, run `Test China Show Overlay` with `selection_only=true` and the episode's `show_date`.
   - Excludes anchors, hosts, reporters, correspondents, market-board updates, headlines, teasers, and transitions.
   - Consolidates repeated detections by speaker name, merges nearby overlapping interview windows, scores candidates by importance/confidence/duration, and keeps the configured top speakers.
   - Writes `work/daily/speakers.json`.

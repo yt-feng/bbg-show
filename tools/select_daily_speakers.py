@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from plan_speaker_highlights import ask_deepseek
+from deepseek_api import DeepSeekAPIError, InvalidJSONResponse, request_deepseek_json
 
 
 ANCHOR_OR_REPORTER_HINTS = {
@@ -58,13 +59,68 @@ def prompt_lines(segments: list[dict[str, Any]], start: float, end: float) -> st
     for seg in segments:
         seg_start = float(seg["start"])
         seg_end = float(seg["end"])
-        if seg_end < start or seg_start > end:
+        if seg_end <= start or seg_start >= end:
             continue
         text = clean_text(str(seg.get("text", "")))
         if len(text) > 220:
             text = text[:217] + "..."
-        lines.append(f"{format_time(seg_start)}-{format_time(seg_end)} {text}")
+        lines.append(f"start={seg_start:.2f} end={seg_end:.2f} {text}")
     return "\n".join(lines)
+
+
+def validate_candidates(result: dict[str, Any], start: float, end: float) -> None:
+    """An invalid response must not mark an entire window as reviewed and empty."""
+    if not isinstance(result.get("candidates"), list):
+        raise InvalidJSONResponse("Expected a candidates list")
+    for item in result["candidates"]:
+        speaker = item.get("speaker") if isinstance(item, dict) else None
+        if not isinstance(speaker, str) or clean_text(speaker).lower() in ("", "full name"):
+            raise InvalidJSONResponse("Missing candidate name")
+        for key in ("start", "end", "confidence", "importance"):
+            value = item.get(key, 0.5) if key in ("confidence", "importance") else item.get(key)
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError):
+                raise InvalidJSONResponse(f"Expected a number for {key}") from None
+            if isinstance(value, bool) or not math.isfinite(number):
+                raise InvalidJSONResponse(f"Expected a finite number for {key}")
+            if key in ("confidence", "importance") and not 0 <= number <= 1:
+                raise InvalidJSONResponse(f"Expected {key} between 0 and 1")
+        first, last = float(item["start"]), float(item["end"])
+        if first < 0 or max(first, start) >= min(last, end):
+            raise InvalidJSONResponse("Expected absolute times overlapping the transcript window")
+
+
+def ask_deepseek(
+    api_key: str, system_prompt: str, user_prompt: str, *, start: float, end: float, temperature: float,
+) -> dict[str, Any]:
+    try:
+        return request_deepseek_json(
+            api_key, system_prompt, user_prompt, temperature=temperature,
+            validate=lambda result: validate_candidates(result, start, end),
+            json_retry_hints=(
+                "The previous reply did not match the JSON format. Regenerate one compact object. "
+                "Use numeric seconds copied from the transcript. Keep text short, avoid embedded "
+                "quotation marks and separate all fields with commas.",
+                "Return only the candidates object. For each entry use exactly speaker, context, "
+                "start and end. Use a short role for context and decimal seconds for both times. "
+                "Omit reason and scores. Return an empty list only if nobody qualifies.",
+            ),
+        )
+    except DeepSeekAPIError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
+def response_example(start: float, end: float) -> str:
+    example = {"candidates": [{
+        "speaker": "Full name", "context": "Role and organization",
+        "start": round(start, 2), "end": round(end, 2),
+        "confidence": 0.9, "importance": 0.8, "reason": "Brief selection rationale",
+    }]}
+    return (
+        "Use absolute video seconds as JSON numbers. Copy start and end from the relevant "
+        "transcript lines. Score confidence and importance from 0 to 1. Use real names only. Example format:\n" + json.dumps(example)
+    )
 
 
 def find_candidates_in_window(
@@ -81,7 +137,7 @@ def find_candidates_in_window(
         "You are a Bloomberg TV segment producer. Identify substantive guest/keynote interview segments "
         "from an automatic transcript. Return strict JSON only."
     )
-    user_prompt = f"""Transcript window: {format_time(start)}-{format_time(end)}
+    user_prompt = f"""Transcript window in absolute seconds: {start:.2f} to {end:.2f}
 
 {transcript}
 
@@ -97,23 +153,11 @@ Exclude:
 - Segments shorter than 60 seconds.
 
 Return JSON:
-{{
-  "candidates": [
-    {{
-      "speaker": "Guest full name",
-      "context": "Organization and role if inferable",
-      "start": <absolute seconds from video start>,
-      "end": <absolute seconds from video start>,
-      "confidence": 0.0,
-      "importance": 0.0,
-      "reason": "why this guest is worth clipping"
-    }}
-  ]
-}}
+{response_example(start, end)}
 
 If there are no real guest/keynote interview segments, return {{"candidates": []}}.
 """
-    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.2)
+    result = ask_deepseek(api_key, system_prompt, user_prompt, start=start, end=end, temperature=0.2)
     return parse_candidate_items(result, start, end, allow_editorial=False)
 
 
@@ -159,7 +203,7 @@ def find_editorial_candidates_in_window(
         "speaker. Identify substantive, non-sensitive interview or expert-explainer blocks suitable "
         "for short-video highlights. Return strict JSON only."
     )
-    user_prompt = f"""Transcript window: {format_time(start)}-{format_time(end)}
+    user_prompt = f"""Transcript window in absolute seconds: {start:.2f} to {end:.2f}
 
 {transcript}
 
@@ -178,23 +222,11 @@ Exclude:
 Use the principal named on-air expert, reporter, interviewer, or guest as `speaker`; never use a generic label such as "Bloomberg" or "Weekend segment".
 
 Return JSON:
-{{
-  "candidates": [
-    {{
-      "speaker": "Principal person's full name",
-      "context": "Role, organization, and segment topic",
-      "start": <absolute seconds from video start>,
-      "end": <absolute seconds from video start>,
-      "confidence": 0.0,
-      "importance": 0.0,
-      "reason": "why this segment is worth clipping"
-    }}
-  ]
-}}
+{response_example(start, end)}
 
 If this window has no suitable non-sensitive substantive segment, return {{"candidates": []}}.
 """
-    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.1)
+    result = ask_deepseek(api_key, system_prompt, user_prompt, start=start, end=end, temperature=0.1)
     return parse_candidate_items(result, start, end, allow_editorial=True)
 
 

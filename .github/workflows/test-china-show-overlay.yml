@@ -1,9 +1,13 @@
 name: Test China Show Overlay
-run-name: ${{ inputs.mandarin_opening && 'KC Weekend Mandarin opening preview' || inputs.published_plan_date && format('KC preview {0} clip {1}', inputs.published_plan_date, inputs.clip_index) || 'Test China Show Overlay' }}
+run-name: ${{ inputs.selection_only && format('Check speaker selection {0}', inputs.show_date) || inputs.mandarin_opening && 'KC Weekend Mandarin opening preview' || inputs.published_plan_date && format('KC preview {0} clip {1}', inputs.published_plan_date, inputs.clip_index) || 'Test China Show Overlay' }}
 
 on:
   workflow_dispatch:
     inputs:
+      selection_only:
+        description: "Check guest selection on a dated show without rendering or uploading any files."
+        type: boolean
+        default: false
       mandarin_opening:
         description: "Preview a Mandarin opening. Use clip_index 1 for banks or 3 for consumer spending."
         type: boolean
@@ -62,13 +66,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-china-show-overlay-${{ github.ref }}-${{ inputs.published_plan_date }}-${{ inputs.clip_index }}
+  group: ${{ inputs.selection_only && 'speaker-check' || 'test-china-show-overlay' }}-${{ github.ref }}-${{ inputs.published_plan_date }}-${{ inputs.clip_index }}
   cancel-in-progress: true
 
 jobs:
   opening-preview:
     name: Render a Mandarin opening on the archived Weekend interview
-    if: inputs.mandarin_opening
+    if: inputs.mandarin_opening && !inputs.selection_only
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -148,7 +152,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    if: inputs.mandarin_opening != true && inputs.published_plan_date != ''
+    if: inputs.mandarin_opening != true && inputs.published_plan_date != '' && !inputs.selection_only
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -223,8 +227,8 @@ jobs:
           compression-level: 0
 
   test-overlay:
-    if: inputs.mandarin_opening != true && inputs.published_plan_date == ''
-    name: Render One Test Clip
+    if: inputs.selection_only || (inputs.mandarin_opening != true && inputs.published_plan_date == '')
+    name: ${{ inputs.selection_only && 'Check speaker selection' || 'Render One Test Clip' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -332,6 +336,7 @@ jobs:
             --max-speakers "$MAX_SPEAKERS"
 
       - name: Plan, refine title, and add KC comment
+        if: inputs.selection_only != true
         env:
           PYTHONUNBUFFERED: "1"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -348,6 +353,7 @@ jobs:
             --max-clips "$CLIPS_PER_SPEAKER"
 
       - name: Render test clip
+        if: inputs.selection_only != true
         env:
           PYTHONUNBUFFERED: "1"
           BBG_OVERLAY_FONT_PRESET: ${{ env.FONT_PRESET }}
@@ -363,6 +369,7 @@ jobs:
             --force
 
       - name: Copy metadata
+        if: inputs.selection_only != true
         run: |
           cp work/test-overlay/show.json "$OUTPUT_DIR/show.json"
           cp work/test-overlay/speakers.json "$OUTPUT_DIR/speakers.json"
@@ -373,6 +380,7 @@ jobs:
           find "$OUTPUT_DIR" -maxdepth 1 -type f -print -exec ls -lh {} \;
 
       - name: Verify rendered test clip
+        if: inputs.selection_only != true
         run: |
           CLIP_COUNT=$(find "$OUTPUT_DIR" -type f -name '*.mp4' | wc -l | tr -d ' ')
           echo "Rendered MP4 count: $CLIP_COUNT"
@@ -382,6 +390,7 @@ jobs:
           fi
 
       - name: Upload rendered test clip
+        if: inputs.selection_only != true
         uses: actions/upload-artifact@v5
         with:
           name: test-china-show-overlay-${{ github.event.inputs.show_date || '2026-06-26' }}
