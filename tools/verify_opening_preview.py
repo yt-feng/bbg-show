@@ -92,6 +92,11 @@ def verify(source: Path, preview: Path, frames: int):
     later = count * 2 // 3
     old = pictures(source, [0, later])
     new = pictures(preview, [0, hold, gone, frames // 2, frames - 1, frames, frames + later])
+    # Check the encoded frame as well as the drawing code. A publisher badge
+    # or credit strip must never reappear during a caption change.
+    for index in (0, hold, gone, frames // 2, frames - 1):
+        require(new[index][140:219, 500:1040].max() < 70, "Unexpected opening series label")
+        require(new[index][1798:1900].max() < 70, "Unexpected opening footer")
     body = [mean_error(old[i], new[frames + i]) for i in (0, later)]
     require(max(body) < 1, "Interview frames changed at the handoff or later in the clip")
     x0, y0, x1, y1 = FREEZE_BOX

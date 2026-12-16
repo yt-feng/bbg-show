@@ -45,6 +45,14 @@ class OpeningTests(unittest.TestCase):
             for key in ["KC_JIANYING_CLIENT", "DEEPSEEK_API_KEY"]:
                 self.assertEqual(env[key], "${{ secrets." + key + " }}")
 
+    def test_speaker_is_not_a_source_label(self):
+        for speaker, expected in (("Bloomberg", ""), ("【彭博周末】李明", "李明"),
+                                  ("彭博智库Tim", "Tim"), ("Bloomberg interview", "")):
+            with self.subTest(speaker=speaker), patch.object(opening, "build_opening", return_value={}):
+                copy = opening.opening_copy(opening.configure({"speaker": speaker}, "weekend"))
+                self.assertEqual(copy["speaker"], expected)
+                self.assertNotIn("series", copy)
+
     def test_actual_publisher_credit_and_audio_filters(self):
         for series in ("china", "weekend", "top-videos"):
             self.assertEqual(opening.configure({}, series)["opening_credit"], "参考资料：彭博")

@@ -18,9 +18,9 @@ from kc_layout import OUT_W as W, OUT_H as H, reference_credit, source_publisher
 from kc_opening_art import FADE_END, background, opening_frame
 from kc_opening_copy import build_opening
 from kc_opening_voice import narrate
+from render_overlays_pillow import strip_program_credit
 
-SERIES = {"china": "彭博中国秀", "weekend": "彭博周末", "top-videos": "彭博精选",
-          "ark-invest": "ARK Invest", "speaker": "人物访谈"}
+SERIES = {"china", "weekend", "top-videos", "ark-invest", "speaker"}
 DURATION_TAG = "kc-opening-v1="
 
 
@@ -48,8 +48,8 @@ def configure(clip, series):
 
 
 def opening_copy(clip):
-    return dict(build_opening(clip), series=SERIES[clip["opening_series"]],
-                credit=clip["opening_credit"], speaker=clip.get("speaker_display") or clip.get("speaker") or "")
+    speaker = strip_program_credit(clip.get("speaker_display") or clip.get("speaker") or "")
+    return dict(build_opening(clip), credit=clip["opening_credit"], speaker=speaker)
 
 
 def run(*args):

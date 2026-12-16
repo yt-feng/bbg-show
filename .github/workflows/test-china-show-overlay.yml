@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mandarin_opening:
-        description: "Preview the Mandarin opening on the Dec 12 Weekend interview, clip 1."
+        description: "Preview a Mandarin opening. Use clip_index 1 for banks or 3 for consumer spending."
         type: boolean
         default: false
       show_date:
@@ -80,12 +80,13 @@ jobs:
             /tools/*.py
       - uses: actions/checkout@v6
         with:
-          ref: 3910287e0f9e314e69d22b2f30c50037afe56ee7
+          ref: 8b9069ff66060304bbf420ad63ca51b1e3db4e3c
           path: fixture
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /rendered-clips/2026-12-12/01_*.mp4
+            /rendered-clips/2026-12-13/03_*.mp4
             /rendered-clips/2026-12-12/highlight_plan.json
       - uses: actions/setup-python@v6
         with:
@@ -98,16 +99,26 @@ jobs:
           python -m pip install 'websocket-client>=1.8,<2' 'jieba==0.42.1'
       - name: Freeze frame zero, narrate the graphic and join the original clip
         env:
+          SAMPLE_INDEX: ${{ inputs.clip_index }}
           KC_JIANYING_CLIENT: ${{ secrets.KC_JIANYING_CLIENT }}
           BBG_OVERLAY_FONT_PRESET: noto-sc
         run: |
-          sources=(fixture/rendered-clips/2026-12-12/01_*.mp4)
+          args=()
+          case "$SAMPLE_INDEX" in
+            1)
+              sources=(fixture/rendered-clips/2026-12-12/01_*.mp4)
+              expected=74dbb30dd5a286520fd96f56cc1d870975963888 ;;
+            3)
+              sources=(fixture/rendered-clips/2026-12-13/03_*.mp4)
+              expected=6222e607c6771e74399d4b9ebfa8964dbb514b86
+              args+=(--focus) ;;
+            *) echo "Select clip_index 1 or 3 for the Mandarin preview"; exit 1 ;;
+          esac
           test "${#sources[@]}" -eq 1
           original="${sources[0]}"
-          test "$(git hash-object "$original")" = "74dbb30dd5a286520fd96f56cc1d870975963888"
-          python tools/kc_opening_preview.py --source "$original" \
-            --out work/preview
-          python tools/verify_opening_preview.py --source work/weekend-new-footer.mp4 \
+          test "$(git hash-object "$original")" = "$expected"
+          python tools/kc_opening_preview.py --source "$original" "${args[@]}" --out work/preview
+          python tools/verify_opening_preview.py --source work/interview.mp4 \
             --preview work/preview/preview.mp4 --frames "$(jq -er .intro_frames work/preview/opening.json)" \
             | tee work/preview/verification.json
           ffmpeg -v error -i work/preview/preview.mp4 -frames:v 1 work/preview/cover.png

@@ -75,6 +75,18 @@ class CutawayTests(unittest.TestCase):
         ]:
             self.assertEqual(inserts.METRIC.search(text).group(), expected)
 
+    def test_graphics_strip_source_badges_without_touching_interview_cues(self):
+        cues = [{"zh": "【彭博周末】供应商交货期为两周。", "en": "The lead time is two weeks."}]
+        with patch.object(inserts, "metric_panel") as metric:
+            inserts.analysis_panel({}, cues, str, 1, {}, 5)
+            metric.assert_called_once_with("两周", "供应商交货期为两周", "发言中的数字")
+        self.assertEqual(cues[0]["zh"], "【彭博周末】供应商交货期为两周。")
+        card = {"comment": "【彭博周末】客户比较库存和交付。",
+                "visual_pair": {"left": "彭博精选｜库存", "right": "交付", "relation": "对照"}}
+        with patch.object(inserts, "comparison_panel") as comparison:
+            inserts.analysis_panel(card, [], str, 0, {}, 5)
+            comparison.assert_called_once_with("库存", "交付", "对照")
+
     def test_source_questions_and_qualified_judgments_survive_but_unrelated_tags_do_not(self):
         body = "观众比较的不再是“早看还是晚看”，而是“大银幕值不值这张票”。若供应长期不足，交货期才会延长。"
         excerpts = dict(inserts.editorial_excerpts(body))

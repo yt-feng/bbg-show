@@ -465,41 +465,61 @@ def draw_wrapped_text_with_highlights(
     return current_y - line_spacing
 
 
-# Match source badges at an edge, never bare words in a quotation, an
-# employer's name in a person's job title, or a middle dot inside a name.
+# Source badges belong in the footer. Keep quotations, actual news subjects
+# and names such as 迈克尔·彭博 intact in the visible copy.
 PROGRAM_NAME = (
-    r"(?:彭博(?:社|财经|电视台)?(?:周末访谈|周末节目|周末秀|周末|中国秀|访谈|独家|报道)?"
-    r"|Bloomberg(?:\s+(?:This Weekend|The China Show|China Show|Weekend|Top Videos?|Top|TV|Exclusive|L\.?P\.?))?"
+    r"(?:彭博(?:社|财经|电视台?|智库)?(?:周末访谈|周末节目|周末秀|周末|中国秀|精选|访谈|独家|报道)?"
+    r"|Bloomberg(?:\s+(?:This Weekend|The China Show|China Show|Weekend|Top Videos?|Top|TV|Television"
+    r"|Intelligence|News|Interview|Exclusive|L\.?P\.?))?"
     r"|(?:The )?China Show|CNN(?:\s+(?:Business|News))?|ARK\s*Invest(?:\s+In The Know)?|In The Know)"
 )
-BRACKETED_CREDIT = re.compile(
-    r"^\s*[【\[]\s*" + PROGRAM_NAME + r"\s*[】\]]\s*[·•|｜／/：:—–-]?\s*", re.IGNORECASE,
-)
+CREDIT_LABEL = r"(?:(?:(?:原片|节目|视频)?来源|参考资料)\s*[:：]\s*)?"
+BRACKETED_CREDIT = r"[【\[]\s*" + PROGRAM_NAME + r"\s*[】\]]"
 CREDIT_PREFIX = re.compile(
-    r"^\s*(?:(?:原片|节目|视频)?来源\s*[:：]\s*)?" + PROGRAM_NAME
-    + r"(?:\s*[|｜／/：:—–-]\s*|\s+[·•]\s+|\s*$)", re.IGNORECASE,
+    r"^\s*" + CREDIT_LABEL + r"(?:" + BRACKETED_CREDIT + r"\s*[·•|｜／/：:—–-]?|"
+    + PROGRAM_NAME + r"(?:\s*[|｜／/：:—–-]|\s*[·•]|$))\s*", re.IGNORECASE,
 )
 CREDIT_SUFFIX = re.compile(
-    r"(?:\s*[|｜／/—–]\s*|\s+[·•]\s+(?!(?:彭博|Bloomberg)\s*$))"
-    r"(?:(?:原片|节目|视频)?来源\s*[:：]\s*)?"
-    + PROGRAM_NAME + r"\s*$", re.IGNORECASE,
+    r"(?:\s*[|｜／/—–]?\s*" + BRACKETED_CREDIT
+    + r"|(?:\s*[|｜／/—–]\s*|\s+[·•]\s+(?!(?:彭博|Bloomberg)\s*$))"
+    + CREDIT_LABEL + PROGRAM_NAME + r")\s*$", re.IGNORECASE,
 )
+# Some plans attach the outlet directly to a guest's name, e.g. 彭博智库Tim.
+BYLINE_SOURCE = re.compile(
+    r"^(?:彭博(?:社|智库|电视台?)?\s*(?=(?:首席)?(?:记者|分析师|主持人|主播|编辑|策略师))"
+    r"|彭博智库\s*(?=[A-Za-z])"
+    r"|Bloomberg(?:\s+(?:Intelligence|TV|News))?\s+(?=(?:analyst|reporter|anchor|host)\b))", re.I,
+)
+
+
+def strip_program_credit(text: str) -> str:
+    """Strip program labels from display copy without rewriting source metadata."""
+    value = text.strip()
+    # Archived speaker lines can stack a show label and a source badge.
+    while (inner := CREDIT_SUFFIX.sub("", CREDIT_PREFIX.sub("", value)).strip()) != value:
+        value = inner
+    value = BYLINE_SOURCE.sub("", value).strip()
+    # Preserve the reporting qualifier when moving publisher attribution
+    # to the footer. Never run these edits on the bilingual transcript.
+    value = re.sub(r"((?:^|[。！？，；])(?:据|根据)?)彭博(?:社)?(?=调查|报道|数据|统计|报告)", r"\1", value)
+    value = re.sub(r"(^|[。！？，；])彭博智库(?=预计|认为|指出|特别关注|预测|分析|估计|称)", r"\1研究团队", value)
+    return value
 
 
 def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, str]:
-    def remove_credit(text: str) -> str:
-        unbranded = CREDIT_PREFIX.sub("", BRACKETED_CREDIT.sub("", text))
-        return CREDIT_SUFFIX.sub("", unbranded).strip()
-
     # The first planned line can combine the show and the actual guest. Keep
     # the remaining identity even when the headline itself contains no name.
-    byline = remove_credit(lines[0]) if len(lines) > 1 else ""
-    headline = remove_credit(title)
+    byline = strip_program_credit(lines[0]) if len(lines) > 1 else ""
+    headline = strip_program_credit(title)
+    guest = strip_program_credit(speaker)
     if byline and headline.startswith(byline):
         tail = headline[len(byline):]
         # Archived plans also put an editorial hook before a colon. An
         # identified guest should keep the byline in that case.
-        if speaker and speaker.casefold() not in byline.casefold():
+        if guest.casefold().startswith(byline.casefold() + " ") and tail.startswith(("：", ":")):
+            byline = guest
+            headline = tail.lstrip(" ：:")
+        elif guest and guest.casefold() not in byline.casefold():
             byline = ""
         elif tail[:1] in ("：", ":", "｜", "|", " ", "—"):
             headline = tail.lstrip(" ：:｜|—")
@@ -507,15 +527,15 @@ def cover_titles(title: str, lines: list[str], speaker: str = "") -> tuple[str, 
             # A topical first line is already part of the complete headline.
             byline = ""
     if not headline or headline == byline:
-        headline = " ".join(filter(None, (remove_credit(line) for line in lines[1:]))) or byline
+        headline = " ".join(filter(None, (strip_program_credit(line) for line in lines[1:]))) or byline
     if headline == byline:
         byline = ""
-    if speaker and not remove_credit(speaker):
+    if speaker and not guest:
         # A publisher placeholder in a short news item does not identify a guest.
         byline = ""
-    byline = byline or remove_credit(speaker)
+    byline = byline or guest
     byline = re.sub(r"(?<=[\u3400-\u9fff])\s*·\s*(?=[\u3400-\u9fff])", "·", byline)
-    return byline, headline or (remove_credit(lines[0]) if lines else "")
+    return byline, headline or (strip_program_credit(lines[0]) if lines else "")
 
 
 def cover_highlights(title: str, proposed: list[str]) -> list[str]:
@@ -688,6 +708,7 @@ def render_comment_overlay(job: dict) -> Image.Image:
     height = min(job["height"], round((FOOTER_Y - COMMENT_Y) * width / 1080))
     img = Image.new("RGBA", (width, height), BLACK)
     body = re.sub(r"^KC\s*(?:评论|点评)\s*[:：]\s*", "", job.get("comment", "").strip())
+    body = strip_program_credit(body)
     if not body:
         return img
     if placeholder_comment(body):
