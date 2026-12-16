@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 # Bump when a layout change requires rebuilding previously rendered frames.
-LAYOUT_VERSION = "kc-2026-12-07.2"
+LAYOUT_VERSION = "kc-2026-12-16.1"
 
 OUT_W = 1080
 OUT_H = 1920
@@ -39,7 +39,7 @@ def source_publisher(url: str | None) -> str:
 
 
 def reference_credit(publisher: str) -> str:
-    """Format the verified publisher for the opening and the small grey footer."""
+    """Format the verified publisher for the small grey footer of the interview."""
     name = (publisher or "").strip()
     if name.casefold() in {"彭博社", "bloomberg"}:
         name = "彭博"

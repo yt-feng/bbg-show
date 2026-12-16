@@ -54,13 +54,36 @@ class OpeningArtTests(unittest.TestCase):
                     self.assertNotEqual(stages[0], stages[1])
                     self.assertNotEqual(stages[1], stages[2])
 
-    def test_footer_follows_publisher_without_altering_diagram(self):
-        frames = [art.opening_frame(self.background(credit=credit), 0, [1.8, 2.9])
-                  for credit in ("参考资料：彭博", "参考资料：ARK Invest")]
-        bounds = ImageChops.difference(*frames).getbbox()
-        self.assertIsNotNone(bounds)
-        self.assertGreater(bounds[1], 1798)
-        self.assertLess(bounds[3], 1880)
+    def test_legacy_credits_and_series_have_no_pixels_in_the_opener(self):
+        original = self.background()
+        alternate = self.background(series="彭博精选", credit="参考资料：ARK Invest")
+        for t in (0, 1.2, 2, 3.6):
+            frame = art.opening_frame(original, t, [1.8, 2.9])
+            self.assertEqual(frame, art.opening_frame(alternate, t, [1.8, 2.9]))
+            for box in ((500, 135, 1040, 223), (0, 1798, 1080, 1920)):
+                crop = frame.crop(box)
+                self.assertEqual(crop, Image.new("RGB", crop.size, art.INK))
+
+    def test_only_topic_terms_appear_on_focus_and_flow_diagrams(self):
+        labels = ["支出总额", "可选消费占比", "支出结构"]
+        for kind in ("focus", "flow"):
+            base = self.background(kind=kind, labels=labels, headline="消费支出")
+            for t in (0, 1.9, 3.1):
+                with self.subTest(kind=kind, t=t), patch.object(art, "_label", wraps=art._label) as draw:
+                    art.opening_frame(base, t, [1.5, 2.8])
+                    self.assertEqual([c.args[3] for c in draw.call_args_list], labels)
+
+    def test_topic_symbol_is_stable_across_narration_and_distinct_by_subject(self):
+        icons = set()
+        for term in ("消费支出", "芯片", "住宅", "利率", "产能", "关税", "观点"):
+            base = self.background(kind="focus", headline=term, labels=[term, "市场", "需求"], detail="分析市场需求变化")
+            shots = [art.opening_frame(base, t, [1.5, 2.8]).crop((50, 960, 376, 1360))
+                     for t in (0, 1.9, 3.1)]
+            self.assertEqual(shots[0], shots[1])
+            self.assertEqual(shots[1], shots[2])
+            self.assertGreater(shots[0].convert("L").getextrema()[1], 180)
+            icons.add(shots[0].tobytes())
+        self.assertEqual(len(icons), 7)
 
     def test_long_copy_keeps_horizontal_text_margins_and_complete_words(self):
         detail = "海外工厂投产前要先承担设备采购与安装成本。"

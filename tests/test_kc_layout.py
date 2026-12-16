@@ -39,12 +39,40 @@ class KCLayoutTests(unittest.TestCase):
                 self.assertEqual(overlays.cover_titles(title, [label, title]), ("凯莱布·西尔弗", title))
         self.assertEqual(overlays.cover_titles("CNN：票房回升了吗？", ["CNN", "票房回升了吗？"]),
                          ("", "票房回升了吗？"))
-        self.assertEqual(overlays.cover_titles("彭博调查显示票房回升", []), ("", "彭博调查显示票房回升"))
+        self.assertEqual(overlays.cover_titles("彭博调查显示票房回升", []), ("", "调查显示票房回升"))
         self.assertEqual(overlays.cover_titles(title, [title], "CNN记者张明"), ("CNN记者张明", title))
         self.assertEqual(overlays.cover_titles("铜价11月承压", ["铜市场", "11月铜价承压"], "Bloomberg"),
                          ("", "铜价11月承压"))
         for name in ("迈克尔·彭博", "迈克尔 · 彭博"):
             self.assertEqual(overlays.cover_titles(title, [name, title]), ("迈克尔·彭博", title))
+
+    def test_source_placeholders_and_badges_do_not_replace_the_topic_or_guest(self):
+        for source in ("【彭博周末】", "彭博中国秀", "彭博精选", "Bloomberg interview",
+                       "Bloomberg Top", "Bloomberg TV", "Bloomberg Intelligence"):
+            with self.subTest(source=source):
+                self.assertEqual(overlays.strip_program_credit(source), "")
+                self.assertEqual(overlays.cover_titles("降息还要等多久？", [], source), ("", "降息还要等多久？"))
+        for text in ("迈克尔·彭博提出新计划",
+                     "彭博指数走势如何？", "Bloomberg Intelligence estimates 5% growth"):
+            self.assertEqual(overlays.strip_program_credit(text), text)
+        self.assertEqual(overlays.strip_program_credit("据彭博社报道，票房回升"), "据报道，票房回升")
+        self.assertEqual(overlays.strip_program_credit("编制名单时，彭博智库特别关注技术变化。"),
+                         "编制名单时，研究团队特别关注技术变化。")
+        self.assertEqual(overlays.strip_program_credit("彭博社记者张明"), "记者张明")
+        self.assertEqual(overlays.strip_program_credit("张明【彭博周末】"), "张明")
+
+    def test_archived_weekend_badges_render_exactly_like_plain_guest_and_topic(self):
+        headline = "比亚迪全球扩张，本土竞争激烈如何破局？"
+        job = {"width": layout.OUT_W, "height": layout.OUT_H, "title": headline, "speaker": "Tim Craighead",
+               "sourceCredit": "彭博社", "openingCredit": "参考资料：彭博"}
+        marked = {**job, "title": "【彭博周末】彭博智库Tim：" + headline,
+                  "speaker": "Tim Craighead ｜ Bloomberg TV",
+                  "titleLines": ["彭博智库Tim", "比亚迪全球扩张", "本土竞争激烈如何破局"]}
+        # Both pixels in the title band and the source credit in the footer should match.
+        self.assertEqual(overlays.render_static_overlay(marked), overlays.render_static_overlay(job))
+        comment = "比亚迪转向海外本地化建厂，运输成本和交货期随之变化。"
+        self.assertEqual(overlays.render_comment_overlay(dict(job, comment="KC评论：【彭博周末】" + comment)),
+                         overlays.render_comment_overlay(dict(job, comment=comment)))
 
     def test_cover_prefers_two_short_verbatim_highlights_as_in_the_reference(self):
         reference = "华泰证券黄洁：中国企业出海，这次有何不同？"

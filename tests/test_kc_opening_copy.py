@@ -49,6 +49,43 @@ class OpeningCopyTests(unittest.TestCase):
         self.assertIn(CLIP["subtitles"][0]["zh_filtered"], prompt)
         self.assertNotIn("旧版译文", prompt)
 
+    @patch.dict(os.environ, DEEPSEEK_API_KEY="")
+    def test_badges_and_attributions_cannot_enter_offline_copy(self):
+        headline = "新厂运输成本下降12%"
+        reported = "据彭博社调查，新厂运输成本下降12%。"
+        sentence = "新厂投产之后，产能利用率仍然影响每辆车的成本。"
+        for title in ("【彭博周末】" + headline, headline + " | Bloomberg This Weekend"):
+            clip = {"title": title, "title_highlights": ["彭博", "运输成本"],
+                    "subtitles": [{"zh": reported + "受访者在彭博节目中谈到新厂。" + sentence,
+                                   "zh_highlights": ["彭博节目", "产能利用率"]}]}
+            before = json.dumps(clip)
+            lines, terms = opening._material(clip)
+            self.assertEqual(lines, [headline, "据调查，新厂运输成本下降12%。" + sentence])
+            self.assertEqual(terms, ["运输成本", "产能利用率"])
+            result = opening.build_opening(clip)
+            self.check_layout(result)
+            self.assertEqual(result["headline"], headline)
+            self.assertNotRegex(str(result), r"彭博|周末|Bloomberg|Weekend")
+            self.assertEqual(json.dumps(clip), before)
+
+    @patch.dict(os.environ, DEEPSEEK_API_KEY="test")
+    def test_draft_cannot_reintroduce_source_in_any_opening_field(self):
+        clip = dict(CLIP, title="彭博智库Tim：" + CLIP["title"], speaker="Tim Craighead")
+        self.assertEqual(opening._material(clip), opening._material(CLIP))
+        for bad in (
+            {"headline": "【彭博周末】海外建厂能省多少钱？"},
+            {"detail": "bLoOmBeRg称运输距离缩短"},
+            {"labels": ["运输成本", "彭博", "利润"]},
+            {"phrases": ["据彭", "博报道，新厂投产后", "每辆车成本会变。"]},
+        ):
+            with self.subTest(bad=bad), patch.object(opening, "request_deepseek_json",
+                                                      return_value=dict(COPY, **bad)) as api:
+                result = opening.build_opening(clip)
+                self.assertEqual(result["source"], "reviewed_copy")
+                self.assertNotRegex(str(result), r"彭博|周末|(?i:bloomberg)")
+                for call in api.call_args_list:
+                    self.assertNotIn("彭博", call.args[2])
+
     @patch.dict(os.environ, DEEPSEEK_API_KEY="test")
     def test_rejects_ungrounded_or_unusable_copy(self):
         for bad in (

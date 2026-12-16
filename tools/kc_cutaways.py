@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageOps, ImageStat
 
 from wording_guard import placeholder_comment
 from kc_layout import MAIN_H, MAIN_Y, OUT_W
-from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font
+from render_overlays_pillow import draw_wrapped_text_with_highlights, get_font, strip_program_credit
 
 ASSET_DIR = Path(__file__).with_name("assets") / "kc_cutaways"
 CINEMA_TERMS = ("影院", "电影院", "票房", "院线", "电影票", "box office", "theatrical", "cinema", "movie theater")
@@ -219,9 +219,9 @@ def editorial_excerpts(body):
 
 
 def analysis_panel(card, subtitles, clean_text, index, shown, start, *, full_sentences=True):
-    body = clean_text(card.get("comment", "")).removeprefix("KC评论：")
+    body = strip_program_credit(clean_text(card.get("comment", "")).removeprefix("KC评论："))
     pair = card.get("visual_pair") or {}
-    left, right = (clean_text(str(pair.get(key, ""))) for key in ("left", "right"))
+    left, right = (strip_program_credit(clean_text(str(pair.get(key, "")))) for key in ("left", "right"))
     relation = pair.get("relation")
     choices = []
     linked = any(left in sentence and right in sentence and re.search(
@@ -233,7 +233,9 @@ def analysis_panel(card, subtitles, clean_text, index, shown, start, *, full_sen
 
     # A measured value stays alongside the complete clause that supplied it.
     # This also keeps attribution, units and qualifiers visible.
-    spoken = [clean_text(sub.get("zh_filtered") or sub.get("zh", "")) for sub in subtitles]
+    # Only the editorial graphics use these copies. The original bilingual
+    # captions remain verbatim in their own overlay.
+    spoken = [strip_program_credit(clean_text(sub.get("zh_filtered") or sub.get("zh", ""))) for sub in subtitles]
     # An equation is useful alongside the speaker's own explanation of its
     # variables. Keep that explanation and any conditional wording intact.
     operators = {"乘以": "×", "除以": "÷", "加上": "+", "减去": "−"}
@@ -299,7 +301,7 @@ def analysis_panel(card, subtitles, clean_text, index, shown, start, *, full_sen
         highlighted = [(line, sub.get("zh_highlights") or []) for line, sub in zip(spoken, subtitles)]
         highlighted.append((body, card.get("comment_highlights") or []))
         for source, highlights in highlighted:
-            terms = list(dict.fromkeys(clean_text(term) for term in highlights if isinstance(term, str)))
+            terms = list(dict.fromkeys(strip_program_credit(clean_text(term)) for term in highlights if isinstance(term, str)))
             for sentence in re.split(r"[。！？；!?;]", source):
                 local = [term for term in terms if 2 <= len(term) <= 12 and term in sentence]
                 if len(local) >= 2:

@@ -128,8 +128,6 @@ def background(movie: Path, copy: dict) -> _Artwork:
     for x in (64, 83, 102):
         d.polygon([(x, 206), (x+12, 165), (x+24, 165), (x+12, 206)], fill=GOLD)
     _label(d, 146, 185, "KC 桌面", _font(42), PAPER, "l")
-    series = copy["series"]
-    _label(d, 1016, 185, series, _fit(series, 540, 35), TEAL, "r")
     d.line((64, 236, 1016, 236), fill=RULE, width=2)
     headline = copy["headline"]
     title_face = _fit(headline, 958, 80)
@@ -153,8 +151,6 @@ def background(movie: Path, copy: dict) -> _Artwork:
 
     d.line((64, 769, 1016, 769), fill=RULE, width=2)
     d.line((64, 1553, 1016, 1553), fill=RULE, width=2)
-    credit = "    /    ".join(filter(None, ("KC 制图", "AI 配音", copy["credit"])))
-    _label(d, 540, 1830, credit, _fit(credit, 950, 29, False), "#aab4b5")
     return _Artwork(page, inset, copy, list(_captions(copy["phrases"])))
 
 
@@ -191,7 +187,91 @@ def _banks(d, labels, t, beats, active):
     _label(d, 1146, 1368, "同一收款账户", _font(104), fg)
 
 
-def _flow(d, labels, t, beats, active):
+# A topic symbol and three branches show related ideas without implying
+# weights, chronological order or a direction of change.
+SUBJECTS = {
+    "wallet": r"消费|开支|支出|刷卡|信用卡|购物|零售|支付|物价|通胀|收入",
+    "chip": r"半导体|芯片|晶圆|算力|数据中心|人工智能|(?<![A-Za-z])(?:AI|GPU|CPU)(?![A-Za-z])",
+    "property": r"楼市|房租|住房|房贷|租房|地产|写字楼|房产|住宅|空置率|购房|租赁",
+    "bank": r"利率|降息|加息|美联储|央行|借贷|银行|存款|贷款|信贷|债券|货币政策",
+    "factory": r"建厂|制造|投产|工厂|工业|产能|生产线|供应链",
+    "globe": r"全球|贸易|国际|进出口|关税|出口|进口|海外|跨境|航运",
+}
+
+
+def _subject(*parts):
+    for part in parts:
+        for symbol, pattern in SUBJECTS.items():
+            if re.search(pattern, part, re.I):
+                return symbol
+    return "document"
+
+
+@lru_cache(maxsize=16)
+def _symbol(subject, size):
+    """Draw a topic illustration once, including at the smaller size used by flow charts."""
+    icon = Image.new("RGBA", (640, 640))
+    d = ImageDraw.Draw(icon)
+    if subject == "wallet":
+        # A card and a receipt tucked into a wallet.
+        d.rounded_rectangle((47, 197, 559, 523), 44, fill=SLATE, outline=TEAL, width=15)
+        d.polygon([(95, 220), (371, 67), (474, 256), (162, 351)], fill=TEAL)
+        d.line((127, 255, 398, 107), fill=INK, width=27)
+        d.rounded_rectangle((302, 105, 528, 348), 15, fill=PAPER)
+        for y, stop in ((154, 479), (197, 435), (240, 465)):
+            d.line((342, y, stop, y), fill=SLATE, width=14)
+        d.rounded_rectangle((47, 273, 574, 554), 45, fill=SLATE, outline=TEAL, width=16)
+        d.rounded_rectangle((383, 357, 599, 468), 54, fill=GOLD)
+        _circle(d, 445, 412, 21, INK)
+        d.line((102, 493, 245, 493), fill=TEAL, width=13)
+    elif subject == "chip":
+        for p in range(170, 500, 60):
+            d.line((p, 43, p, 597), fill=TEAL, width=19)
+            d.line((43, p, 597, p), fill=TEAL, width=19)
+        d.rounded_rectangle((98, 98, 542, 542), 60, fill=SLATE, outline=TEAL, width=17)
+        d.rounded_rectangle((183, 183, 457, 457), 16, fill=INK, outline=GOLD, width=14)
+        for x, y, w, h in ((228, 228, 99, 99), (348, 228, 64, 99), (228, 348, 184, 64)):
+            d.rectangle((x, y, x+w, y+h), fill=GOLD)
+    elif subject == "property":
+        for x, y in ((296, 62), (81, 237)):
+            d.rectangle((x, y, x+263, 551), fill=SLATE, outline=TEAL, width=16)
+            for row in range(y+49, 495, 77):
+                for col in (x+49, x+115, x+181):
+                    d.rectangle((col, row, col+33, row+36), fill=GOLD if (row+col)%3 else TEAL)
+        d.line((36, 558, 604, 558), fill=PAPER, width=16)
+    elif subject == "bank":
+        d.polygon([(35, 210), (320, 50), (605, 210)], fill=TEAL)
+        _circle(d, 320, 147, 30, INK)
+        for x in range(133, 510, 124):
+            d.rectangle((x-29, 248, x+29, 450), fill=PAPER)
+        d.rectangle((86, 484, 554, 512), fill=TEAL)
+        d.rectangle((36, 540, 604, 572), fill=GOLD)
+    elif subject == "factory":
+        d.rectangle((440, 92, 535, 382), fill=SLATE, outline=TEAL, width=16)
+        d.line((440, 159, 535, 159), fill=GOLD, width=29)
+        d.polygon([(52, 550), (52, 321), (233, 196), (233, 321), (414, 196),
+                   (414, 322), (588, 322), (588, 550)], fill=SLATE, outline=TEAL, width=16)
+        for x in (110, 231, 352, 473):
+            d.rectangle((x, 399, x+57, 462), fill=GOLD)
+    elif subject == "globe":
+        _circle(d, 320, 320, 266, SLATE)
+        _circle(d, 320, 320, 266, TEAL, 15)
+        d.ellipse((189, 61, 451, 579), outline=TEAL, width=13)
+        d.line((56, 320, 584, 320), fill=TEAL, width=13)
+        for y in (183, 457):
+            d.line((96, y, 544, y), fill=TEAL, width=13)
+        for x, y in ((195, 320), (425, 183), (425, 457)):
+            _circle(d, x, y, 32, GOLD)
+    else:
+        d.rounded_rectangle((83, 100, 481, 589), 28, fill=SLATE, outline=TEAL, width=14)
+        d.rounded_rectangle((151, 44, 549, 529), 28, fill=INK, outline=PAPER, width=16)
+        d.rectangle((213, 123, 327, 221), fill=GOLD)
+        for y, stop in ((278, 481), (346, 481), (414, 388)):
+            d.line((213, y, stop, y), fill=TEAL, width=18)
+    return icon.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def _flow(graphic, d, labels, t, beats, active):
     xs, ys = (340, 637, 340), (302, 800, 1298)
     for i in range(2):
         path = [(round(xs[i]+(xs[i+1]-xs[i])*_ease(k/249)), ys[i]+2*k) for k in range(250)]
@@ -201,7 +281,8 @@ def _flow(d, labels, t, beats, active):
         fg = GOLD if active == i else TEAL
         _circle(d, x, y, 135, INK)
         _circle(d, x, y, 135, fg, 8)
-        _label(d, x, y, f"{i+1:02d}", _font(116), fg)
+        icon = _symbol(_subject(labels[i]), 194)
+        graphic.paste(icon, (x-97, y-97), icon)
         d.line((x+150, y, 883, y), fill=fg, width=6)
         d.polygon([(884, y), (847, y-21), (847, y+21)], fill=fg)
         _label(d, 964, y, labels[i], _fit(labels[i], 1080, 148), GOLD if i == active else PAPER, "l")
@@ -225,20 +306,27 @@ def _compare(d, labels, t, beats, active):
     _label(d, 1080, 1330, labels[2], _fit(labels[2], 1820, 147), fg)
 
 
-def _focus(d, labels, t, beats, active):
-    # Equal segments identify the three themes, without implying relative sizes.
-    ring = (164, 362, 1040, 1238)
-    for i, (y, angle) in enumerate(zip((312, 800, 1288), (-207, -87, 33))):
-        fg = GOLD if active == i else TEAL
-        d.arc(ring, angle, angle+111, fill=fg, width=46 if active == i else 14)
-        d.line((1160, y, 1264, y), fill=fg, width=8)
-        _label(d, 1320, y, labels[i], _fit(labels[i], 730, 126), fg if i == active else PAPER, "l")
-    _circle(d, 602, 800, 356, RULE, 4)
-    _label(d, 602, 800, f"{active+1:02d}", _font(256), GOLD)
-    starts = (0, beats[0], beats[1], beats[1]+1.25)
+@lru_cache(maxsize=3)
+def _branch(y):
+    return [(800+2*k, round(780+(y-780)*_ease(k/200))) for k in range(201)]
+
+
+def _focus(graphic, d, copy, t, beats, active):
+    labels = copy["labels"]
+    symbol = _symbol(_subject(copy["headline"], *labels, copy["detail"]), 680)
+    graphic.paste(symbol, (124, 440), symbol)
+    # All terms are visible immediately. Light travels along the connection
+    # to the term being explained, with no counter or circular progress dial.
+    starts = (0, *beats, beats[-1]+1.25)
     progress = (t-starts[active])/max(.2, starts[active+1]-starts[active])
-    theta = math.radians(-207+120*active+111*_ease(progress))
-    _circle(d, round(602+356*math.cos(theta)), round(800+356*math.sin(theta)), 25, GOLD)
+    rows = (292, 780, 1268)
+    for i, y in enumerate(rows):
+        if i != active:
+            d.line(_branch(y), fill=RULE, width=9, joint="curve")
+        _circle(d, 1200, y, 19, TEAL)
+        _label(d, 1280, y, labels[i], _fit(labels[i], 747, 129), GOLD if i == active else PAPER, "l")
+    _track(d, _branch(rows[active]), progress)
+    _circle(d, 800, 780, 22, GOLD)
 
 
 def opening_frame(base: _Artwork, t: float, beats: list[float]) -> Image.Image:
@@ -256,7 +344,13 @@ def opening_frame(base: _Artwork, t: float, beats: list[float]) -> Image.Image:
     for y in range(48, 1540, 60):
         for x in range(128, 2050, 60):
             _circle(draw, x, y, 3, "#214144")
-    chart = {"banks": _banks, "focus": _focus, "compare": _compare, "flow": _flow}[base.copy["kind"]]
-    chart(draw, base.copy["labels"], t, beats, active)
+    kind = base.copy["kind"]
+    if kind == "focus":
+        _focus(graphic, draw, base.copy, t, beats, active)
+    elif kind == "flow":
+        _flow(graphic, draw, base.copy["labels"], t, beats, active)
+    else:
+        chart = {"banks": _banks, "compare": _compare}[kind]
+        chart(draw, base.copy["labels"], t, beats, active)
     canvas.paste(graphic.resize((W, 780), Image.Resampling.BOX), (0, 770))
     return canvas
