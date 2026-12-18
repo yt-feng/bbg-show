@@ -1,0 +1,1229 @@
+{
+  "timestamp_utc": "2026-12-18T01:34:16.275042+00:00",
+  "plan_path": "work/top-videos/08_us_housing_starts_fall_due_to_high_mortgage_rates/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 4,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8",
+          "http://finance.china.com.cn/stock/20140906/2660267.shtml",
+          "https://hk.finance.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%BA%8C%E6%89%8B%E6%88%BF%E9%8A%B7%E5%94%AE%E9%99%8D%E8%87%B316%E5%B9%B4%E4%BD%8E%E9%BB%9E-%E6%8A%B5%E6%8A%BC%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%87%E9%AB%98%E4%BC%81%E4%BB%A4%E8%B2%B7%E5%AE%B6%E5%8D%BB%E6%AD%A5-160457856.html"
+        ],
+        "evidence": "百度百科与多篇中文财经报道均以“彭博”指称Bloomberg L.P.；彭博中文新闻稿亦以“【彭博】”署名。"
+      },
+      {
+        "source_text": "US",
+        "entity_type": "place",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "United States of America",
+        "preferred_en": "United States of America",
+        "official_zh": "美利坚合众国",
+        "common_zh": "美国",
+        "title_label": "美国",
+        "preferred_zh": "美国",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://zh.wikipedia.org/wiki?oldid=64364180&title=%e7%be%8e%e5%9b%bd",
+          "https://zh.m.wikipedia.org/zh-hans/%E7%BE%8E%E5%9B%BD",
+          "https://dict.revised.moe.edu.tw/dictView.jsp?ID=28969&word=%E7%BE%8E%E5%88%A9%E5%A0%85%E5%90%88%E7%9C%BE%E5%9C%8B"
+        ],
+        "evidence": "维基百科与教育部辞典均载明“美利坚合众国”简称“美国”。"
+      },
+      {
+        "source_text": "Feds",
+        "entity_type": "organization",
+        "clip_indexes": [],
+        "canonical_en": "Federal Reserve System",
+        "preferred_en": "Federal Reserve System",
+        "official_zh": "美国联邦储备系统",
+        "common_zh": "美联储",
+        "title_label": "美联储",
+        "preferred_zh": "美联储",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文财经报道普遍以“美联储”指称美国央行，语境为利率决策机构。"
+      },
+      {
+        "source_text": "housing starts",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "housing starts",
+        "preferred_en": "housing starts",
+        "official_zh": "",
+        "common_zh": "新屋开工",
+        "title_label": "新屋开工",
+        "preferred_zh": "新屋开工",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "新华财经报道以“新屋开工数”指称美国住宅开工统计；标题中亦用“新屋开工”。"
+      },
+      {
+        "source_text": "mortgage rates",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "mortgage rates",
+        "preferred_en": "mortgage rates",
+        "official_zh": "",
+        "common_zh": "抵押贷款利率",
+        "title_label": "抵押贷款利率",
+        "preferred_zh": "抵押贷款利率",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "彭博中文稿与新华财经均使用“抵押贷款利率”表述美国房贷利率。"
+      },
+      {
+        "source_text": "jobless claims",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "jobless claims",
+        "preferred_en": "jobless claims",
+        "official_zh": "",
+        "common_zh": "初请失业金人数",
+        "title_label": "初请失业金",
+        "preferred_zh": "初请失业金人数",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文财经报道常用“初请失业金人数”指称美国每周失业救济申请数据；本批检索仅一条直接支持。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "housing starts",
+        "clip_indexes": [],
+        "context": "US residential construction statistics",
+        "sense": "number of new residential construction projects begun in a period",
+        "preferred_zh": "新屋开工",
+        "title_label": "新屋开工",
+        "avoid_zh": [
+          "住宅开工量（非通用）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "mortgage rates",
+        "clip_indexes": [],
+        "context": "US home loan interest rates",
+        "sense": "interest rates charged on residential mortgages",
+        "preferred_zh": "抵押贷款利率",
+        "title_label": "抵押贷款利率",
+        "avoid_zh": [
+          "按揭利率（港台用法，非大陆财经通用）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "four-week moving average",
+        "clip_indexes": [],
+        "context": "jobless claims smoothing",
+        "sense": "average of the last four weekly readings",
+        "preferred_zh": "四周移动平均值",
+        "title_label": "四周均值",
+        "avoid_zh": [
+          "四周移动平均线（股市用语）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "locked in",
+        "clip_indexes": [],
+        "context": "homeowners with low-rate mortgages reluctant to move",
+        "sense": "homeowners holding below-market mortgage rates who cannot economically refinance or move",
+        "preferred_zh": "利率锁定效应",
+        "title_label": "利率锁定",
+        "avoid_zh": [
+          "锁仓（交易用语）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "This data is awful. What are we doing to the housing sector in this country?",
+        "public_baseline": "美国住宅开工与营建许可数据近期持续走弱，11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；建筑商信心降至15年低点。",
+        "surprise_gap": "公开数据确认楼市疲弱，但彭博嘉宾用“awful”“brutal”“deep freeze”等极端措辞，并称需回到疫情低谷才能找到同等低位，语气强于常规数据报道。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "outsider_candor",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "嘉宾称住房数据“awful”“brutal”，并称需回到疫情低谷才能见到同等低位。"
+          },
+          {
+            "kind": "public",
+            "query": "美国 住宅开工 下滑 高按揭利率 压制需求 彭博",
+            "url": "https://m.cnfin.com/hs-lb//zixun/20261218/4510811_1.html",
+            "fact": "11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；营建许可环比下降8.2%。"
+          },
+          {
+            "kind": "public",
+            "query": "美国 住宅开工 下滑 高按揭利率 压制需求 彭博",
+            "url": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html",
+            "fact": "12月建筑商信心降至15年低点24，低于50的荣枯线。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得称美联储已明确承诺降息或承认政策失误，字幕仅称其“stuck”。",
+          "不得将彭博或节目主持人表述为持该观点的行为主体。",
+          "不得声称楼市数据创历史最低，公开资料仅称疫情以来低位或五个月来第四次下降。"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "“Feds”在字幕语境中指美联储，非联邦政府整体。",
+      "“按揭利率”为港台常用说法，大陆财经媒体通用“抵押贷款利率”，标题建议用后者。",
+      "clip_research 的 source_claim 取自字幕原句，未引入其他片段内容。"
+    ],
+    "research_queries": [
+      {
+        "query": "美国 住宅开工 下滑 高按揭利率 压制需求 彭博",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese-language rendering of the Bloomberg segment and its key entities."
+      },
+      {
+        "query": "Federal Reserve mortgage rates locked-in effect housing sector deep freeze 2024",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the public baseline on the Fed's rate path and the lock-in effect described by the speaker."
+      },
+      {
+        "query": "China housing starts mortgage rates comparison 2024",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether the clip makes a China comparison and verify concrete Chinese housing-market data for contrast."
+      },
+      {
+        "query": "中国 住宅开工 按揭利率 2024 对比 美国",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Chinese-language data on China's housing starts and mortgage rates for a factual contrast."
+      },
+      {
+        "query": "Bloomberg High Mortgage Rates Dampen Demand established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "High Mortgage Rates Dampen Demand 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "US 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 4,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 4
+    }
+  },
+  "refined_titles": {},
+  "events": [
+    {
+      "timestamp_utc": "2026-12-18T01:34:13.319200+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand",
+          "source_title": "Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand",
+          "show_date": "",
+          "current_title": "美国住宅开工下滑 高按揭利率压制需求",
+          "current_title_lines": [
+            "美国住宅开工数据",
+            "高按揭利率压制需求",
+            "地产市场调整何时趋稳"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我觉得我们花的时间不够。这个行业变得多糟糕，迈克。",
+              "en": "I don't think we spend enough time on this. Just how ugly that sector is become in Mike.",
+              "relative_start": 0.0,
+              "relative_end": 5.8
+            },
+            {
+              "index": 2,
+              "zh": "这些数据很糟糕。我们国家对地产市场做了什么？",
+              "en": "This data is awful. What are we doing to the housing sector in this country?",
+              "relative_start": 5.8,
+              "relative_end": 10.2
+            },
+            {
+              "index": 3,
+              "zh": "我们让它陷入深度冻结。人们因利率被锁定，可能还有不确定性问题",
+              "en": "Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue",
+              "relative_start": 11.3,
+              "relative_end": 21.6
+            },
+            {
+              "index": 4,
+              "zh": "人们试图决定能否搬家，而利率在上升。",
+              "en": "with people trying to decide whether they can move and interest rates are going up.",
+              "relative_start": 21.6,
+              "relative_end": 26.2
+            },
+            {
+              "index": 5,
+              "zh": "所以如果你要贷款，不仅要比之前付更多，可能还要比预期付得更多。",
+              "en": "So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.",
+              "relative_start": 26.2,
+              "relative_end": 35.2
+            },
+            {
+              "index": 6,
+              "zh": "所以我们卡住了。美联储也卡住了。当前情况下，他们无法将利率降回人们获得2%、3%、4%贷款时的水平。",
+              "en": "So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.",
+              "relative_start": 35.2,
+              "relative_end": 47.8
+            },
+            {
+              "index": 7,
+              "zh": "央行普遍感觉这只能随时间慢慢解决。谢谢你，伙计。非常感谢。就业数据很棒。",
+              "en": "And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.",
+              "relative_start": 47.8,
+              "relative_end": 57.4
+            },
+            {
+              "index": 8,
+              "zh": "如果只看申请数据，四周移动平均为18.7万，简直离谱。",
+              "en": "If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.",
+              "relative_start": 57.4,
+              "relative_end": 63.8
+            },
+            {
+              "index": 9,
+              "zh": "然后地产数据非常残酷。布兰博，过去几周每个数据点都很难看。你得回到",
+              "en": "And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the",
+              "relative_start": 63.8,
+              "relative_end": 73.1
+            },
+            {
+              "index": 10,
+              "zh": "疫情最深的时候，什么都没做，大家都待在家里，才能看到这么低的数字。尽管人们说",
+              "en": "depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the",
+              "relative_start": 73.1,
+              "relative_end": 81.8
+            },
+            {
+              "index": 11,
+              "zh": "解决住房问题的一个办法是建更多房子。但成本太高，而且买家是谁还不确定，所以就是看不到开工。",
+              "en": "one way to fix the housing crisis would be to build more homes. Well it's too expensive and it's inconclusive in terms of who the buyers will be and that is the reason why you just don't see it",
+              "relative_start": 81.8,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"source_title\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"show_date\": \"\",\n    \"current_title\": \"美国住宅开工下滑 高按揭利率压制需求\",\n    \"current_title_lines\": [\n      \"美国住宅开工数据\",\n      \"高按揭利率压制需求\",\n      \"地产市场调整何时趋稳\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我觉得我们花的时间不够。这个行业变得多糟糕，迈克。\",\n        \"en\": \"I don't think we spend enough time on this. Just how ugly that sector is become in Mike.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 5.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这些数据很糟糕。我们国家对地产市场做了什么？\",\n        \"en\": \"This data is awful. What are we doing to the housing sector in this country?\",\n        \"relative_start\": 5.8,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我们让它陷入深度冻结。人们因利率被锁定，可能还有不确定性问题\",\n        \"en\": \"Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue\",\n        \"relative_start\": 11.3,\n        \"relative_end\": 21.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"人们试图决定能否搬家，而利率在上升。\",\n        \"en\": \"with people trying to decide whether they can move and interest rates are going up.\",\n        \"relative_start\": 21.6,\n        \"relative_end\": 26.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以如果你要贷款，不仅要比之前付更多，可能还要比预期付得更多。\",\n        \"en\": \"So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.\",\n        \"relative_start\": 26.2,\n        \"relative_end\": 35.2\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"所以我们卡住了。美联储也卡住了。当前情况下，他们无法将利率降回人们获得2%、3%、4%贷款时的水平。\",\n        \"en\": \"So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.\",\n        \"relative_start\": 35.2,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"央行普遍感觉这只能随时间慢慢解决。谢谢你，伙计。非常感谢。就业数据很棒。\",\n        \"en\": \"And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 57.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"如果只看申请数据，四周移动平均为18.7万，简直离谱。\",\n        \"en\": \"If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.\",\n        \"relative_start\": 57.4,\n        \"relative_end\": 63.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"然后地产数据非常残酷。布兰博，过去几周每个数据点都很难看。你得回到\",\n        \"en\": \"And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the\",\n        \"relative_start\": 63.8,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"疫情最深的时候，什么都没做，大家都待在家里，才能看到这么低的数字。尽管人们说\",\n        \"en\": \"depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 81.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"解决住房问题的一个办法是建更多房子。但成本太高，而且买家是谁还不确定，所以就是看不到开工。\",\n        \"en\": \"one way to fix the housing crisis would be to build more homes. Well it's too expensive and it's inconclusive in terms of who the buyers will be and that is the reason why you just don't see it\",\n        \"relative_start\": 81.8,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://finance.china.com.cn/stock/20140906/2660267.shtml\",\n        \"https://hk.finance.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%BA%8C%E6%89%8B%E6%88%BF%E9%8A%B7%E5%94%AE%E9%99%8D%E8%87%B316%E5%B9%B4%E4%BD%8E%E9%BB%9E-%E6%8A%B5%E6%8A%BC%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%87%E9%AB%98%E4%BC%81%E4%BB%A4%E8%B2%B7%E5%AE%B6%E5%8D%BB%E6%AD%A5-160457856.html\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称Bloomberg L.P.；彭博中文新闻稿亦以“【彭博】”署名。\"\n    },\n    {\n      \"source_text\": \"US\",\n      \"entity_type\": \"place\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"United States of America\",\n      \"preferred_en\": \"United States of America\",\n      \"official_zh\": \"美利坚合众国\",\n      \"common_zh\": \"美国\",\n      \"title_label\": \"美国\",\n      \"preferred_zh\": \"美国\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/wiki?oldid=64364180&title=%e7%be%8e%e5%9b%bd\",\n        \"https://zh.m.wikipedia.org/zh-hans/%E7%BE%8E%E5%9B%BD\",\n        \"https://dict.revised.moe.edu.tw/dictView.jsp?ID=28969&word=%E7%BE%8E%E5%88%A9%E5%A0%85%E5%90%88%E7%9C%BE%E5%9C%8B\"\n      ],\n      \"evidence\": \"维基百科与教育部辞典均载明“美利坚合众国”简称“美国”。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"This data is awful. What are we doing to the housing sector in this country?\",\n      \"public_baseline\": \"美国住宅开工与营建许可数据近期持续走弱，11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；建筑商信心降至15年低点。\",\n      \"surprise_gap\": \"公开数据确认楼市疲弱，但彭博嘉宾用“awful”“brutal”“deep freeze”等极端措辞，并称需回到疫情低谷才能找到同等低位，语气强于常规数据报道。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"嘉宾称住房数据“awful”“brutal”，并称需回到疫情低谷才能见到同等低位。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://m.cnfin.com/hs-lb//zixun/20261218/4510811_1.html\",\n          \"fact\": \"11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；营建许可环比下降8.2%。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html\",\n          \"fact\": \"12月建筑商信心降至15年低点24，低于50的荣枯线。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称美联储已明确承诺降息或承认政策失误，字幕仅称其“stuck”。\",\n        \"不得将彭博或节目主持人表述为持该观点的行为主体。\",\n        \"不得声称楼市数据创历史最低，公开资料仅称疫情以来低位或五个月来第四次下降。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"“Feds”在字幕语境中指美联储，非联邦政府整体。\",\n    \"“按揭利率”为港台常用说法，大陆财经媒体通用“抵押贷款利率”，标题建议用后者。\",\n    \"clip_research 的 source_claim 取自字幕原句，未引入其他片段内容。\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "美国住宅开工数据疲弱，嘉宾称地产市场陷入深度冻结，高按揭利率压制需求，美联储也难以将利率降回2%-4%的水平。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人把真话说透了",
+                "title": "彭博嘉宾直呼地产数据残酷",
+                "title_lines": [
+                  "彭博嘉宾直呼残酷",
+                  "地产数据回到疫情低谷",
+                  "高利率锁死搬家计划"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕：嘉宾称住房数据awful、brutal，需回到疫情低谷才能见到同等低位。",
+                  "公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然比预想的还糟",
+                "title": "美国住宅开工竟回到疫情低谷",
+                "title_lines": [
+                  "美国住宅开工",
+                  "竟回到疫情低谷水平",
+                  "高按揭利率锁死需求"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕：嘉宾称需回到疫情最深的时候才能看到这么低的数字。",
+                  "公开数据：11月新屋开工环比下降7.1%至年化119万套。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 9,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "这利率真把人锁死了吗",
+                "title": "2%按揭锁死美国搬家梦",
+                "title_lines": [
+                  "2%按揭锁死搬家梦",
+                  "美联储也降不回旧利率",
+                  "地产市场深度冻结"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。",
+                  "字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 10,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "建更多房子也解决不了吗",
+                "title": "建更多房也解不开美国地产死结",
+                "title_lines": [
+                  "建更多房也解不开",
+                  "美国地产死结",
+                  "成本太高买家不明"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕：解决住房问题的一个办法是建更多房子，但成本太高，买家是谁还不确定，所以看不到开工。",
+                  "公开数据：建筑商信心降至15年低点24。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 8,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"source_title\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"show_date\": \"\",\n    \"current_title\": \"美国住宅开工下滑 高按揭利率压制需求\",\n    \"current_title_lines\": [\n      \"美国住宅开工数据\",\n      \"高按揭利率压制需求\",\n      \"地产市场调整何时趋稳\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我觉得我们花的时间不够。这个行业变得多糟糕，迈克。\",\n        \"en\": \"I don't think we spend enough time on this. Just how ugly that sector is become in Mike.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 5.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这些数据很糟糕。我们国家对地产市场做了什么？\",\n        \"en\": \"This data is awful. What are we doing to the housing sector in this country?\",\n        \"relative_start\": 5.8,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我们让它陷入深度冻结。人们因利率被锁定，可能还有不确定性问题\",\n        \"en\": \"Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue\",\n        \"relative_start\": 11.3,\n        \"relative_end\": 21.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"人们试图决定能否搬家，而利率在上升。\",\n        \"en\": \"with people trying to decide whether they can move and interest rates are going up.\",\n        \"relative_start\": 21.6,\n        \"relative_end\": 26.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以如果你要贷款，不仅要比之前付更多，可能还要比预期付得更多。\",\n        \"en\": \"So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.\",\n        \"relative_start\": 26.2,\n        \"relative_end\": 35.2\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"所以我们卡住了。美联储也卡住了。当前情况下，他们无法将利率降回人们获得2%、3%、4%贷款时的水平。\",\n        \"en\": \"So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.\",\n        \"relative_start\": 35.2,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"央行普遍感觉这只能随时间慢慢解决。谢谢你，伙计。非常感谢。就业数据很棒。\",\n        \"en\": \"And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 57.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"如果只看申请数据，四周移动平均为18.7万，简直离谱。\",\n        \"en\": \"If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.\",\n        \"relative_start\": 57.4,\n        \"relative_end\": 63.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"然后地产数据非常残酷。布兰博，过去几周每个数据点都很难看。你得回到\",\n        \"en\": \"And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the\",\n        \"relative_start\": 63.8,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"疫情最深的时候，什么都没做，大家都待在家里，才能看到这么低的数字。尽管人们说\",\n        \"en\": \"depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 81.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"解决住房问题的一个办法是建更多房子。但成本太高，而且买家是谁还不确定，所以就是看不到开工。\",\n        \"en\": \"one way to fix the housing crisis would be to build more homes. Well it's too expensive and it's inconclusive in terms of who the buyers will be and that is the reason why you just don't see it\",\n        \"relative_start\": 81.8,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://finance.china.com.cn/stock/20140906/2660267.shtml\",\n        \"https://hk.finance.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%BA%8C%E6%89%8B%E6%88%BF%E9%8A%B7%E5%94%AE%E9%99%8D%E8%87%B316%E5%B9%B4%E4%BD%8E%E9%BB%9E-%E6%8A%B5%E6%8A%BC%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%87%E9%AB%98%E4%BC%81%E4%BB%A4%E8%B2%B7%E5%AE%B6%E5%8D%BB%E6%AD%A5-160457856.html\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称Bloomberg L.P.；彭博中文新闻稿亦以“【彭博】”署名。\"\n    },\n    {\n      \"source_text\": \"US\",\n      \"entity_type\": \"place\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"United States of America\",\n      \"preferred_en\": \"United States of America\",\n      \"official_zh\": \"美利坚合众国\",\n      \"common_zh\": \"美国\",\n      \"title_label\": \"美国\",\n      \"preferred_zh\": \"美国\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/wiki?oldid=64364180&title=%e7%be%8e%e5%9b%bd\",\n        \"https://zh.m.wikipedia.org/zh-hans/%E7%BE%8E%E5%9B%BD\",\n        \"https://dict.revised.moe.edu.tw/dictView.jsp?ID=28969&word=%E7%BE%8E%E5%88%A9%E5%A0%85%E5%90%88%E7%9C%BE%E5%9C%8B\"\n      ],\n      \"evidence\": \"维基百科与教育部辞典均载明“美利坚合众国”简称“美国”。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"This data is awful. What are we doing to the housing sector in this country?\",\n      \"public_baseline\": \"美国住宅开工与营建许可数据近期持续走弱，11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；建筑商信心降至15年低点。\",\n      \"surprise_gap\": \"公开数据确认楼市疲弱，但彭博嘉宾用“awful”“brutal”“deep freeze”等极端措辞，并称需回到疫情低谷才能找到同等低位，语气强于常规数据报道。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"嘉宾称住房数据“awful”“brutal”，并称需回到疫情低谷才能见到同等低位。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://m.cnfin.com/hs-lb//zixun/20261218/4510811_1.html\",\n          \"fact\": \"11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；营建许可环比下降8.2%。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html\",\n          \"fact\": \"12月建筑商信心降至15年低点24，低于50的荣枯线。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称美联储已明确承诺降息或承认政策失误，字幕仅称其“stuck”。\",\n        \"不得将彭博或节目主持人表述为持该观点的行为主体。\",\n        \"不得声称楼市数据创历史最低，公开资料仅称疫情以来低位或五个月来第四次下降。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"“Feds”在字幕语境中指美联储，非联邦政府整体。\",\n    \"“按揭利率”为港台常用说法，大陆财经媒体通用“抵押贷款利率”，标题建议用后者。\",\n    \"clip_research 的 source_claim 取自字幕原句，未引入其他片段内容。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"美国住宅开工数据疲弱，嘉宾称地产市场陷入深度冻结，高按揭利率压制需求，美联储也难以将利率降回2%-4%的水平。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人把真话说透了\",\n          \"title\": \"彭博嘉宾直呼地产数据残酷\",\n          \"title_lines\": [\n            \"彭博嘉宾直呼残酷\",\n            \"地产数据回到疫情低谷\",\n            \"高利率锁死搬家计划\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：嘉宾称住房数据awful、brutal，需回到疫情低谷才能见到同等低位。\",\n            \"公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然比预想的还糟\",\n          \"title\": \"美国住宅开工竟回到疫情低谷\",\n          \"title_lines\": [\n            \"美国住宅开工\",\n            \"竟回到疫情低谷水平\",\n            \"高按揭利率锁死需求\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：嘉宾称需回到疫情最深的时候才能看到这么低的数字。\",\n            \"公开数据：11月新屋开工环比下降7.1%至年化119万套。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 9,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"这利率真把人锁死了吗\",\n          \"title\": \"2%按揭锁死美国搬家梦\",\n          \"title_lines\": [\n            \"2%按揭锁死搬家梦\",\n            \"美联储也降不回旧利率\",\n            \"地产市场深度冻结\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。\",\n            \"字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 10,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"建更多房子也解决不了吗\",\n          \"title\": \"建更多房也解不开美国地产死结\",\n          \"title_lines\": [\n            \"建更多房也解不开\",\n            \"美国地产死结\",\n            \"成本太高买家不明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：解决住房问题的一个办法是建更多房子，但成本太高，买家是谁还不确定，所以看不到开工。\",\n            \"公开数据：建筑商信心降至15年低点24。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority-concrete-stakes",
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "这利率真把人锁死了吗",
+            "evidence_basis": [
+              "字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。",
+              "字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。",
+              "公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。"
+            ],
+            "title": "2%按揭锁死美国搬家梦",
+            "title_lines": [
+              "2%按揭锁死搬家梦",
+              "美联储也降不回旧利率",
+              "地产市场深度冻结"
+            ],
+            "title_highlights": [
+              "2%按揭",
+              "锁死搬家梦",
+              "美联储也降不回旧利率"
+            ],
+            "runner_up_titles": [
+              "美国住宅开工竟回到疫情低谷",
+              "彭博嘉宾直呼地产数据残酷"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 10,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：低息按揭把换房者锁在原地，高利率又抬高月供，需求修复被拖慢。",
+            "comment_highlights": [
+              "低息按揭把换房者锁在原地",
+              "高利率又抬高月供"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：嘉宾开场就定调，地产板块的疲弱程度超出常规讨论。",
+                "comment_highlights": [
+                  "地产板块的疲弱程度超出常规讨论"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：数据差到让嘉宾反问，美国地产市场到底被怎样对待。",
+                "comment_highlights": [
+                  "美国地产市场到底被怎样对待"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：利率锁定叠加不确定性，买卖双方同时被冻住。",
+                "comment_highlights": [
+                  "利率锁定叠加不确定性",
+                  "买卖双方同时被冻住"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：想搬家的人一算利率，发现换房成本比预想更高。",
+                "comment_highlights": [
+                  "换房成本比预想更高"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：新贷款不仅要覆盖旧利率，还要多付一笔预期外的成本。",
+                "comment_highlights": [
+                  "多付一笔预期外的成本"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：美联储也卡住了，当前条件下很难把利率降回2%到4%的旧水平。",
+                "comment_highlights": [
+                  "美联储也卡住了",
+                  "2%到4%的旧水平"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：央行普遍认为只能靠时间慢慢消化，就业数据却依然强劲。",
+                "comment_highlights": [
+                  "靠时间慢慢消化",
+                  "就业数据却依然强劲"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：四周移动平均18.7万，申请数据低到让嘉宾直呼离谱。",
+                "comment_highlights": [
+                  "18.7万",
+                  "直呼离谱"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：过去几周每个地产数据点都难看，嘉宾用残酷来形容。",
+                "comment_highlights": [
+                  "每个地产数据点都难看",
+                  "用残酷来形容"
+                ]
+              },
+              {
+                "subtitle_index": 10,
+                "comment": "KC评论：要找到同等低位，得回到疫情最深、大家都待在家里的时候。",
+                "comment_highlights": [
+                  "疫情最深",
+                  "大家都待在家里"
+                ]
+              },
+              {
+                "subtitle_index": 11,
+                "comment": "KC评论：建更多房本是解法，但成本太高、买家不明，开工就是起不来。",
+                "comment_highlights": [
+                  "成本太高、买家不明",
+                  "开工就是起不来"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"source_title\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n    \"show_date\": \"\",\n    \"current_title\": \"美国住宅开工下滑 高按揭利率压制需求\",\n    \"current_title_lines\": [\n      \"美国住宅开工数据\",\n      \"高按揭利率压制需求\",\n      \"地产市场调整何时趋稳\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"我觉得我们花的时间不够。这个行业变得多糟糕，迈克。\",\n        \"en\": \"I don't think we spend enough time on this. Just how ugly that sector is become in Mike.\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 5.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"这些数据很糟糕。我们国家对地产市场做了什么？\",\n        \"en\": \"This data is awful. What are we doing to the housing sector in this country?\",\n        \"relative_start\": 5.8,\n        \"relative_end\": 10.2\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"我们让它陷入深度冻结。人们因利率被锁定，可能还有不确定性问题\",\n        \"en\": \"Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue\",\n        \"relative_start\": 11.3,\n        \"relative_end\": 21.6\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"人们试图决定能否搬家，而利率在上升。\",\n        \"en\": \"with people trying to decide whether they can move and interest rates are going up.\",\n        \"relative_start\": 21.6,\n        \"relative_end\": 26.2\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"所以如果你要贷款，不仅要比之前付更多，可能还要比预期付得更多。\",\n        \"en\": \"So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.\",\n        \"relative_start\": 26.2,\n        \"relative_end\": 35.2\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"所以我们卡住了。美联储也卡住了。当前情况下，他们无法将利率降回人们获得2%、3%、4%贷款时的水平。\",\n        \"en\": \"So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.\",\n        \"relative_start\": 35.2,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"央行普遍感觉这只能随时间慢慢解决。谢谢你，伙计。非常感谢。就业数据很棒。\",\n        \"en\": \"And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 57.4\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"如果只看申请数据，四周移动平均为18.7万，简直离谱。\",\n        \"en\": \"If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.\",\n        \"relative_start\": 57.4,\n        \"relative_end\": 63.8\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"然后地产数据非常残酷。布兰博，过去几周每个数据点都很难看。你得回到\",\n        \"en\": \"And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the\",\n        \"relative_start\": 63.8,\n        \"relative_end\": 73.1\n      },\n      {\n        \"index\": 10,\n        \"zh\": \"疫情最深的时候，什么都没做，大家都待在家里，才能看到这么低的数字。尽管人们说\",\n        \"en\": \"depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the\",\n        \"relative_start\": 73.1,\n        \"relative_end\": 81.8\n      },\n      {\n        \"index\": 11,\n        \"zh\": \"解决住房问题的一个办法是建更多房子。但成本太高，而且买家是谁还不确定，所以就是看不到开工。\",\n        \"en\": \"one way to fix the housing crisis would be to build more homes. Well it's too expensive and it's inconclusive in terms of who the buyers will be and that is the reason why you just don't see it\",\n        \"relative_start\": 81.8,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://finance.china.com.cn/stock/20140906/2660267.shtml\",\n        \"https://hk.finance.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%BA%8C%E6%89%8B%E6%88%BF%E9%8A%B7%E5%94%AE%E9%99%8D%E8%87%B316%E5%B9%B4%E4%BD%8E%E9%BB%9E-%E6%8A%B5%E6%8A%BC%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%87%E9%AB%98%E4%BC%81%E4%BB%A4%E8%B2%B7%E5%AE%B6%E5%8D%BB%E6%AD%A5-160457856.html\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称Bloomberg L.P.；彭博中文新闻稿亦以“【彭博】”署名。\"\n    },\n    {\n      \"source_text\": \"US\",\n      \"entity_type\": \"place\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"United States of America\",\n      \"preferred_en\": \"United States of America\",\n      \"official_zh\": \"美利坚合众国\",\n      \"common_zh\": \"美国\",\n      \"title_label\": \"美国\",\n      \"preferred_zh\": \"美国\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/wiki?oldid=64364180&title=%e7%be%8e%e5%9b%bd\",\n        \"https://zh.m.wikipedia.org/zh-hans/%E7%BE%8E%E5%9B%BD\",\n        \"https://dict.revised.moe.edu.tw/dictView.jsp?ID=28969&word=%E7%BE%8E%E5%88%A9%E5%A0%85%E5%90%88%E7%9C%BE%E5%9C%8B\"\n      ],\n      \"evidence\": \"维基百科与教育部辞典均载明“美利坚合众国”简称“美国”。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"This data is awful. What are we doing to the housing sector in this country?\",\n      \"public_baseline\": \"美国住宅开工与营建许可数据近期持续走弱，11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；建筑商信心降至15年低点。\",\n      \"surprise_gap\": \"公开数据确认楼市疲弱，但彭博嘉宾用“awful”“brutal”“deep freeze”等极端措辞，并称需回到疫情低谷才能找到同等低位，语气强于常规数据报道。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"嘉宾称住房数据“awful”“brutal”，并称需回到疫情低谷才能见到同等低位。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://m.cnfin.com/hs-lb//zixun/20261218/4510811_1.html\",\n          \"fact\": \"11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；营建许可环比下降8.2%。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html\",\n          \"fact\": \"12月建筑商信心降至15年低点24，低于50的荣枯线。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称美联储已明确承诺降息或承认政策失误，字幕仅称其“stuck”。\",\n        \"不得将彭博或节目主持人表述为持该观点的行为主体。\",\n        \"不得声称楼市数据创历史最低，公开资料仅称疫情以来低位或五个月来第四次下降。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"“Feds”在字幕语境中指美联储，非联邦政府整体。\",\n    \"“按揭利率”为港台常用说法，大陆财经媒体通用“抵押贷款利率”，标题建议用后者。\",\n    \"clip_research 的 source_claim 取自字幕原句，未引入其他片段内容。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"美国住宅开工数据疲弱，嘉宾称地产市场陷入深度冻结，高按揭利率压制需求，美联储也难以将利率降回2%-4%的水平。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"outsider_candor\",\n          \"emotion_pole\": \"终于有人说\",\n          \"viewer_reaction\": \"终于有人把真话说透了\",\n          \"title\": \"彭博嘉宾直呼地产数据残酷\",\n          \"title_lines\": [\n            \"彭博嘉宾直呼残酷\",\n            \"地产数据回到疫情低谷\",\n            \"高利率锁死搬家计划\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：嘉宾称住房数据awful、brutal，需回到疫情低谷才能见到同等低位。\",\n            \"公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然比预想的还糟\",\n          \"title\": \"美国住宅开工竟回到疫情低谷\",\n          \"title_lines\": [\n            \"美国住宅开工\",\n            \"竟回到疫情低谷水平\",\n            \"高按揭利率锁死需求\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：嘉宾称需回到疫情最深的时候才能看到这么低的数字。\",\n            \"公开数据：11月新屋开工环比下降7.1%至年化119万套。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 9,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"这利率真把人锁死了吗\",\n          \"title\": \"2%按揭锁死美国搬家梦\",\n          \"title_lines\": [\n            \"2%按揭锁死搬家梦\",\n            \"美联储也降不回旧利率\",\n            \"地产市场深度冻结\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。\",\n            \"字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 10,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 9,\n            \"china_resonance\": 6\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"建更多房子也解决不了吗\",\n          \"title\": \"建更多房也解不开美国地产死结\",\n          \"title_lines\": [\n            \"建更多房也解不开\",\n            \"美国地产死结\",\n            \"成本太高买家不明\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"字幕：解决住房问题的一个办法是建更多房子，但成本太高，买家是谁还不确定，所以看不到开工。\",\n            \"公开数据：建筑商信心降至15年低点24。\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 8,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"2%按揭锁死搬家梦：美联储也降不回旧利率，地产市场深度冻结\",\n      \"title_lines\": [\n        \"2%按揭锁死搬家梦\",\n        \"美联储也降不回旧利率\",\n        \"地产市场深度冻结\"\n      ],\n      \"title_highlights\": [\n        \"2%按揭\",\n        \"锁死搬家梦\",\n        \"美联储也降不回旧利率\"\n      ],\n      \"comment\": \"KC评论：低息按揭把换房者锁在原地，高利率又抬高月供，需求修复被拖慢\",\n      \"comment_highlights\": [\n        \"低息按揭把换房者锁在原地\",\n        \"高利率又抬高月供\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：嘉宾开场就定调，地产板块的疲弱程度超出常规讨论\",\n          \"comment_highlights\": [\n            \"地产板块的疲弱程度超出常规讨论\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：数据差到让嘉宾反问，美国地产市场到底被怎样对待\",\n          \"comment_highlights\": [\n            \"美国地产市场到底被怎样对待\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：利率锁定叠加不确定性，买卖双方同时被冻住\",\n          \"comment_highlights\": [\n            \"利率锁定叠加不确定性\",\n            \"买卖双方同时被冻住\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：想搬家的人一算利率，发现换房成本比预想更高\",\n          \"comment_highlights\": [\n            \"换房成本比预想更高\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：新贷款不仅要覆盖旧利率，还要多付一笔预期外的成本\",\n          \"comment_highlights\": [\n            \"多付一笔预期外的成本\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：美联储也卡住了，当前条件下很难把利率降回2%到4%的旧水平\",\n          \"comment_highlights\": [\n            \"美联储也卡住了\",\n            \"2%到4%的旧水平\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：央行普遍认为只能靠时间慢慢消化，就业数据却依然强劲\",\n          \"comment_highlights\": [\n            \"靠时间慢慢消化\",\n            \"就业数据却依然强劲\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：四周移动平均18.7万，申请数据低到让嘉宾直呼离谱\",\n          \"comment_highlights\": [\n            \"18.7万\",\n            \"直呼离谱\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：过去几周每个地产数据点都难看，嘉宾用残酷来形容\",\n          \"comment_highlights\": [\n            \"每个地产数据点都难看\",\n            \"用残酷来形容\"\n          ]\n        },\n        {\n          \"subtitle_index\": 10,\n          \"comment\": \"KC评论：要找到同等低位，得回到疫情最深、大家都待在家里的时候\",\n          \"comment_highlights\": [\n            \"疫情最深\",\n            \"大家都待在家里\"\n          ]\n        },\n        {\n          \"subtitle_index\": 11,\n          \"comment\": \"KC评论：建更多房本是解法，但成本太高、买家不明，开工就是起不来\",\n          \"comment_highlights\": [\n            \"成本太高、买家不明\",\n            \"开工就是起不来\"\n          ]\n        }\n      ],\n      \"formula_id\": \"authority-concrete-stakes\",\n      \"angle_id\": \"concrete_stakes\",\n      \"emotion_pole\": \"强疑惑\",\n      \"viewer_reaction\": \"这利率真把人锁死了吗\",\n      \"evidence_basis\": [\n        \"字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。\",\n        \"字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。\",\n        \"公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。\"\n      ],\n      \"runner_up_titles\": [\n        \"美国住宅开工竟回到疫情低谷\",\n        \"彭博嘉宾直呼地产数据残酷\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 10,\n        \"curiosity_gap\": 9,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 6\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 83,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:concrete_stakes\",\n          \"emotion:强疑惑\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\",\n          \"make_china_direction_constructive_or_positive\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 10,\n          \"curiosity_gap\": 9,\n          \"factual_fidelity\": 9,\n          \"china_resonance\": 6\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\",\n      \"make_china_direction_constructive_or_positive\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "authority-concrete-stakes",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然比疫情时还冷，利率真把人锁死了",
+                "evidence_basis": [
+                  "字幕：嘉宾称住房数据awful、brutal，需回到疫情最深的时候才能看到这么低的数字。",
+                  "字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。",
+                  "公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。"
+                ],
+                "title": "美国住宅开工竟回到疫情低谷，2%按揭锁死搬家梦",
+                "title_lines": [
+                  "美国住宅开工",
+                  "竟回到疫情低谷",
+                  "2%按揭锁死搬家梦"
+                ],
+                "title_highlights": [
+                  "美国住宅开工",
+                  "疫情低谷",
+                  "2%按揭锁死搬家梦"
+                ],
+                "runner_up_titles": [
+                  "彭博嘉宾直呼地产数据残酷",
+                  "建更多房也解不开美国地产死结"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 9,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 6
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：低息按揭把换房者锁在原地，高利率又抬高月供，需求修复被拖慢",
+                "comment_highlights": [
+                  "低息按揭把换房者锁在原地",
+                  "高利率又抬高月供"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：嘉宾开场就定调，地产板块的疲弱程度超出常规讨论",
+                    "comment_highlights": [
+                      "地产板块的疲弱程度超出常规讨论"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：数据差到让嘉宾反问，美国地产市场到底被怎样对待",
+                    "comment_highlights": [
+                      "美国地产市场到底被怎样对待"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：利率锁定叠加不确定性，买卖双方同时被冻住",
+                    "comment_highlights": [
+                      "利率锁定叠加不确定性",
+                      "买卖双方同时被冻住"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：想搬家的人一算利率，发现换房成本比预想更高",
+                    "comment_highlights": [
+                      "换房成本比预想更高"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：新贷款不仅要覆盖旧利率，还要多付一笔预期外的成本",
+                    "comment_highlights": [
+                      "多付一笔预期外的成本"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：美联储也卡住了，当前条件下很难把利率降回2%到4%的旧水平",
+                    "comment_highlights": [
+                      "美联储也卡住了",
+                      "2%到4%的旧水平"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：央行普遍认为只能靠时间慢慢消化，就业数据却依然强劲",
+                    "comment_highlights": [
+                      "靠时间慢慢消化",
+                      "就业数据却依然强劲"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：四周移动平均18.7万，申请数据低到让嘉宾直呼离谱",
+                    "comment_highlights": [
+                      "18.7万",
+                      "直呼离谱"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：过去几周每个地产数据点都难看，嘉宾用残酷来形容",
+                    "comment_highlights": [
+                      "每个地产数据点都难看",
+                      "用残酷来形容"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 10,
+                    "comment": "KC评论：要找到同等低位，得回到疫情最深、大家都待在家里的时候",
+                    "comment_highlights": [
+                      "疫情最深",
+                      "大家都待在家里"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 11,
+                    "comment": "KC评论：建更多房本是解法，但成本太高、买家不明，开工就是起不来",
+                    "comment_highlights": [
+                      "成本太高、买家不明",
+                      "开工就是起不来"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "2%按揭锁死搬家梦：美联储也降不回旧利率，地产市场深度冻结",
+          "title_lines": [
+            "2%按揭锁死搬家梦",
+            "美联储也降不回旧利率",
+            "地产市场深度冻结"
+          ],
+          "formula_id": "authority-concrete-stakes",
+          "angle_id": "concrete_stakes",
+          "emotion_pole": "强疑惑",
+          "viewer_reaction": "这利率真把人锁死了吗",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 10,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 6
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 83,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:concrete_stakes",
+              "emotion:强疑惑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words",
+              "make_china_direction_constructive_or_positive"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 10,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            }
+          },
+          "comment": "KC评论：低息按揭把换房者锁在原地，高利率又抬高月供，需求修复被拖慢"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-18T01:34:16.266625+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand",
+          "source_title": "Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand",
+          "show_date": "",
+          "current_title": "美国住宅开工下滑 高按揭利率压制需求",
+          "current_title_lines": [
+            "美国住宅开工数据",
+            "高按揭利率压制需求",
+            "地产市场调整何时趋稳"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "我觉得我们花的时间不够。这个行业变得多糟糕，迈克。",
+              "en": "I don't think we spend enough time on this. Just how ugly that sector is become in Mike.",
+              "relative_start": 0.0,
+              "relative_end": 5.8
+            },
+            {
+              "index": 2,
+              "zh": "这些数据很糟糕。我们国家对地产市场做了什么？",
+              "en": "This data is awful. What are we doing to the housing sector in this country?",
+              "relative_start": 5.8,
+              "relative_end": 10.2
+            },
+            {
+              "index": 3,
+              "zh": "我们让它陷入深度冻结。人们因利率被锁定，可能还有不确定性问题",
+              "en": "Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue",
+              "relative_start": 11.3,
+              "relative_end": 21.6
+            },
+            {
+              "index": 4,
+              "zh": "人们试图决定能否搬家，而利率在上升。",
+              "en": "with people trying to decide whether they can move and interest rates are going up.",
+              "relative_start": 21.6,
+              "relative_end": 26.2
+            },
+            {
+              "index": 5,
+              "zh": "所以如果你要贷款，不仅要比之前付更多，可能还要比预期付得更多。",
+              "en": "So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.",
+              "relative_start": 26.2,
+              "relative_end": 35.2
+            },
+            {
+              "index": 6,
+              "zh": "所以我们卡住了。美联储也卡住了。当前情况下，他们无法将利率降回人们获得2%、3%、4%贷款时的水平。",
+              "en": "So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.",
+              "relative_start": 35.2,
+              "relative_end": 47.8
+            },
+            {
+              "index": 7,
+              "zh": "央行普遍感觉这只能随时间慢慢解决。谢谢你，伙计。非常感谢。就业数据很棒。",
+              "en": "And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.",
+              "relative_start": 47.8,
+              "relative_end": 57.4
+            },
+            {
+              "index": 8,
+              "zh": "如果只看申请数据，四周移动平均为18.7万，简直离谱。",
+              "en": "If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.",
+              "relative_start": 57.4,
+              "relative_end": 63.8
+            },
+            {
+              "index": 9,
+              "zh": "然后地产数据非常残酷。布兰博，过去几周每个数据点都很难看。你得回到",
+              "en": "And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the",
+              "relative_start": 63.8,
+              "relative_end": 73.1
+            },
+            {
+              "index": 10,
+              "zh": "疫情最深的时候，什么都没做，大家都待在家里，才能看到这么低的数字。尽管人们说",
+              "en": "depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the",
+              "relative_start": 73.1,
+              "relative_end": 81.8
+            },
+            {
+              "index": 11,
+              "zh": "解决住房问题的一个办法是建更多房子。但成本太高，而且买家是谁还不确定，所以就是看不到开工。",
+              "en": "one way to fix the housing crisis would be to build more homes. Well it's too expensive and it's inconclusive in terms of who the buyers will be and that is the reason why you just don't see it",
+              "relative_start": 81.8,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n  \"source_title\": \"Duration: 3:48 US Housing Starts Fall as High Mortgage Rates Dampen Demand\",\n  \"current_title\": \"美国住宅开工下滑 高按揭利率压制需求\",\n  \"source_claims\": [\n    \"I don't think we spend enough time on this. Just how ugly that sector is become in Mike.\",\n    \"This data is awful. What are we doing to the housing sector in this country?\",\n    \"Well what we're doing is we're putting it in deep freeze. We're in a situation where people are locked in because of interest rates and there's also probably an uncertainty issue\",\n    \"with people trying to decide whether they can move and interest rates are going up.\",\n    \"So if you're looking for a mortgage not only would you have to pay more than your previous mortgage but you'd have to pay probably a little bit more than you anticipated even in that case.\",\n    \"So we're stuck. Now the Feds problem is it's stuck too. They can never under current circumstances cut rates back to where they were when people were getting two, three, four percent mortgages.\",\n    \"And so it's just a general feeling is at the central banks. This is just going to have to work itself out over time. My my key thank you buddy. Thank you very much. So jobs data fantastic.\",\n    \"If you look at claims exclusively four-week moving average of 187,000 which is just ridiculous.\",\n    \"And then the housing data the housing data is just brutal. Bramow it's really ugly to see and it's every data point that crosses the Bloomberg over the past few weeks. You'd have to go back to the\",\n    \"depths of the pandemic where nothing was getting done and everybody was staying home before you see numbers like this that were as low as this and it comes even though people are saying that the\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博有限合伙企业\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://finance.china.com.cn/stock/20140906/2660267.shtml\",\n        \"https://hk.finance.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%BA%8C%E6%89%8B%E6%88%BF%E9%8A%B7%E5%94%AE%E9%99%8D%E8%87%B316%E5%B9%B4%E4%BD%8E%E9%BB%9E-%E6%8A%B5%E6%8A%BC%E8%B2%B8%E6%AC%BE%E5%88%A9%E7%8E%87%E9%AB%98%E4%BC%81%E4%BB%A4%E8%B2%B7%E5%AE%B6%E5%8D%BB%E6%AD%A5-160457856.html\"\n      ],\n      \"evidence\": \"百度百科与多篇中文财经报道均以“彭博”指称Bloomberg L.P.；彭博中文新闻稿亦以“【彭博】”署名。\"\n    },\n    {\n      \"source_text\": \"US\",\n      \"entity_type\": \"place\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"United States of America\",\n      \"preferred_en\": \"United States of America\",\n      \"official_zh\": \"美利坚合众国\",\n      \"common_zh\": \"美国\",\n      \"title_label\": \"美国\",\n      \"preferred_zh\": \"美国\",\n      \"aliases\": [],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://zh.wikipedia.org/wiki?oldid=64364180&title=%e7%be%8e%e5%9b%bd\",\n        \"https://zh.m.wikipedia.org/zh-hans/%E7%BE%8E%E5%9B%BD\",\n        \"https://dict.revised.moe.edu.tw/dictView.jsp?ID=28969&word=%E7%BE%8E%E5%88%A9%E5%A0%85%E5%90%88%E7%9C%BE%E5%9C%8B\"\n      ],\n      \"evidence\": \"维基百科与教育部辞典均载明“美利坚合众国”简称“美国”。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"This data is awful. What are we doing to the housing sector in this country?\",\n      \"public_baseline\": \"美国住宅开工与营建许可数据近期持续走弱，11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；建筑商信心降至15年低点。\",\n      \"surprise_gap\": \"公开数据确认楼市疲弱，但彭博嘉宾用“awful”“brutal”“deep freeze”等极端措辞，并称需回到疫情低谷才能找到同等低位，语气强于常规数据报道。\",\n      \"speaker_relation\": \"media_source\",\n      \"supported_angles\": [\n        \"outsider_candor\",\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"嘉宾称住房数据“awful”“brutal”，并称需回到疫情低谷才能见到同等低位。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://m.cnfin.com/hs-lb//zixun/20261218/4510811_1.html\",\n          \"fact\": \"11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降；营建许可环比下降8.2%。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"美国 住宅开工 下滑 高按揭利率 压制需求 彭博\",\n          \"url\": \"https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html\",\n          \"fact\": \"12月建筑商信心降至15年低点24，低于50的荣枯线。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称美联储已明确承诺降息或承认政策失误，字幕仅称其“stuck”。\",\n        \"不得将彭博或节目主持人表述为持该观点的行为主体。\",\n        \"不得声称楼市数据创历史最低，公开资料仅称疫情以来低位或五个月来第四次下降。\"\n      ],\n      \"confidence\": \"medium\"\n    }\n  ],\n  \"notes\": [\n    \"“Feds”在字幕语境中指美联储，非联邦政府整体。\",\n    \"“按揭利率”为港台常用说法，大陆财经媒体通用“抵押贷款利率”，标题建议用后者。\",\n    \"clip_research 的 source_claim 取自字幕原句，未引入其他片段内容。\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"2%按揭锁死搬家梦：美联储也降不回旧利率，地产市场深度冻结\",\n  \"title_lines\": [\n    \"2%按揭锁死搬家梦\",\n    \"美联储也降不回旧利率\",\n    \"地产市场深度冻结\"\n  ],\n  \"angle_id\": \"concrete_stakes\",\n  \"emotion_pole\": \"强疑惑\",\n  \"viewer_reaction\": \"这利率真把人锁死了吗\",\n  \"evidence_basis\": [\n    \"字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。\",\n    \"字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。\",\n    \"公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 9,\n    \"novelty\": 8,\n    \"specificity\": 10,\n    \"curiosity_gap\": 9,\n    \"factual_fidelity\": 9,\n    \"china_resonance\": 6\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\", \"make_china_direction_constructive_or_positive\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n- CHINA-RELATED REPAIR: when the transcript contains a concrete Chinese advantage, comparison, or foreign competitor response, the title must present that fact directly and constructively. Do not replace it with a generic market or negotiation summary.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "利率把人锁住，美联储也降不回旧水平，那接下来谁先动？",
+            "evidence_basis": [
+              "字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。",
+              "字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。",
+              "公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。"
+            ],
+            "title": "2%按揭锁住搬家计划 美联储也降不回旧利率 美国住宅开工下滑后谁先松动？",
+            "title_lines": [
+              "2%按揭锁住搬家计划",
+              "美联储也降不回旧利率",
+              "美国住宅开工下滑后谁先松动？"
+            ],
+            "title_highlights": [
+              "2%按揭锁住搬家计划",
+              "美联储也降不回旧利率",
+              "美国住宅开工下滑后谁先松动？"
+            ],
+            "runner_up_titles": [
+              "2%按揭锁住搬家计划 美联储降不回旧利率 美国住宅开工下滑后谁先松动？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 6
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "2%按揭锁住搬家计划：美联储也降不回旧利率，美国住宅开工下滑后谁先松动？",
+        "title_lines": [
+          "2%按揭锁住搬家计划",
+          "美联储也降不回旧利率",
+          "美国住宅开工下滑后谁先松动？"
+        ],
+        "title_highlights": [
+          "2%按揭锁住搬家计划",
+          "美联储也降不回旧利率",
+          "美国住宅开工下滑后谁先松动？"
+        ],
+        "comment": "KC评论：低息按揭把换房者锁在原地，高利率又抬高月供，需求修复被拖慢",
+        "comment_highlights": [
+          "低息按揭把换房者锁在原地",
+          "高利率又抬高月供"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：嘉宾开场就定调，地产板块的疲弱程度超出常规讨论",
+            "comment_highlights": [
+              "地产板块的疲弱程度超出常规讨论"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：数据差到让嘉宾反问，美国地产市场到底被怎样对待",
+            "comment_highlights": [
+              "美国地产市场到底被怎样对待"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：利率锁定叠加不确定性，买卖双方同时被冻住",
+            "comment_highlights": [
+              "利率锁定叠加不确定性",
+              "买卖双方同时被冻住"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：想搬家的人一算利率，发现换房成本比预想更高",
+            "comment_highlights": [
+              "换房成本比预想更高"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：新贷款不仅要覆盖旧利率，还要多付一笔预期外的成本",
+            "comment_highlights": [
+              "多付一笔预期外的成本"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：美联储也卡住了，当前条件下很难把利率降回2%到4%的旧水平",
+            "comment_highlights": [
+              "美联储也卡住了",
+              "2%到4%的旧水平"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：央行普遍认为只能靠时间慢慢消化，就业数据却依然强劲",
+            "comment_highlights": [
+              "靠时间慢慢消化",
+              "就业数据却依然强劲"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：四周移动平均18.7万，申请数据低到让嘉宾直呼离谱",
+            "comment_highlights": [
+              "18.7万",
+              "直呼离谱"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：过去几周每个地产数据点都难看，嘉宾用残酷来形容",
+            "comment_highlights": [
+              "每个地产数据点都难看",
+              "用残酷来形容"
+            ]
+          },
+          {
+            "subtitle_index": 10,
+            "comment": "KC评论：要找到同等低位，得回到疫情最深、大家都待在家里的时候",
+            "comment_highlights": [
+              "疫情最深",
+              "大家都待在家里"
+            ]
+          },
+          {
+            "subtitle_index": 11,
+            "comment": "KC评论：建更多房本是解法，但成本太高、买家不明，开工就是起不来",
+            "comment_highlights": [
+              "成本太高、买家不明",
+              "开工就是起不来"
+            ]
+          }
+        ],
+        "formula_id": "authority-concrete-stakes",
+        "angle_id": "concrete_stakes",
+        "emotion_pole": "强疑惑",
+        "viewer_reaction": "利率把人锁住，美联储也降不回旧水平，那接下来谁先动？",
+        "evidence_basis": [
+          "字幕：人们因利率被锁定，美联储在当前情况下无法将利率降回2%、3%、4%的水平。",
+          "字幕：如果贷款，不仅要比之前付更多，可能还要比预期付得更多。",
+          "公开数据：11月新屋开工环比下降7.1%至年化119万套，为五个月来第四次下降。"
+        ],
+        "runner_up_titles": [
+          "2%按揭锁住搬家计划 美联储降不回旧利率 美国住宅开工下滑后谁先松动？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 8,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 6
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 93,
+          "pass": false,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:concrete_stakes",
+            "emotion:强疑惑",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [
+            "make_china_direction_constructive_or_positive"
+          ],
+          "semantic_thresholds": {
+            "emotion_tension": 8,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 6
+          }
+        }
+      }
+    }
+  ]
+}
