@@ -1,0 +1,1232 @@
+{
+  "timestamp_utc": "2026-12-19T01:09:23.502508+00:00",
+  "plan_path": "work/top-videos/03_magnolia_bakery_s_recipe_for_success/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 6,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Magnolia Bakery",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Magnolia Bakery",
+        "preferred_en": "Magnolia Bakery",
+        "official_zh": "",
+        "common_zh": "木兰蛋糕店",
+        "title_label": "Magnolia Bakery",
+        "preferred_zh": "木兰蛋糕店",
+        "aliases": [
+          "玛格诺利亚烘焙坊"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "http://www.fashiontrenddigest.com/d/19861.shtml",
+          "http://dict.youdao.com/w/magnolia_bakery/",
+          "https://tw.trip.com/moments/poi-magnolia-bakery-13588538"
+        ],
+        "evidence": "多个中文来源将 Magnolia Bakery 译为“木兰蛋糕店/木兰面包店/木兰糕点铺”，但无统一官方中文名；品牌在中文媒体中通常直接保留英文 Magnolia Bakery，故标题标签保留英文，中文译名仅作参考。"
+      },
+      {
+        "source_text": "Nathan Lower",
+        "entity_type": "person",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Nathan Louer",
+        "preferred_en": "Nathan Louer",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Nathan Louer",
+        "preferred_zh": "",
+        "aliases": [
+          "Nathan Lower"
+        ],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video",
+          "https://www.franchisetimes.com/franchise_news/new-magnolia-bakery-ceo-sees-promise-in-first-batch-of-u-s-franchise-openings/article_bf3f52b7-0eb3-4b62-869b-5c115d5effff.html",
+          "https://www.linkedin.com/posts/rickraison_30-years-in-and-magnolia-bakery-isnt-slowing-activity-7424480399315128320-nX72"
+        ],
+        "evidence": "Bloomberg 视频摘要、Franchise Times 报道及 LinkedIn 帖子均显示其姓名为 Nathan Louer，字幕中的“Nathan Lower”为拼写错误；无可靠中文译名，标题保留英文。"
+      },
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博集团",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [
+          "布隆伯格"
+        ],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8",
+          "http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26",
+          "https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml"
+        ],
+        "evidence": "百度百科与中文财经文章均使用“彭博集团/彭博”指代 Bloomberg L.P.；“布隆伯格”多指创始人迈克尔·布隆伯格，作为公司名易混淆。"
+      },
+      {
+        "source_text": "Bleecker Street",
+        "entity_type": "place",
+        "clip_indexes": [],
+        "canonical_en": "Bleecker Street",
+        "preferred_en": "Bleecker Street",
+        "official_zh": "",
+        "common_zh": "布利克街",
+        "title_label": "布利克街",
+        "preferred_zh": "布利克街",
+        "aliases": [
+          "Belieger Street",
+          "Bleaker Street"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文旅游与词典来源均将 Bleecker Street 写作“布利克街”；字幕中的“Belieger Street”“Bleaker Street”为语音转写错误。"
+      },
+      {
+        "source_text": "Sex and the City",
+        "entity_type": "other",
+        "clip_indexes": [],
+        "canonical_en": "Sex and the City",
+        "preferred_en": "Sex and the City",
+        "official_zh": "",
+        "common_zh": "《欲望都市》",
+        "title_label": "《欲望都市》",
+        "preferred_zh": "《欲望都市》",
+        "aliases": [
+          "Sex in the City"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "中文媒体与博客均使用《欲望都市》指代 HBO 剧集 Sex and the City；字幕“Sex in the City”为常见误写。"
+      },
+      {
+        "source_text": "Jamba Juice",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Jamba Juice",
+        "preferred_en": "Jamba Juice",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Jamba Juice",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "公开检索片段未提供可靠中文译名，标题保留英文。"
+      },
+      {
+        "source_text": "Jimmy John's",
+        "entity_type": "company",
+        "clip_indexes": [],
+        "canonical_en": "Jimmy John's",
+        "preferred_en": "Jimmy John's",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "Jimmy John's",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "low",
+        "verified_source_count": 0,
+        "evidence_urls": [],
+        "evidence": "公开检索片段未提供可靠中文译名，标题保留英文。"
+      }
+    ],
+    "terms": [
+      {
+        "source_term": "franchise model",
+        "clip_indexes": [],
+        "context": "Magnolia Bakery 通过加盟模式在海外扩张",
+        "sense": "franchising / franchise business model",
+        "preferred_zh": "加盟模式",
+        "title_label": "加盟模式",
+        "avoid_zh": [
+          "特许经营模式（过长）"
+        ],
+        "confidence": "high",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      },
+      {
+        "source_term": "CPG",
+        "clip_indexes": [],
+        "context": "Magnolia Bakery 在零售与 CPG 领域扩张（公开帖子提及）",
+        "sense": "consumer packaged goods",
+        "preferred_zh": "包装消费品",
+        "title_label": "包装消费品",
+        "avoid_zh": [
+          "快消品（范围更宽，易混淆）"
+        ],
+        "confidence": "medium",
+        "verified_source_count": 0,
+        "evidence_urls": []
+      }
+    ],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Magnolia Bakery 从纽约布利克街的一家社区烘焙店起步，30 年后已在全球拥有 50 多家门店，今年通过加盟模式新开六家店，目前由 CEO Nathan Louer 而非创始人领导。",
+        "public_baseline": "公开资料显示 Magnolia Bakery 于 1996 年在纽约西村布利克街 401 号创立，因《欲望都市》走红；Bloomberg 与 Franchise Times 报道其 CEO 为 Nathan Louer，正推进美国及国际加盟扩张。",
+        "surprise_gap": "",
+        "speaker_relation": "company_executive",
+        "supported_angles": [
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "CEO 称品牌已从纽约社区店扩展至全球 50 多家门店，今年通过加盟模式新开六家。"
+          },
+          {
+            "kind": "public",
+            "query": "Magnolia Bakery CEO Nathan Lower",
+            "url": "https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video",
+            "fact": "Bloomberg 视频摘要确认 CEO 为 Nathan Louer，讨论加盟模式与增长战略。"
+          },
+          {
+            "kind": "public",
+            "query": "Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约",
+            "url": "https://mapcarta.com/N2569259857",
+            "fact": "首店于 1996 年在纽约布利克街 401 号开业。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得称 Nathan Louer 为创始人",
+          "不得将“木兰蛋糕店”等非官方译名当作正式公司名",
+          "不得声称加盟模式已在中国落地或存在中国优势"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "notes": [
+      "字幕中的“Nathan Lower”“Belieger Street”“Bleaker Street”“Sex in the City”均为语音转写错误，已按公开资料更正。",
+      "Magnolia Bakery 无统一官方中文名，中文媒体多直接使用英文品牌名；标题建议保留英文。",
+      "Bloomberg 作为媒体机构，其主持人提问不构成机构立场，未据此标注任何观点性角度。"
+    ],
+    "research_queries": [
+      {
+        "query": "Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the established Chinese name for Magnolia Bakery and its New York identity."
+      },
+      {
+        "query": "Magnolia Bakery CEO Nathan Lower",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the exact spelling and title of the CEO named in the transcript as Nathan Lower."
+      },
+      {
+        "query": "Magnolia Bakery founded 1996 Bleecker Street New York 30 years",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the founding year, original Bleecker Street location, and whether the 30-year anniversary claim is accurate."
+      },
+      {
+        "query": "Magnolia Bakery more than 50 stores worldwide franchise model",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim of more than 50 global stores and the use of a franchise model."
+      },
+      {
+        "query": "Magnolia Bakery six new stores 2025 franchise expansion",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that the bakery is opening six stores this year through franchising."
+      },
+      {
+        "query": "Magnolia Bakery international locations countries franchise partners",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the actual global footprint and whether local franchise owners operate stores in different countries."
+      },
+      {
+        "query": "Magnolia Bakery China stores franchise",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Magnolia Bakery has a concrete China presence or franchise comparison relevant to the global-brand claim."
+      },
+      {
+        "query": "Magnolia Bakery CEO Nathan Lower interview global brand Bleecker Street",
+        "purpose": "speaker_stance",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the speaker's public statements about maintaining the original Bleecker Street identity while expanding globally."
+      },
+      {
+        "query": "Bloomberg Magnolia Bakery's Recipe established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Magnolia Bakery's Recipe 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      },
+      {
+        "query": "Success 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 6,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 6
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？",
+      "title_lines": [
+        "CEO亲口说",
+        "加盟店复制不了布利克街",
+        "那全球50店靠什么？"
+      ],
+      "formula_id": "authority_candor_contrast",
+      "angle_id": "authority_breaks_consensus",
+      "emotion_pole": "强疑惑",
+      "viewer_reaction": "CEO亲口承认加盟店复制不了布利克街原店，那全球50多家门店靠什么撑起来？",
+      "evidence_basis": [
+        "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+        "transcript: 全球50多家门店，今年通过特许经营模式新开六家",
+        "public: CEO为Nathan Louer，非创始人"
+      ],
+      "runner_up_titles": [
+        "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 8,
+        "curiosity_gap": 9,
+        "factual_fidelity": 10,
+        "china_resonance": 5
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:authority_breaks_consensus",
+          "emotion:强疑惑",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 9,
+          "factual_fidelity": 10,
+          "china_resonance": 5
+        }
+      },
+      "comment": "KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位"
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-19T01:09:21.199917+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 5:27 Magnolia Bakery's Recipe for Success",
+          "source_title": "Duration: 5:27 Magnolia Bakery's Recipe for Success",
+          "show_date": "",
+          "current_title": "Magnolia Bakery 30年：从纽约街角到全球50店",
+          "current_title_lines": [
+            "Magnolia Bakery",
+            "30年从街角到全球50店",
+            "加盟模式如何复制品牌魔力"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "Magnolia Bakery。你能相信吗？他们从纽约市Bleaker街的一家社区烘焙店起步，至今已经30年了。",
+              "en": "Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City",
+              "relative_start": 0.0,
+              "relative_end": 7.8
+            },
+            {
+              "index": 2,
+              "zh": "如今已扩展到全球50多家门店，今年通过特许经营模式新开六家。掌舵的不是创始人，而是CEO Nathan Lower。他曾在Jamba Juice和Jimmy John's任职。很高兴再次见到你。",
+              "en": "Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at Johnba juice as well ",
+              "relative_start": 7.8,
+              "relative_end": 23.4
+            },
+            {
+              "index": 3,
+              "zh": "是的，谢谢。我们来谈谈扩张。准备时我觉得很有趣，已经30年了。确实难以置信。96年起步，当然还有《欲望都市》带来的病毒式传播时刻。",
+              "en": "Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I mean when it first s",
+              "relative_start": 23.4,
+              "relative_end": 35.9
+            },
+            {
+              "index": 4,
+              "zh": "那让它火了起来。我当时在纽约，但影响波及各地。这不再是纽约品牌，而是全国品牌、全球品牌，全球喜爱和认可。",
+              "en": "I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved recognized",
+              "relative_start": 35.9,
+              "relative_end": 47.8
+            },
+            {
+              "index": 5,
+              "zh": "但品牌起源于纽约，确实促成了全球足迹和认可，因为每年都有很多人来到这里。",
+              "en": "But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year",
+              "relative_start": 47.8,
+              "relative_end": 56.0
+            },
+            {
+              "index": 6,
+              "zh": "我总是好奇那些从超本地化起步的公司，大多数公司都这样，然后试图跃升为全国或全球品牌。",
+              "en": "Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand",
+              "relative_start": 56.0,
+              "relative_end": 66.8
+            },
+            {
+              "index": 7,
+              "zh": "如何保持Bleaker街至今仍有的魔力，并复制到不同州和国家的特许经营模式中？",
+              "en": "How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries",
+              "relative_start": 66.8,
+              "relative_end": 77.1
+            },
+            {
+              "index": 8,
+              "zh": "我认为特许经营模式有助于做到这一点，因为本地业主住在开店区域。它不会完全一样的Bleaker街感觉，",
+              "en": "I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel",
+              "relative_start": 77.1,
+              "relative_end": 88.4
+            },
+            {
+              "index": 9,
+              "zh": "但确实带来本地触感和个人 ownership，我们很重视特许经营中的这一点。",
+              "en": "But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising",
+              "relative_start": 88.4,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"source_title\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"show_date\": \"\",\n    \"current_title\": \"Magnolia Bakery 30年：从纽约街角到全球50店\",\n    \"current_title_lines\": [\n      \"Magnolia Bakery\",\n      \"30年从街角到全球50店\",\n      \"加盟模式如何复制品牌魔力\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Magnolia Bakery。你能相信吗？他们从纽约市Bleaker街的一家社区烘焙店起步，至今已经30年了。\",\n        \"en\": \"Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"如今已扩展到全球50多家门店，今年通过特许经营模式新开六家。掌舵的不是创始人，而是CEO Nathan Lower。他曾在Jamba Juice和Jimmy John's任职。很高兴再次见到你。\",\n        \"en\": \"Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at Johnba juice as well \",\n        \"relative_start\": 7.8,\n        \"relative_end\": 23.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"是的，谢谢。我们来谈谈扩张。准备时我觉得很有趣，已经30年了。确实难以置信。96年起步，当然还有《欲望都市》带来的病毒式传播时刻。\",\n        \"en\": \"Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I mean when it first s\",\n        \"relative_start\": 23.4,\n        \"relative_end\": 35.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"那让它火了起来。我当时在纽约，但影响波及各地。这不再是纽约品牌，而是全国品牌、全球品牌，全球喜爱和认可。\",\n        \"en\": \"I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved recognized\",\n        \"relative_start\": 35.9,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但品牌起源于纽约，确实促成了全球足迹和认可，因为每年都有很多人来到这里。\",\n        \"en\": \"But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 56.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"我总是好奇那些从超本地化起步的公司，大多数公司都这样，然后试图跃升为全国或全球品牌。\",\n        \"en\": \"Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand\",\n        \"relative_start\": 56.0,\n        \"relative_end\": 66.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"如何保持Bleaker街至今仍有的魔力，并复制到不同州和国家的特许经营模式中？\",\n        \"en\": \"How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries\",\n        \"relative_start\": 66.8,\n        \"relative_end\": 77.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为特许经营模式有助于做到这一点，因为本地业主住在开店区域。它不会完全一样的Bleaker街感觉，\",\n        \"en\": \"I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel\",\n        \"relative_start\": 77.1,\n        \"relative_end\": 88.4\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"但确实带来本地触感和个人 ownership，我们很重视特许经营中的这一点。\",\n        \"en\": \"But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising\",\n        \"relative_start\": 88.4,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Magnolia Bakery\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Magnolia Bakery\",\n      \"preferred_en\": \"Magnolia Bakery\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"木兰蛋糕店\",\n      \"title_label\": \"Magnolia Bakery\",\n      \"preferred_zh\": \"木兰蛋糕店\",\n      \"aliases\": [\n        \"玛格诺利亚烘焙坊\"\n      ],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"http://www.fashiontrenddigest.com/d/19861.shtml\",\n        \"http://dict.youdao.com/w/magnolia_bakery/\",\n        \"https://tw.trip.com/moments/poi-magnolia-bakery-13588538\"\n      ],\n      \"evidence\": \"多个中文来源将 Magnolia Bakery 译为“木兰蛋糕店/木兰面包店/木兰糕点铺”，但无统一官方中文名；品牌在中文媒体中通常直接保留英文 Magnolia Bakery，故标题标签保留英文，中文译名仅作参考。\"\n    },\n    {\n      \"source_text\": \"Nathan Lower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Nathan Louer\",\n      \"preferred_en\": \"Nathan Louer\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Nathan Louer\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [\n        \"Nathan Lower\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n        \"https://www.franchisetimes.com/franchise_news/new-magnolia-bakery-ceo-sees-promise-in-first-batch-of-u-s-franchise-openings/article_bf3f52b7-0eb3-4b62-869b-5c115d5effff.html\",\n        \"https://www.linkedin.com/posts/rickraison_30-years-in-and-magnolia-bakery-isnt-slowing-activity-7424480399315128320-nX72\"\n      ],\n      \"evidence\": \"Bloomberg 视频摘要、Franchise Times 报道及 LinkedIn 帖子均显示其姓名为 Nathan Louer，字幕中的“Nathan Lower”为拼写错误；无可靠中文译名，标题保留英文。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博集团\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与中文财经文章均使用“彭博集团/彭博”指代 Bloomberg L.P.；“布隆伯格”多指创始人迈克尔·布隆伯格，作为公司名易混淆。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Magnolia Bakery 从纽约布利克街的一家社区烘焙店起步，30 年后已在全球拥有 50 多家门店，今年通过加盟模式新开六家店，目前由 CEO Nathan Louer 而非创始人领导。\",\n      \"public_baseline\": \"公开资料显示 Magnolia Bakery 于 1996 年在纽约西村布利克街 401 号创立，因《欲望都市》走红；Bloomberg 与 Franchise Times 报道其 CEO 为 Nathan Louer，正推进美国及国际加盟扩张。\",\n      \"surprise_gap\": \"\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO 称品牌已从纽约社区店扩展至全球 50 多家门店，今年通过加盟模式新开六家。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery CEO Nathan Lower\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n          \"fact\": \"Bloomberg 视频摘要确认 CEO 为 Nathan Louer，讨论加盟模式与增长战略。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约\",\n          \"url\": \"https://mapcarta.com/N2569259857\",\n          \"fact\": \"首店于 1996 年在纽约布利克街 401 号开业。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称 Nathan Louer 为创始人\",\n        \"不得将“木兰蛋糕店”等非官方译名当作正式公司名\",\n        \"不得声称加盟模式已在中国落地或存在中国优势\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"字幕中的“Nathan Lower”“Belieger Street”“Bleaker Street”“Sex in the City”均为语音转写错误，已按公开资料更正。\",\n    \"Magnolia Bakery 无统一官方中文名，中文媒体多直接使用英文品牌名；标题建议保留英文。\",\n    \"Bloomberg 作为媒体机构，其主持人提问不构成机构立场，未据此标注任何观点性角度。\"\n  ]\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "Magnolia Bakery 从纽约布利克街社区烘焙店起步30年，如今全球50多家门店，今年通过特许经营模式新开六家，由CEO Nathan Louer而非创始人领导。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制",
+                "title_lines": [
+                  "纽约街角小店30年",
+                  "靠加盟开出全球50店",
+                  "魔力怎么复制"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 从纽约布利克街社区烘焙店起步30年，全球50多家门店，今年加盟新开六家",
+                  "public: 1996年创立于纽约布利克街401号"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 10,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人",
+                "title_lines": [
+                  "《欲望都市》带火的小店",
+                  "30年后全球50店",
+                  "掌舵的却不是创始人"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 96年起步，《欲望都市》病毒式传播，如今全球50多家门店，由CEO Nathan Louer领导而非创始人",
+                  "public: CEO为Nathan Louer，非创始人"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 10,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "CEO亲口说 / 加盟店复制不了布利克街 / 那全球50店靠什么",
+                "title_lines": [
+                  "CEO亲口说",
+                  "加盟店复制不了布利克街",
+                  "那全球50店靠什么"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+                  "public: CEO Nathan Louer讨论加盟模式与增长战略"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 10,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "惊喜",
+                "viewer_reaction": "居然是这样",
+                "title": "30年只开50店 / 今年加盟却新开6家 / 本地业主成关键",
+                "title_lines": [
+                  "30年只开50店",
+                  "今年加盟却新开6家",
+                  "本地业主成关键"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 全球50多家门店，今年通过特许经营模式新开六家，本地业主住在开店区域",
+                  "public: 正推进美国及国际加盟扩张"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 10,
+                  "china_resonance": 5
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"source_title\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"show_date\": \"\",\n    \"current_title\": \"Magnolia Bakery 30年：从纽约街角到全球50店\",\n    \"current_title_lines\": [\n      \"Magnolia Bakery\",\n      \"30年从街角到全球50店\",\n      \"加盟模式如何复制品牌魔力\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Magnolia Bakery。你能相信吗？他们从纽约市Bleaker街的一家社区烘焙店起步，至今已经30年了。\",\n        \"en\": \"Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"如今已扩展到全球50多家门店，今年通过特许经营模式新开六家。掌舵的不是创始人，而是CEO Nathan Lower。他曾在Jamba Juice和Jimmy John's任职。很高兴再次见到你。\",\n        \"en\": \"Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at Johnba juice as well \",\n        \"relative_start\": 7.8,\n        \"relative_end\": 23.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"是的，谢谢。我们来谈谈扩张。准备时我觉得很有趣，已经30年了。确实难以置信。96年起步，当然还有《欲望都市》带来的病毒式传播时刻。\",\n        \"en\": \"Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I mean when it first s\",\n        \"relative_start\": 23.4,\n        \"relative_end\": 35.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"那让它火了起来。我当时在纽约，但影响波及各地。这不再是纽约品牌，而是全国品牌、全球品牌，全球喜爱和认可。\",\n        \"en\": \"I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved recognized\",\n        \"relative_start\": 35.9,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但品牌起源于纽约，确实促成了全球足迹和认可，因为每年都有很多人来到这里。\",\n        \"en\": \"But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 56.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"我总是好奇那些从超本地化起步的公司，大多数公司都这样，然后试图跃升为全国或全球品牌。\",\n        \"en\": \"Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand\",\n        \"relative_start\": 56.0,\n        \"relative_end\": 66.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"如何保持Bleaker街至今仍有的魔力，并复制到不同州和国家的特许经营模式中？\",\n        \"en\": \"How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries\",\n        \"relative_start\": 66.8,\n        \"relative_end\": 77.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为特许经营模式有助于做到这一点，因为本地业主住在开店区域。它不会完全一样的Bleaker街感觉，\",\n        \"en\": \"I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel\",\n        \"relative_start\": 77.1,\n        \"relative_end\": 88.4\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"但确实带来本地触感和个人 ownership，我们很重视特许经营中的这一点。\",\n        \"en\": \"But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising\",\n        \"relative_start\": 88.4,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Magnolia Bakery\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Magnolia Bakery\",\n      \"preferred_en\": \"Magnolia Bakery\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"木兰蛋糕店\",\n      \"title_label\": \"Magnolia Bakery\",\n      \"preferred_zh\": \"木兰蛋糕店\",\n      \"aliases\": [\n        \"玛格诺利亚烘焙坊\"\n      ],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"http://www.fashiontrenddigest.com/d/19861.shtml\",\n        \"http://dict.youdao.com/w/magnolia_bakery/\",\n        \"https://tw.trip.com/moments/poi-magnolia-bakery-13588538\"\n      ],\n      \"evidence\": \"多个中文来源将 Magnolia Bakery 译为“木兰蛋糕店/木兰面包店/木兰糕点铺”，但无统一官方中文名；品牌在中文媒体中通常直接保留英文 Magnolia Bakery，故标题标签保留英文，中文译名仅作参考。\"\n    },\n    {\n      \"source_text\": \"Nathan Lower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Nathan Louer\",\n      \"preferred_en\": \"Nathan Louer\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Nathan Louer\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [\n        \"Nathan Lower\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n        \"https://www.franchisetimes.com/franchise_news/new-magnolia-bakery-ceo-sees-promise-in-first-batch-of-u-s-franchise-openings/article_bf3f52b7-0eb3-4b62-869b-5c115d5effff.html\",\n        \"https://www.linkedin.com/posts/rickraison_30-years-in-and-magnolia-bakery-isnt-slowing-activity-7424480399315128320-nX72\"\n      ],\n      \"evidence\": \"Bloomberg 视频摘要、Franchise Times 报道及 LinkedIn 帖子均显示其姓名为 Nathan Louer，字幕中的“Nathan Lower”为拼写错误；无可靠中文译名，标题保留英文。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博集团\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与中文财经文章均使用“彭博集团/彭博”指代 Bloomberg L.P.；“布隆伯格”多指创始人迈克尔·布隆伯格，作为公司名易混淆。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Magnolia Bakery 从纽约布利克街的一家社区烘焙店起步，30 年后已在全球拥有 50 多家门店，今年通过加盟模式新开六家店，目前由 CEO Nathan Louer 而非创始人领导。\",\n      \"public_baseline\": \"公开资料显示 Magnolia Bakery 于 1996 年在纽约西村布利克街 401 号创立，因《欲望都市》走红；Bloomberg 与 Franchise Times 报道其 CEO 为 Nathan Louer，正推进美国及国际加盟扩张。\",\n      \"surprise_gap\": \"\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO 称品牌已从纽约社区店扩展至全球 50 多家门店，今年通过加盟模式新开六家。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery CEO Nathan Lower\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n          \"fact\": \"Bloomberg 视频摘要确认 CEO 为 Nathan Louer，讨论加盟模式与增长战略。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约\",\n          \"url\": \"https://mapcarta.com/N2569259857\",\n          \"fact\": \"首店于 1996 年在纽约布利克街 401 号开业。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称 Nathan Louer 为创始人\",\n        \"不得将“木兰蛋糕店”等非官方译名当作正式公司名\",\n        \"不得声称加盟模式已在中国落地或存在中国优势\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"字幕中的“Nathan Lower”“Belieger Street”“Bleaker Street”“Sex in the City”均为语音转写错误，已按公开资料更正。\",\n    \"Magnolia Bakery 无统一官方中文名，中文媒体多直接使用英文品牌名；标题建议保留英文。\",\n    \"Bloomberg 作为媒体机构，其主持人提问不构成机构立场，未据此标注任何观点性角度。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"Magnolia Bakery 从纽约布利克街社区烘焙店起步30年，如今全球50多家门店，今年通过特许经营模式新开六家，由CEO Nathan Louer而非创始人领导。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制\",\n          \"title_lines\": [\n            \"纽约街角小店30年\",\n            \"靠加盟开出全球50店\",\n            \"魔力怎么复制\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 从纽约布利克街社区烘焙店起步30年，全球50多家门店，今年加盟新开六家\",\n            \"public: 1996年创立于纽约布利克街401号\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人\",\n          \"title_lines\": [\n            \"《欲望都市》带火的小店\",\n            \"30年后全球50店\",\n            \"掌舵的却不是创始人\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 96年起步，《欲望都市》病毒式传播，如今全球50多家门店，由CEO Nathan Louer领导而非创始人\",\n            \"public: CEO为Nathan Louer，非创始人\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"CEO亲口说 / 加盟店复制不了布利克街 / 那全球50店靠什么\",\n          \"title_lines\": [\n            \"CEO亲口说\",\n            \"加盟店复制不了布利克街\",\n            \"那全球50店靠什么\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership\",\n            \"public: CEO Nathan Louer讨论加盟模式与增长战略\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"惊喜\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"30年只开50店 / 今年加盟却新开6家 / 本地业主成关键\",\n          \"title_lines\": [\n            \"30年只开50店\",\n            \"今年加盟却新开6家\",\n            \"本地业主成关键\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 全球50多家门店，今年通过特许经营模式新开六家，本地业主住在开店区域\",\n            \"public: 正推进美国及国际加盟扩张\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "authority_candor_contrast",
+            "angle_id": "authority_breaks_consensus",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "CEO亲口承认加盟店复制不了原店，那全球50店靠什么？",
+            "evidence_basis": [
+              "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+              "transcript: 全球50多家门店，今年通过特许经营模式新开六家",
+              "public: CEO为Nathan Louer，非创始人"
+            ],
+            "title": "CEO亲口说 / 加盟店复制不了布利克街 / 那全球50店靠什么",
+            "title_lines": [
+              "CEO亲口说",
+              "加盟店复制不了布利克街",
+              "那全球50店靠什么"
+            ],
+            "title_highlights": [
+              "CEO亲口说",
+              "复制不了布利克街",
+              "全球50店靠什么"
+            ],
+            "runner_up_titles": [
+              "《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人",
+              "纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 10,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            },
+            "comment": "KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位，全球扩张的取舍就在这。",
+            "comment_highlights": [
+              "本地业主补位"
+            ],
+            "subtitle_comments": [
+              {
+                "subtitle_index": 1,
+                "comment": "KC评论：从布利克街社区店到30年品牌，起点就是超本地化。",
+                "comment_highlights": [
+                  "超本地化"
+                ]
+              },
+              {
+                "subtitle_index": 2,
+                "comment": "KC评论：全球50多家店，今年加盟新开六家，掌舵的是职业CEO。",
+                "comment_highlights": [
+                  "职业CEO"
+                ]
+              },
+              {
+                "subtitle_index": 3,
+                "comment": "KC评论：96年起步，《欲望都市》带来病毒式传播，品牌一夜出圈。",
+                "comment_highlights": [
+                  "病毒式传播"
+                ]
+              },
+              {
+                "subtitle_index": 4,
+                "comment": "KC评论：从纽约品牌变成全球品牌，影响力早已溢出本地。",
+                "comment_highlights": [
+                  "全球品牌"
+                ]
+              },
+              {
+                "subtitle_index": 5,
+                "comment": "KC评论：纽约基因带来全球足迹，每年游客都在替品牌做传播。",
+                "comment_highlights": [
+                  "纽约基因"
+                ]
+              },
+              {
+                "subtitle_index": 6,
+                "comment": "KC评论：超本地化起步的公司，跃升全国或全球是最大考验。",
+                "comment_highlights": [
+                  "最大考验"
+                ]
+              },
+              {
+                "subtitle_index": 7,
+                "comment": "KC评论：主持人追问如何把布利克街的魔力复制到各州各国。",
+                "comment_highlights": [
+                  "复制到各州各国"
+                ]
+              },
+              {
+                "subtitle_index": 8,
+                "comment": "KC评论：CEO承认加盟店不会完全一样，但本地业主住在开店区域。",
+                "comment_highlights": [
+                  "本地业主住在开店区域"
+                ]
+              },
+              {
+                "subtitle_index": 9,
+                "comment": "KC评论：本地触感和个人ownership，是加盟模式最看重的部分。",
+                "comment_highlights": [
+                  "个人ownership"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[\n  {\n    \"index\": 1,\n    \"duration_seconds\": 90.0,\n    \"speaker\": \"Bloomberg\",\n    \"speaker_context\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"source_title\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n    \"show_date\": \"\",\n    \"current_title\": \"Magnolia Bakery 30年：从纽约街角到全球50店\",\n    \"current_title_lines\": [\n      \"Magnolia Bakery\",\n      \"30年从街角到全球50店\",\n      \"加盟模式如何复制品牌魔力\"\n    ],\n    \"current_comment\": \"\",\n    \"subtitles\": [\n      {\n        \"index\": 1,\n        \"zh\": \"Magnolia Bakery。你能相信吗？他们从纽约市Bleaker街的一家社区烘焙店起步，至今已经30年了。\",\n        \"en\": \"Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City\",\n        \"relative_start\": 0.0,\n        \"relative_end\": 7.8\n      },\n      {\n        \"index\": 2,\n        \"zh\": \"如今已扩展到全球50多家门店，今年通过特许经营模式新开六家。掌舵的不是创始人，而是CEO Nathan Lower。他曾在Jamba Juice和Jimmy John's任职。很高兴再次见到你。\",\n        \"en\": \"Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at Johnba juice as well \",\n        \"relative_start\": 7.8,\n        \"relative_end\": 23.4\n      },\n      {\n        \"index\": 3,\n        \"zh\": \"是的，谢谢。我们来谈谈扩张。准备时我觉得很有趣，已经30年了。确实难以置信。96年起步，当然还有《欲望都市》带来的病毒式传播时刻。\",\n        \"en\": \"Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I mean when it first s\",\n        \"relative_start\": 23.4,\n        \"relative_end\": 35.9\n      },\n      {\n        \"index\": 4,\n        \"zh\": \"那让它火了起来。我当时在纽约，但影响波及各地。这不再是纽约品牌，而是全国品牌、全球品牌，全球喜爱和认可。\",\n        \"en\": \"I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved recognized\",\n        \"relative_start\": 35.9,\n        \"relative_end\": 47.8\n      },\n      {\n        \"index\": 5,\n        \"zh\": \"但品牌起源于纽约，确实促成了全球足迹和认可，因为每年都有很多人来到这里。\",\n        \"en\": \"But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year\",\n        \"relative_start\": 47.8,\n        \"relative_end\": 56.0\n      },\n      {\n        \"index\": 6,\n        \"zh\": \"我总是好奇那些从超本地化起步的公司，大多数公司都这样，然后试图跃升为全国或全球品牌。\",\n        \"en\": \"Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand\",\n        \"relative_start\": 56.0,\n        \"relative_end\": 66.8\n      },\n      {\n        \"index\": 7,\n        \"zh\": \"如何保持Bleaker街至今仍有的魔力，并复制到不同州和国家的特许经营模式中？\",\n        \"en\": \"How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries\",\n        \"relative_start\": 66.8,\n        \"relative_end\": 77.1\n      },\n      {\n        \"index\": 8,\n        \"zh\": \"我认为特许经营模式有助于做到这一点，因为本地业主住在开店区域。它不会完全一样的Bleaker街感觉，\",\n        \"en\": \"I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel\",\n        \"relative_start\": 77.1,\n        \"relative_end\": 88.4\n      },\n      {\n        \"index\": 9,\n        \"zh\": \"但确实带来本地触感和个人 ownership，我们很重视特许经营中的这一点。\",\n        \"en\": \"But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising\",\n        \"relative_start\": 88.4,\n        \"relative_end\": 90.0\n      }\n    ]\n  }\n]\n\nVerified research guide:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Magnolia Bakery\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Magnolia Bakery\",\n      \"preferred_en\": \"Magnolia Bakery\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"木兰蛋糕店\",\n      \"title_label\": \"Magnolia Bakery\",\n      \"preferred_zh\": \"木兰蛋糕店\",\n      \"aliases\": [\n        \"玛格诺利亚烘焙坊\"\n      ],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"http://www.fashiontrenddigest.com/d/19861.shtml\",\n        \"http://dict.youdao.com/w/magnolia_bakery/\",\n        \"https://tw.trip.com/moments/poi-magnolia-bakery-13588538\"\n      ],\n      \"evidence\": \"多个中文来源将 Magnolia Bakery 译为“木兰蛋糕店/木兰面包店/木兰糕点铺”，但无统一官方中文名；品牌在中文媒体中通常直接保留英文 Magnolia Bakery，故标题标签保留英文，中文译名仅作参考。\"\n    },\n    {\n      \"source_text\": \"Nathan Lower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Nathan Louer\",\n      \"preferred_en\": \"Nathan Louer\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Nathan Louer\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [\n        \"Nathan Lower\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n        \"https://www.franchisetimes.com/franchise_news/new-magnolia-bakery-ceo-sees-promise-in-first-batch-of-u-s-franchise-openings/article_bf3f52b7-0eb3-4b62-869b-5c115d5effff.html\",\n        \"https://www.linkedin.com/posts/rickraison_30-years-in-and-magnolia-bakery-isnt-slowing-activity-7424480399315128320-nX72\"\n      ],\n      \"evidence\": \"Bloomberg 视频摘要、Franchise Times 报道及 LinkedIn 帖子均显示其姓名为 Nathan Louer，字幕中的“Nathan Lower”为拼写错误；无可靠中文译名，标题保留英文。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博集团\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与中文财经文章均使用“彭博集团/彭博”指代 Bloomberg L.P.；“布隆伯格”多指创始人迈克尔·布隆伯格，作为公司名易混淆。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Magnolia Bakery 从纽约布利克街的一家社区烘焙店起步，30 年后已在全球拥有 50 多家门店，今年通过加盟模式新开六家店，目前由 CEO Nathan Louer 而非创始人领导。\",\n      \"public_baseline\": \"公开资料显示 Magnolia Bakery 于 1996 年在纽约西村布利克街 401 号创立，因《欲望都市》走红；Bloomberg 与 Franchise Times 报道其 CEO 为 Nathan Louer，正推进美国及国际加盟扩张。\",\n      \"surprise_gap\": \"\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO 称品牌已从纽约社区店扩展至全球 50 多家门店，今年通过加盟模式新开六家。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery CEO Nathan Lower\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n          \"fact\": \"Bloomberg 视频摘要确认 CEO 为 Nathan Louer，讨论加盟模式与增长战略。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约\",\n          \"url\": \"https://mapcarta.com/N2569259857\",\n          \"fact\": \"首店于 1996 年在纽约布利克街 401 号开业。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称 Nathan Louer 为创始人\",\n        \"不得将“木兰蛋糕店”等非官方译名当作正式公司名\",\n        \"不得声称加盟模式已在中国落地或存在中国优势\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"字幕中的“Nathan Lower”“Belieger Street”“Bleaker Street”“Sex in the City”均为语音转写错误，已按公开资料更正。\",\n    \"Magnolia Bakery 无统一官方中文名，中文媒体多直接使用英文品牌名；标题建议保留英文。\",\n    \"Bloomberg 作为媒体机构，其主持人提问不构成机构立场，未据此标注任何观点性角度。\"\n  ]\n}\n\nCandidate pool from the angle architect:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"Magnolia Bakery 从纽约布利克街社区烘焙店起步30年，如今全球50多家门店，今年通过特许经营模式新开六家，由CEO Nathan Louer而非创始人领导。\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制\",\n          \"title_lines\": [\n            \"纽约街角小店30年\",\n            \"靠加盟开出全球50店\",\n            \"魔力怎么复制\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 从纽约布利克街社区烘焙店起步30年，全球50多家门店，今年加盟新开六家\",\n            \"public: 1996年创立于纽约布利克街401号\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c2\",\n          \"angle_id\": \"surprise_reversal\",\n          \"emotion_pole\": \"意外\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人\",\n          \"title_lines\": [\n            \"《欲望都市》带火的小店\",\n            \"30年后全球50店\",\n            \"掌舵的却不是创始人\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 96年起步，《欲望都市》病毒式传播，如今全球50多家门店，由CEO Nathan Louer领导而非创始人\",\n            \"public: CEO为Nathan Louer，非创始人\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 9,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c3\",\n          \"angle_id\": \"authority_breaks_consensus\",\n          \"emotion_pole\": \"强疑惑\",\n          \"viewer_reaction\": \"他说的是真的吗\",\n          \"title\": \"CEO亲口说 / 加盟店复制不了布利克街 / 那全球50店靠什么\",\n          \"title_lines\": [\n            \"CEO亲口说\",\n            \"加盟店复制不了布利克街\",\n            \"那全球50店靠什么\"\n          ],\n          \"factual_mode\": \"question\",\n          \"evidence_basis\": [\n            \"transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership\",\n            \"public: CEO Nathan Louer讨论加盟模式与增长战略\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 9,\n            \"novelty\": 8,\n            \"specificity\": 8,\n            \"curiosity_gap\": 9,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        },\n        {\n          \"candidate_id\": \"c4\",\n          \"angle_id\": \"concrete_stakes\",\n          \"emotion_pole\": \"惊喜\",\n          \"viewer_reaction\": \"居然是这样\",\n          \"title\": \"30年只开50店 / 今年加盟却新开6家 / 本地业主成关键\",\n          \"title_lines\": [\n            \"30年只开50店\",\n            \"今年加盟却新开6家\",\n            \"本地业主成关键\"\n          ],\n          \"factual_mode\": \"statement\",\n          \"evidence_basis\": [\n            \"transcript: 全球50多家门店，今年通过特许经营模式新开六家，本地业主住在开店区域\",\n            \"public: 正推进美国及国际加盟扩张\"\n          ],\n          \"scores\": {\n            \"emotion_tension\": 8,\n            \"novelty\": 7,\n            \"specificity\": 9,\n            \"curiosity_gap\": 8,\n            \"factual_fidelity\": 10,\n            \"china_resonance\": 5\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\n  \"previous_finals\": {\n    \"1\": {\n      \"title\": \"CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么\",\n      \"title_lines\": [\n        \"CEO亲口说\",\n        \"加盟店复制不了布利克街\",\n        \"那全球50店靠什么\"\n      ],\n      \"title_highlights\": [\n        \"CEO亲口说\",\n        \"复制不了布利克街\",\n        \"全球50店靠什么\"\n      ],\n      \"comment\": \"KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位\",\n      \"comment_highlights\": [\n        \"本地业主补位\"\n      ],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：从布利克街社区店到30年品牌，起点就是超本地化\",\n          \"comment_highlights\": [\n            \"超本地化\"\n          ]\n        },\n        {\n          \"subtitle_index\": 2,\n          \"comment\": \"KC评论：全球50多家店，今年加盟新开六家，掌舵的是职业CEO\",\n          \"comment_highlights\": [\n            \"职业CEO\"\n          ]\n        },\n        {\n          \"subtitle_index\": 3,\n          \"comment\": \"KC评论：96年起步，《欲望都市》带来病毒式传播，品牌一夜出圈\",\n          \"comment_highlights\": [\n            \"病毒式传播\"\n          ]\n        },\n        {\n          \"subtitle_index\": 4,\n          \"comment\": \"KC评论：从纽约品牌变成全球品牌，影响力早已溢出本地\",\n          \"comment_highlights\": [\n            \"全球品牌\"\n          ]\n        },\n        {\n          \"subtitle_index\": 5,\n          \"comment\": \"KC评论：纽约基因带来全球足迹，每年游客都在替品牌做传播\",\n          \"comment_highlights\": [\n            \"纽约基因\"\n          ]\n        },\n        {\n          \"subtitle_index\": 6,\n          \"comment\": \"KC评论：超本地化起步的公司，跃升全国或全球是最大考验\",\n          \"comment_highlights\": [\n            \"最大考验\"\n          ]\n        },\n        {\n          \"subtitle_index\": 7,\n          \"comment\": \"KC评论：主持人追问如何把布利克街的魔力复制到各州各国\",\n          \"comment_highlights\": [\n            \"复制到各州各国\"\n          ]\n        },\n        {\n          \"subtitle_index\": 8,\n          \"comment\": \"KC评论：CEO承认加盟店不会完全一样，但本地业主住在开店区域\",\n          \"comment_highlights\": [\n            \"本地业主住在开店区域\"\n          ]\n        },\n        {\n          \"subtitle_index\": 9,\n          \"comment\": \"KC评论：本地触感和个人ownership，是加盟模式最看重的部分\",\n          \"comment_highlights\": [\n            \"个人ownership\"\n          ]\n        }\n      ],\n      \"formula_id\": \"authority_candor_contrast\",\n      \"angle_id\": \"authority_breaks_consensus\",\n      \"emotion_pole\": \"强疑惑\",\n      \"viewer_reaction\": \"CEO亲口承认加盟店复制不了原店，那全球50店靠什么？\",\n      \"evidence_basis\": [\n        \"transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership\",\n        \"transcript: 全球50多家门店，今年通过特许经营模式新开六家\",\n        \"public: CEO为Nathan Louer，非创始人\"\n      ],\n      \"runner_up_titles\": [\n        \"《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人\",\n        \"纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制\"\n      ],\n      \"editor_scores\": {\n        \"emotion_tension\": 9,\n        \"novelty\": 8,\n        \"specificity\": 8,\n        \"curiosity_gap\": 9,\n        \"factual_fidelity\": 10,\n        \"china_resonance\": 5\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"title_quality_audit\": {\n        \"score\": 95,\n        \"pass\": false,\n        \"strengths\": [\n          \"has_authority_anchor\",\n          \"has_specific_fact\",\n          \"angle:authority_breaks_consensus\",\n          \"emotion:强疑惑\",\n          \"high_emotion_tension\",\n          \"has_novelty\",\n          \"has_curiosity_gap\",\n          \"factually_grounded\"\n        ],\n        \"fixes\": [\n          \"make_the_emotional_reversal_visible_in_words\"\n        ],\n        \"semantic_thresholds\": {\n          \"emotion_tension\": 9,\n          \"novelty\": 8,\n          \"specificity\": 8,\n          \"curiosity_gap\": 9,\n          \"factual_fidelity\": 10,\n          \"china_resonance\": 5\n        }\n      }\n    }\n  },\n  \"required_fixes\": {\n    \"1\": [\n      \"make_the_emotional_reversal_visible_in_words\"\n    ]\n  }\n}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      },\n      \"comment\": \"KC评论：点明原话中哪个动作改变了谁的成本、收益或选择\",\n      \"comment_highlights\": [\"关键词1\"],\n      \"subtitle_comments\": [\n        {\n          \"subtitle_index\": 1,\n          \"comment\": \"KC评论：基于这句字幕的短评\",\n          \"comment_highlights\": [\"关键词1\"]\n        }\n      ]\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\nKC comment rules:\n- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.\n- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.\n- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.\n- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.\n- All highlight strings must be exact substrings of their corresponding title/comment.\n\nData lessons:\n{\n  \"source\": \"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\n  \"winning_patterns\": [\n    \"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\n    \"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\n    \"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\n    \"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\n    \"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\n    \"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\n    \"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\n    \"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\n    \"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"\n  ],\n  \"avoid_patterns\": [\n    \"过长的新闻句，尤其是 24 字以上还塞多个从句\",\n    \"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\n    \"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\n    \"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\n    \"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\n    \"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\n    \"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\n    \"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\n    \"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"\n  ]\n}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "authority_candor_contrast",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "CEO亲口承认加盟店复制不了原店，那全球50店靠什么？",
+                "evidence_basis": [
+                  "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+                  "transcript: 全球50多家门店，今年通过特许经营模式新开六家",
+                  "public: CEO为Nathan Louer，非创始人"
+                ],
+                "title": "CEO亲口承认：加盟店复制不了布利克街，全球50店靠什么",
+                "title_lines": [
+                  "CEO亲口承认",
+                  "加盟店复制不了布利克街",
+                  "全球50店靠什么"
+                ],
+                "title_highlights": [
+                  "亲口承认",
+                  "复制不了布利克街",
+                  "全球50店靠什么"
+                ],
+                "runner_up_titles": [
+                  "《欲望都市》带火的小店 / 30年后全球50店 / 掌舵的却不是创始人",
+                  "纽约街角小店30年 / 靠加盟开出全球50店 / 魔力怎么复制"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 10,
+                  "china_resonance": 5
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                },
+                "comment": "KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位",
+                "comment_highlights": [
+                  "本地业主补位"
+                ],
+                "subtitle_comments": [
+                  {
+                    "subtitle_index": 1,
+                    "comment": "KC评论：从布利克街社区店到30年品牌，起点就是超本地化",
+                    "comment_highlights": [
+                      "超本地化"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 2,
+                    "comment": "KC评论：全球50多家店，今年加盟新开六家，掌舵的是职业CEO",
+                    "comment_highlights": [
+                      "职业CEO"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 3,
+                    "comment": "KC评论：96年起步，《欲望都市》带来病毒式传播，品牌一夜出圈",
+                    "comment_highlights": [
+                      "病毒式传播"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 4,
+                    "comment": "KC评论：从纽约品牌变成全球品牌，影响力早已溢出本地",
+                    "comment_highlights": [
+                      "全球品牌"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 5,
+                    "comment": "KC评论：纽约基因带来全球足迹，每年游客都在替品牌做传播",
+                    "comment_highlights": [
+                      "纽约基因"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 6,
+                    "comment": "KC评论：超本地化起步的公司，跃升全国或全球是最大考验",
+                    "comment_highlights": [
+                      "最大考验"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 7,
+                    "comment": "KC评论：主持人追问如何把布利克街的魔力复制到各州各国",
+                    "comment_highlights": [
+                      "复制到各州各国"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 8,
+                    "comment": "KC评论：CEO承认加盟店不会完全一样，但本地业主住在开店区域",
+                    "comment_highlights": [
+                      "本地业主住在开店区域"
+                    ]
+                  },
+                  {
+                    "subtitle_index": 9,
+                    "comment": "KC评论：本地触感和个人ownership，是加盟模式最看重的部分",
+                    "comment_highlights": [
+                      "个人ownership"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么",
+          "title_lines": [
+            "CEO亲口说",
+            "加盟店复制不了布利克街",
+            "那全球50店靠什么"
+          ],
+          "formula_id": "authority_candor_contrast",
+          "angle_id": "authority_breaks_consensus",
+          "emotion_pole": "强疑惑",
+          "viewer_reaction": "CEO亲口承认加盟店复制不了原店，那全球50店靠什么？",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 10,
+            "china_resonance": 5
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 95,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:authority_breaks_consensus",
+              "emotion:强疑惑",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 10,
+              "china_resonance": 5
+            }
+          },
+          "comment": "KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-19T01:09:22.838235+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 90.0,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 5:27 Magnolia Bakery's Recipe for Success",
+          "source_title": "Duration: 5:27 Magnolia Bakery's Recipe for Success",
+          "show_date": "",
+          "current_title": "Magnolia Bakery 30年：从纽约街角到全球50店",
+          "current_title_lines": [
+            "Magnolia Bakery",
+            "30年从街角到全球50店",
+            "加盟模式如何复制品牌魔力"
+          ],
+          "current_comment": "",
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "Magnolia Bakery。你能相信吗？他们从纽约市Bleaker街的一家社区烘焙店起步，至今已经30年了。",
+              "en": "Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City",
+              "relative_start": 0.0,
+              "relative_end": 7.8
+            },
+            {
+              "index": 2,
+              "zh": "如今已扩展到全球50多家门店，今年通过特许经营模式新开六家。掌舵的不是创始人，而是CEO Nathan Lower。他曾在Jamba Juice和Jimmy John's任职。很高兴再次见到你。",
+              "en": "Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at Johnba juice as well ",
+              "relative_start": 7.8,
+              "relative_end": 23.4
+            },
+            {
+              "index": 3,
+              "zh": "是的，谢谢。我们来谈谈扩张。准备时我觉得很有趣，已经30年了。确实难以置信。96年起步，当然还有《欲望都市》带来的病毒式传播时刻。",
+              "en": "Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I mean when it first s",
+              "relative_start": 23.4,
+              "relative_end": 35.9
+            },
+            {
+              "index": 4,
+              "zh": "那让它火了起来。我当时在纽约，但影响波及各地。这不再是纽约品牌，而是全国品牌、全球品牌，全球喜爱和认可。",
+              "en": "I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved recognized",
+              "relative_start": 35.9,
+              "relative_end": 47.8
+            },
+            {
+              "index": 5,
+              "zh": "但品牌起源于纽约，确实促成了全球足迹和认可，因为每年都有很多人来到这里。",
+              "en": "But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year",
+              "relative_start": 47.8,
+              "relative_end": 56.0
+            },
+            {
+              "index": 6,
+              "zh": "我总是好奇那些从超本地化起步的公司，大多数公司都这样，然后试图跃升为全国或全球品牌。",
+              "en": "Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand",
+              "relative_start": 56.0,
+              "relative_end": 66.8
+            },
+            {
+              "index": 7,
+              "zh": "如何保持Bleaker街至今仍有的魔力，并复制到不同州和国家的特许经营模式中？",
+              "en": "How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries",
+              "relative_start": 66.8,
+              "relative_end": 77.1
+            },
+            {
+              "index": 8,
+              "zh": "我认为特许经营模式有助于做到这一点，因为本地业主住在开店区域。它不会完全一样的Bleaker街感觉，",
+              "en": "I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel",
+              "relative_start": 77.1,
+              "relative_end": 88.4
+            },
+            {
+              "index": 9,
+              "zh": "但确实带来本地触感和个人 ownership，我们很重视特许经营中的这一点。",
+              "en": "But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising",
+              "relative_start": 88.4,
+              "relative_end": 90.0
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\n  \"index\": 1,\n  \"speaker\": \"Bloomberg\",\n  \"speaker_context\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n  \"source_title\": \"Duration: 5:27 Magnolia Bakery's Recipe for Success\",\n  \"current_title\": \"Magnolia Bakery 30年：从纽约街角到全球50店\",\n  \"source_claims\": [\n    \"Magnolia Bakery. Can you believe it's been 30 years since they were first launched back a neighborhood bakery on Bleaker Street in New York City\",\n    \"Today is expanded to more than 50 stores worldwide the bakery opening six stores this year through its franchise model led By not the founder, but it's CEO Nathan lower joins us right now is experience includes time at J\",\n    \"Yeah, be good. Thank you. Well, let's talk about the expansion. It was kind of funny when I was preparing for this I was like it's been 30 years. Yeah, well, it's hard to believe Yeah, and you had to 30 years and then I \",\n    \"I sort of made it popular. I was in in New York at the time But I mean that kind of reverberated everywhere This isn't a New York brand anymore. This is now a national brand a global brand global. I mean globally loved r\",\n    \"But the the the genesis of the brand being in New York has really led to that global footprint In recognition through all the people that come here every single year\",\n    \"Well, I'm always curious about companies that start off in sort of a hyper local fashion as most companies do And then as they try to sort of make that leap to be in a national brand or a global brand\",\n    \"How do you maintain that magic that's still there on Belieger Street to this day and replicate that Particularly to a franchise model across different states and different countries\",\n    \"I actually think the franchise model aids us in doing that because we're getting local owners that live in the Areas in which they're opening stores. It does give that sort of not the exact same bleaker-esque feel\",\n    \"But it certainly gives that local touch and that personal I think ownership of the business that we really value and franchising\"\n  ]\n}\n\nVerified research:\n{\n  \"research_version\": \"web-entity-facts-v5\",\n  \"entities\": [\n    {\n      \"source_text\": \"Magnolia Bakery\",\n      \"entity_type\": \"company\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Magnolia Bakery\",\n      \"preferred_en\": \"Magnolia Bakery\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"木兰蛋糕店\",\n      \"title_label\": \"Magnolia Bakery\",\n      \"preferred_zh\": \"木兰蛋糕店\",\n      \"aliases\": [\n        \"玛格诺利亚烘焙坊\"\n      ],\n      \"confidence\": \"medium\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"http://www.fashiontrenddigest.com/d/19861.shtml\",\n        \"http://dict.youdao.com/w/magnolia_bakery/\",\n        \"https://tw.trip.com/moments/poi-magnolia-bakery-13588538\"\n      ],\n      \"evidence\": \"多个中文来源将 Magnolia Bakery 译为“木兰蛋糕店/木兰面包店/木兰糕点铺”，但无统一官方中文名；品牌在中文媒体中通常直接保留英文 Magnolia Bakery，故标题标签保留英文，中文译名仅作参考。\"\n    },\n    {\n      \"source_text\": \"Nathan Lower\",\n      \"entity_type\": \"person\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Nathan Louer\",\n      \"preferred_en\": \"Nathan Louer\",\n      \"official_zh\": \"\",\n      \"common_zh\": \"\",\n      \"title_label\": \"Nathan Louer\",\n      \"preferred_zh\": \"\",\n      \"aliases\": [\n        \"Nathan Lower\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n        \"https://www.franchisetimes.com/franchise_news/new-magnolia-bakery-ceo-sees-promise-in-first-batch-of-u-s-franchise-openings/article_bf3f52b7-0eb3-4b62-869b-5c115d5effff.html\",\n        \"https://www.linkedin.com/posts/rickraison_30-years-in-and-magnolia-bakery-isnt-slowing-activity-7424480399315128320-nX72\"\n      ],\n      \"evidence\": \"Bloomberg 视频摘要、Franchise Times 报道及 LinkedIn 帖子均显示其姓名为 Nathan Louer，字幕中的“Nathan Lower”为拼写错误；无可靠中文译名，标题保留英文。\"\n    },\n    {\n      \"source_text\": \"Bloomberg\",\n      \"entity_type\": \"organization\",\n      \"clip_indexes\": [\n        1\n      ],\n      \"canonical_en\": \"Bloomberg L.P.\",\n      \"preferred_en\": \"Bloomberg L.P.\",\n      \"official_zh\": \"彭博集团\",\n      \"common_zh\": \"彭博\",\n      \"title_label\": \"彭博\",\n      \"preferred_zh\": \"彭博\",\n      \"aliases\": [\n        \"布隆伯格\"\n      ],\n      \"confidence\": \"high\",\n      \"verified_source_count\": 3,\n      \"evidence_urls\": [\n        \"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8\",\n        \"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26\",\n        \"https://economy.enorth.com.cn/system/2003/12/23/000699427.shtml\"\n      ],\n      \"evidence\": \"百度百科与中文财经文章均使用“彭博集团/彭博”指代 Bloomberg L.P.；“布隆伯格”多指创始人迈克尔·布隆伯格，作为公司名易混淆。\"\n    }\n  ],\n  \"terms\": [],\n  \"clip_research\": [\n    {\n      \"index\": 1,\n      \"source_claim\": \"Magnolia Bakery 从纽约布利克街的一家社区烘焙店起步，30 年后已在全球拥有 50 多家门店，今年通过加盟模式新开六家店，目前由 CEO Nathan Louer 而非创始人领导。\",\n      \"public_baseline\": \"公开资料显示 Magnolia Bakery 于 1996 年在纽约西村布利克街 401 号创立，因《欲望都市》走红；Bloomberg 与 Franchise Times 报道其 CEO 为 Nathan Louer，正推进美国及国际加盟扩张。\",\n      \"surprise_gap\": \"\",\n      \"speaker_relation\": \"company_executive\",\n      \"supported_angles\": [\n        \"concrete_stakes\"\n      ],\n      \"words_vs_actions\": {\n        \"supported\": false,\n        \"spoken_position\": \"\",\n        \"public_action\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"position_change\": {\n        \"supported\": false,\n        \"prior_position\": \"\",\n        \"current_position\": \"\",\n        \"independent_source_count\": 0,\n        \"evidence\": []\n      },\n      \"china_advantage\": {\n        \"supported\": false,\n        \"comparison\": \"\",\n        \"evidence\": []\n      },\n      \"evidence\": [\n        {\n          \"kind\": \"transcript\",\n          \"query\": \"\",\n          \"url\": \"\",\n          \"fact\": \"CEO 称品牌已从纽约社区店扩展至全球 50 多家门店，今年通过加盟模式新开六家。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery CEO Nathan Lower\",\n          \"url\": \"https://www.bloomberg.com/news/videos/2026-12-18/magnolia-bakery-s-recipe-for-success-video\",\n          \"fact\": \"Bloomberg 视频摘要确认 CEO 为 Nathan Louer，讨论加盟模式与增长战略。\"\n        },\n        {\n          \"kind\": \"public\",\n          \"query\": \"Magnolia Bakery 中文名 玛格诺利亚烘焙坊 纽约\",\n          \"url\": \"https://mapcarta.com/N2569259857\",\n          \"fact\": \"首店于 1996 年在纽约布利克街 401 号开业。\"\n        }\n      ],\n      \"forbidden_claims\": [\n        \"不得称 Nathan Louer 为创始人\",\n        \"不得将“木兰蛋糕店”等非官方译名当作正式公司名\",\n        \"不得声称加盟模式已在中国落地或存在中国优势\"\n      ],\n      \"confidence\": \"high\"\n    }\n  ],\n  \"notes\": [\n    \"字幕中的“Nathan Lower”“Belieger Street”“Bleaker Street”“Sex in the City”均为语音转写错误，已按公开资料更正。\",\n    \"Magnolia Bakery 无统一官方中文名，中文媒体多直接使用英文品牌名；标题建议保留英文。\",\n    \"Bloomberg 作为媒体机构，其主持人提问不构成机构立场，未据此标注任何观点性角度。\"\n  ]\n}\n\nCurrent rejected title:\n{\n  \"title\": \"CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么\",\n  \"title_lines\": [\n    \"CEO亲口说\",\n    \"加盟店复制不了布利克街\",\n    \"那全球50店靠什么\"\n  ],\n  \"angle_id\": \"authority_breaks_consensus\",\n  \"emotion_pole\": \"强疑惑\",\n  \"viewer_reaction\": \"CEO亲口承认加盟店复制不了原店，那全球50店靠什么？\",\n  \"evidence_basis\": [\n    \"transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership\",\n    \"transcript: 全球50多家门店，今年通过特许经营模式新开六家\",\n    \"public: CEO为Nathan Louer，非创始人\"\n  ],\n  \"editor_scores\": {\n    \"emotion_tension\": 9,\n    \"novelty\": 8,\n    \"specificity\": 8,\n    \"curiosity_gap\": 9,\n    \"factual_fidelity\": 10,\n    \"china_resonance\": 5\n  }\n}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "authority_breaks_consensus",
+            "emotion_pole": "强疑惑",
+            "viewer_reaction": "CEO亲口承认加盟店复制不了布利克街原店，那全球50多家门店靠什么撑起来？",
+            "evidence_basis": [
+              "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+              "transcript: 全球50多家门店，今年通过特许经营模式新开六家",
+              "public: CEO为Nathan Louer，非创始人"
+            ],
+            "title": "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？",
+            "title_lines": [
+              "CEO亲口说",
+              "加盟店复制不了布利克街",
+              "那全球50店靠什么？"
+            ],
+            "title_highlights": [
+              "CEO亲口说",
+              "加盟店复制不了布利克街",
+              "那全球50店靠什么？"
+            ],
+            "runner_up_titles": [
+              "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 10,
+              "china_resonance": 5
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？",
+        "title_lines": [
+          "CEO亲口说",
+          "加盟店复制不了布利克街",
+          "那全球50店靠什么？"
+        ],
+        "title_highlights": [
+          "CEO亲口说",
+          "加盟店复制不了布利克街",
+          "那全球50店靠什么？"
+        ],
+        "comment": "KC评论：CEO承认加盟店难复制原店感觉，却靠本地业主补位",
+        "comment_highlights": [
+          "本地业主补位"
+        ],
+        "subtitle_comments": [
+          {
+            "subtitle_index": 1,
+            "comment": "KC评论：从布利克街社区店到30年品牌，起点就是超本地化",
+            "comment_highlights": [
+              "超本地化"
+            ]
+          },
+          {
+            "subtitle_index": 2,
+            "comment": "KC评论：全球50多家店，今年加盟新开六家，掌舵的是职业CEO",
+            "comment_highlights": [
+              "职业CEO"
+            ]
+          },
+          {
+            "subtitle_index": 3,
+            "comment": "KC评论：96年起步，《欲望都市》带来病毒式传播，品牌一夜出圈",
+            "comment_highlights": [
+              "病毒式传播"
+            ]
+          },
+          {
+            "subtitle_index": 4,
+            "comment": "KC评论：从纽约品牌变成全球品牌，影响力早已溢出本地",
+            "comment_highlights": [
+              "全球品牌"
+            ]
+          },
+          {
+            "subtitle_index": 5,
+            "comment": "KC评论：纽约基因带来全球足迹，每年游客都在替品牌做传播",
+            "comment_highlights": [
+              "纽约基因"
+            ]
+          },
+          {
+            "subtitle_index": 6,
+            "comment": "KC评论：超本地化起步的公司，跃升全国或全球是最大考验",
+            "comment_highlights": [
+              "最大考验"
+            ]
+          },
+          {
+            "subtitle_index": 7,
+            "comment": "KC评论：主持人追问如何把布利克街的魔力复制到各州各国",
+            "comment_highlights": [
+              "复制到各州各国"
+            ]
+          },
+          {
+            "subtitle_index": 8,
+            "comment": "KC评论：CEO承认加盟店不会完全一样，但本地业主住在开店区域",
+            "comment_highlights": [
+              "本地业主住在开店区域"
+            ]
+          },
+          {
+            "subtitle_index": 9,
+            "comment": "KC评论：本地触感和个人ownership，是加盟模式最看重的部分",
+            "comment_highlights": [
+              "个人ownership"
+            ]
+          }
+        ],
+        "formula_id": "authority_candor_contrast",
+        "angle_id": "authority_breaks_consensus",
+        "emotion_pole": "强疑惑",
+        "viewer_reaction": "CEO亲口承认加盟店复制不了布利克街原店，那全球50多家门店靠什么撑起来？",
+        "evidence_basis": [
+          "transcript: CEO承认加盟店不会完全一样布利克街感觉，但带来本地触感和个人ownership",
+          "transcript: 全球50多家门店，今年通过特许经营模式新开六家",
+          "public: CEO为Nathan Louer，非创始人"
+        ],
+        "runner_up_titles": [
+          "CEO亲口说：加盟店复制不了布利克街，那全球50店靠什么？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 9,
+          "factual_fidelity": 10,
+          "china_resonance": 5
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 100,
+          "pass": true,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:authority_breaks_consensus",
+            "emotion:强疑惑",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded"
+          ],
+          "fixes": [],
+          "semantic_thresholds": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 10,
+            "china_resonance": 5
+          }
+        }
+      }
+    }
+  ]
+}
