@@ -3,7 +3,7 @@
 from urllib.parse import urlsplit
 
 # Bump when a layout change requires rebuilding previously rendered frames.
-LAYOUT_VERSION = "kc-2026-12-22.2"
+LAYOUT_VERSION = "kc-2026-12-22.3"
 
 OUT_W = 1080
 OUT_H = 1920
@@ -21,14 +21,16 @@ CAPTION_W = COMMENT_W = OUT_W
 CAPTION_H = COMMENT_Y - CAPTION_Y
 COMMENT_H = FOOTER_Y - COMMENT_Y
 
-# Keep the complete interview window at its original aspect ratio. All
-# positions are even so 4:2:0 chroma stays aligned when the window expands.
+# The opening inset is 30% of the previous 900 x 640 window on both axes.
+# The plate spans the frame and leaves the existing title transparent.
 COVER_SECONDS = 3.0
-COVER_H = OUT_H // 3
+COVER_ART_Y = 0
+COVER_H = 192
 COVER_W = OUT_W * COVER_H // MAIN_H
-COVER_X = (OUT_W - COVER_W) // 2
-COVER_CAPTION_Y = MAIN_Y + COVER_H
-COVER_ART_Y = COVER_CAPTION_Y + CAPTION_H
+COVER_X = OUT_W - 62 - COVER_W
+COVER_Y = MAIN_Y + 38
+COVER_CAPTION_Y = COVER_Y + COVER_H + 40
+COVER_DIAGRAM_Y = COVER_CAPTION_Y + CAPTION_H
 
 
 def source_publisher(url: str | None) -> str:

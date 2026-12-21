@@ -19,7 +19,10 @@ import kc_opening as opening
 import render_clips_linux as renderer
 from PIL import Image
 from kc_opening_art import COVER_FILE
-from kc_layout import CAPTION_Y, COMMENT_Y, COVER_ART_Y, COVER_CAPTION_Y, COVER_X, MAIN_Y
+from kc_layout import (
+    CAPTION_Y, COMMENT_Y, COVER_ART_Y, COVER_CAPTION_Y, COVER_DIAGRAM_Y,
+    COVER_H, COVER_W, COVER_X, COVER_Y, MAIN_Y,
+)
 
 
 class OpeningTests(unittest.TestCase):
@@ -99,20 +102,20 @@ class OpeningTests(unittest.TestCase):
                 first, last, body = np.frombuffer(frames, np.uint8).reshape(3, 1920, 1080).astype(float)
                 cover = np.asarray(Image.open(folder / COVER_FILE).convert("L"), float)
                 static = np.asarray(Image.open(folder / "static.png").convert("L"), float)
-                inset = np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X:-COVER_X]
+                inset = np.s_[COVER_Y:COVER_Y+COVER_H, COVER_X:COVER_X+COVER_W]
                 for frame in (first, last):
-                    self.assertLess(np.abs(frame[COVER_ART_Y:] - cover).mean(), 3)
+                    for region in (np.s_[COVER_DIAGRAM_Y:], np.s_[MAIN_Y:COVER_CAPTION_Y, :COVER_X]):
+                        self.assertLess(np.abs(frame[region] - cover[region]).mean(), 3)
                     self.assertLess(np.abs(frame[:MAIN_Y] - body[:MAIN_Y]).mean(), 3)
-                    self.assertLess(frame[MAIN_Y:COVER_CAPTION_Y, :COVER_X].mean(), 2)
-                    self.assertLess(frame[MAIN_Y:COVER_CAPTION_Y, -COVER_X:].mean(), 2)
+                    self.assertLess(frame[COVER_Y:COVER_Y+COVER_H, COVER_X+COVER_W:].mean(), 2)
                     self.assertGreater(frame[inset].mean(), 25)
-                    self.assertLess(np.abs(frame[COVER_CAPTION_Y:COVER_ART_Y] -
+                    self.assertLess(np.abs(frame[COVER_CAPTION_Y:COVER_DIAGRAM_Y] -
                                            body[CAPTION_Y:COMMENT_Y]).mean(), 3)
                 self.assertGreater(body[CAPTION_Y:COMMENT_Y].mean(), 3)
                 self.assertGreater(np.abs(first[inset] - last[inset]).mean(), 3)
                 self.assertGreater(body[MAIN_Y:CAPTION_Y, :COVER_X].mean(), 25)
                 self.assertLess(np.abs(body[COMMENT_Y:] - static[COMMENT_Y:]).mean(), 3)
-                self.assertGreater(np.abs(first[COVER_ART_Y:] - body[COVER_ART_Y:]).mean(), 5)
+                self.assertGreater(np.abs(first[COVER_DIAGRAM_Y:] - body[COVER_DIAGRAM_Y:]).mean(), 5)
                 # Compare the first second of decoded audio with the same
                 # source through the normal programme audio chain.
                 def audio(path, *filters):
