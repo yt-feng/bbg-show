@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from kc_cover_topic import _TOPICS, english_topic
+from kc_cover_topic import _TOPICS, cover_keywords, english_topic
 
 
 class CoverTopicTests(unittest.TestCase):
@@ -51,3 +51,42 @@ class CoverTopicTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertLessEqual(len(label), 26)
                 self.assertRegex(label, r"^[A-Z][A-Za-z-]*(?: [A-Z][A-Za-z-]*){0,2}$")
+
+
+class CoverKeywordTests(unittest.TestCase):
+    def test_financing_interview_prefers_specific_evidence_from_reviewed_cards(self):
+        clip = {
+            "title": "彭博嘉宾拒谈那个词：AI融资与回报成焦点，资本开支钱从哪来？",
+            "kc_commentary": {"cards": [
+                {"comment": "AI创新周期仍早，但市场关注点已转向投入回报。",
+                 "comment_highlights": ["投入回报", "项目回报"]},
+            ]},
+            "subtitles": [{"zh": "AI创新周期", "zh_highlights": ["创新周期"]}] * 3,
+        }
+        self.assertEqual(cover_keywords(clip), ("AI融资", "资本开支", "投入回报"))
+
+    def test_only_use_current_subtitles_and_keep_compounds_together(self):
+        clip = {
+            "title_lines": ["瑞银首席经济学家", "AI资本开支与通胀关系"],
+            "subtitles": [{"zh": "金融欺诈", "zh_filtered": "数据中心建设",
+                           "zh_highlights": ["金融欺诈"]}, {"zh": "资本开支"}],
+        }
+        self.assertEqual(cover_keywords(clip), ("AI资本开支", "通胀", "数据中心"))
+        self.assertEqual(cover_keywords({"title": "纳斯达克CEO：2800家银行数据共享，如何围剿金融欺诈？"}),
+                         ("银行", "数据共享", "金融欺诈"))
+
+    def test_use_editor_highlights_for_subjects_outside_finance(self):
+        clip = {"title": "冰雪运动、雪场和装备", "title_highlights": ["冰雪运动", "雪场", "装备", "滑雪"]}
+        self.assertEqual(cover_keywords(clip), ("冰雪运动", "雪场", "装备"))
+
+    def test_avoid_unreviewed_title_wording_in_caption_fallback(self):
+        clip = {"title": "资本开支", "subtitles": [{"zh": "投资回报、芯片出口、数据中心"}]}
+        self.assertEqual(cover_keywords(clip), ("资本开支", "芯片出口", "数据中心"))
+
+    def test_do_not_pad_sparse_evidence_or_show_credits(self):
+        for clip in ({}, {"subtitles": [None, {}, {"en": "123"}]},
+                     {"title": "彭博周末 KC 桌面 观察重点 参考资料：彭博",
+                      "subtitles": [{"zh": "倒计时 1 2 3 KC 制图 AI 配音"}]}):
+            self.assertEqual(cover_keywords(clip), ("", "", ""))
+        self.assertEqual(cover_keywords({"title": "AI融资", "subtitles": [{"zh": "融资"}]}),
+                         ("AI融资", "", ""))

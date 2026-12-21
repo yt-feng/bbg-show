@@ -21,14 +21,13 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_cutaways import render_cutaways, verify_cutaways
 from kc_highlights import choose_comment_highlights
-from kc_cover_topic import english_topic
 from kc_opening import DURATION_TAG, active_series, configure
-from kc_opening_art import COVER_FILE, render_cover
+from kc_opening_art import COVER_FILE, cover_filter, render_cover
 from render_overlays_pillow import caption_pages
 from kc_commentary import editorial_problem, editorial_required
 from kc_framing import analyse, framing_filter, framing_mode
 from kc_layout import (  # noqa: E402
-    COVER_SECONDS, LAYOUT_VERSION,
+    COVER_ART_Y, COVER_SECONDS, LAYOUT_VERSION,
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
@@ -271,7 +270,7 @@ def main() -> None:
 
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
-        comment_count = sum(1 for p, _, _, y in timed_overlays if y == COMMENT_Y and p.name != COVER_FILE)
+        comment_count = sum(1 for item in timed_overlays if item[3] == COMMENT_Y)
         cutaways = [item for item in timed_overlays if item[3] == MAIN_Y]
         if duration >= 20 and (clip.get("kc_commentary") or {}).get("cards") and not cutaways:
             raise RenderError("No editorial inserts were produced for the interview window")
@@ -442,11 +441,10 @@ def render_overlay_images(
         raise RenderError("The finished commentary has no corresponding interview-window cutaways")
     timed_overlays.extend(cutaways)
     if clip.get("opening_series"):
-        # The live interview and captions keep their original clock. Mask only
-        # the commentary and footer until the first frame at or after 3 s.
+        # Composite the cover last so it can reuse the same shot and timed captions.
         cover = clip_dir / COVER_FILE
-        render_cover(english_topic(clip)).save(cover)
-        timed_overlays.append((cover, 0.0, min(COVER_SECONDS, duration_of(clip)), COMMENT_Y))
+        render_cover(clip).save(cover)
+        timed_overlays.append((cover, 0.0, min(COVER_SECONDS, duration_of(clip)), COVER_ART_Y))
     return static_png, timed_overlays
 
 
@@ -688,8 +686,8 @@ def build_render_pieces(
     overlays: list[TimedOverlay] = []
     # The cover is a top layer, independent of cue grouping. Sorting it with
     # the cues would put later commentary over it and move chunk boundaries.
-    cover = [item for item in timed_overlays if item[0].name == COVER_FILE]
-    cues = (item for item in timed_overlays if item[0].name != COVER_FILE)
+    cover = [item for item in timed_overlays if item[3] == COVER_ART_Y]
+    cues = (item for item in timed_overlays if item[3] != COVER_ART_Y)
     for png, raw_start, raw_end, y in sorted(cues, key=lambda item: (item[1], item[2], item[3])):
         start = max(0.0, min(duration, raw_start))
         end = max(0.0, min(duration, raw_end))
@@ -801,17 +799,17 @@ def build_video_piece_filter(
                                offset=piece_start, duration=piece_duration)]
 
     previous = "v1"
-    for input_idx, (png, start, end, y) in enumerate(timed_overlays, start=2):
+    for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
         local_start = max(0.0, start - piece_start)
         local_end = min(piece_duration, end - piece_start)
         if local_end <= local_start:
             continue
         label = f"v{input_idx}"
-        if png.name == COVER_FILE:
-            expr = f"lt(t\\,{local_end:.3f})"
+        if y == COVER_ART_Y:
+            parts.append(cover_filter(previous, f"{input_idx}:v", label, local_end))
         else:
             expr = f"between(t\\,{local_start:.3f}\\,{local_end:.3f})"
-        parts.append(f"[{previous}][{input_idx}:v]overlay=0:{y}:format=auto:enable={expr}[{label}]")
+            parts.append(f"[{previous}][{input_idx}:v]overlay=0:{y}:format=auto:enable={expr}[{label}]")
         previous = label
 
     parts.append(f"[{previous}]format=yuv420p[vout]")
