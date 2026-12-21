@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 from kc_cover_topic import cover_keywords, english_topic
 from kc_layout import (
-    CAPTION_H, CAPTION_Y, COVER_ART_Y, COVER_H, COVER_W, COVER_X,
+    CAPTION_H, CAPTION_Y, COVER_CAPTION_Y, COVER_H, COVER_W, COVER_X, COVER_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W,
 )
 from render_overlays_pillow import BLACK, WHITE, YELLOW, get_font
@@ -23,12 +23,11 @@ def cover_filter(body: str, art: str, output: str, end: float) -> str:
     return (
         f"[{body}]format=yuv420p,split[full][opening];"
         f"[opening]trim=end={end:.3f},split[shot][captions];"
-        f"[shot]crop={OUT_W}:{MAIN_H}:0:{MAIN_Y},scale={COVER_W}:{COVER_H}:flags=lanczos,"
-        f"pad={OUT_W}:{COVER_H}:{COVER_X}:0:black[inset];"
+        f"[shot]crop={OUT_W}:{MAIN_H}:0:{MAIN_Y},scale={COVER_W}:{COVER_H}:flags=lanczos[inset];"
         f"[captions]crop={OUT_W}:{CAPTION_H}:0:{CAPTION_Y}[cue];"
-        "[inset][cue]vstack=inputs=2[window];"
-        f"[full][window]overlay=0:{MAIN_Y}:{enabled}[composed];"
-        f"[composed][{art}]overlay=0:{COVER_ART_Y}:{enabled}[{output}]"
+        f"[full][{art}]overlay=0:0:{enabled}[composed];"
+        f"[composed][inset]overlay={COVER_X}:{COVER_Y}:{enabled}[interview];"
+        f"[interview][cue]overlay=0:{COVER_CAPTION_Y}:{enabled}[{output}]"
     )
 
 
@@ -121,45 +120,46 @@ def _symbol(subject, size):
     return icon.resize((size, size), Image.Resampling.LANCZOS)
 
 
-def _text(draw, text, x, y, width, size, color, *, center=False):
+def _text(draw, text, x, y, width, size, color):
     face = get_font(size)
     if face.getlength(text) > width:
         face = get_font(int(size * width / face.getlength(text)))
-    left, top, right, bottom = face.getbbox(text)
-    origin = x - ((left + right) / 2 if center else left)
-    draw.text((round(origin), round(y - (top + bottom) / 2)), text, font=face, fill=color)
+    left, top, _, bottom = face.getbbox(text)
+    draw.text((x-left, round(y - (top + bottom) / 2)), text, font=face, fill=color)
 
 
 def render_cover(clip: dict) -> Image.Image:
-    """Show all three keywords at once. No sequence, scoring or added commentary."""
+    """Keep the title visible and give the topic diagram the largest area."""
     labels = [word for word in cover_keywords(clip) if word]
     topic = english_topic(clip)
-    plate = Image.new("RGBA", (OUT_W, OUT_H - COVER_ART_Y), BLACK)
+    plate = Image.new("RGBA", (OUT_W, OUT_H))
     draw = ImageDraw.Draw(plate)
+    draw.rectangle((0, MAIN_Y, OUT_W, OUT_H), fill=BLACK)
+    if topic:
+        # The English phrase shares a row with the small interview on the right.
+        _text(draw, topic, 62, COVER_Y + 90, COVER_X - 114, 90, WHITE)
+        draw.rectangle((62, COVER_Y + 163, 185, COVER_Y + 168), fill=YELLOW)
     if not labels:
-        if topic:
-            _text(draw, topic, OUT_W // 2, 220, 900, 84, WHITE, center=True)
         return plate
 
-    # Leave the bottom of the screen clear for the player's controls.
-    icon = _symbol(_subject(clip.get("title") or "", *labels), 210)
-    plate.alpha_composite(icon, (145, 125))
-    if topic:
-        _text(draw, topic, 250, 390, 410, 53, WHITE, center=True)
+    center = 1320
+    size = 460
+    icon = _symbol(_subject(clip.get("title") or "", *labels), size)
+    plate.alpha_composite(icon, (22, center - size // 2))
 
-    # Supersample the curved links. The junction connects the icon to the
-    # three terms without implying a particular cause, direction or ordering.
-    lines = Image.new("RGBA", (400, 840))
+    # All three terms and their connections are visible from frame zero.
+    # Supersample the curves and leave the bottom clear for player controls.
+    lines = Image.new("RGBA", (360, 1040))
     pen = ImageDraw.Draw(lines)
     for i, label in enumerate(labels):
-        y = 230 + round(134 * (i - (len(labels) - 1) / 2))
+        offset = round(238 * (i - (len(labels) - 1) / 2))
         curve = []
-        for k in range(164):
-            t = k / 163
-            curve.append((14 + 2*k, round(420 + 2*(y - 230)*t*t*(3 - 2*t))))
-        pen.line(curve, fill=RULE, width=7, joint="curve")
-        _circle(pen, 340, 2*y - 40, 17, YELLOW)
-        _text(draw, label, 600, y, 422, 69, YELLOW if i == 1 else WHITE)
-    _circle(pen, 14, 420, 14, YELLOW)
-    plate.alpha_composite(lines.resize((200, 420), Image.Resampling.LANCZOS), (380, 20))
+        for k in range(151):
+            t = k / 150
+            curve.append((24 + 2*k, round(520 + 2*offset*t*t*(3 - 2*t))))
+        pen.line(curve, fill=RULE, width=9, joint="curve")
+        _circle(pen, 324, 520 + 2*offset, 22, YELLOW)
+        _text(draw, label, 672, center + offset, 350, 85, YELLOW if i == 1 else WHITE)
+    _circle(pen, 24, 520, 20, YELLOW)
+    plate.alpha_composite(lines.resize((180, 520), Image.Resampling.LANCZOS), (463, center - 260))
     return plate

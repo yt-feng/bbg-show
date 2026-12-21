@@ -12,8 +12,8 @@ import numpy as np
 from PIL import Image
 
 from kc_layout import (
-    CAPTION_Y, COMMENT_Y, COVER_ART_Y, COVER_CAPTION_Y, COVER_H, COVER_SECONDS,
-    COVER_W, COVER_X, MAIN_Y, OUT_H, OUT_W,
+    CAPTION_Y, COMMENT_Y, COVER_CAPTION_Y, COVER_DIAGRAM_Y, COVER_H, COVER_SECONDS,
+    COVER_W, COVER_X, COVER_Y, MAIN_Y, OUT_H, OUT_W,
 )
 
 
@@ -106,26 +106,31 @@ def verify(interview: Path, preview: Path, cover: Path):
     before = [i for i in indices if i < switch]
     after = [i for i in indices if i >= switch]
     with Image.open(cover) as image:
-        require(image.size == (OUT_W, OUT_H - COVER_ART_Y), "Incorrect cover dimensions")
+        require(image.size == (OUT_W, OUT_H), "Incorrect cover dimensions")
         # Compare the PNG to limited-range luma in the encoded video.
         expected = 16 + np.asarray(image.convert("L"), dtype=np.float32) * (219 / 255)
 
     # Independently reproduce the opening's fit on the corresponding source
-    # frames. Comparing both margins also catches a crop or misplaced inset.
+    # frames. The English line and margins come from the full-size plate.
     def scaled_video(frame):
         window = Image.fromarray(frame[MAIN_Y:CAPTION_Y])
         return np.asarray(window.resize((COVER_W, COVER_H), Image.Resampling.LANCZOS))
 
-    window = np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X:COVER_X + COVER_W]
-    margins = (np.s_[MAIN_Y:COVER_CAPTION_Y, :COVER_X],
-               np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X + COVER_W:])
+    right, bottom = COVER_X + COVER_W, COVER_Y + COVER_H
+    window = np.s_[COVER_Y:bottom, COVER_X:right]
+    english = np.s_[MAIN_Y:COVER_CAPTION_Y, :COVER_X]
+    margins = (np.s_[MAIN_Y:COVER_Y, COVER_X:],
+               np.s_[COVER_Y:bottom, right:],
+               np.s_[bottom:COVER_CAPTION_Y, COVER_X:])
+    diagram = slice(COVER_DIAGRAM_Y, OUT_H)
     errors = {
         "title": max(mean_error(new[i][:MAIN_Y], old[i][:MAIN_Y]) for i in indices),
         "cover_video": max(mean_error(new[i][window], scaled_video(old[i])) for i in before),
-        "cover_margins": max(mean_error(new[i][side], 16) for i in before for side in margins),
-        "cover_captions": max(mean_error(new[i][COVER_CAPTION_Y:COVER_ART_Y],
+        "cover_english": max(mean_error(new[i][english], expected[english]) for i in before),
+        "cover_margins": max(mean_error(new[i][side], expected[side]) for i in before for side in margins),
+        "cover_captions": max(mean_error(new[i][COVER_CAPTION_Y:COVER_DIAGRAM_Y],
                                          old[i][CAPTION_Y:COMMENT_Y]) for i in before),
-        "cover": max(mean_error(new[i][COVER_ART_Y:], expected) for i in before),
+        "cover": max(mean_error(new[i][diagram], expected[diagram]) for i in before),
     }
     for name, region in (("video", slice(MAIN_Y, CAPTION_Y)),
                          ("captions", slice(CAPTION_Y, COMMENT_Y)),
@@ -133,10 +138,11 @@ def verify(interview: Path, preview: Path, cover: Path):
         errors[name] = max(mean_error(new[i][region], old[i][region]) for i in after)
     for name, error in errors.items():
         require(error < 3, f"Incorrect {name} content or position (luma MAE {error:.3f})")
-    require(mean_error(new[switch - 1][COVER_ART_Y:], new[switch][COVER_ART_Y:]) > 3,
+    require(mean_error(new[switch - 1][diagram], new[switch][diagram]) > 3,
             "Missing visible cover transition")
     return {"cover_seconds": COVER_SECONDS, "cover_frames": switch,
-            "cover_video": {"x": COVER_X, "y": MAIN_Y, "width": COVER_W, "height": COVER_H},
+            "cover_video": {"x": COVER_X, "y": COVER_Y, "width": COVER_W, "height": COVER_H},
+            "cover_caption_y": COVER_CAPTION_Y, "cover_diagram_y": COVER_DIAGRAM_Y,
             "last_cover_pts": times[switch - 1], "first_body_panel_pts": times[switch],
             "sampled_pts": [times[i] for i in indices],
             "max_luma_mae": {name: round(value, 3) for name, value in errors.items()},
