@@ -471,7 +471,7 @@ PROGRAM_NAME = (
     r"(?:彭博(?:社|财经|电视台?|智库)?(?:周末访谈|周末节目|周末秀|周末|中国秀|精选|访谈|独家|报道)?"
     r"|Bloomberg(?:\s+(?:This Weekend|The China Show|China Show|Weekend|Top Videos?|Top|TV|Television"
     r"|Intelligence|News|Interview|Exclusive|L\.?P\.?))?"
-    r"|(?:The )?China Show|CNN(?:\s+(?:Business|News))?|ARK\s*Invest(?:\s+In The Know)?|In The Know)"
+    r"|KC\s*桌面|观察重点|(?:The )?China Show|CNN(?:\s+(?:Business|News))?|ARK\s*Invest(?:\s+In The Know)?|In The Know)"
 )
 CREDIT_LABEL = r"(?:(?:(?:原片|节目|视频)?来源|参考资料)\s*[:：]\s*)?"
 BRACKETED_CREDIT = r"[【\[]\s*" + PROGRAM_NAME + r"\s*[】\]]"

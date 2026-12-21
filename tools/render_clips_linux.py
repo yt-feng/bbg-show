@@ -13,7 +13,6 @@ import math
 import re
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -22,11 +21,14 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_cutaways import render_cutaways, verify_cutaways
 from kc_highlights import choose_comment_highlights
+from kc_cover_topic import english_topic
+from kc_opening import DURATION_TAG, active_series, configure
+from kc_opening_art import COVER_FILE, render_cover
 from render_overlays_pillow import caption_pages
 from kc_commentary import editorial_problem, editorial_required
 from kc_framing import analyse, framing_filter, framing_mode
 from kc_layout import (  # noqa: E402
-    LAYOUT_VERSION,
+    COVER_SECONDS, LAYOUT_VERSION,
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
@@ -145,7 +147,7 @@ def validate_video(path: Path, duration: float, *, published=False) -> None:
             # A speaker repair retains the original MP4, including any existing
             # opener. The archived plan stays on the source interview clock.
             tag = payload.get("format", {}).get("tags", {}).get("comment", "")
-            if tag.startswith("kc-opening-v1="):
+            if tag.startswith(DURATION_TAG):
                 offset = float(tag.split("=", 1)[1])
                 if not 1.8 < offset < 13:
                     raise ValueError("invalid opening duration")
@@ -228,7 +230,6 @@ def main() -> None:
                                   f"Repair the plan with tools/kc_commentary.py --plan {args.plan}")
         renderable.append((one_based, clip))
 
-    from kc_opening import active_series, configure
     series = active_series()
     mode = framing_mode()
     rendered_count = 0
@@ -270,7 +271,7 @@ def main() -> None:
 
         duration = duration_of(clip)
         subtitle_count = sum(1 for item in timed_overlays if item[3] == CAPTION_Y)
-        comment_count = sum(1 for item in timed_overlays if item[3] == COMMENT_Y)
+        comment_count = sum(1 for p, _, _, y in timed_overlays if y == COMMENT_Y and p.name != COVER_FILE)
         cutaways = [item for item in timed_overlays if item[3] == MAIN_Y]
         if duration >= 20 and (clip.get("kc_commentary") or {}).get("cards") and not cutaways:
             raise RenderError("No editorial inserts were produced for the interview window")
@@ -440,6 +441,12 @@ def render_overlay_images(
     if duration_of(clip) >= 20 and commentary.get("status") == "ready" and not cutaways:
         raise RenderError("The finished commentary has no corresponding interview-window cutaways")
     timed_overlays.extend(cutaways)
+    if clip.get("opening_series"):
+        # The live interview and captions keep their original clock. Mask only
+        # the commentary and footer until the first frame at or after 3 s.
+        cover = clip_dir / COVER_FILE
+        render_cover(english_topic(clip)).save(cover)
+        timed_overlays.append((cover, 0.0, min(COVER_SECONDS, duration_of(clip)), COMMENT_Y))
     return static_png, timed_overlays
 
 
@@ -538,18 +545,7 @@ def render_clip(
         )
         validate_video(temporary_output, duration_of(clip))
         layers = [item for item in timed_overlays if item[3] == MAIN_Y]
-        verified = []
-        if clip.get("opening_series"):
-            from kc_opening import opening_copy, render
-            with tempfile.TemporaryDirectory(dir=output.parent) as folder:
-                body = Path(folder) / "body.mp4"
-                temporary_output.replace(body)
-                opening = render(body, temporary_output, opening_copy(clip))
-                offset = opening["intro_seconds"]
-                validate_video(temporary_output, duration_of(clip) + offset)
-            layers = [(p, start + offset, end + offset, y) for p, start, end, y in layers]
-            verified.append(dict(start=0, end=offset, kind="opening", opening=opening))
-        verified.extend(verify_cutaways(temporary_output, layers))
+        verified = verify_cutaways(temporary_output, layers)
         temporary_output.replace(output)
         return verified
     finally:
@@ -690,7 +686,11 @@ def build_render_pieces(
     timed_overlays: list[TimedOverlay],
 ) -> list[tuple[float, float, list[TimedOverlay]]]:
     overlays: list[TimedOverlay] = []
-    for png, raw_start, raw_end, y in sorted(timed_overlays, key=lambda item: (item[1], item[2], item[3])):
+    # The cover is a top layer, independent of cue grouping. Sorting it with
+    # the cues would put later commentary over it and move chunk boundaries.
+    cover = [item for item in timed_overlays if item[0].name == COVER_FILE]
+    cues = (item for item in timed_overlays if item[0].name != COVER_FILE)
+    for png, raw_start, raw_end, y in sorted(cues, key=lambda item: (item[1], item[2], item[3])):
         start = max(0.0, min(duration, raw_start))
         end = max(0.0, min(duration, raw_end))
         if end > start:
@@ -699,6 +699,7 @@ def build_render_pieces(
     boundaries = {0.0, duration}
     for offset in range(CHUNKED_SUBTITLES_PER_PIECE, len(overlays), CHUNKED_SUBTITLES_PER_PIECE):
         boundaries.add(overlays[offset][1])
+    overlays.extend(cover)
     ordered = sorted(boundaries)
     intervals: list[tuple[float, float]] = []
     for start, end in zip(ordered, ordered[1:]):
@@ -800,13 +801,16 @@ def build_video_piece_filter(
                                offset=piece_start, duration=piece_duration)]
 
     previous = "v1"
-    for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
+    for input_idx, (png, start, end, y) in enumerate(timed_overlays, start=2):
         local_start = max(0.0, start - piece_start)
         local_end = min(piece_duration, end - piece_start)
         if local_end <= local_start:
             continue
         label = f"v{input_idx}"
-        expr = f"between(t\\,{local_start:.3f}\\,{local_end:.3f})"
+        if png.name == COVER_FILE:
+            expr = f"lt(t\\,{local_end:.3f})"
+        else:
+            expr = f"between(t\\,{local_start:.3f}\\,{local_end:.3f})"
         parts.append(f"[{previous}][{input_idx}:v]overlay=0:{y}:format=auto:enable={expr}[{label}]")
         previous = label
 
@@ -831,7 +835,6 @@ def build_ffmpeg_command(
 
     filter_complex = build_filter_complex(
         duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip), shots=shots,
-        has_opening=bool(clip.get("opening_series")),
     )
     return [
         "ffmpeg",
@@ -856,23 +859,12 @@ def build_ffmpeg_command(
 
 def build_filter_complex(
     duration: float, timed_overlays: list[TimedOverlay], *, bloomberg_source: bool = False, shots=(),
-    has_opening: bool = False,
 ) -> str:
-    parts = [base_video_filter(bloomberg_source=bloomberg_source, shots=shots, duration=duration)]
-
-    previous = "v1"
-    for idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
-        label = f"v{idx}"
-        expr = f"between(t\\,{start:.3f}\\,{end:.3f})"
-        parts.append(f"[{previous}][{idx}:v]overlay=0:{y}:format=auto:enable={expr}[{label}]")
-        previous = label
-
-    parts.append(f"[{previous}]format=yuv420p[vout]")
-
-    parts.append(
-        f"[0:a]asetpts=PTS-STARTPTS,{build_audio_filter(duration, has_opening)}[aout]"
+    video = build_video_piece_filter(
+        piece_start=0.0, piece_duration=duration, timed_overlays=timed_overlays,
+        bloomberg_source=bloomberg_source, shots=shots,
     )
-    return ";".join(parts)
+    return f"{video};[0:a]asetpts=PTS-STARTPTS,{build_audio_filter(duration)}[aout]"
 
 
 def build_audio_command(
@@ -889,18 +881,17 @@ def build_audio_command(
         "-t", f"{duration:.3f}",
         "-i", str(source),
         "-vn",
-        "-af", f"asetpts=PTS-STARTPTS,{build_audio_filter(duration, bool(clip.get('opening_series')))}",
+        "-af", f"asetpts=PTS-STARTPTS,{build_audio_filter(duration)}",
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         str(output),
     ]
 
 
-def build_audio_filter(duration: float, has_opening=False) -> str:
+def build_audio_filter(duration: float) -> str:
     fade_out_start = max(0.0, duration - 5.0)
     fade_out_duration = min(5.0, duration)
-    fade_in = "" if has_opening else "afade=t=in:st=0:d=3,"
     return (
-        f"{AUDIO_DEDUPE_FILTER},{fade_in}"
+        f"{AUDIO_DEDUPE_FILTER},"
         f"afade=t=out:st={fade_out_start:.3f}:d={fade_out_duration:.3f}"
     )
 
