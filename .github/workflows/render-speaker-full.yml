@@ -171,8 +171,6 @@ jobs:
           KC_OPENING_FROM: "2026-12-14"
           KC_OPENING_SERIES: speaker
           KC_OPENING_URL: ${{ inputs.url }}
-          KC_JIANYING_CLIENT: ${{ secrets.KC_JIANYING_CLIENT }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           BBG_OVERLAY_FONT_PRESET: ${{ inputs.font_preset }}
         run: |
           python tools/render_clips_linux.py \

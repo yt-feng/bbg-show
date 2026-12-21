@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import kc_opening as opening
 import render_clips_linux as renderer
-from verify_opening_preview import verify
+from PIL import Image
+from kc_opening_art import COVER_FILE
 
 
 class OpeningTests(unittest.TestCase):
@@ -36,22 +37,13 @@ class OpeningTests(unittest.TestCase):
                              ("cut-speaker", "speaker"), ("render-speaker-full", "speaker")]:
             workflow = yaml.safe_load((ROOT / ".github/workflows" / f"{name}.yml").read_text())
             steps = [s for j in workflow["jobs"].values() for s in j["steps"]
-                     if "KC_JIANYING_CLIENT" in s.get("env", {})]
+                     if "KC_OPENING_SERIES" in s.get("env", {})]
             self.assertEqual(len(steps), 1)
             self.assertRegex(steps[0]["run"], r"(render_clips_linux|process_top_videos|process_ark_videos)\.py")
             env = steps[0]["env"]
             self.assertEqual(env["KC_OPENING_FROM"], "2026-12-14")
             self.assertEqual(env["KC_OPENING_SERIES"], series)
-            for key in ["KC_JIANYING_CLIENT", "DEEPSEEK_API_KEY"]:
-                self.assertEqual(env[key], "${{ secrets." + key + " }}")
-
-    def test_speaker_is_not_a_source_label(self):
-        for speaker, expected in (("Bloomberg", ""), ("【彭博周末】李明", "李明"),
-                                  ("彭博智库Tim", "Tim"), ("Bloomberg interview", "")):
-            with self.subTest(speaker=speaker), patch.object(opening, "build_opening", return_value={}):
-                copy = opening.opening_copy(opening.configure({"speaker": speaker}, "weekend"))
-                self.assertEqual(copy["speaker"], expected)
-                self.assertNotIn("series", copy)
+            self.assertNotIn("KC_JIANYING_CLIENT", str(workflow))
 
     def test_actual_publisher_credit_and_audio_filters(self):
         for series in ("china", "weekend", "top-videos"):
@@ -61,15 +53,15 @@ class OpeningTests(unittest.TestCase):
                          "参考资料：CNN")
         with patch.dict(os.environ, KC_OPENING_URL="https://www.bloomberg.com/videos/"):
             self.assertEqual(opening.configure({}, "speaker")["opening_credit"], "参考资料：彭博")
-        self.assertIn("afade=t=in", renderer.build_audio_filter(20))
-        self.assertNotIn("afade=t=in", renderer.build_filter_complex(20, [], has_opening=True))
+        self.assertNotIn("afade=t=in", renderer.build_audio_filter(20))
+        self.assertNotIn("afade=t=in", renderer.build_filter_complex(20, []))
         self.assertNotIn("afade=t=in", " ".join(renderer.build_audio_command(
             source=Path("in"), output=Path("out"), duration=20, clip={"start": 0, "opening_series": "china"})))
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
-    def test_one_encoded_opening_with_unchanged_interview_on_cached_retry(self):
+    def test_live_footage_sound_and_exact_boundary_in_both_encoders(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        source, saved = root / "source.mp4", root / "body.mp4"
+        source = root / "source.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=25",
                         "-f", "lavfi", "-i", "anoisesrc=sample_rate=48000:seed=7", "-t", "7",
                         "-c:v", "libx264", "-c:a", "aac", str(source)], check=True)
@@ -83,26 +75,63 @@ class OpeningTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, KC_OPENING_FROM="2025-01-02", KC_OPENING_SERIES="weekend",
                                      KC_REQUIRE_EDITORIAL="0", DEEPSEEK_API_KEY=""))
         self.enterContext(patch.object(sys, "argv", argv))
-        encode = opening.render
+        folder = root / "work/clip_01"
+        for chunked in (False, True):
+            with self.subTest(chunked=chunked), \
+                    patch.object(renderer, "CHUNKED_SUBTITLE_THRESHOLD", 0 if chunked else 24):
+                (folder / "rendered-commentary.json").unlink(missing_ok=True)
+                with patch.object(renderer, "render_clip", wraps=renderer.render_clip) as render:
+                    renderer.main()
+                    renderer.main()
+                    render.assert_called_once()
+                movie, = (root / "final").glob("*.mp4")
+                renderer.validate_video(movie, 7)
+                info = json.loads((folder / "rendered-commentary.json").read_text())
+                self.assertEqual(info["cutaways"], [])
+                # The cover ends on frame 75 at 25 fps. The same shot and
+                # static title stay on screen across that boundary.
+                frames = subprocess.check_output([
+                    "ffmpeg", "-v", "error", "-i", str(movie), "-vf",
+                    r"select=eq(n\,0)+eq(n\,74)+eq(n\,75)", "-vsync", "0", "-frames:v", "3",
+                    "-pix_fmt", "gray", "-f", "rawvideo", "-",
+                ])
+                first, last, body = np.frombuffer(frames, np.uint8).reshape(3, 1920, 1080).astype(float)
+                y = renderer.COMMENT_Y
+                cover = np.asarray(Image.open(folder / COVER_FILE).convert("L"), float)
+                static = np.asarray(Image.open(folder / "static.png").convert("L"), float)
+                for frame in (first, last):
+                    self.assertLess(np.abs(frame[y:] - cover).mean(), 3)
+                    self.assertLess(np.abs(frame[:420] - body[:420]).mean(), 3)
+                    self.assertGreater(frame[1188:y].mean(), 3)
+                self.assertGreater(np.abs(first[420:1188] - last[420:1188]).mean(), 3)
+                self.assertLess(np.abs(body[y:] - static[y:]).mean(), 3)
+                self.assertGreater(np.abs(first[y:] - body[y:]).mean(), 5)
+                # Compare the first second of decoded audio with the same
+                # source through the normal programme audio chain.
+                def audio(path, *filters):
+                    samples = subprocess.check_output([
+                        "ffmpeg", "-v", "error", "-i", str(path), "-vn", *filters,
+                        "-t", "1", "-ac", "1", "-ar", "48000", "-f", "f32le", "-",
+                    ])
+                    return np.frombuffer(samples, np.float32)
+                original = audio(source, "-af", renderer.build_audio_filter(7))
+                actual = audio(movie)
+                self.assertGreater(np.corrcoef(actual, original)[0, 1], .9)
+                self.assertGreater(actual[:4800].std(), original[:4800].std() * .8)
 
-        def inspect_body(path, *args):
-            shutil.copyfile(path, saved)
-            return encode(path, *args)
-
-        tone = np.sin(np.arange(24000 * 3) * (2*np.pi*230/24000)) * .2
-        with patch.object(opening, "narrate", return_value=(tone, 24000, "offline-test")) as voice, \
-                patch.object(opening, "render", side_effect=inspect_body):
-            renderer.main()
-            renderer.main()
-            voice.assert_called_once()
-        info = json.loads((root / "work/clip_01/rendered-commentary.json").read_text())
-        first = info["cutaways"][0]
-        self.assertEqual((first["start"], first["kind"], first["opening"]["credit"]), (0, "opening", "参考资料：彭博"))
-        movie, = (root / "final").glob("*.mp4")
-        verify(saved, movie, first["opening"]["intro_frames"])
-        renderer.validate_video(movie, 7, published=True)
-        with self.assertRaises(renderer.RenderError):
-            renderer.validate_video(movie, 7)
+    def test_chunked_cover_stays_above_every_comment_and_keeps_cue_boundaries(self):
+        cover = (Path(COVER_FILE), 0, 3, renderer.COMMENT_Y)
+        cues = [(Path(f"c{i}.png"), i * .25, i * .25 + 1, renderer.COMMENT_Y) for i in range(25)]
+        chunks = renderer.build_render_pieces(8, [*cues, cover])
+        self.assertEqual([p[:2] for p in chunks], [p[:2] for p in renderer.build_render_pieces(8, cues)])
+        for start, end, layers in chunks:
+            if start < 3:
+                self.assertEqual(layers[-1], cover)
+                graph = renderer.build_video_piece_filter(
+                    piece_start=start, piece_duration=end-start, timed_overlays=layers)
+                self.assertIn(f"enable=lt(t\\,{min(end, 3) - start:.3f})", graph)
+            else:
+                self.assertNotIn(cover, layers)
 
 
 if __name__ == "__main__":
