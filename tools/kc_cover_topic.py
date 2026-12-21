@@ -1,8 +1,10 @@
-"""Select a short English subject for the opening, without a second headline or API call."""
+"""Choose a compact English subject and Chinese keywords from the clip itself."""
 from __future__ import annotations
 
 import re
 from collections import Counter
+
+from wording_guard import sanitize_zh_wording
 
 # Ordered from specific to broad. Topics name the subject, never a prediction,
 # metric, recommendation or direction that could contradict the original title.
@@ -100,3 +102,101 @@ def english_topic(clip: dict) -> str:
         if len(name) <= 26 and _NAME.fullmatch(name) and not _SOURCE.search(name):
             return name
     return ""
+
+
+# Keep financial compounds together. In particular, a tokenizer may split
+# 资本开支 into a noun and a verb, or treat 通胀 as an abbreviation.
+_COMPOUNDS = re.compile(
+    r"(?<![A-Za-z])AI(?:资本开支|融资|投资|转型|反弹|配置|芯片|红利|工具|模型|应用|算力)"
+    r"|(?:资本|消费|研发|家庭|企业)(?:开支|支出)|(?:投入|项目|投资|资本)回报|融资成本"
+    r"|(?:核心|服务|PCE)?通胀(?:展望|压力)?|(?:能源|原油|食品|住房)价格|美联储|货币政策"
+    r"|(?:GDP|全球|经济|营收|利润)增长|金融条件|潜在增速|消费者信心|零售额|消费需求"
+    r"|(?:中国|亚洲|印度)?权益资产|(?:净利|毛利|利润|收益|失业|通胀|利)率|盈利预期|政策刺激"
+    r"|(?:芯片|半导体)(?:大单|订单|出口|管制|新规|制造设备)|出口管制|维修许可|实体清单|国家安全"
+    r"|数据中心|人工智能|基础设施|网络安全|网络攻击|网络风险|算力需求|创新周期"
+    r"|数据共享|金融欺诈|欺诈|公私合作|金融科技|公司治理|行为风险|继任计划|应急预案"
+    r"|银行|消费者|小企业|董事会|药企|电力|水泥|钢铁|焦点公司|催化剂|盈利|科技咨询|电动汽车"
+    r"|行业经验|启动资金|战略调整|全球扩张|本土竞争|市场纪律|(?:银行|公司|企业)贷款"
+    r"|政府收入|合同制造|年轻客群|票房纪录|(?:天然|培育)钻石|陆地度假|邮轮行业"
+    r"|高频会晤|实质协议|接触渠道|党内竞争|参议院领袖|候选人|初选|否决案|参选|共和党|白宫"
+    r"|外交政策|国会投票|峰会|副总统|州级审判|终身监禁|手游|主机游戏|游戏商"
+)
+_SKIP = set("""
+    观察 重点 桌面 标题 来源 资料 参考 制图 配音 备注 说明 节目 记者 主持人 分析师 嘉宾 智库
+    首席 博士 官员 先生 女士 经理 主席 总裁 经济学家 采访 周末 视频 今天 明天 观点 倒计时
+    全球 世界 国家 公司 企业 行业 业务 市场 战略 核心 关键 焦点 影响 基本 方面 看法 关系
+    关注 叙事 背后 变化 结果 情况 问题 数据 研究 过程 信息 帮助 事情 时间 时候 原因 实际 标准
+    顶级 话题 解读 解析 概念 平台 今日 嘉宾主持 小结 解说 内容 重点观察 看点 关键点
+""".split())
+
+
+def cover_keywords(clip: dict) -> tuple[str, str, str]:
+    """Return three verbatim, non-overlapping topics. Leave unsupported slots empty."""
+    def strings(values):
+        if isinstance(values, (tuple, list)):
+            return [s.strip() for s in values if isinstance(s, str) and s.strip()]
+        return []
+
+    title = clip.get("title")
+    heads = ([title] if isinstance(title, str) else []) + strings(clip.get("title_lines"))
+    highlights = strings(clip.get("title_highlights")) + strings(clip.get("highlights"))
+    body = []
+    commentary = clip.get("kc_commentary")
+    cards = commentary.get("cards") if isinstance(commentary, dict) else clip.get("cards")
+    for rows, field, marks in ((cards, "comment", "comment_highlights"),
+                               (clip.get("subtitles"), "zh", "zh_highlights")):
+        for row in rows or ():
+            if not isinstance(row, dict):
+                continue
+            line = (row.get("zh_filtered") if field == "zh" else None) or row.get(field)
+            if isinstance(line, str):
+                body.append(line)
+                highlights.extend(s for s in strings(row.get(marks)) if s in line)
+
+    # Never join separate lines into a new keyword, or reuse a speaker byline.
+    heads = [re.sub(r"^.{1,28}(?:智库\w*|博士|CEO|首席|官员|分析师|经济学家)[：:]", "", s)
+             for s in heads]
+    headline = "\n".join(heads)
+    text = "\n".join(heads + body)
+    selected = []
+
+    def repeats(word):
+        for prev in selected:
+            if word in prev or prev in word:
+                return True
+            if (word == "人工智能" and "AI" in prev) or (prev == "人工智能" and "AI" in word):
+                return True
+            if word[-3:] == prev[-3:] or (word.endswith("管制") and prev.endswith("管制")):
+                return True
+        return False
+
+    def choose(terms):
+        for word in terms:
+            if len(selected) == 3:
+                return
+            if (not re.fullmatch(r"[a-zA-Z\u3400-\u9fff]{2,8}", word)
+                    or not re.search(r"[\u3400-\u9fff]", word) or word in _SKIP
+                    or re.search(r"彭博|参考资料|观察重点|倒计时|配音|制图|KC|BBG|Bloomberg", word, re.I)
+                    # Prefer another verbatim term over rewording the source on the cover.
+                    or repeats(word) or sanitize_zh_wording(word, for_title=True) != word):
+                continue
+            selected.append(word)
+
+    choose(_COMPOUNDS.findall(headline))
+    if len(selected) < 3:
+        candidates = dict.fromkeys(_COMPOUNDS.findall(text))
+        choose(sorted(candidates, key=lambda w: (w[-2:] in headline, w in highlights,
+                                                 min(4, text.count(w))), reverse=True))
+    if len(selected) < 3:
+        choose(re.findall(r"回报|融资|芯片|半导体|电网|利率|物价|降息|加息|黄金|债券|股市|楼市", headline))
+    if len(selected) < 3:
+        # Unfamiliar subjects can still use the editor's exact noun phrases.
+        from jieba import posseg
+
+        nouns = [w for w in highlights if 2 <= len(w) <= 8 and w in text and all(
+            tag.startswith("n") or tag in {"eng", "vn", "j"} for _, tag in posseg.cut(w, HMM=False))]
+        choose(sorted(nouns, key=lambda w: (any(w in h for h in heads), text.count(w)), reverse=True))
+    if len(selected) < 3:
+        words = Counter(w for w, tag in posseg.cut(text, HMM=False) if tag.startswith("n"))
+        choose(sorted(words, key=lambda w: (any(w in h for h in heads), words[w]), reverse=True))
+    return tuple((selected + ["", "", ""])[:3])

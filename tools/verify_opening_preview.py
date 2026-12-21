@@ -11,7 +11,10 @@ import subprocess
 import numpy as np
 from PIL import Image
 
-from kc_layout import CAPTION_Y, COMMENT_Y, COVER_SECONDS, MAIN_Y, OUT_H, OUT_W, TITLE_SAFE_TOP
+from kc_layout import (
+    CAPTION_Y, COMMENT_Y, COVER_ART_Y, COVER_CAPTION_Y, COVER_H, COVER_SECONDS,
+    COVER_W, COVER_X, MAIN_Y, OUT_H, OUT_W,
+)
 
 
 def require(condition, message):
@@ -100,26 +103,40 @@ def verify(interview: Path, preview: Path, cover: Path):
     end = indices[-1] + 1
     require(times[:end] == timestamps(preview)[:end], "Frame timing changed around the cover")
     old, new = pictures(interview, indices), pictures(preview, indices)
-    regions = {"title": slice(TITLE_SAFE_TOP, MAIN_Y), "video": slice(MAIN_Y, CAPTION_Y),
-               "captions": slice(CAPTION_Y, COMMENT_Y)}
-    errors = {}
-    for name, region in regions.items():
-        errors[name] = max(mean_error(old[i][region], new[i][region]) for i in indices)
-        require(errors[name] < 3, f"Interview {name} changed or shifted")
-
-    with Image.open(cover) as image:
-        require(image.size == (OUT_W, OUT_H - COMMENT_Y), "Incorrect cover dimensions")
-        # Compare the PNG to limited-range luma in the encoded video.
-        expected = 16 + np.asarray(image.convert("L"), dtype=np.float32) * (219 / 255)
     before = [i for i in indices if i < switch]
     after = [i for i in indices if i >= switch]
-    errors["cover"] = max(mean_error(new[i][COMMENT_Y:], expected) for i in before)
-    errors["restored_panel"] = max(mean_error(new[i][COMMENT_Y:], old[i][COMMENT_Y:]) for i in after)
-    require(errors["cover"] < 3, "Wrong lower panel before three seconds")
-    require(errors["restored_panel"] < 3, "Interview panel did not return at three seconds")
-    require(mean_error(new[switch - 1][COMMENT_Y:], new[switch][COMMENT_Y:]) > 3,
+    with Image.open(cover) as image:
+        require(image.size == (OUT_W, OUT_H - COVER_ART_Y), "Incorrect cover dimensions")
+        # Compare the PNG to limited-range luma in the encoded video.
+        expected = 16 + np.asarray(image.convert("L"), dtype=np.float32) * (219 / 255)
+
+    # Independently reproduce the opening's fit on the corresponding source
+    # frames. Comparing both margins also catches a crop or misplaced inset.
+    def scaled_video(frame):
+        window = Image.fromarray(frame[MAIN_Y:CAPTION_Y])
+        return np.asarray(window.resize((COVER_W, COVER_H), Image.Resampling.LANCZOS))
+
+    window = np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X:COVER_X + COVER_W]
+    margins = (np.s_[MAIN_Y:COVER_CAPTION_Y, :COVER_X],
+               np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X + COVER_W:])
+    errors = {
+        "title": max(mean_error(new[i][:MAIN_Y], old[i][:MAIN_Y]) for i in indices),
+        "cover_video": max(mean_error(new[i][window], scaled_video(old[i])) for i in before),
+        "cover_margins": max(mean_error(new[i][side], 16) for i in before for side in margins),
+        "cover_captions": max(mean_error(new[i][COVER_CAPTION_Y:COVER_ART_Y],
+                                         old[i][CAPTION_Y:COMMENT_Y]) for i in before),
+        "cover": max(mean_error(new[i][COVER_ART_Y:], expected) for i in before),
+    }
+    for name, region in (("video", slice(MAIN_Y, CAPTION_Y)),
+                         ("captions", slice(CAPTION_Y, COMMENT_Y)),
+                         ("restored_panel", slice(COMMENT_Y, OUT_H))):
+        errors[name] = max(mean_error(new[i][region], old[i][region]) for i in after)
+    for name, error in errors.items():
+        require(error < 3, f"Incorrect {name} content or position (luma MAE {error:.3f})")
+    require(mean_error(new[switch - 1][COVER_ART_Y:], new[switch][COVER_ART_Y:]) > 3,
             "Missing visible cover transition")
     return {"cover_seconds": COVER_SECONDS, "cover_frames": switch,
+            "cover_video": {"x": COVER_X, "y": MAIN_Y, "width": COVER_W, "height": COVER_H},
             "last_cover_pts": times[switch - 1], "first_body_panel_pts": times[switch],
             "sampled_pts": [times[i] for i in indices],
             "max_luma_mae": {name: round(value, 3) for name, value in errors.items()},

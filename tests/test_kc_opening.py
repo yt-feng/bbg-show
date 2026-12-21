@@ -19,6 +19,7 @@ import kc_opening as opening
 import render_clips_linux as renderer
 from PIL import Image
 from kc_opening_art import COVER_FILE
+from kc_layout import CAPTION_Y, COMMENT_Y, COVER_ART_Y, COVER_CAPTION_Y, COVER_X, MAIN_Y
 
 
 class OpeningTests(unittest.TestCase):
@@ -96,16 +97,22 @@ class OpeningTests(unittest.TestCase):
                     "-pix_fmt", "gray", "-f", "rawvideo", "-",
                 ])
                 first, last, body = np.frombuffer(frames, np.uint8).reshape(3, 1920, 1080).astype(float)
-                y = renderer.COMMENT_Y
                 cover = np.asarray(Image.open(folder / COVER_FILE).convert("L"), float)
                 static = np.asarray(Image.open(folder / "static.png").convert("L"), float)
+                inset = np.s_[MAIN_Y:COVER_CAPTION_Y, COVER_X:-COVER_X]
                 for frame in (first, last):
-                    self.assertLess(np.abs(frame[y:] - cover).mean(), 3)
-                    self.assertLess(np.abs(frame[:420] - body[:420]).mean(), 3)
-                    self.assertGreater(frame[1188:y].mean(), 3)
-                self.assertGreater(np.abs(first[420:1188] - last[420:1188]).mean(), 3)
-                self.assertLess(np.abs(body[y:] - static[y:]).mean(), 3)
-                self.assertGreater(np.abs(first[y:] - body[y:]).mean(), 5)
+                    self.assertLess(np.abs(frame[COVER_ART_Y:] - cover).mean(), 3)
+                    self.assertLess(np.abs(frame[:MAIN_Y] - body[:MAIN_Y]).mean(), 3)
+                    self.assertLess(frame[MAIN_Y:COVER_CAPTION_Y, :COVER_X].mean(), 2)
+                    self.assertLess(frame[MAIN_Y:COVER_CAPTION_Y, -COVER_X:].mean(), 2)
+                    self.assertGreater(frame[inset].mean(), 25)
+                    self.assertLess(np.abs(frame[COVER_CAPTION_Y:COVER_ART_Y] -
+                                           body[CAPTION_Y:COMMENT_Y]).mean(), 3)
+                self.assertGreater(body[CAPTION_Y:COMMENT_Y].mean(), 3)
+                self.assertGreater(np.abs(first[inset] - last[inset]).mean(), 3)
+                self.assertGreater(body[MAIN_Y:CAPTION_Y, :COVER_X].mean(), 25)
+                self.assertLess(np.abs(body[COMMENT_Y:] - static[COMMENT_Y:]).mean(), 3)
+                self.assertGreater(np.abs(first[COVER_ART_Y:] - body[COVER_ART_Y:]).mean(), 5)
                 # Compare the first second of decoded audio with the same
                 # source through the normal programme audio chain.
                 def audio(path, *filters):
@@ -120,7 +127,7 @@ class OpeningTests(unittest.TestCase):
                 self.assertGreater(actual[:4800].std(), original[:4800].std() * .8)
 
     def test_chunked_cover_stays_above_every_comment_and_keeps_cue_boundaries(self):
-        cover = (Path(COVER_FILE), 0, 3, renderer.COMMENT_Y)
+        cover = (Path(COVER_FILE), 0, 3, COVER_ART_Y)
         cues = [(Path(f"c{i}.png"), i * .25, i * .25 + 1, renderer.COMMENT_Y) for i in range(25)]
         chunks = renderer.build_render_pieces(8, [*cues, cover])
         self.assertEqual([p[:2] for p in chunks], [p[:2] for p in renderer.build_render_pieces(8, cues)])

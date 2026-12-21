@@ -7,10 +7,10 @@ import math
 from pathlib import Path
 import subprocess
 
-from kc_cover_topic import english_topic
-from kc_layout import COMMENT_Y, COVER_SECONDS
+from kc_cover_topic import cover_keywords, english_topic
+from kc_layout import COVER_SECONDS
 from kc_opening import DURATION_TAG
-from kc_opening_art import render_cover
+from kc_opening_art import cover_filter, render_cover
 from verify_opening_preview import check_trim, probe, verify
 
 
@@ -42,18 +42,18 @@ def preview(source: Path, plan: Path, out: Path):
     # original before using it as the baseline for picture and sound checks.
     ffmpeg("-ss", str(offset), "-i", source, "-map_metadata", "-1", "-c", "copy", body)
     trim = check_trim(source, body, offset)
-    render_cover(topic).save(plate)
+    render_cover(clip).save(plate)
     video, _ = probe(body)
     # Keep the original PTS, including gaps at archive edit points. The
     # interview drives framesync and the single overlay frame repeats.
-    overlay = f"[0:v][1:v]overlay=0:{COMMENT_Y}:enable='lt(t,{COVER_SECONDS:g})'[v]"
+    overlay = cover_filter("0:v", "1:v", "v", COVER_SECONDS)
     ffmpeg("-i", body, "-i", plate, "-filter_complex", overlay,
            "-map", "[v]", "-map", "0:a:0", "-c:a", "copy",
            "-c:v", "libx264", "-crf", "15", "-preset", "veryfast",
            "-fps_mode", "passthrough", "-enc_time_base:v", video["time_base"],
            "-movflags", "+faststart", movie)
     ffmpeg("-i", movie, "-frames:v", "1", "-update", "1", out / "first.png")
-    report = {"topic": topic, **trim, **verify(body, movie, plate)}
+    report = {"topic": topic, "keywords": cover_keywords(clip), **trim, **verify(body, movie, plate)}
     receipt.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 
