@@ -304,6 +304,10 @@ def build_identity(
         raise SourceGuardError("show metadata SHOW_TYPE must be china or weekend")
     requested_url = str(plan.get("url") or metadata.get("SHOW_URL") or "")
     asset_id = str(plan.get("asset_id") or manifest_asset_id(manifest) or "").strip().lower()
+    if metadata.get("SHOW_RESOLUTION_SOURCE") == "bloomberg-interview":
+        if (not asset_id or asset_id != metadata.get("SHOW_INTERVIEW_ASSET")
+                or requested_url != metadata.get("SHOW_INTERVIEW_URL") or requested_url != metadata.get("SHOW_URL")):
+            raise SourceGuardError("Downloaded interview does not match the official series entry")
     if asset_id and not UUID_RE.fullmatch(asset_id):
         raise SourceGuardError(f"download plan contains an invalid asset_id: {asset_id!r}")
 

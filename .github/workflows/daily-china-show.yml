@@ -224,6 +224,14 @@ jobs:
               echo "source_ready=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
+            if [ "$attempt" -eq 1 ] && [ "$SHOW_RESOLUTION_SOURCE" = "bloomberg-television-youtube" ] && [ -n "${SHOW_INTERVIEW_URL:-}" ]; then
+              echo "Full broadcast unavailable. Trying the verified Bloomberg interview for $SHOW_DATE."
+              python tools/resolve_china_show_url.py --activate-interview \
+                --metadata work/daily/show.json --github-env "$GITHUB_ENV"
+              export SHOW_URL="$SHOW_INTERVIEW_URL"
+              export SHOW_RESOLUTION_SOURCE=bloomberg-interview
+              continue
+            fi
             if [ "$attempt" -eq 3 ]; then
               if [ "$status" -eq 75 ]; then
                 echo "::warning::Bloomberg still exposes an ambiguous or stale source; leaving this run green so the backup schedule can retry."
@@ -244,8 +252,8 @@ jobs:
       - name: Identify video file
         if: steps.existing_clips.outputs.skip != 'true' && steps.download.outputs.source_ready == 'true'
         run: |
-          VIDEO_FILE=$(find downloads -type f -name '*.mp4' | head -1)
-          if [ -z "$VIDEO_FILE" ]; then
+          VIDEO_FILE=$(python -c 'import json; print(json.load(open("work/download/download_plan.json"))["output"])')
+          if [ ! -s "$VIDEO_FILE" ]; then
             echo "No MP4 found in downloads/" >&2
             exit 1
           fi
