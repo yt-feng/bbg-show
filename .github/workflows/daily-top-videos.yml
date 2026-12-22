@@ -439,7 +439,10 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ needs.scrape.outputs.revision }}
+          # Keep commit and tree history for deduplication. Omit historical
+          # media blobs and fetch file contents only when actually read.
           fetch-depth: 0
+          filter: blob:none
 
       - name: Seed content ledger from complete Git history
         run: |
