@@ -71,6 +71,16 @@ class DailyDeliveryRecoveryTests(unittest.TestCase):
                                         capture_output=True, text=True, check=True)
                 self.assertEqual(result.stdout.splitlines(), [f"run_date={today}", f"needed={expected}"])
 
+    def test_collection_keeps_history_without_fetching_archived_video_blobs(self):
+        import yaml
+
+        workflow = yaml.safe_load((ROOT / ".github/workflows/daily-top-videos.yml").read_text())
+        steps = workflow["jobs"]["collect"]["steps"]
+        checkout = next(step["with"] for step in steps if step.get("uses", "").startswith("actions/checkout@"))
+        self.assertEqual(checkout["fetch-depth"], 0)
+        self.assertEqual(checkout["filter"], "blob:none")
+        self.assertTrue(any("--backfill-git-history" in step.get("run", "") for step in steps))
+
     def test_refill_passes_over_terminal_skips_but_retries_downloads(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
