@@ -87,9 +87,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          INPUT_URL: ${{ inputs.url }}
         run: |
           python tools/download_bloomberg_video.py \
-            --url "${{ inputs.url }}" \
+            --url "$INPUT_URL" \
             --download-backend yt-dlp \
             --yt-dlp-proxy-mode auto \
             --workers 32 \

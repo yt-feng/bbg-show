@@ -46,7 +46,7 @@ class DailyDeliveryRecoveryTests(unittest.TestCase):
             subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True, check=True)
             self.assertEqual(result_file.read_text(), "skip=true\n")
 
-    def test_both_schedules_refill_partial_deliveries_and_manual_recovery_still_runs(self):
+    def test_early_check_only_starts_empty_day_and_regular_slots_refill_partial_deliveries(self):
         workflow = (ROOT / ".github/workflows/daily-top-videos.yml").read_text()
         script = textwrap.dedent(re.search(r'python - <<\'PY\' >> "\$GITHUB_OUTPUT"\n(.*?)\n          PY', workflow, re.S).group(1))
         with tempfile.TemporaryDirectory() as tmp:
@@ -54,11 +54,18 @@ class DailyDeliveryRecoveryTests(unittest.TestCase):
             output = Path(tmp) / "rendered-clips/top-videos" / today
             output.mkdir(parents=True)
             (output / "empty.mp4").touch()
-            for count, scheduled, expected in [(0, "true", "true"), (2, "true", "true"), (4, "true", "true"),
-                                               (5, "true", "false"), (5, "false", "true")]:
+            for slot in ("37 18 * * *", "0 22 * * *", "30 5 * * *"):
+                self.assertIn(f'- cron: "{slot}"', workflow)
+            self.assertIn("github.event.schedule == '37 18 * * *'", workflow)
+            for count, scheduled, early, expected in [
+                (0, "true", "true", "true"), (0, "true", "false", "true"),
+                (1, "true", "true", "false"), (2, "true", "false", "true"),
+                (4, "true", "false", "true"), (5, "true", "false", "false"),
+                (5, "false", "false", "true"),
+            ]:
                 for i in range(count):
                     (output / f"{i}.mp4").write_bytes(b"movie")
-                env = {**os.environ, "IS_SCHEDULED": scheduled, "RUN_DATE_INPUT": "",
+                env = {**os.environ, "IS_SCHEDULED": scheduled, "EARLY_CHECK": early, "RUN_DATE_INPUT": "",
                        "GITHUB_STEP_SUMMARY": str(Path(tmp) / "report")}
                 result = subprocess.run([sys.executable, "-c", script], cwd=tmp, env=env,
                                         capture_output=True, text=True, check=True)

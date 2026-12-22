@@ -24,6 +24,7 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import proxy_hls_downloader as hls_downloader  # noqa: E402
+import tikhub_youtube  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1756,36 +1757,31 @@ def main(argv: list[str] | None = None) -> int:
             if args.download_backend == "custom":
                 raise SystemExit("YouTube page URLs require the yt-dlp download backend.")
             work_dir.mkdir(parents=True, exist_ok=True)
-            (work_dir / "download_plan.json").write_text(
-                json.dumps(
-                    {
-                        "url": args.url,
-                        "source_kind": "youtube-page",
-                        "youtube_id": youtube_video_id(args.url),
-                        "download_backend": "yt-dlp",
-                        "yt_dlp_proxy_mode": args.yt_dlp_proxy_mode,
-                        "output": str(output),
-                    },
-                    indent=2,
-                )
-                + "\n",
-                encoding="utf-8",
-            )
-            if args.dry_run:
-                log(f"Dry run complete; planned direct YouTube output: {rel(output)}")
-                success = True
-                return 0
-            downloaded = False
-            if args.yt_dlp_proxy_mode in {"auto", "never"}:
-                downloaded = run_ytdlp_page_downloader(args, output)
-                if not downloaded and args.yt_dlp_proxy_mode == "auto":
-                    log("Direct YouTube download failed; trying subscription proxies")
-            if not downloaded and args.yt_dlp_proxy_mode in {"auto", "always"}:
-                subscription = ensure_subscription(args)
-                downloaded = run_ytdlp_page_downloader_with_proxies(args, subscription, output)
-            if not downloaded:
-                raise SystemExit("yt-dlp YouTube page download failed.")
-            verify_output(output)
+            plan = {
+                "url": args.url,
+                "source_kind": "youtube-page",
+                "youtube_id": youtube_video_id(args.url),
+                "download_backend": "yt-dlp",
+                "yt_dlp_proxy_mode": args.yt_dlp_proxy_mode,
+                "output": str(output),
+            }
+            if not args.dry_run:
+                downloaded = False
+                if args.yt_dlp_proxy_mode in {"auto", "never"}:
+                    downloaded = run_ytdlp_page_downloader(args, output)
+                if not downloaded and args.yt_dlp_proxy_mode != "always":
+                    downloaded = tikhub_youtube.download(plan["youtube_id"], output)
+                    if downloaded:
+                        plan["download_backend"] = "tikhub"
+                if not downloaded and args.yt_dlp_proxy_mode in {"auto", "always"}:
+                    subscription = ensure_subscription(args)
+                    downloaded = run_ytdlp_page_downloader_with_proxies(args, subscription, output)
+                if not downloaded:
+                    raise SystemExit("YouTube page download failed.")
+                verify_output(output)
+            else:
+                log(f"Dry run complete; planned YouTube output: {rel(output)}")
+            (work_dir / "download_plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
             success = True
             return 0
 

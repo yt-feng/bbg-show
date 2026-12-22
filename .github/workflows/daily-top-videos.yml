@@ -2,9 +2,12 @@ name: Daily Bloomberg Top Videos
 
 on:
   schedule:
+    # Start an empty day at 02:37 Beijing. Recent scheduled runs have
+    # arrived hours late. Recheck main under the same delivery lock.
+    - cron: "37 18 * * *"
     # 06:00 Asia/Shanghai = 22:00 UTC on the previous calendar day.
     - cron: "0 22 * * *"
-    # 13:30 Beijing. Either schedule may arrive first or cross midnight.
+    # 13:30 Beijing. Schedules may arrive out of order or cross midnight.
     - cron: "30 5 * * *"
   workflow_dispatch:
     inputs:
@@ -69,6 +72,7 @@ jobs:
       - id: check
         env:
           IS_SCHEDULED: ${{ github.event_name == 'schedule' }}
+          EARLY_CHECK: ${{ github.event.schedule == '37 18 * * *' }}
           RUN_DATE_INPUT: ${{ github.event.inputs.run_date || '' }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -82,7 +86,8 @@ jobs:
               raise SystemExit("run_date must use strict YYYY-MM-DD format")
           folder = Path("rendered-clips/top-videos") / run_date
           delivered = sum(1 for p in folder.rglob("*.mp4") if p.is_file() and p.stat().st_size)
-          needed = os.environ["IS_SCHEDULED"] != "true" or delivered < 5
+          minimum = 1 if os.environ.get("EARLY_CHECK") == "true" else 5
+          needed = os.environ["IS_SCHEDULED"] != "true" or delivered < minimum
           print(f"run_date={run_date}")
           print(f"needed={str(needed).lower()}")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
@@ -325,6 +330,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
           BBG_OVERLAY_FONT_PRESET: ${{ env.FONT_PRESET }}
           VIDEO_INDEX: ${{ matrix.index }}
         run: |

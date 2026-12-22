@@ -113,6 +113,7 @@ jobs:
 
       - name: Resolve Bloomberg show URL
         env:
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p work/daily
@@ -203,6 +204,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
         run: |
           for attempt in 1 2 3; do
             echo "Download attempt $attempt/3"

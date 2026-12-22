@@ -263,6 +263,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
         run: |
           python tools/download_bloomberg_video.py \
             --url "$SHOW_URL" \
