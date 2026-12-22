@@ -38,8 +38,10 @@ from download_bloomberg_video import (  # noqa: E402
     safe_file_part,
     scan_working_proxy,
     slug_from_url,
+    youtube_video_id,
 )
 import proxy_hls_downloader as hls_downloader  # noqa: E402
+import tikhub_youtube  # noqa: E402
 from editorial_names import apply_publication_names
 from kc_commentary import add_kc_commentary
 from subtitle_review import review_show_subtitles
@@ -1195,6 +1197,9 @@ def download_video(source_url: str, output: Path, work_dir: Path, args: argparse
         finally:
             if local_proxy_context:
                 local_proxy_context.__exit__(None, None, None)
+    video_id = youtube_video_id(source_url)
+    if video_id and tikhub_youtube.download(video_id, output):
+        return
     raise RuntimeError("yt-dlp download failed after fallback attempts: " + "; ".join(errors))
 
 

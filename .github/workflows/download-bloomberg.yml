@@ -70,16 +70,21 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           BLOOMBERG_PROXY_SUBSCRIPTION_URL: ${{ secrets.BLOOMBERG_PROXY_SUBSCRIPTION_URL }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          INPUT_KEEP_DEBUG: ${{ inputs.keep_debug }}
+          INPUT_PROXY_MODE: ${{ inputs.proxy_mode }}
+          INPUT_DOWNLOAD_BACKEND: ${{ inputs.download_backend }}
+          INPUT_URL: ${{ inputs.url }}
         run: |
           KEEP_ARGS=()
-          if [ "${{ inputs.keep_debug }}" = "true" ]; then
+          if [ "$INPUT_KEEP_DEBUG" = "true" ]; then
             KEEP_ARGS+=(--keep-tmp)
           fi
 
           python tools/download_bloomberg_video.py \
-            --url "${{ inputs.url }}" \
-            --download-backend "${{ inputs.download_backend }}" \
-            --yt-dlp-proxy-mode "${{ inputs.proxy_mode }}" \
+            --url "$INPUT_URL" \
+            --download-backend "$INPUT_DOWNLOAD_BACKEND" \
+            --yt-dlp-proxy-mode "$INPUT_PROXY_MODE" \
             --output-dir downloads \
             --work-dir work/download \
             --workers 32 \

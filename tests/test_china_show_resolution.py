@@ -176,6 +176,30 @@ class ChinaShowResolutionTests(unittest.TestCase):
         self.assertEqual(result["OUTPUT_DIR"], "rendered-clips/2026-10-26")
         fetch.assert_called_once_with(resolver.CHINA_SERIES_URL, 7)
 
+    def test_scheduled_site_gap_uses_only_a_verified_full_episode(self) -> None:
+        day = "2026-12-21"
+        official = "https://www.youtube.com/watch?v=ryVATe2W36o"
+        with (
+            patch.object(resolver, "fetch_show_page", side_effect=[
+                f'<a href="{LONG_URL}">Earlier episode</a>', RuntimeError("HTTP 404"), RuntimeError("HTTP 404")]),
+            patch.object(resolver, "find_official_episode", return_value=official) as fallback,
+        ):
+            result = self.run_main(["--show-date", day, "--allow-unpublished", "--china-probe-timeout", "8"])
+        fallback.assert_called_once_with(day, 8)
+        self.assertEqual(result["SHOW_URL"], official)
+        self.assertEqual(result["SHOW_TYPE"], "china")
+        self.assertEqual(result["SHOW_RESOLUTION_SOURCE"], "bloomberg-television-youtube")
+        self.assertEqual(result["OUTPUT_DIR"], "rendered-clips/" + day)
+        self.assertEqual(result["SHOW_STATUS"], "ready")
+        self.assertEqual(result["SKIP_SHOW"], "false")
+
+    def test_scheduled_site_match_never_queries_fallback(self) -> None:
+        with (patch.object(resolver, "fetch_show_page", return_value=f'<a href="{SHORT_URL}">Episode</a>'),
+              patch.object(resolver, "find_official_episode") as fallback):
+            result = self.run_main(["--show-date", DAY, "--allow-unpublished"])
+        self.assertEqual(result["SHOW_URL"], SHORT_URL)
+        fallback.assert_not_called()
+
     def test_scheduled_unpublished_episode_writes_pending_metadata_without_old_show(self) -> None:
         # Reproduce November 4: healthy series lists November 3, all four day
         # and year variants return 404. A later scheduled run must try again.
@@ -185,6 +209,7 @@ class ChinaShowResolutionTests(unittest.TestCase):
                 patch.object(resolver, "default_show_date", return_value="2026-11-04"),
                 patch.object(resolver, "current_weekday_show_date", return_value="2026-11-04"),
                 patch.object(resolver, "has_rendered_china_clips", return_value=False),
+                patch.object(resolver, "find_official_episode", return_value=""),
                 patch.object(resolver, "fetch_show_page", side_effect=[f'<a href="{SHORT_URL}">Old episode</a>'] + [RuntimeError("curl: (22) The requested URL returned error: 404")] * 4),
             ):
                 result = self.run_main([*timing, "--allow-unpublished"])
@@ -196,7 +221,8 @@ class ChinaShowResolutionTests(unittest.TestCase):
 
     def test_manual_unpublished_episode_still_fails(self) -> None:
         listing = f'<a href="{NEXT_URL}">Next episode</a>'
-        with patch.object(resolver, "fetch_show_page", side_effect=[listing, RuntimeError("HTTP 404"), RuntimeError("HTTP 404")]):
+        with (patch.object(resolver, "fetch_show_page", side_effect=[listing, RuntimeError("HTTP 404"), RuntimeError("HTTP 404")]),
+              patch.object(resolver, "find_official_episode", return_value="")):
             with self.assertRaises(resolver.ChinaShowNotPublished):
                 self.run_main(["--show-date", DAY])
 
@@ -206,9 +232,12 @@ class ChinaShowResolutionTests(unittest.TestCase):
             [f'<a href="{LONG_URL}">One</a><a href="{SHORT_URL}">Two</a>'],
             ["", episode_page(NEXT_URL), RuntimeError("HTTP 404")],
         ]:
-            with self.subTest(responses=responses), patch.object(resolver, "fetch_show_page", side_effect=responses):
+            with (self.subTest(responses=responses),
+                  patch.object(resolver, "fetch_show_page", side_effect=responses),
+                  patch.object(resolver, "find_official_episode") as fallback):
                 with self.assertRaises(SystemExit):
                     self.run_main(["--show-date", DAY, "--allow-unpublished"])
+                fallback.assert_not_called()
 
     def test_automatic_duplicate_does_not_need_remote_episode_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

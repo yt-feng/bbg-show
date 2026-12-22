@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from china_show_official import find_official_episode
 from download_bloomberg_video import extract_url_bound_asset_ids
 from trump_filter import is_trump_related
 from weekend_processed_shows import (
@@ -602,12 +603,19 @@ def main() -> None:
         try:
             url = resolve_china_url(show_date, args.china_probe_timeout)
         except ChinaShowNotPublished as exc:
-            if not args.allow_unpublished:
+            # A readable series with only 404/410 candidates may still have a
+            # complete, same-date broadcast on Bloomberg Television's channel.
+            # Never use this path for a network error or ambiguous Bloomberg asset.
+            url = find_official_episode(show_date, args.china_probe_timeout)
+            if url:
+                resolution_source = "bloomberg-television-youtube"
+                print(f"China Show {show_date}: verified full episode on Bloomberg Television", flush=True)
+            elif not args.allow_unpublished:
                 raise
-            url = ""
-            skip_show = True
-            show_status = "pending-publication"
-            skip_reason = f"{exc} No clips were generated; the next scheduled run will check again."
+            else:
+                skip_show = True
+                show_status = "pending-publication"
+                skip_reason = f"{exc} No clips were generated; the next scheduled run will check again."
     else:
         url = build_url(show_date, show_type)
     output_dir = f"rendered-clips/{show_date}"
