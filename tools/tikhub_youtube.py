@@ -42,18 +42,26 @@ def get_data(endpoint: str, **params: str) -> dict:
     key = os.environ.get("TIKHUB_API_KEY", "").strip()
     if not key or endpoint not in _ENDPOINTS:
         return {}
-    try:
-        url = _API + endpoint + "?" + urllib.parse.urlencode(params)
-        request = urllib.request.Request(url, headers={"User-Agent": "bbg-show/1.0",
-                                                      "Accept": "application/json"})
-        request.add_unredirected_header("Authorization", "Bearer " + key)
-        with _opener.open(request, timeout=30) as response:
-            payload = json.loads(response.read(8 * 1024 * 1024))
-        if isinstance(payload, dict) and payload.get("code") == 200 and isinstance(payload.get("data"), dict):
-            return payload["data"]
-    except _ERRORS as exc:
-        # HTTP errors can include signed URLs. Never print the exception text.
-        print(f"TikHub {endpoint} unavailable ({getattr(exc, 'code', type(exc).__name__)})", flush=True)
+    # On a transient API error, the alternate public metadata API can still
+    # return the complete episode fields. Never relax the caller's checks.
+    alternate = "get_video_info" if endpoint == "get_video_info_v2" else endpoint
+    for attempt, name in enumerate((endpoint, alternate)):
+        try:
+            url = _API + name + "?" + urllib.parse.urlencode(params)
+            request = urllib.request.Request(url, headers={"User-Agent": "bbg-show/1.0",
+                                                          "Accept": "application/json"})
+            request.add_unredirected_header("Authorization", "Bearer " + key)
+            with _opener.open(request, timeout=30) as response:
+                payload = json.loads(response.read(8 * 1024 * 1024))
+            if isinstance(payload, dict) and payload.get("code") == 200 and isinstance(payload.get("data"), dict):
+                return payload["data"]
+            return {}
+        except _ERRORS as exc:
+            # HTTP errors can include signed URLs. Never print the exception text.
+            print(f"TikHub {name} unavailable ({getattr(exc, 'code', type(exc).__name__)})", flush=True)
+            if attempt or getattr(exc, "code", 0) not in (0, 400, 408, 500, 502, 503, 504):
+                break
+            time.sleep(1)
     return {}
 
 

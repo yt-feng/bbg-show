@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+from urllib.error import HTTPError
 from urllib.request import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -57,6 +58,18 @@ class TikHubTests(unittest.TestCase):
                 self.assertFalse(hub.download(ID, self.output))
         self.open.assert_not_called()
         self.assertEqual(list(self.output.parent.iterdir()), [])
+
+    def test_transient_api_error_uses_alternate_detail_endpoint_once(self):
+        self.open.side_effect = [HTTPError("url", 400, "", {}, None),
+                                 io.BytesIO(b'{"code":200,"data":{"video_id":"verified"}}')]
+        with mock.patch.object(hub.time, "sleep"):
+            result = hub.get_data("get_video_info_v2", video_id=ID)
+        self.assertEqual(result, {"video_id": "verified"})
+        self.assertEqual(self.open.call_args.args[0].full_url, hub._API + "get_video_info?video_id=" + ID)
+        self.assertEqual(self.open.call_count, 2)
+        self.open.side_effect = HTTPError("url", 401, "", {}, None)
+        self.assertFalse(hub.get_data("get_video_info_v2", video_id=ID))
+        self.assertEqual(self.open.call_count, 3)
 
     def test_no_api_redirect_or_cross_domain_media_redirect(self):
         redirects = hub._MediaRedirects()
