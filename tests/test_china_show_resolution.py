@@ -18,6 +18,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import resolve_china_show_url as resolver  # noqa: E402
+import show_source_guard as guard  # noqa: E402
 
 
 ASSET = "cacc4912-f00c-4162-899e-4c45e5a96234"
@@ -192,6 +193,48 @@ class ChinaShowResolutionTests(unittest.TestCase):
         self.assertEqual(result["OUTPUT_DIR"], "rendered-clips/" + day)
         self.assertEqual(result["SHOW_STATUS"], "ready")
         self.assertEqual(result["SKIP_SHOW"], "false")
+
+    def test_missing_full_broadcast_keeps_verified_interview_for_download_failure(self):
+        interview = f"https://www.bloomberg.com/news/videos/{DAY}/market-outlook-interview-video"
+        for youtube in ["", "https://www.youtube.com/watch?v=ryVATe2W36o"]:
+            with (self.subTest(youtube=youtube),
+                  patch.object(resolver, "fetch_show_page", side_effect=[
+                      f'<a href="{NEXT_URL}">Next episode</a>', RuntimeError("HTTP 404"),
+                      RuntimeError("HTTP 404"), episode_page(interview)]),
+                  patch.object(resolver, "default_show_date", return_value=DAY),
+                  patch.object(resolver, "find_official_episode", return_value=youtube),
+                  patch.object(resolver, "select_segment", return_value=(interview, ASSET))):
+                result = self.run_main(["--show-date", DAY])
+            self.assertEqual(result["SHOW_URL"], youtube or interview)
+            self.assertEqual(result["SHOW_INTERVIEW_URL"], interview)
+            self.assertEqual(result["SHOW_INTERVIEW_ASSET"], ASSET)
+            self.assertEqual(result["SHOW_RESOLUTION_SOURCE"],
+                             "bloomberg-television-youtube" if youtube else "bloomberg-interview")
+            if youtube:
+                with tempfile.TemporaryDirectory() as tmp:
+                    meta, env = Path(tmp) / "show.json", Path(tmp) / "env"
+                    meta.write_text(json.dumps(result))
+                    resolver.activate_interview(meta, env)
+                    updated = json.loads(meta.read_text())
+                    self.assertEqual(updated["SHOW_URL"], interview)
+                    self.assertEqual(updated["SHOW_RESOLUTION_SOURCE"], "bloomberg-interview")
+                    self.assertIn(f"SHOW_URL={interview}\n", env.read_text())
+                    with self.assertRaises(SystemExit):
+                        resolver.activate_interview(meta, env)
+            else:
+                plan = {"url": interview, "asset_id": ASSET}
+                self.assertEqual(guard.build_identity(result, plan, {}, None)["asset_id"], ASSET)
+                for wrong in [dict(plan, asset_id=OTHER_ASSET), dict(plan, url=SHORT_URL)]:
+                    with self.assertRaises(guard.SourceGuardError):
+                        guard.build_identity(result, wrong, {}, None)
+
+    def test_interview_rejects_current_day_and_changed_asset(self):
+        with (patch.object(resolver, "default_show_date", return_value=DAY),
+              patch.object(resolver, "select_segment", return_value=(LONG_URL, ASSET)) as pick,
+              patch.object(resolver, "fetch_show_page", return_value=episode_page(LONG_URL, OTHER_ASSET))):
+            self.assertIsNone(resolver.verified_interview("archive", "2026-10-27", Path("none"), 5))
+            pick.assert_not_called()
+            self.assertIsNone(resolver.verified_interview("archive", DAY, Path("none"), 5))
 
     def test_scheduled_site_match_never_queries_fallback(self) -> None:
         with (patch.object(resolver, "fetch_show_page", return_value=f'<a href="{SHORT_URL}">Episode</a>'),

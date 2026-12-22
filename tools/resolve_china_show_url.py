@@ -15,7 +15,9 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from china_show_official import find_official_episode
+from china_show_segments import select_segment
 from download_bloomberg_video import extract_url_bound_asset_ids
+from top_video_sources import load_processed_source_keys
 from trump_filter import is_trump_related
 from weekend_processed_shows import (
     WeekendProcessedShowsError,
@@ -44,6 +46,10 @@ PROBE_UA = (
 
 class ChinaShowNotPublished(SystemExit):
     """The series is readable but no episode is published for the date."""
+
+    def __init__(self, message: str, listing: str = ""):
+        super().__init__(message)
+        self.listing = listing
 
 
 def default_show_date() -> str:
@@ -178,6 +184,7 @@ def resolve_china_url(show_date: str, timeout: int = 12) -> str:
         print(f"China Show series lookup unavailable: {exc}", flush=True)
     else:
         # An empty response or challenge page cannot prove non-publication.
+        listing = content
         series_available = bool(re.search(r"the-china-show-[a-zA-Z0-9-]+-video", content))
         urls = china_episode_urls(content, show_date)
         if len(urls) == 1:
@@ -213,8 +220,26 @@ def resolve_china_url(show_date: str, timeout: int = 12) -> str:
         print(f"China Show candidate {url}: no unique video bound to this URL", flush=True)
     message = f"No verified China Show URL found for {show_date}; retry after publication or provide --url."
     if series_available and unpublished_candidates == len(candidates):
-        raise ChinaShowNotPublished(message)
+        raise ChinaShowNotPublished(message, listing)
     raise SystemExit(message)
+
+
+def verified_interview(listing: str, day: str, root: Path, timeout: int) -> tuple[str, str] | None:
+    """A prior day's official interview can rescue a missing episode after publication closes."""
+    if day > default_show_date():
+        return None
+    top = root / "top-videos"
+    try:
+        processed = load_processed_source_keys(top / "processed_sources.json", top)
+        segment = select_segment(listing, day, processed)
+        if segment:
+            url, asset = segment
+            content = fetch_show_page(url, timeout)
+            if extract_url_bound_asset_ids({"html": content}, url) == [asset]:
+                return segment
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired):
+        print("Official interview could not be verified.", flush=True)
+    return None
 
 
 def parse_date(value: str) -> date:
@@ -448,6 +473,20 @@ def append_env(path: Path, values: dict[str, str]) -> None:
             fh.write(f"{key}={value}\n")
 
 
+def activate_interview(metadata: Path, github_env: Path) -> None:
+    values = json.loads(metadata.read_text(encoding="utf-8"))
+    day = parse_date(values["SHOW_DATE"]).isoformat()
+    url = values.get("SHOW_INTERVIEW_URL", "")
+    if (values.get("SHOW_TYPE") != SHOW_CHINA or values.get("SHOW_RESOLUTION_SOURCE") != "bloomberg-television-youtube"
+            or not re.fullmatch(rf"https://www\.bloomberg\.com/news/videos/{day}/[a-z0-9-]+-video", url)
+            or not UUID_RE.fullmatch(values.get("SHOW_INTERVIEW_ASSET", ""))):
+        raise SystemExit("No verified Bloomberg interview for this broadcast")
+    updates = {"SHOW_URL": url, "SHOW_RESOLUTION_SOURCE": "bloomberg-interview"}
+    values.update(updates)
+    metadata.write_text(json.dumps(values, indent=2) + "\n", encoding="utf-8")
+    append_env(github_env, updates)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--show-date", default="", help="YYYY-MM-DD. Defaults to yesterday in Asia/Shanghai.")
@@ -462,6 +501,7 @@ def main() -> None:
         help="auto chooses China Show on Mon-Fri show dates and Bloomberg Weekend on Sat-Sun show dates.",
     )
     parser.add_argument("--url", default="", help="Override Bloomberg video URL.")
+    parser.add_argument("--activate-interview", action="store_true", help="Use the verified interview when the full upload fails.")
     parser.add_argument("--china-probe-timeout", type=int, default=12, help="Seconds per China Show metadata request.")
     parser.add_argument(
         "--allow-unpublished", action="store_true",
@@ -515,6 +555,12 @@ def main() -> None:
     parser.add_argument("--metadata", type=Path, default=None)
     args = parser.parse_args()
 
+    if args.activate_interview:
+        if not args.metadata or not args.github_env:
+            parser.error("--activate-interview requires --metadata and --github-env")
+        activate_interview(args.metadata, args.github_env)
+        return
+
     explicit_show_date = bool(args.show_date.strip())
     explicit_url = bool(args.url.strip())
     if args.current_weekday and (explicit_show_date or explicit_url or args.show_type != SHOW_AUTO):
@@ -541,6 +587,7 @@ def main() -> None:
     backlog_title = ""
     backlog_duration = ""
     skip_show = False
+    segment = None
     skip_reason = ""
     show_status = "ready"
 
@@ -607,9 +654,14 @@ def main() -> None:
             # complete, same-date broadcast on Bloomberg Television's channel.
             # Never use this path for a network error or ambiguous Bloomberg asset.
             url = find_official_episode(show_date, args.china_probe_timeout)
+            segment = verified_interview(exc.listing, show_date, args.rendered_root, args.china_probe_timeout)
             if url:
                 resolution_source = "bloomberg-television-youtube"
                 print(f"China Show {show_date}: verified full episode on Bloomberg Television", flush=True)
+            elif segment:
+                url = segment[0]
+                resolution_source = "bloomberg-interview"
+                print(f"China Show {show_date}: using a verified interview from the official series", flush=True)
             elif not args.allow_unpublished:
                 raise
             else:
@@ -631,6 +683,8 @@ def main() -> None:
     }
     if backlog_title:
         values["SHOW_BACKLOG_TITLE"] = backlog_title
+    if segment:
+        values["SHOW_INTERVIEW_URL"], values["SHOW_INTERVIEW_ASSET"] = segment
     if backlog_duration:
         values["SHOW_BACKLOG_DURATION"] = backlog_duration
     if skip_reason:
