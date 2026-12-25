@@ -1,0 +1,932 @@
+{
+  "timestamp_utc": "2026-12-25T23:24:37.022798+00:00",
+  "plan_path": "work/top-videos/08_how_china_s_milk_tea_wars_sparked_an_export_boom/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [],
+    "terms": [],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.",
+        "public_baseline": "公开报道显示，喜茶2023年12月在纽约百老汇开出美国首店，此后在纽约、洛杉矶、旧金山、休斯顿、西雅图、波士顿等地扩张；截至2025年8月美国门店从2家增至30余家，海外门店总数超100家。2025年被多家中文媒体称为中国新茶饮品牌集体“闯美”元年。",
+        "surprise_gap": "公开报道同样记录了国内新茶饮行业“内卷”、喜茶2025年2月宣布暂停加盟申请等增长放缓信号，与“国内增长放缓、美国爆发”的叙事方向一致，未构成明显反转；差异主要在于公开数据把“爆发”限定为门店数与单店销量，而非整体盈利。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "旁白称中国茶饮在美国“爆发”，同时国内消费者增长放缓。"
+          },
+          {
+            "kind": "public",
+            "query": "喜茶 北美 门店 扩张 纽约 2024 2025",
+            "url": "https://www.sohu.com/a/921962728_362042?scm=10001.8085_13-8085_13.0.0-0-0-0-0.0&spm=smpc.channel_437.PureFeedListText_657446spmCode.67.1796655443647RDs5zzR_8086#1",
+            "fact": "央广网转载报道：喜茶2023年12月纽约百老汇开出美国首店，美国门店从2家增至30余家，海外门店总数超100家。"
+          },
+          {
+            "kind": "public",
+            "query": "喜茶 北美 门店 扩张 纽约 2024 2025",
+            "url": "https://field.10jqka.com.cn/20260126/c674305992.shtml#1",
+            "fact": "同花顺财经报道：2025年为中国新茶饮品牌集体“闯美”元年，纽约法拉盛王子街聚集多家品牌门店。"
+          },
+          {
+            "kind": "public",
+            "query": "喜茶 北美 门店 扩张 纽约 2024 2025",
+            "url": "https://www.ctma.com.cn/t/%E5%96%9C%E8%8C%B6.html?orderby=default&orderway=asc#1",
+            "fact": "中国茶叶流通协会网站：喜茶2025年2月发布内部信，决定暂停加盟申请、不做低价内卷。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得声称喜茶北美门店已实现盈利或具体营收数据",
+          "不得声称喜茶官方宣布“国内增长停滞”",
+          "不得把彭博社或节目主持人表述为持有该观点的评论主体",
+          "不得给出未经证实的北美门店精确数量（不同报道口径为30余家至36家）"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "当前标题“中国茶饮品牌加速出海 喜茶北美门店持续扩张”与公开报道方向一致，但“持续扩张”宜以公开数据（2023年底2家→2025年8月30余家）为据，避免暗示最新季度数据。",
+      "Scarlet Foo 为彭博记者，检索未获可靠中文姓名，标题中如需提及应保留英文。",
+      "Lower Manhattan 的中文译名未获检索片段直接验证，confidence 标为 low。"
+    ],
+    "research_queries": [
+      {
+        "query": "喜茶 北美 门店 扩张 纽约 2024 2025",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify HEYTEA's official Chinese name and its North American store expansion, including New York locations, to check the current title's claim."
+      },
+      {
+        "query": "Chinese milk tea brands US expansion HEYTEA Chagee Mixue 2024 2025",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish the public baseline on Chinese milk tea chains expanding into the United States and whether this is a widely reported trend."
+      },
+      {
+        "query": "China milk tea market growth slowdown 2024 2025 consumption",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that growth is slowing at home with Chinese consumers, establishing the domestic slowdown baseline."
+      },
+      {
+        "query": "HEYTEA New York store opening line matcha ice cream branding",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the specific New York shop, menu items (matcha, ice cream), and customer reactions described in the transcript."
+      },
+      {
+        "query": "Chagee 霸王茶姬 US stores expansion 2025",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether other Chinese milk tea brands are also expanding in the US, to assess the breadth of the export boom claim."
+      },
+      {
+        "query": "Mixue 蜜雪冰城 overseas stores Southeast Asia expansion 2024",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify Mixue's overseas expansion as a comparative example of Chinese milk tea going global."
+      },
+      {
+        "query": "HEYTEA overseas stores count 2024 2025 official",
+        "purpose": "public_position",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check HEYTEA official disclosures on overseas store counts to verify the scale of North American expansion."
+      },
+      {
+        "query": "Bloomberg Export Boom Bloomberg Wall Street Week established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Export Boom Bloomberg Wall Street Week 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 7,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "纽约人排队买中国茶：喜茶北美门店超30家，国内增长放缓，出海能走多远？",
+      "title_lines": [
+        "纽约人排队买中国茶",
+        "喜茶北美门店超30家",
+        "国内增长放缓，出海能走多远？"
+      ],
+      "formula_id": "reversal-concrete-stakes",
+      "angle_id": "concrete_stakes",
+      "emotion_pole": "惊喜",
+      "viewer_reaction": "原来中国茶饮在海外这么火，国内放缓后出海能走多远",
+      "evidence_basis": [
+        "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+        "public: 喜茶美国门店从2家增至30余家，海外门店总数超100家",
+        "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+      ],
+      "runner_up_titles": [
+        "纽约人排队买中国茶：喜茶北美门店超30家，国内暂停加盟后出海能走多远？"
+      ],
+      "editor_scores": {
+        "emotion_tension": 8,
+        "novelty": 8,
+        "specificity": 9,
+        "curiosity_gap": 8,
+        "factual_fidelity": 9,
+        "china_resonance": 9
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:concrete_stakes",
+          "emotion:惊喜",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded",
+          "china_positive_resonance"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 8,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 9
+        }
+      },
+      "comment": null
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-25T23:24:34.393097+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 86.3,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week",
+          "source_title": "Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week",
+          "show_date": "",
+          "current_title": "中国茶饮品牌加速出海 喜茶北美门店持续扩张",
+          "current_title_lines": [
+            "中国茶饮品牌喜茶",
+            "北美市场门店持续扩张",
+            "国内需求放缓下的出海新路径"
+          ],
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "这是一个关于平衡的故事。",
+              "en": "This is a story about balance.",
+              "relative_start": 0.0,
+              "relative_end": 3.1
+            },
+            {
+              "index": 2,
+              "zh": "全球许多地区正面临一个生产远多于消费的中国，这给汽车和太阳能板等生产商带来压力。",
+              "en": "Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.",
+              "relative_start": 3.1,
+              "relative_end": 11.4
+            },
+            {
+              "index": 3,
+              "zh": "事实证明，这不仅仅是制成品。",
+              "en": "It turns out that it's not just manufactured goods.",
+              "relative_start": 11.4,
+              "relative_end": 14.6
+            },
+            {
+              "index": 4,
+              "zh": "奶茶也是如此。我说，这种饮品在美国迅速走红，而国内消费者增长放缓。",
+              "en": "It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.",
+              "relative_start": 14.6,
+              "relative_end": 22.6
+            },
+            {
+              "index": 5,
+              "zh": "我们的同事Scarlet Foo带来报道。",
+              "en": "Our colleagues, Scarlet Foo, brings us the story.",
+              "relative_start": 22.6,
+              "relative_end": 27.4
+            },
+            {
+              "index": 6,
+              "zh": "在纽约市，潮流饮品从不短缺。",
+              "en": "Here in New York City, there's no shortage of trendy drinks.",
+              "relative_start": 27.4,
+              "relative_end": 30.4
+            },
+            {
+              "index": 7,
+              "zh": "从紫色拿铁到焦糖黄油牛奶咖啡。",
+              "en": "From purple lattes to coffee made with brown butter milk.",
+              "relative_start": 30.4,
+              "relative_end": 33.8
+            },
+            {
+              "index": 8,
+              "zh": "在曼哈顿下城一个阳光明媚的周末，一家店外的队伍绕了街区一圈还多。",
+              "en": "On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.",
+              "relative_start": 33.8,
+              "relative_end": 39.6
+            },
+            {
+              "index": 9,
+              "zh": "但菜单上不是咖啡，是茶。我们都喜欢抹茶，因为我们不太喝咖啡。",
+              "en": "But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.",
+              "relative_start": 39.6,
+              "relative_end": 46.6
+            },
+            {
+              "index": 10,
+              "zh": "我觉得这个概念很棒。冰淇淋很有趣，品牌做得也非常好。",
+              "en": "I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.",
+              "relative_start": 46.6,
+              "relative_end": 52.6
+            },
+            {
+              "index": 11,
+              "zh": "Matcha Lab是喜茶推出的最新产品，售卖广受欢迎的奶茶饮品，搭配牛奶和多种小料，通常被称为波霸或奶茶。",
+              "en": "Matcha Lab is the latest offering from the Chinese brand Hey Tea, selling wildly popular tea-based drinks served with milk and a variety of toppings, commonly known as boba or milk tea.",
+              "relative_start": 52.6,
+              "relative_end": 63.3
+            },
+            {
+              "index": 12,
+              "zh": "喜茶对纽约人来说可能相对较新，但对中国消费者而言，这个品牌是来自家乡的熟悉名字。",
+              "en": "Hey Tea may be relatively new to New Yorkers, but for Chinese consumers, the brand is a familiar name from home.",
+              "relative_start": 63.3,
+              "relative_end": 69.5
+            },
+            {
+              "index": 13,
+              "zh": "我们是喜茶的忠实粉丝，现在听说Matcha Lab刚刚开业。",
+              "en": "We are a big fan of the Hey Tea and now we heard that the matcha Lab just opened.",
+              "relative_start": 69.5,
+              "relative_end": 74.2
+            },
+            {
+              "index": 14,
+              "zh": "我们其实是从华盛顿特区开车过来的。喜茶在我们城市很受欢迎，我们几乎每周都喝一次。",
+              "en": "We are actually drive from Washington DC. Hey Tea is very popular in our cities and we almost have it like once a week.",
+              "relative_start": 74.2,
+              "relative_end": 81.7
+            },
+            {
+              "index": 15,
+              "zh": "这只是喜茶目前在美国运营的50多家门店之一。",
+              "en": "This is just one of over 50 stores Hey Tea now operates across the US.",
+              "relative_start": 81.7,
+              "relative_end": 86.3
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[{\"index\":1,\"duration_seconds\":86.3,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"show_date\":\"\",\"current_title\":\"中国茶饮品牌加速出海 喜茶北美门店持续扩张\",\"current_title_lines\":[\"中国茶饮品牌喜茶\",\"北美市场门店持续扩张\",\"国内需求放缓下的出海新路径\"],\"subtitles\":[{\"index\":1,\"zh\":\"这是一个关于平衡的故事。\",\"en\":\"This is a story about balance.\",\"relative_start\":0.0,\"relative_end\":3.1},{\"index\":2,\"zh\":\"全球许多地区正面临一个生产远多于消费的中国，这给汽车和太阳能板等生产商带来压力。\",\"en\":\"Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.\",\"relative_start\":3.1,\"relative_end\":11.4},{\"index\":3,\"zh\":\"事实证明，这不仅仅是制成品。\",\"en\":\"It turns out that it's not just manufactured goods.\",\"relative_start\":11.4,\"relative_end\":14.6},{\"index\":4,\"zh\":\"奶茶也是如此。我说，这种饮品在美国迅速走红，而国内消费者增长放缓。\",\"en\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"relative_start\":14.6,\"relative_end\":22.6},{\"index\":5,\"zh\":\"我们的同事Scarlet Foo带来报道。\",\"en\":\"Our colleagues, Scarlet Foo, brings us the story.\",\"relative_start\":22.6,\"relative_end\":27.4},{\"index\":6,\"zh\":\"在纽约市，潮流饮品从不短缺。\",\"en\":\"Here in New York City, there's no shortage of trendy drinks.\",\"relative_start\":27.4,\"relative_end\":30.4},{\"index\":7,\"zh\":\"从紫色拿铁到焦糖黄油牛奶咖啡。\",\"en\":\"From purple lattes to coffee made with brown butter milk.\",\"relative_start\":30.4,\"relative_end\":33.8},{\"index\":8,\"zh\":\"在曼哈顿下城一个阳光明媚的周末，一家店外的队伍绕了街区一圈还多。\",\"en\":\"On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.\",\"relative_start\":33.8,\"relative_end\":39.6},{\"index\":9,\"zh\":\"但菜单上不是咖啡，是茶。我们都喜欢抹茶，因为我们不太喝咖啡。\",\"en\":\"But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.\",\"relative_start\":39.6,\"relative_end\":46.6},{\"index\":10,\"zh\":\"我觉得这个概念很棒。冰淇淋很有趣，品牌做得也非常好。\",\"en\":\"I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.\",\"relative_start\":46.6,\"relative_end\":52.6},{\"index\":11,\"zh\":\"Matcha Lab是喜茶推出的最新产品，售卖广受欢迎的奶茶饮品，搭配牛奶和多种小料，通常被称为波霸或奶茶。\",\"en\":\"Matcha Lab is the latest offering from the Chinese brand Hey Tea, selling wildly popular tea-based drinks served with milk and a variety of toppings, commonly known as boba or milk tea.\",\"relative_start\":52.6,\"relative_end\":63.3},{\"index\":12,\"zh\":\"喜茶对纽约人来说可能相对较新，但对中国消费者而言，这个品牌是来自家乡的熟悉名字。\",\"en\":\"Hey Tea may be relatively new to New Yorkers, but for Chinese consumers, the brand is a familiar name from home.\",\"relative_start\":63.3,\"relative_end\":69.5},{\"index\":13,\"zh\":\"我们是喜茶的忠实粉丝，现在听说Matcha Lab刚刚开业。\",\"en\":\"We are a big fan of the Hey Tea and now we heard that the matcha Lab just opened.\",\"relative_start\":69.5,\"relative_end\":74.2},{\"index\":14,\"zh\":\"我们其实是从华盛顿特区开车过来的。喜茶在我们城市很受欢迎，我们几乎每周都喝一次。\",\"en\":\"We are actually drive from Washington DC. Hey Tea is very popular in our cities and we almost have it like once a week.\",\"relative_start\":74.2,\"relative_end\":81.7},{\"index\":15,\"zh\":\"这只是喜茶目前在美国运营的50多家门店之一。\",\"en\":\"This is just one of over 50 stores Hey Tea now operates across the US.\",\"relative_start\":81.7,\"relative_end\":86.3}]}]\n\nVerified research guide:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"public_baseline\":\"公开报道显示，喜茶2023年12月在纽约百老汇开出美国首店，此后在纽约、洛杉矶、旧金山、休斯顿、西雅图、波士顿等地扩张；截至2025年8月美国门店从2家增至30余家，海外门店总数超100家。2025年被多家中文媒体称为中国新茶饮品牌集体“闯美”元年。\",\"surprise_gap\":\"公开报道同样记录了国内新茶饮行业“内卷”、喜茶2025年2月宣布暂停加盟申请等增长放缓信号，与“国内增长放缓、美国爆发”的叙事方向一致，未构成明显反转；差异主要在于公开数据把“爆发”限定为门店数与单店销量，而非整体盈利。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"旁白称中国茶饮在美国“爆发”，同时国内消费者增长放缓。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.sohu.com/a/921962728_362042?scm=10001.8085_13-8085_13.0.0-0-0-0-0.0&spm=smpc.channel_437.PureFeedListText_657446spmCode.67.1796655443647RDs5zzR_8086#1\",\"fact\":\"央广网转载报道：喜茶2023年12月纽约百老汇开出美国首店，美国门店从2家增至30余家，海外门店总数超100家。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://field.10jqka.com.cn/20260126/c674305992.shtml#1\",\"fact\":\"同花顺财经报道：2025年为中国新茶饮品牌集体“闯美”元年，纽约法拉盛王子街聚集多家品牌门店。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.ctma.com.cn/t/%E5%96%9C%E8%8C%B6.html?orderby=default&orderway=asc#1\",\"fact\":\"中国茶叶流通协会网站：喜茶2025年2月发布内部信，决定暂停加盟申请、不做低价内卷。\"}],\"forbidden_claims\":[\"不得声称喜茶北美门店已实现盈利或具体营收数据\",\"不得声称喜茶官方宣布“国内增长停滞”\",\"不得把彭博社或节目主持人表述为持有该观点的评论主体\",\"不得给出未经证实的北美门店精确数量（不同报道口径为30余家至36家）\"],\"confidence\":\"medium\"}]}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "喜茶在美国已运营超过50家门店，纽约Matcha Lab外排起长队，而国内消费者增长放缓，喜茶2025年2月暂停加盟申请。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "国内放缓的美国爆了\n喜茶纽约排队绕街区\n50家店只是开始",
+                "title_lines": [
+                  "国内放缓的美国爆了",
+                  "喜茶纽约排队绕街区",
+                  "50家店只是开始"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 奶茶在美国迅速走红，国内消费者增长放缓",
+                  "transcript: 喜茶在美国运营超过50家门店",
+                  "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 8
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "惊喜",
+                "viewer_reaction": "原来中国强在这里",
+                "title": "纽约人排队买中国茶\n喜茶北美门店超50家\n国内暂停加盟转出海",
+                "title_lines": [
+                  "纽约人排队买中国茶",
+                  "喜茶北美门店超50家",
+                  "国内暂停加盟转出海"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+                  "transcript: 喜茶在美国运营超过50家门店",
+                  "public: 喜茶2025年2月暂停加盟申请"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 9
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "outsider_candor",
+                "emotion_pole": "终于有人说",
+                "viewer_reaction": "终于有人说了",
+                "title": "彭博镜头对准喜茶\n美国门店超50家\n国内增长放缓成对照",
+                "title_lines": [
+                  "彭博镜头对准喜茶",
+                  "美国门店超50家",
+                  "国内增长放缓成对照"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "transcript: 彭博报道称奶茶在美国迅速走红，国内消费者增长放缓",
+                  "transcript: 喜茶在美国运营超过50家门店"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 7,
+                  "factual_fidelity": 9,
+                  "china_resonance": 7
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "国内暂停加盟\n美国却排队绕街区\n喜茶50家店怎么平衡",
+                "title_lines": [
+                  "国内暂停加盟",
+                  "美国却排队绕街区",
+                  "喜茶50家店怎么平衡"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "public: 喜茶2025年2月暂停加盟申请",
+                  "transcript: 纽约店外队伍绕街区一圈多",
+                  "transcript: 喜茶在美国运营超过50家门店"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 7
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[{\"index\":1,\"duration_seconds\":86.3,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"show_date\":\"\",\"current_title\":\"中国茶饮品牌加速出海 喜茶北美门店持续扩张\",\"current_title_lines\":[\"中国茶饮品牌喜茶\",\"北美市场门店持续扩张\",\"国内需求放缓下的出海新路径\"],\"subtitles\":[{\"index\":1,\"zh\":\"这是一个关于平衡的故事。\",\"en\":\"This is a story about balance.\",\"relative_start\":0.0,\"relative_end\":3.1},{\"index\":2,\"zh\":\"全球许多地区正面临一个生产远多于消费的中国，这给汽车和太阳能板等生产商带来压力。\",\"en\":\"Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.\",\"relative_start\":3.1,\"relative_end\":11.4},{\"index\":3,\"zh\":\"事实证明，这不仅仅是制成品。\",\"en\":\"It turns out that it's not just manufactured goods.\",\"relative_start\":11.4,\"relative_end\":14.6},{\"index\":4,\"zh\":\"奶茶也是如此。我说，这种饮品在美国迅速走红，而国内消费者增长放缓。\",\"en\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"relative_start\":14.6,\"relative_end\":22.6},{\"index\":5,\"zh\":\"我们的同事Scarlet Foo带来报道。\",\"en\":\"Our colleagues, Scarlet Foo, brings us the story.\",\"relative_start\":22.6,\"relative_end\":27.4},{\"index\":6,\"zh\":\"在纽约市，潮流饮品从不短缺。\",\"en\":\"Here in New York City, there's no shortage of trendy drinks.\",\"relative_start\":27.4,\"relative_end\":30.4},{\"index\":7,\"zh\":\"从紫色拿铁到焦糖黄油牛奶咖啡。\",\"en\":\"From purple lattes to coffee made with brown butter milk.\",\"relative_start\":30.4,\"relative_end\":33.8},{\"index\":8,\"zh\":\"在曼哈顿下城一个阳光明媚的周末，一家店外的队伍绕了街区一圈还多。\",\"en\":\"On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.\",\"relative_start\":33.8,\"relative_end\":39.6},{\"index\":9,\"zh\":\"但菜单上不是咖啡，是茶。我们都喜欢抹茶，因为我们不太喝咖啡。\",\"en\":\"But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.\",\"relative_start\":39.6,\"relative_end\":46.6},{\"index\":10,\"zh\":\"我觉得这个概念很棒。冰淇淋很有趣，品牌做得也非常好。\",\"en\":\"I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.\",\"relative_start\":46.6,\"relative_end\":52.6},{\"index\":11,\"zh\":\"Matcha Lab是喜茶推出的最新产品，售卖广受欢迎的奶茶饮品，搭配牛奶和多种小料，通常被称为波霸或奶茶。\",\"en\":\"Matcha Lab is the latest offering from the Chinese brand Hey Tea, selling wildly popular tea-based drinks served with milk and a variety of toppings, commonly known as boba or milk tea.\",\"relative_start\":52.6,\"relative_end\":63.3},{\"index\":12,\"zh\":\"喜茶对纽约人来说可能相对较新，但对中国消费者而言，这个品牌是来自家乡的熟悉名字。\",\"en\":\"Hey Tea may be relatively new to New Yorkers, but for Chinese consumers, the brand is a familiar name from home.\",\"relative_start\":63.3,\"relative_end\":69.5},{\"index\":13,\"zh\":\"我们是喜茶的忠实粉丝，现在听说Matcha Lab刚刚开业。\",\"en\":\"We are a big fan of the Hey Tea and now we heard that the matcha Lab just opened.\",\"relative_start\":69.5,\"relative_end\":74.2},{\"index\":14,\"zh\":\"我们其实是从华盛顿特区开车过来的。喜茶在我们城市很受欢迎，我们几乎每周都喝一次。\",\"en\":\"We are actually drive from Washington DC. Hey Tea is very popular in our cities and we almost have it like once a week.\",\"relative_start\":74.2,\"relative_end\":81.7},{\"index\":15,\"zh\":\"这只是喜茶目前在美国运营的50多家门店之一。\",\"en\":\"This is just one of over 50 stores Hey Tea now operates across the US.\",\"relative_start\":81.7,\"relative_end\":86.3}]}]\n\nVerified research guide:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"public_baseline\":\"公开报道显示，喜茶2023年12月在纽约百老汇开出美国首店，此后在纽约、洛杉矶、旧金山、休斯顿、西雅图、波士顿等地扩张；截至2025年8月美国门店从2家增至30余家，海外门店总数超100家。2025年被多家中文媒体称为中国新茶饮品牌集体“闯美”元年。\",\"surprise_gap\":\"公开报道同样记录了国内新茶饮行业“内卷”、喜茶2025年2月宣布暂停加盟申请等增长放缓信号，与“国内增长放缓、美国爆发”的叙事方向一致，未构成明显反转；差异主要在于公开数据把“爆发”限定为门店数与单店销量，而非整体盈利。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"旁白称中国茶饮在美国“爆发”，同时国内消费者增长放缓。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.sohu.com/a/921962728_362042?scm=10001.8085_13-8085_13.0.0-0-0-0-0.0&spm=smpc.channel_437.PureFeedListText_657446spmCode.67.1796655443647RDs5zzR_8086#1\",\"fact\":\"央广网转载报道：喜茶2023年12月纽约百老汇开出美国首店，美国门店从2家增至30余家，海外门店总数超100家。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://field.10jqka.com.cn/20260126/c674305992.shtml#1\",\"fact\":\"同花顺财经报道：2025年为中国新茶饮品牌集体“闯美”元年，纽约法拉盛王子街聚集多家品牌门店。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.ctma.com.cn/t/%E5%96%9C%E8%8C%B6.html?orderby=default&orderway=asc#1\",\"fact\":\"中国茶叶流通协会网站：喜茶2025年2月发布内部信，决定暂停加盟申请、不做低价内卷。\"}],\"forbidden_claims\":[\"不得声称喜茶北美门店已实现盈利或具体营收数据\",\"不得声称喜茶官方宣布“国内增长停滞”\",\"不得把彭博社或节目主持人表述为持有该观点的评论主体\",\"不得给出未经证实的北美门店精确数量（不同报道口径为30余家至36家）\"],\"confidence\":\"medium\"}]}\n\nCandidate pool from the angle architect:\n{\"clips\":[{\"index\":1,\"fact_anchor\":\"喜茶在美国已运营超过50家门店，纽约Matcha Lab外排起长队，而国内消费者增长放缓，喜茶2025年2月暂停加盟申请。\",\"candidates\":[{\"candidate_id\":\"c1\",\"angle_id\":\"surprise_reversal\",\"emotion_pole\":\"意外\",\"viewer_reaction\":\"居然是这样\",\"title\":\"国内放缓的美国爆了\\n喜茶纽约排队绕街区\\n50家店只是开始\",\"title_lines\":[\"国内放缓的美国爆了\",\"喜茶纽约排队绕街区\",\"50家店只是开始\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 奶茶在美国迅速走红，国内消费者增长放缓\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请，不做低价内卷\"],\"scores\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":8},\"fatal_issue\":\"\"},{\"candidate_id\":\"c2\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"惊喜\",\"viewer_reaction\":\"原来中国强在这里\",\"title\":\"纽约人排队买中国茶\\n喜茶北美门店超50家\\n国内暂停加盟转出海\",\"title_lines\":[\"纽约人排队买中国茶\",\"喜茶北美门店超50家\",\"国内暂停加盟转出海\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 曼哈顿下城一家店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请\"],\"scores\":{\"emotion_tension\":9,\"novelty\":7,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":9},\"fatal_issue\":\"\"},{\"candidate_id\":\"c3\",\"angle_id\":\"outsider_candor\",\"emotion_pole\":\"终于有人说\",\"viewer_reaction\":\"终于有人说了\",\"title\":\"彭博镜头对准喜茶\\n美国门店超50家\\n国内增长放缓成对照\",\"title_lines\":[\"彭博镜头对准喜茶\",\"美国门店超50家\",\"国内增长放缓成对照\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 彭博报道称奶茶在美国迅速走红，国内消费者增长放缓\",\"transcript: 喜茶在美国运营超过50家门店\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":7,\"factual_fidelity\":9,\"china_resonance\":7},\"fatal_issue\":\"\"},{\"candidate_id\":\"c4\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"强疑惑\",\"viewer_reaction\":\"他说的是真的吗\",\"title\":\"国内暂停加盟\\n美国却排队绕街区\\n喜茶50家店怎么平衡\",\"title_lines\":[\"国内暂停加盟\",\"美国却排队绕街区\",\"喜茶50家店怎么平衡\"],\"factual_mode\":\"question\",\"evidence_basis\":[\"public: 喜茶2025年2月暂停加盟申请\",\"transcript: 纽约店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":7},\"fatal_issue\":\"\"}]}]}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\n\nData lessons:\n{\"source\":\"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\"winning_patterns\":[\"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"],\"avoid_patterns\":[\"过长的新闻句，尤其是 24 字以上还塞多个从句\",\"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"]}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "reversal-concrete-stakes",
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "惊喜",
+            "viewer_reaction": "原来中国茶饮在海外这么火",
+            "evidence_basis": [
+              "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+              "transcript: 喜茶在美国运营超过50家门店",
+              "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+            ],
+            "title": "纽约人排队买中国茶\n喜茶北美门店超50家\n国内暂停加盟转出海",
+            "title_lines": [
+              "纽约人排队买中国茶",
+              "喜茶北美门店超50家",
+              "国内暂停加盟转出海"
+            ],
+            "title_highlights": [
+              "纽约人排队买中国茶",
+              "喜茶北美门店超50家"
+            ],
+            "runner_up_titles": [
+              "国内放缓的美国爆了\n喜茶纽约排队绕街区\n50家店只是开始",
+              "国内暂停加盟\n美国却排队绕街区\n喜茶50家店怎么平衡"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 9
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "repair_events": [
+        {
+          "indexes": [
+            1
+          ],
+          "user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[{\"index\":1,\"duration_seconds\":86.3,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"show_date\":\"\",\"current_title\":\"中国茶饮品牌加速出海 喜茶北美门店持续扩张\",\"current_title_lines\":[\"中国茶饮品牌喜茶\",\"北美市场门店持续扩张\",\"国内需求放缓下的出海新路径\"],\"subtitles\":[{\"index\":1,\"zh\":\"这是一个关于平衡的故事。\",\"en\":\"This is a story about balance.\",\"relative_start\":0.0,\"relative_end\":3.1},{\"index\":2,\"zh\":\"全球许多地区正面临一个生产远多于消费的中国，这给汽车和太阳能板等生产商带来压力。\",\"en\":\"Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.\",\"relative_start\":3.1,\"relative_end\":11.4},{\"index\":3,\"zh\":\"事实证明，这不仅仅是制成品。\",\"en\":\"It turns out that it's not just manufactured goods.\",\"relative_start\":11.4,\"relative_end\":14.6},{\"index\":4,\"zh\":\"奶茶也是如此。我说，这种饮品在美国迅速走红，而国内消费者增长放缓。\",\"en\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"relative_start\":14.6,\"relative_end\":22.6},{\"index\":5,\"zh\":\"我们的同事Scarlet Foo带来报道。\",\"en\":\"Our colleagues, Scarlet Foo, brings us the story.\",\"relative_start\":22.6,\"relative_end\":27.4},{\"index\":6,\"zh\":\"在纽约市，潮流饮品从不短缺。\",\"en\":\"Here in New York City, there's no shortage of trendy drinks.\",\"relative_start\":27.4,\"relative_end\":30.4},{\"index\":7,\"zh\":\"从紫色拿铁到焦糖黄油牛奶咖啡。\",\"en\":\"From purple lattes to coffee made with brown butter milk.\",\"relative_start\":30.4,\"relative_end\":33.8},{\"index\":8,\"zh\":\"在曼哈顿下城一个阳光明媚的周末，一家店外的队伍绕了街区一圈还多。\",\"en\":\"On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.\",\"relative_start\":33.8,\"relative_end\":39.6},{\"index\":9,\"zh\":\"但菜单上不是咖啡，是茶。我们都喜欢抹茶，因为我们不太喝咖啡。\",\"en\":\"But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.\",\"relative_start\":39.6,\"relative_end\":46.6},{\"index\":10,\"zh\":\"我觉得这个概念很棒。冰淇淋很有趣，品牌做得也非常好。\",\"en\":\"I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.\",\"relative_start\":46.6,\"relative_end\":52.6},{\"index\":11,\"zh\":\"Matcha Lab是喜茶推出的最新产品，售卖广受欢迎的奶茶饮品，搭配牛奶和多种小料，通常被称为波霸或奶茶。\",\"en\":\"Matcha Lab is the latest offering from the Chinese brand Hey Tea, selling wildly popular tea-based drinks served with milk and a variety of toppings, commonly known as boba or milk tea.\",\"relative_start\":52.6,\"relative_end\":63.3},{\"index\":12,\"zh\":\"喜茶对纽约人来说可能相对较新，但对中国消费者而言，这个品牌是来自家乡的熟悉名字。\",\"en\":\"Hey Tea may be relatively new to New Yorkers, but for Chinese consumers, the brand is a familiar name from home.\",\"relative_start\":63.3,\"relative_end\":69.5},{\"index\":13,\"zh\":\"我们是喜茶的忠实粉丝，现在听说Matcha Lab刚刚开业。\",\"en\":\"We are a big fan of the Hey Tea and now we heard that the matcha Lab just opened.\",\"relative_start\":69.5,\"relative_end\":74.2},{\"index\":14,\"zh\":\"我们其实是从华盛顿特区开车过来的。喜茶在我们城市很受欢迎，我们几乎每周都喝一次。\",\"en\":\"We are actually drive from Washington DC. Hey Tea is very popular in our cities and we almost have it like once a week.\",\"relative_start\":74.2,\"relative_end\":81.7},{\"index\":15,\"zh\":\"这只是喜茶目前在美国运营的50多家门店之一。\",\"en\":\"This is just one of over 50 stores Hey Tea now operates across the US.\",\"relative_start\":81.7,\"relative_end\":86.3}]}]\n\nVerified research guide:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"public_baseline\":\"公开报道显示，喜茶2023年12月在纽约百老汇开出美国首店，此后在纽约、洛杉矶、旧金山、休斯顿、西雅图、波士顿等地扩张；截至2025年8月美国门店从2家增至30余家，海外门店总数超100家。2025年被多家中文媒体称为中国新茶饮品牌集体“闯美”元年。\",\"surprise_gap\":\"公开报道同样记录了国内新茶饮行业“内卷”、喜茶2025年2月宣布暂停加盟申请等增长放缓信号，与“国内增长放缓、美国爆发”的叙事方向一致，未构成明显反转；差异主要在于公开数据把“爆发”限定为门店数与单店销量，而非整体盈利。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"旁白称中国茶饮在美国“爆发”，同时国内消费者增长放缓。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.sohu.com/a/921962728_362042?scm=10001.8085_13-8085_13.0.0-0-0-0-0.0&spm=smpc.channel_437.PureFeedListText_657446spmCode.67.1796655443647RDs5zzR_8086#1\",\"fact\":\"央广网转载报道：喜茶2023年12月纽约百老汇开出美国首店，美国门店从2家增至30余家，海外门店总数超100家。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://field.10jqka.com.cn/20260126/c674305992.shtml#1\",\"fact\":\"同花顺财经报道：2025年为中国新茶饮品牌集体“闯美”元年，纽约法拉盛王子街聚集多家品牌门店。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.ctma.com.cn/t/%E5%96%9C%E8%8C%B6.html?orderby=default&orderway=asc#1\",\"fact\":\"中国茶叶流通协会网站：喜茶2025年2月发布内部信，决定暂停加盟申请、不做低价内卷。\"}],\"forbidden_claims\":[\"不得声称喜茶北美门店已实现盈利或具体营收数据\",\"不得声称喜茶官方宣布“国内增长停滞”\",\"不得把彭博社或节目主持人表述为持有该观点的评论主体\",\"不得给出未经证实的北美门店精确数量（不同报道口径为30余家至36家）\"],\"confidence\":\"medium\"}]}\n\nCandidate pool from the angle architect:\n{\"clips\":[{\"index\":1,\"fact_anchor\":\"喜茶在美国已运营超过50家门店，纽约Matcha Lab外排起长队，而国内消费者增长放缓，喜茶2025年2月暂停加盟申请。\",\"candidates\":[{\"candidate_id\":\"c1\",\"angle_id\":\"surprise_reversal\",\"emotion_pole\":\"意外\",\"viewer_reaction\":\"居然是这样\",\"title\":\"国内放缓的美国爆了\\n喜茶纽约排队绕街区\\n50家店只是开始\",\"title_lines\":[\"国内放缓的美国爆了\",\"喜茶纽约排队绕街区\",\"50家店只是开始\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 奶茶在美国迅速走红，国内消费者增长放缓\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请，不做低价内卷\"],\"scores\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":8},\"fatal_issue\":\"\"},{\"candidate_id\":\"c2\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"惊喜\",\"viewer_reaction\":\"原来中国强在这里\",\"title\":\"纽约人排队买中国茶\\n喜茶北美门店超50家\\n国内暂停加盟转出海\",\"title_lines\":[\"纽约人排队买中国茶\",\"喜茶北美门店超50家\",\"国内暂停加盟转出海\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 曼哈顿下城一家店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请\"],\"scores\":{\"emotion_tension\":9,\"novelty\":7,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":9},\"fatal_issue\":\"\"},{\"candidate_id\":\"c3\",\"angle_id\":\"outsider_candor\",\"emotion_pole\":\"终于有人说\",\"viewer_reaction\":\"终于有人说了\",\"title\":\"彭博镜头对准喜茶\\n美国门店超50家\\n国内增长放缓成对照\",\"title_lines\":[\"彭博镜头对准喜茶\",\"美国门店超50家\",\"国内增长放缓成对照\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"transcript: 彭博报道称奶茶在美国迅速走红，国内消费者增长放缓\",\"transcript: 喜茶在美国运营超过50家门店\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":7,\"factual_fidelity\":9,\"china_resonance\":7},\"fatal_issue\":\"\"},{\"candidate_id\":\"c4\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"强疑惑\",\"viewer_reaction\":\"他说的是真的吗\",\"title\":\"国内暂停加盟\\n美国却排队绕街区\\n喜茶50家店怎么平衡\",\"title_lines\":[\"国内暂停加盟\",\"美国却排队绕街区\",\"喜茶50家店怎么平衡\"],\"factual_mode\":\"question\",\"evidence_basis\":[\"public: 喜茶2025年2月暂停加盟申请\",\"transcript: 纽约店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":7},\"fatal_issue\":\"\"}]}]}\n\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n{\"previous_finals\":{\"1\":{\"title\":\"纽约人排队买中国茶：喜茶北美门店超50家，国内暂停加盟转出海\",\"title_lines\":[\"纽约人排队买中国茶\",\"喜茶北美门店超50家\",\"国内暂停加盟转出海\"],\"title_highlights\":[\"纽约人排队买中国茶\",\"喜茶北美门店超50家\"],\"formula_id\":\"reversal-concrete-stakes\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"惊喜\",\"viewer_reaction\":\"原来中国茶饮在海外这么火\",\"evidence_basis\":[\"transcript: 曼哈顿下城一家店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请，不做低价内卷\"],\"runner_up_titles\":[\"国内放缓的美国爆了 喜茶纽约排队绕街区 50家店只是开始\",\"国内暂停加盟 美国却排队绕街区 喜茶50家店怎么平衡\"],\"editor_scores\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":9},\"quality_check\":{\"has_recognizable_anchor\":true,\"has_specific_fact\":true,\"has_single_emotion_pole\":true,\"has_novelty_or_surprise\":true,\"has_curiosity_gap\":true,\"is_factually_supported\":true,\"passes_china_frame\":true,\"passes_wording_guard\":true},\"title_quality_audit\":{\"score\":100,\"pass\":false,\"strengths\":[\"has_authority_anchor\",\"has_specific_fact\",\"angle:concrete_stakes\",\"emotion:惊喜\",\"high_emotion_tension\",\"has_novelty\",\"has_curiosity_gap\",\"factually_grounded\",\"china_positive_resonance\"],\"fixes\":[\"make_the_emotional_reversal_visible_in_words\"],\"semantic_thresholds\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":9}}}},\"required_fixes\":{\"1\":[\"make_the_emotional_reversal_visible_in_words\"]}}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\n\nData lessons:\n{\"source\":\"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\"winning_patterns\":[\"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"],\"avoid_patterns\":[\"过长的新闻句，尤其是 24 字以上还塞多个从句\",\"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"]}\n",
+          "raw_result": {
+            "clips": [
+              {
+                "index": 1,
+                "formula_id": "reversal-concrete-stakes",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "国内放缓的美国却排队，喜茶海外扩张比想象中猛",
+                "evidence_basis": [
+                  "transcript: 奶茶在美国迅速走红，国内消费者增长放缓",
+                  "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+                  "transcript: 喜茶在美国运营超过50家门店",
+                  "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+                ],
+                "title": "国内放缓美国却排队\n喜茶北美门店超50家\n纽约人绕街区买中国茶",
+                "title_lines": [
+                  "国内放缓美国却排队",
+                  "喜茶北美门店超50家",
+                  "纽约人绕街区买中国茶"
+                ],
+                "title_highlights": [
+                  "国内放缓美国却排队",
+                  "喜茶北美门店超50家"
+                ],
+                "runner_up_titles": [
+                  "国内暂停加盟美国却排队\n喜茶50家店怎么平衡",
+                  "纽约人排队买中国茶\n喜茶北美门店超50家\n国内暂停加盟转出海"
+                ],
+                "editor_scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 9
+                },
+                "quality_check": {
+                  "has_recognizable_anchor": true,
+                  "has_specific_fact": true,
+                  "has_single_emotion_pole": true,
+                  "has_novelty_or_surprise": true,
+                  "has_curiosity_gap": true,
+                  "is_factually_supported": true,
+                  "passes_china_frame": true,
+                  "passes_wording_guard": true
+                }
+              }
+            ]
+          },
+          "remaining_failed_indexes": [
+            1
+          ]
+        }
+      ],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "纽约人排队买中国茶：喜茶北美门店超50家，国内暂停加盟转出海",
+          "title_lines": [
+            "纽约人排队买中国茶",
+            "喜茶北美门店超50家",
+            "国内暂停加盟转出海"
+          ],
+          "formula_id": "reversal-concrete-stakes",
+          "angle_id": "concrete_stakes",
+          "emotion_pole": "惊喜",
+          "viewer_reaction": "原来中国茶饮在海外这么火",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 9
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": false,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "angle:concrete_stakes",
+              "emotion:惊喜",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded",
+              "china_positive_resonance"
+            ],
+            "fixes": [
+              "make_the_emotional_reversal_visible_in_words"
+            ],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 9
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-25T23:24:36.013943+00:00",
+      "type": "surgical_title_repair",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 86.3,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week",
+          "source_title": "Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week",
+          "show_date": "",
+          "current_title": "中国茶饮品牌加速出海 喜茶北美门店持续扩张",
+          "current_title_lines": [
+            "中国茶饮品牌喜茶",
+            "北美市场门店持续扩张",
+            "国内需求放缓下的出海新路径"
+          ],
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "这是一个关于平衡的故事。",
+              "en": "This is a story about balance.",
+              "relative_start": 0.0,
+              "relative_end": 3.1
+            },
+            {
+              "index": 2,
+              "zh": "全球许多地区正面临一个生产远多于消费的中国，这给汽车和太阳能板等生产商带来压力。",
+              "en": "Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.",
+              "relative_start": 3.1,
+              "relative_end": 11.4
+            },
+            {
+              "index": 3,
+              "zh": "事实证明，这不仅仅是制成品。",
+              "en": "It turns out that it's not just manufactured goods.",
+              "relative_start": 11.4,
+              "relative_end": 14.6
+            },
+            {
+              "index": 4,
+              "zh": "奶茶也是如此。我说，这种饮品在美国迅速走红，而国内消费者增长放缓。",
+              "en": "It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.",
+              "relative_start": 14.6,
+              "relative_end": 22.6
+            },
+            {
+              "index": 5,
+              "zh": "我们的同事Scarlet Foo带来报道。",
+              "en": "Our colleagues, Scarlet Foo, brings us the story.",
+              "relative_start": 22.6,
+              "relative_end": 27.4
+            },
+            {
+              "index": 6,
+              "zh": "在纽约市，潮流饮品从不短缺。",
+              "en": "Here in New York City, there's no shortage of trendy drinks.",
+              "relative_start": 27.4,
+              "relative_end": 30.4
+            },
+            {
+              "index": 7,
+              "zh": "从紫色拿铁到焦糖黄油牛奶咖啡。",
+              "en": "From purple lattes to coffee made with brown butter milk.",
+              "relative_start": 30.4,
+              "relative_end": 33.8
+            },
+            {
+              "index": 8,
+              "zh": "在曼哈顿下城一个阳光明媚的周末，一家店外的队伍绕了街区一圈还多。",
+              "en": "On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.",
+              "relative_start": 33.8,
+              "relative_end": 39.6
+            },
+            {
+              "index": 9,
+              "zh": "但菜单上不是咖啡，是茶。我们都喜欢抹茶，因为我们不太喝咖啡。",
+              "en": "But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.",
+              "relative_start": 39.6,
+              "relative_end": 46.6
+            },
+            {
+              "index": 10,
+              "zh": "我觉得这个概念很棒。冰淇淋很有趣，品牌做得也非常好。",
+              "en": "I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.",
+              "relative_start": 46.6,
+              "relative_end": 52.6
+            },
+            {
+              "index": 11,
+              "zh": "Matcha Lab是喜茶推出的最新产品，售卖广受欢迎的奶茶饮品，搭配牛奶和多种小料，通常被称为波霸或奶茶。",
+              "en": "Matcha Lab is the latest offering from the Chinese brand Hey Tea, selling wildly popular tea-based drinks served with milk and a variety of toppings, commonly known as boba or milk tea.",
+              "relative_start": 52.6,
+              "relative_end": 63.3
+            },
+            {
+              "index": 12,
+              "zh": "喜茶对纽约人来说可能相对较新，但对中国消费者而言，这个品牌是来自家乡的熟悉名字。",
+              "en": "Hey Tea may be relatively new to New Yorkers, but for Chinese consumers, the brand is a familiar name from home.",
+              "relative_start": 63.3,
+              "relative_end": 69.5
+            },
+            {
+              "index": 13,
+              "zh": "我们是喜茶的忠实粉丝，现在听说Matcha Lab刚刚开业。",
+              "en": "We are a big fan of the Hey Tea and now we heard that the matcha Lab just opened.",
+              "relative_start": 69.5,
+              "relative_end": 74.2
+            },
+            {
+              "index": 14,
+              "zh": "我们其实是从华盛顿特区开车过来的。喜茶在我们城市很受欢迎，我们几乎每周都喝一次。",
+              "en": "We are actually drive from Washington DC. Hey Tea is very popular in our cities and we almost have it like once a week.",
+              "relative_start": 74.2,
+              "relative_end": 81.7
+            },
+            {
+              "index": 15,
+              "zh": "这只是喜茶目前在美国运营的50多家门店之一。",
+              "en": "This is just one of over 50 stores Hey Tea now operates across the US.",
+              "relative_start": 81.7,
+              "relative_end": 86.3
+            }
+          ]
+        }
+      ],
+      "user_prompt": "Repair only the three-line Chinese cover title for clip 1. Return strict JSON only.\n\nClip facts:\n{\"index\":1,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:39 How China’s Milk Tea Wars Sparked an Export Boom Bloomberg Wall Street Week\",\"current_title\":\"中国茶饮品牌加速出海 喜茶北美门店持续扩张\",\"source_claims\":[\"This is a story about balance.\",\"Much of the world is grappling with a China that produces much more than it can consume, putting pressure on producers of things like cars and solar panels.\",\"It turns out that it's not just manufactured goods.\",\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"Our colleagues, Scarlet Foo, brings us the story.\",\"Here in New York City, there's no shortage of trendy drinks.\",\"From purple lattes to coffee made with brown butter milk.\",\"On a sunny weekend in Lower Manhattan, the line outside one shop wraps around the block and then some.\",\"But it's not coffee on the menu. It's tea. We both like matcha because we don't drink much coffee.\",\"I think this is a great concept. I think the ice cream is fun and I think they're doing a really good job with the branding.\"]}\n\nVerified research:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"It also applies to milk tea. I said, drink that's exploding in the United States while growth slows at home with Chinese consumers.\",\"public_baseline\":\"公开报道显示，喜茶2023年12月在纽约百老汇开出美国首店，此后在纽约、洛杉矶、旧金山、休斯顿、西雅图、波士顿等地扩张；截至2025年8月美国门店从2家增至30余家，海外门店总数超100家。2025年被多家中文媒体称为中国新茶饮品牌集体“闯美”元年。\",\"surprise_gap\":\"公开报道同样记录了国内新茶饮行业“内卷”、喜茶2025年2月宣布暂停加盟申请等增长放缓信号，与“国内增长放缓、美国爆发”的叙事方向一致，未构成明显反转；差异主要在于公开数据把“爆发”限定为门店数与单店销量，而非整体盈利。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"旁白称中国茶饮在美国“爆发”，同时国内消费者增长放缓。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.sohu.com/a/921962728_362042?scm=10001.8085_13-8085_13.0.0-0-0-0-0.0&spm=smpc.channel_437.PureFeedListText_657446spmCode.67.1796655443647RDs5zzR_8086#1\",\"fact\":\"央广网转载报道：喜茶2023年12月纽约百老汇开出美国首店，美国门店从2家增至30余家，海外门店总数超100家。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://field.10jqka.com.cn/20260126/c674305992.shtml#1\",\"fact\":\"同花顺财经报道：2025年为中国新茶饮品牌集体“闯美”元年，纽约法拉盛王子街聚集多家品牌门店。\"},{\"kind\":\"public\",\"query\":\"喜茶 北美 门店 扩张 纽约 2024 2025\",\"url\":\"https://www.ctma.com.cn/t/%E5%96%9C%E8%8C%B6.html?orderby=default&orderway=asc#1\",\"fact\":\"中国茶叶流通协会网站：喜茶2025年2月发布内部信，决定暂停加盟申请、不做低价内卷。\"}],\"forbidden_claims\":[\"不得声称喜茶北美门店已实现盈利或具体营收数据\",\"不得声称喜茶官方宣布“国内增长停滞”\",\"不得把彭博社或节目主持人表述为持有该观点的评论主体\",\"不得给出未经证实的北美门店精确数量（不同报道口径为30余家至36家）\"],\"confidence\":\"medium\"}]}\n\nCurrent rejected title:\n{\"title\":\"纽约人排队买中国茶：喜茶北美门店超50家，国内暂停加盟转出海\",\"title_lines\":[\"纽约人排队买中国茶\",\"喜茶北美门店超50家\",\"国内暂停加盟转出海\"],\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"惊喜\",\"viewer_reaction\":\"原来中国茶饮在海外这么火\",\"evidence_basis\":[\"transcript: 曼哈顿下城一家店外队伍绕街区一圈多\",\"transcript: 喜茶在美国运营超过50家门店\",\"public: 喜茶2025年2月暂停加盟申请，不做低价内卷\"],\"editor_scores\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":9}}\n\nCode audit failures to fix:\n[\"make_the_emotional_reversal_visible_in_words\"]\n\nMandatory clip-specific repair rules:\n- REQUIRED FOR THIS REPAIR: title_lines[2] must be a concrete consequence question ending in ？. It must name a real actor, object, number, comparison, or forced choice from the clip. Do not return a declarative summary such as 却未达预期 or 真实且加剧.\n- CHINA-RELATED REPAIR: when the transcript contains a concrete Chinese advantage, comparison, or foreign competitor response, the title must present that fact directly and constructively. Do not replace it with a generic market or negotiation summary.\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"internal audience reaction only\",\n      \"evidence_basis\": [\"specific supporting fact\"],\n      \"title\": \"semantic equivalent of all three lines\",\n      \"title_lines\": [\"specific subject\", \"unexpected fact or comparison\", \"concrete unresolved consequence\"],\n      \"title_highlights\": [\"exact substring\"],\n      \"runner_up_titles\": [\"one alternate\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 8,\n        \"novelty\": 7,\n        \"specificity\": 7,\n        \"curiosity_gap\": 7,\n        \"factual_fidelity\": 9,\n        \"china_resonance\": 8\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nSurgical rules:\n- Change only what is necessary to fix every listed audit failure. Preserve the strongest factual core.\n- The final reader copy must directly show the subject, surprising fact/comparison, and unresolved consequence.\n- angle_id, emotion_pole, viewer_reaction, outsider_candor, and the research process are internal metadata. Never spell the editorial reasoning out in title/title_lines.\n- Never output 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认.\n- If the real person or institution is not a recognizable big name, omit that identity. Lead with the concrete subject.\n- Use only this clip's verified title_label values for names and terms. If no reliable Chinese display name exists, keep the English label or omit the identity; never improvise a transliteration.\n- If make_the_emotional_reversal_visible_in_words is listed, obey the mandatory question rule above. A generic state such as 真实且加剧 or 却未达预期 is not enough.\n- If remove_internal_editorial_labels_from_reader_copy is listed, replace the labels with the exact claim and its consequence; do not use synonyms for the same editorial narration.\n- If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.\n- If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.\n- For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.\n- Use exactly three compact lines. Return only the title fields shown above.\n- Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.\n- Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.\n- Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "angle_id": "concrete_stakes",
+            "emotion_pole": "惊喜",
+            "viewer_reaction": "原来中国茶饮在海外这么火，国内放缓后出海能走多远",
+            "evidence_basis": [
+              "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+              "public: 喜茶美国门店从2家增至30余家，海外门店总数超100家",
+              "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+            ],
+            "title": "纽约人排队买中国茶：喜茶北美门店超30家，国内放缓后出海能走多远？",
+            "title_lines": [
+              "纽约人排队买中国茶",
+              "喜茶北美门店超30家",
+              "国内增长放缓，出海能走多远？"
+            ],
+            "title_highlights": [
+              "纽约人排队买中国茶",
+              "喜茶北美门店超30家",
+              "国内增长放缓，出海能走多远？"
+            ],
+            "runner_up_titles": [
+              "纽约人排队买中国茶：喜茶北美门店超30家，国内暂停加盟后出海能走多远？"
+            ],
+            "editor_scores": {
+              "emotion_tension": 8,
+              "novelty": 8,
+              "specificity": 9,
+              "curiosity_gap": 8,
+              "factual_fidelity": 9,
+              "china_resonance": 9
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "normalized": {
+        "title": "纽约人排队买中国茶：喜茶北美门店超30家，国内增长放缓，出海能走多远？",
+        "title_lines": [
+          "纽约人排队买中国茶",
+          "喜茶北美门店超30家",
+          "国内增长放缓，出海能走多远？"
+        ],
+        "title_highlights": [
+          "纽约人排队买中国茶",
+          "喜茶北美门店超30家",
+          "国内增长放缓，出海能走多远？"
+        ],
+        "formula_id": "reversal-concrete-stakes",
+        "angle_id": "concrete_stakes",
+        "emotion_pole": "惊喜",
+        "viewer_reaction": "原来中国茶饮在海外这么火，国内放缓后出海能走多远",
+        "evidence_basis": [
+          "transcript: 曼哈顿下城一家店外队伍绕街区一圈多",
+          "public: 喜茶美国门店从2家增至30余家，海外门店总数超100家",
+          "public: 喜茶2025年2月暂停加盟申请，不做低价内卷"
+        ],
+        "runner_up_titles": [
+          "纽约人排队买中国茶：喜茶北美门店超30家，国内暂停加盟后出海能走多远？"
+        ],
+        "editor_scores": {
+          "emotion_tension": 8,
+          "novelty": 8,
+          "specificity": 9,
+          "curiosity_gap": 8,
+          "factual_fidelity": 9,
+          "china_resonance": 9
+        },
+        "quality_check": {
+          "has_recognizable_anchor": true,
+          "has_specific_fact": true,
+          "has_single_emotion_pole": true,
+          "has_novelty_or_surprise": true,
+          "has_curiosity_gap": true,
+          "is_factually_supported": true,
+          "passes_china_frame": true,
+          "passes_wording_guard": true
+        },
+        "title_quality_audit": {
+          "score": 100,
+          "pass": true,
+          "strengths": [
+            "has_authority_anchor",
+            "has_specific_fact",
+            "has_hook_tension",
+            "angle:concrete_stakes",
+            "emotion:惊喜",
+            "high_emotion_tension",
+            "has_novelty",
+            "has_curiosity_gap",
+            "factually_grounded",
+            "china_positive_resonance"
+          ],
+          "fixes": [],
+          "semantic_thresholds": {
+            "emotion_tension": 8,
+            "novelty": 8,
+            "specificity": 9,
+            "curiosity_gap": 8,
+            "factual_fidelity": 9,
+            "china_resonance": 9
+          }
+        }
+      }
+    }
+  ]
+}
