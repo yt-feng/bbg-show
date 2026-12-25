@@ -10,6 +10,8 @@ from typing import Any, Callable, Sequence
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from deepseek_usage import record_usage
+
 
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 DEFAULT_DEEPSEEK_MODEL = "deepseek-v4-flash"
@@ -82,6 +84,7 @@ def request_deepseek_json(
     attempts: int = 3,
     retry_delays: Sequence[float] = (5.0, 10.0),
     log_prefix: str = "  ",
+    stage: str = "other",
     model: str | None = None,
     thinking: bool = False,
     validate: Callable[[dict[str, Any]], None] | None = None,
@@ -110,6 +113,9 @@ def request_deepseek_json(
         try:
             with urlopen(request, timeout=timeout) as response:
                 result = json.loads(response.read())
+            # A truncated or invalid model reply can still be billed.
+            record_usage(stage, payload["model"], result.get("usage") if isinstance(result, dict) else None,
+                         retry=attempt_index > 0)
             choice = result["choices"][0]
             content = choice["message"]["content"]
             try:

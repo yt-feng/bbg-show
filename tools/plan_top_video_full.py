@@ -154,7 +154,7 @@ Rules:
 - Do not produce any title/comment/subtitle for sensitive geopolitics or military content, including Donald Trump / Trump / 特朗普 / 川普, Iran / 伊朗, Strait of Hormuz / 霍尔木兹海峡, Ukraine / 乌克兰, Russia-Ukraine war / 俄乌战争, wars, missiles, airstrikes, military operations, or active-conflict stories.
 - Do not add markdown.
 """
-    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.2)
+    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.2, stage="title.initial")
     lines = result.get("title_lines")
     title = clean_text(str(result.get("title", "")))
     if not isinstance(lines, list) or len(lines) != 3:

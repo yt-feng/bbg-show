@@ -4,11 +4,14 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
+import tempfile
+from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from deepseek_api import DeepSeekAPIError, request_deepseek_json
+from deepseek_api import DeepSeekAPIError, get_deepseek_model, request_deepseek_json
 
 EXCLUDED_TOPIC_PATTERNS = [
     re.compile(r"\b(?:donald\s+(?:j\.?\s+)?)?trump(?:'s)?\b", re.IGNORECASE),
@@ -82,11 +85,53 @@ def compact_filter_text(value: Any, max_chars: int = 6000) -> str:
     return text
 
 
-def ask_deepseek_filter(text: str, api_key: str, timeout: int = 90) -> dict[str, Any]:
-    cache_key = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    if cache_key in AI_CACHE:
-        return AI_CACHE[cache_key]
+def _filter_cache_key(system_prompt: str, user_prompt: str) -> tuple[str, Path | None]:
+    # The planner, title refiner and final checks run in separate processes.
+    # Hash the exact prompts and isolate reuse to one Actions job attempt.
+    scope = [os.getenv(key, "") for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB")]
+    payload = [scope, get_deepseek_model(), system_prompt, user_prompt]
+    key = hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode("utf-8")).hexdigest()
+    root = Path(os.getenv("RUNNER_TEMP", ""))
+    if os.getenv("GITHUB_ACTIONS") != "true" or not all(scope) or not root.is_absolute():
+        return key, None
+    return key, root / "bbg-topic-filter" / f"{key}.json"
 
+
+def _valid_decision(decision: Any) -> bool:
+    return (
+        isinstance(decision, dict)
+        and isinstance(decision.get("exclude"), bool)
+        and type(decision.get("confidence")) in (int, float)
+        and 0 <= decision["confidence"] <= 1
+        and isinstance(decision.get("reason"), str)
+        and bool(decision["reason"].strip())
+    )
+
+
+def _read_job_decision(path: Path) -> dict[str, Any] | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        decision = {"exclude": data["exclude"], "confidence": data["confidence"],
+                    "reason": "cached DeepSeek decision"}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return decision if _valid_decision(decision) else None
+
+
+def _save_job_decision(path: Path, decision: dict[str, Any]) -> None:
+    # Even the model's reason may quote the source. Store only the two decision fields.
+    data = {key: decision[key] for key in ("exclude", "confidence")}
+    try:
+        path.parent.mkdir(mode=0o700, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+            draft = Path(tmp) / "decision.json"
+            draft.write_text(json.dumps(data), encoding="utf-8")
+            draft.replace(path)
+    except OSError:
+        pass  # A cache failure must not change the filter result.
+
+
+def ask_deepseek_filter(text: str, api_key: str, timeout: int = 90) -> dict[str, Any]:
     system_prompt = (
         "You are a strict semantic content classifier for a Chinese finance short-video pipeline. "
         "Return strict JSON only."
@@ -117,22 +162,30 @@ Return JSON exactly:
 Text:
 {text}
 """
+    cache_key, cache_path = _filter_cache_key(system_prompt, user_prompt)
+    if cache_key in AI_CACHE:
+        return AI_CACHE[cache_key]
+    if cache_path is not None and (cached := _read_job_decision(cache_path)) is not None:
+        print("DeepSeek topic filter: job cache hit", flush=True)
+        AI_CACHE[cache_key] = cached
+        return cached
     try:
         decision = request_deepseek_json(
             api_key,
             system_prompt,
             user_prompt,
+            stage="topic_filter",
             temperature=0,
             timeout=timeout,
             retry_delays=(2, 4),
             log_prefix="",
         )
-        AI_CACHE[cache_key] = decision
-        return decision
     except DeepSeekAPIError as exc:
-        last_error = str(exc)
-    decision = {"exclude": False, "confidence": 0.0, "reason": f"DeepSeek unavailable: {last_error}"}
-    AI_CACHE[cache_key] = decision
+        return {"exclude": False, "confidence": 0.0, "reason": f"DeepSeek unavailable: {exc}"}
+    if _valid_decision(decision):
+        AI_CACHE[cache_key] = decision
+        if cache_path is not None:
+            _save_job_decision(cache_path, decision)
     return decision
 
 

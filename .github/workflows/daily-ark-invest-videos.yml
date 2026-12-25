@@ -224,6 +224,11 @@ jobs:
             "${POT_ARGS[@]}" \
             --max-clip-seconds 110
 
+      - name: Summarize DeepSeek usage
+        if: always()
+        continue-on-error: true
+        run: python tools/deepseek_usage.py
+
       - name: Stop YouTube PO-token provider
         if: ${{ always() && steps.scrape.outputs.video_count != '0' }}
         continue-on-error: true

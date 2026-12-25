@@ -60,6 +60,8 @@ jobs:
           tests.test_top_content_dedup_pipeline tests.test_top_video_recovery tests.test_weekend_processing
           tests.test_encrypted_transcript_workflows
           tests.test_deepseek_api tests.test_select_daily_speakers tests.test_plan_speaker_highlights
+      - name: Verify title research and daily editorial mode
+        run: python -m unittest discover -s tools -p 'test_refine_clip_titles.py'
       - name: Verify KC commentary, layout and timed inserts
         run: >-
           python -m unittest tests.test_kc_commentary tests.test_kc_layout tests.test_kc_framing

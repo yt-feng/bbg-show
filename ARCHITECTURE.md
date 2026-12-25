@@ -20,6 +20,38 @@ not an Actions secret. GitHub runners necessarily handle plaintext while the
 existing transcription and planning jobs execute, but plaintext is confined to
 ignored `work/` paths and is never committed or uploaded as an artifact.
 
+## DeepSeek usage in daily jobs
+
+Show, Top Videos and ARK report token counts by stage, model and Beijing time in
+each Actions job summary. The client records returned usage before validating
+model JSON, so a malformed answer and its retry are both counted when the API
+reports usage. Independent Search requests are counted separately. Only counts,
+timestamps and fixed labels go to the usage log. A missing response, missing
+usage data or an interrupted runner can leave the totals incomplete.
+
+To combine the jobs of one run, including the Top Videos matrix, use
+
+```bash
+gh run view RUN_ID --log | python3 tools/deepseek_usage.py --from-logs
+```
+
+The RMB estimate uses the [published rate card](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+as of 2026-12-25. It uses response time and treats possible weekday peaks as
+full price without a holiday calendar. It cannot reconstruct pre-metering runs.
+Cron slots do not guarantee a billing window.
+
+Daily titles omit legacy per-subtitle commentary. KC keeps the full editorial
+review and repairs only rejected windows. For overlong copy with a verified
+quote, the default model proposes shorter fields before the review model is
+asked to repair the window. All candidates pass the existing validation checks.
+The topic filter can reuse an identical successful decision within a runner job.
+
+Scheduled Show retries check the latest 100 repository artifacts for small
+recovery archives (up to 8 MB) from failed scheduled runs on main. The job
+verifies the digest, source identity, date and timed transcript before choosing
+the plan with the fewest clips needing work. If no plan qualifies, normal
+planning proceeds. Manual recovery still requires the original date and artifact ID.
+
 ## Target Operating Mode
 
 The target operator experience is:

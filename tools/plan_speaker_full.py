@@ -116,7 +116,7 @@ def translate_batch(api_key: str, units: list[SubtitleUnit], speaker: str, conte
 Context: {context}
 
 Translate these subtitle units:
-{json.dumps(payload, ensure_ascii=False, indent=2)}
+{json.dumps(payload, ensure_ascii=False, separators=(",", ":"))}
 
 Return JSON:
 {{
@@ -136,7 +136,7 @@ Rules:
 - en_highlights must be exact substrings of en.
 - Do not add commentary or markdown.
 """
-    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.2)
+    result = ask_deepseek(api_key, system_prompt, user_prompt, temperature=0.2, stage="subtitles.translate")
     items = result.get("items", [])
     translated: dict[int, dict[str, Any]] = {}
     for item in items:

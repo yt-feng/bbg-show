@@ -147,6 +147,18 @@ class SubtitleReviewTests(unittest.TestCase):
                 self.assertEqual(self.clip["subtitle_review"]["changed_indices"], [])
                 self.assertEqual(self.clip["subtitle_review"]["status"], "unavailable" if edits else "reviewed")
 
+    def test_no_captions_omits_repeated_metadata_but_keeps_evidence_and_review_model(self):
+        plan = {"source_title": "Source headline", "speaker_context": "Source headline", "clips": [self.clip]}
+        with patch.object(review, "request_deepseek_json", return_value={"edits": []}) as model:
+            review.review_show_subtitles(plan, [])
+        inputs = json.loads(model.call_args.args[2])
+        self.assertEqual(model.call_args.kwargs["stage"], "subtitles.review")
+        self.assertEqual(model.call_args.kwargs["model"], "deepseek-v4-pro")
+        self.assertEqual(inputs["source_title"], "Source headline")
+        self.assertNotIn("context", inputs)
+        self.assertNotIn("official_lines", inputs["english_and_chinese"][0])
+        self.assertEqual(inputs["english_and_chinese"][1]["en"], self.rows[1]["en"])
+
     def test_quote_can_span_timed_lines_and_use_different_punctuation(self):
         edit = {**self.edits[0], "quote": "wasn't their call"}
         cues = [(100, 102, "It wasn’t"), (102, 104, "their call!")]
