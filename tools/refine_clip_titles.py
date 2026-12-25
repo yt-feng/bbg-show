@@ -18,7 +18,7 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kc_commentary import search_sources as search_deepseek_sources  # noqa: E402
+from kc_commentary import editorial_required, search_sources as search_deepseek_sources  # noqa: E402
 from deepseek_api import get_deepseek_model  # noqa: E402
 from plan_speaker_full import clean_text, normalize_highlights, safe_zh  # noqa: E402
 from plan_speaker_highlights import ask_deepseek  # noqa: E402
@@ -29,6 +29,7 @@ from wording_guard import WORDING_GUARD_PROMPT, placeholder_comment, sanitize_pl
 TITLE_LINE_LIMITS = (10, 12, 14)
 TITLE_MAX_CHARS = 36
 DEFAULT_BATCH_SIZE = 4
+ENTITY_GUIDE_BATCH_SIZE = 4
 DEFAULT_MAX_SUBTITLES = 24
 DEFAULT_LOOKUP_MAX_QUERIES = 12
 DEFAULT_LOOKUP_RESULTS_PER_QUERY = 5
@@ -607,7 +608,7 @@ def clip_brief(
     index: int,
     max_subtitles: int,
 ) -> dict[str, Any]:
-    return {
+    brief = {
         "index": index,
         "duration_seconds": clip_duration(clip),
         "speaker": clean_text(str(clip.get("speaker") or plan.get("speaker") or "")),
@@ -616,9 +617,11 @@ def clip_brief(
         "show_date": clean_text(str(plan.get("show_date", ""))),
         "current_title": clean_text(str(clip.get("title", ""))),
         "current_title_lines": [clean_text(str(item)) for item in clip.get("title_lines", []) if item],
-        "current_comment": clean_text(str(clip.get("comment", ""))),
         "subtitles": subtitle_sample(clip, max_subtitles),
     }
+    if not editorial_required(clip):
+        brief["current_comment"] = clean_text(str(clip.get("comment", "")))
+    return brief
 
 
 def has_ascii_letter(text: str) -> bool:
@@ -685,6 +688,11 @@ def compact_research_briefs(briefs: list[dict[str, Any]]) -> list[dict[str, Any]
     return compact
 
 
+def prompt_json(value: Any) -> str:
+    """Compact only the model input, preserving human-readable plan and log files."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
 def research_query_system_prompt() -> str:
     return (
         "You plan public-web searches for a Chinese short-video title desk. Return strict JSON only. "
@@ -696,7 +704,7 @@ def research_query_system_prompt() -> str:
 def research_query_user_prompt(briefs: list[dict[str, Any]], max_queries: int) -> str:
     return f"""Plan at most {max_queries} public web searches for these clips:
 
-{json.dumps(compact_research_briefs(briefs), ensure_ascii=False, indent=2)}
+{prompt_json(compact_research_briefs(briefs))}
 
 Return JSON:
 {{
@@ -884,6 +892,7 @@ def plan_public_research_queries(
             research_query_system_prompt(),
             research_query_user_prompt(briefs, max_queries),
             temperature=0.1,
+            stage="title.query",
         )
         planned = parse_research_queries(
             result,
@@ -1196,13 +1205,14 @@ def entity_guide_system_prompt() -> str:
 
 
 def entity_guide_user_prompt(briefs: list[dict[str, Any]], public_lookup: list[dict[str, Any]]) -> str:
+    example_index = briefs[0]["index"] if briefs else 1
     return f"""Build a Chinese entity translation guide for these finance/news clips.
 
 Source clip metadata:
-{json.dumps(briefs, ensure_ascii=False, indent=2)}
+{prompt_json(briefs)}
 
 Public lookup snippets:
-{json.dumps(public_lookup, ensure_ascii=False, indent=2)}
+{prompt_json(public_lookup)}
 
 Return JSON:
 {{
@@ -1210,7 +1220,7 @@ Return JSON:
     {{
       "source_text": "English or original entity",
       "entity_type": "person|organization|company|place|event|other",
-      "clip_indexes": [1],
+      "clip_indexes": [{example_index}],
       "canonical_en": "canonical English name if available",
       "official_zh": "formal Simplified Chinese name, or empty",
       "common_zh": "name most commonly used by Chinese financial media, or empty",
@@ -1225,7 +1235,7 @@ Return JSON:
   "terms": [
     {{
       "source_term": "NIL",
-      "clip_indexes": [1],
+      "clip_indexes": [{example_index}],
       "context": "US college sports",
       "sense": "name, image and likeness rights",
       "preferred_zh": "姓名、形象与肖像权",
@@ -1238,7 +1248,7 @@ Return JSON:
   ],
   "clip_research": [
     {{
-      "index": 1,
+      "index": {example_index},
       "source_claim": "the strongest claim explicitly present in this clip",
       "public_baseline": "what the public context normally expects, or empty if unverified",
       "surprise_gap": "why source_claim conflicts with public_baseline, or empty",
@@ -1285,7 +1295,8 @@ Rules:
 - Include only demonstrably wrong variants in aliases. Do not put accepted common short names in aliases.
 - Use terms for domain-specific abbreviations and concepts. Resolve their meaning from that clip's context; never output mixed-language translations such as likeness权.
 - If public snippets show Traditional Chinese, convert title-facing labels to Simplified Chinese.
-- Build exactly one clip_research item for every input clip index.
+- Build exactly one clip_research item for every input clip index. Keep original indexes, never renumber.
+- Use only lookups scoped to that index for evidence. Keep claims concise and omit unverified names and terms.
 - source_claim must come from that clip's subtitles. Do not import a claim from another clip in the batch.
 - public_baseline and surprise_gap require relevant public snippets. Leave them empty when search returned no useful context.
 - outsider_candor is supported only when an identifiable foreign institution/expert makes a clear, unusually direct claim.
@@ -1617,24 +1628,52 @@ def parse_entity_guide(result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def lookups_for_indexes(lookups: list[dict[str, Any]], indexes: set[int]) -> list[dict[str, Any]]:
+    """Keep shared context and narrow shared queries to the clips in this request."""
+    scoped = []
+    for lookup in lookups:
+        raw_indexes = lookup.get("clip_indexes")
+        relevant = [index for index in parse_positive_indexes(raw_indexes) if index in indexes]
+        if raw_indexes and not relevant:
+            continue
+        # Unscoped background can inform the editor but cannot verify a name.
+        item = {key: lookup[key] for key in ("query", "purpose", "why", "provider", "results") if key in lookup}
+        item["clip_indexes"] = relevant
+        scoped.append(item)
+    return scoped
+
+
 def build_entity_translation_guide(
     api_key: str,
     briefs: list[dict[str, Any]],
     public_lookup: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    print("Building entity and editorial research guide with DeepSeek", flush=True)
-    try:
-        result = ask_deepseek(
-            api_key,
-            entity_guide_system_prompt(),
-            entity_guide_user_prompt(compact_research_briefs(briefs), public_lookup),
-            temperature=0.1,
-        )
-    except TITLE_REFINEMENT_TECHNICAL_ERRORS as exc:
-        print(f"Entity research guide failed; continuing without name substitutions: {exc}", flush=True)
-        result = {}
-    guide = parse_entity_guide(result)
-    validate_guide_evidence(guide, public_lookup, briefs)
+    # Long shows can truncate an entire JSON guide. Isolate the fallback to
+    # the affected clips, and validate each response before combining it.
+    guide = parse_entity_guide({})
+    for start in range(0, len(briefs), ENTITY_GUIDE_BATCH_SIZE):
+        group = briefs[start:start + ENTITY_GUIDE_BATCH_SIZE]
+        indexes = {int(brief["index"]) for brief in group}
+        lookup = lookups_for_indexes(public_lookup, indexes)
+        print(f"Building entity and editorial research guide with DeepSeek for clips {sorted(indexes)}", flush=True)
+        try:
+            result = ask_deepseek(
+                api_key,
+                entity_guide_system_prompt(),
+                entity_guide_user_prompt(compact_research_briefs(group), lookup),
+                temperature=0.1,
+                stage="title.entities",
+            )
+            batch = parse_entity_guide(result)
+            validate_guide_evidence(batch, lookup, group)
+        except TITLE_REFINEMENT_TECHNICAL_ERRORS as exc:
+            print(f"Entity research guide failed for clips {sorted(indexes)}; using transcript context: {exc}", flush=True)
+            continue
+        for key in ("entities", "terms"):
+            guide[key].extend(item for item in batch[key] if item["clip_indexes"])
+        guide["clip_research"].extend(item for item in batch["clip_research"] if item["index"] in indexes)
+        guide["notes"].extend(batch["notes"])
+    guide["notes"] = list(dict.fromkeys(guide["notes"]))[:8]
     existing_indexes = {
         int(item.get("index", 0))
         for item in guide.get("clip_research", [])
@@ -1927,7 +1966,7 @@ def research_for_indexes(entity_guide: dict[str, Any], indexes: set[int]) -> dic
             and guide_item_is_verified(item)
         ],
         "clip_research": clip_research,
-        "notes": entity_guide.get("notes", []),
+        # Unscoped notes stay in the audit log, never in another group's prompt.
     }
 
 
@@ -1966,10 +2005,10 @@ def candidate_user_prompt(
     return f"""Create four genuinely different title candidates for every clip.
 
 Input clips:
-{json.dumps(briefs, ensure_ascii=False, indent=2)}
+{prompt_json(briefs)}
 
 Verified research guide:
-{json.dumps(research_for_indexes(entity_guide, indexes), ensure_ascii=False, indent=2)}
+{prompt_json(research_for_indexes(entity_guide, indexes))}
 
 Return JSON:
 {{
@@ -2058,22 +2097,45 @@ def user_prompt(
     repair_context: dict[str, Any] | None = None,
 ) -> str:
     indexes = {int(brief["index"]) for brief in briefs}
+    # The daily workflows write KC cards after subtitle review. The renderer
+    # ignores legacy per-cue notes in that mode, including on title retries.
+    comment_fields = ""
+    comment_rules = ""
+    if not editorial_required({}):
+        comment_fields = """,
+      "comment": "KC评论：点明原话中哪个动作改变了谁的成本、收益或选择",
+      "comment_highlights": ["关键词1"],
+      "subtitle_comments": [
+        {
+          "subtitle_index": 1,
+          "comment": "KC评论：基于这句字幕的短评",
+          "comment_highlights": ["关键词1"]
+        }
+      ]"""
+        comment_rules = """
+KC comment rules:
+- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.
+- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.
+- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.
+- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.
+- All highlight strings must be exact substrings of their corresponding title/comment.
+"""
     repair_block = (
         "\nPrevious finals failed the code audit. Repair every listed problem and return a stronger final:\n"
-        + json.dumps(repair_context, ensure_ascii=False, indent=2)
+        + prompt_json(repair_context)
         if repair_context
         else ""
     )
     return f"""Run a title tournament for these Chinese vertical short-video clips.
 
 Input clips:
-{json.dumps(briefs, ensure_ascii=False, indent=2)}
+{prompt_json(briefs)}
 
 Verified research guide:
-{json.dumps(research_for_indexes(entity_guide, indexes), ensure_ascii=False, indent=2)}
+{prompt_json(research_for_indexes(entity_guide, indexes))}
 
 Candidate pool from the angle architect:
-{json.dumps(candidate_result, ensure_ascii=False, indent=2)}
+{prompt_json(candidate_result)}
 {repair_block}
 
 Return JSON:
@@ -2107,16 +2169,7 @@ Return JSON:
         "is_factually_supported": true,
         "passes_china_frame": true,
         "passes_wording_guard": true
-      }},
-      "comment": "KC评论：点明原话中哪个动作改变了谁的成本、收益或选择",
-      "comment_highlights": ["关键词1"],
-      "subtitle_comments": [
-        {{
-          "subtitle_index": 1,
-          "comment": "KC评论：基于这句字幕的短评",
-          "comment_highlights": ["关键词1"]
-        }}
-      ]
+      }}{comment_fields}
     }}
   ]
 }}
@@ -2156,15 +2209,9 @@ Title and display rules:
 - Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.
 - Do not mention sensitive geopolitical or military topics.
 
-KC comment rules:
-- comment starts with KC评论： and adds context, consequence, or the next fact to watch in 16-34 Chinese characters. Do not repeat the title.
-- subtitle_comments contains one item for every input subtitle index, grounded in that exact subtitle rather than a generic clip slogan.
-- Each subtitle comment starts with KC评论： and is ideally 10-24 Chinese characters after the prefix, with a complete ending.
-- Adjacent subtitle comments must vary between evidence, implication, tension, consequence, and context.
-- All highlight strings must be exact substrings of their corresponding title/comment.
-
+{comment_rules}
 Data lessons:
-{json.dumps(TITLE_DATA_LESSONS, ensure_ascii=False, indent=2)}
+{prompt_json(TITLE_DATA_LESSONS)}
 """
 
 
@@ -2406,7 +2453,6 @@ def normalize_item(
     highlights = normalize_highlights(raw_highlights, joined, limit=3)
     if not highlights:
         highlights = [line for line in lines[1:] if line][:2]
-    comment, comment_highlights = normalize_comment(raw, clip, entity_guide, clip_index)
 
     raw_evidence = raw.get("evidence_basis")
     if not isinstance(raw_evidence, list):
@@ -2432,11 +2478,6 @@ def normalize_item(
         "title": title,
         "title_lines": lines,
         "title_highlights": highlights[:3],
-        "comment": comment,
-        "comment_highlights": comment_highlights,
-        "subtitle_comments": normalize_subtitle_comments(
-            raw, clip, entity_guide, clip_index
-        ),
         "formula_id": clean_text(str(raw.get("formula_id", "")))[:48],
         "angle_id": clean_text(str(raw.get("angle_id", "")))[:48],
         "emotion_pole": clean_text(str(raw.get("emotion_pole", "")))[:24],
@@ -2446,6 +2487,9 @@ def normalize_item(
         "editor_scores": normalize_editor_scores(raw.get("editor_scores")),
         "quality_check": quality_check,
     }
+    if not editorial_required(clip):
+        refined["comment"], refined["comment_highlights"] = normalize_comment(raw, clip, entity_guide, clip_index)
+        refined["subtitle_comments"] = normalize_subtitle_comments(raw, clip, entity_guide, clip_index)
     refined["title_quality_audit"] = title_quality_audit(refined, clip, research_item)
     return refined
 
@@ -2490,6 +2534,7 @@ def refine_batch(
         candidate_system_text,
         candidate_prompt_text,
         temperature=0.65,
+        stage="title.candidates",
     )
 
     system_text = system_prompt()
@@ -2499,6 +2544,7 @@ def refine_batch(
         system_text,
         prompt_text,
         temperature=0.25,
+        stage="title.judge",
     )
     parsed = parse_items(result)
 
@@ -2557,6 +2603,7 @@ def refine_batch(
                 system_text,
                 repair_prompt_text,
                 temperature=0.15,
+                stage="title.repair",
             )
         except TITLE_REFINEMENT_TECHNICAL_ERRORS as exc:
             print(
@@ -2685,13 +2732,13 @@ def surgical_repair_user_prompt(
     return f"""Repair only the three-line Chinese cover title for clip {index}. Return strict JSON only.
 
 Clip facts:
-{json.dumps(compact_research_briefs([brief])[0], ensure_ascii=False, indent=2)}
+{prompt_json(compact_research_briefs([brief])[0])}
 
 Verified research:
-{json.dumps(research, ensure_ascii=False, indent=2)}
+{prompt_json(research)}
 
 Current rejected title:
-{json.dumps({
+{prompt_json({
     "title": current.get("title"),
     "title_lines": current.get("title_lines"),
     "angle_id": current.get("angle_id"),
@@ -2699,10 +2746,10 @@ Current rejected title:
     "viewer_reaction": current.get("viewer_reaction"),
     "evidence_basis": current.get("evidence_basis"),
     "editor_scores": current.get("editor_scores"),
-}, ensure_ascii=False, indent=2)}
+})}
 
 Code audit failures to fix:
-{json.dumps(fixes, ensure_ascii=False)}
+{prompt_json(fixes)}
 
 Mandatory clip-specific repair rules:
 {focused_rule_block}
@@ -2754,7 +2801,7 @@ Surgical rules:
 - If remove_unverified_position_change_claim is listed, remove 改口 or any position-change synonym. Search-result absence never proves a prior position.
 - If complete_the_tension_phrase_with_its_subject_or_object is listed, rewrite the line as a complete Chinese phrase; do not end on 逼急、逼到、迫使、 or 倒逼.
 - For a supported China advantage, state the concrete advantage or the foreign competitor's response directly. Do not announce that the angle is patriotic.
-- Use exactly three compact lines. Do not write comments or subtitle_comments; they will be preserved from the accepted draft.
+- Use exactly three compact lines. Return only the title fields shown above.
 - Do not use 回报路径在哪、回报存疑、前景如何、未来如何、值得关注、面临挑战、释放信号, or generic endings such as 有望扩大.
 - Do not use financial-advice wording, hard crisis wording, source badges, sensitive geopolitical subjects, emojis, markdown, quotes, hashtags, or numbering.
 - Every factual word must be supported by this clip or verified research. Use a question when causality is implied rather than explicit.
@@ -2781,6 +2828,7 @@ def repair_refinement_surgically(
         ),
         prompt_text,
         temperature=0.1,
+        stage="title.repair",
     )
     try:
         index = int(brief["index"])
@@ -3078,14 +3126,15 @@ def apply_refinements(
         clip.setdefault("original_title", clip.get("title", ""))
         clip.setdefault("original_title_lines", clip.get("title_lines", []))
         clip.setdefault("original_title_highlights", clip.get("title_highlights", []))
-        clip.setdefault("original_comment", clip.get("comment", ""))
-        clip.setdefault("original_subtitle_comments", clip.get("subtitle_comments", []))
         clip["title"] = refined["title"]
         clip["title_lines"] = refined["title_lines"]
         clip["title_highlights"] = refined["title_highlights"]
-        clip["comment"] = refined["comment"]
-        clip["comment_highlights"] = refined["comment_highlights"]
-        clip["subtitle_comments"] = refined["subtitle_comments"]
+        if "comment" in refined:
+            clip.setdefault("original_comment", clip.get("comment", ""))
+            clip.setdefault("original_subtitle_comments", clip.get("subtitle_comments", []))
+            clip["comment"] = refined["comment"]
+            clip["comment_highlights"] = refined["comment_highlights"]
+            clip["subtitle_comments"] = refined["subtitle_comments"]
         clip["title_formula_id"] = refined.get("formula_id", "")
         clip["title_angle_id"] = refined.get("angle_id", "")
         clip["title_emotion_pole"] = refined.get("emotion_pole", "")
@@ -3300,7 +3349,8 @@ def main() -> None:
     for index in sorted(refinements):
         refined = refinements[index]
         print(
-            f"{index:02d}. {refined['title']} / {' | '.join(refined['title_lines'])} / {refined['comment']}",
+            f"{index:02d}. {refined['title']} / {' | '.join(refined['title_lines'])}"
+            + (f" / {refined['comment']}" if refined.get("comment") else ""),
             flush=True,
         )
     print(f"Wrote refined titles: {args.plan}", flush=True)

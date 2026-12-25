@@ -249,6 +249,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Summarize DeepSeek usage
+        if: always()
+        continue-on-error: true
+        run: python tools/deepseek_usage.py
+
   process:
     name: Process Top Video ${{ matrix.index }}
     needs: scrape
@@ -417,6 +422,11 @@ jobs:
           path: rendered-clips/top-videos/${{ needs.scrape.outputs.run_date }}/
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Summarize DeepSeek usage
+        if: always()
+        continue-on-error: true
+        run: python tools/deepseek_usage.py
 
   collect:
     name: Collect and Commit Top Videos

@@ -96,7 +96,7 @@ def ask_deepseek(
 ) -> dict[str, Any]:
     try:
         return request_deepseek_json(
-            api_key, system_prompt, user_prompt, temperature=temperature,
+            api_key, system_prompt, user_prompt, temperature=temperature, stage="speakers",
             validate=lambda result: validate_candidates(result, start, end),
             json_retry_hints=(
                 "The previous reply did not match the JSON format. Regenerate one compact object. "

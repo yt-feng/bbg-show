@@ -45,12 +45,14 @@ def exit_no_eligible_clips(message: str) -> None:
     raise SystemExit(NO_ELIGIBLE_CLIPS_EXIT_CODE)
 
 
-def ask_deepseek(api_key: str, system_prompt: str, user_prompt: str, temperature: float = 0.3) -> dict:
+def ask_deepseek(api_key: str, system_prompt: str, user_prompt: str, temperature: float = 0.3,
+                 *, stage: str = "clip_selection") -> dict:
     try:
         return request_deepseek_json(
             api_key,
             system_prompt,
             user_prompt,
+            stage=stage,
             temperature=temperature,
             timeout=180,
             retry_delays=(5, 10),

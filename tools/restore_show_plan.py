@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from difflib import SequenceMatcher
 import hashlib
 import json
@@ -11,8 +12,9 @@ import re
 import subprocess
 import tempfile
 import time
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
+from kc_commentary import COMMENTARY_VERSION, editorial_problem
 from show_source_guard import clip_words, normalize_words, parse_show_date, validate_identity, write_json_atomic
 
 
@@ -56,7 +58,7 @@ def verify_timed_captions(clips: list[dict], transcript: dict) -> None:
             raise ValueError(f"Transcript mismatch at saved clip {index}")
 
 
-def restore(archive, digest: str, date: str, daily: Path) -> None:
+def verified_plan(archive, digest: str, date: str, daily: Path) -> tuple[dict, dict]:
     archive.seek(0)
     if "sha256:" + hashlib.file_digest(archive, "sha256").hexdigest() != digest:
         raise ValueError("Show recovery archive digest mismatch")
@@ -81,9 +83,17 @@ def restore(archive, digest: str, date: str, daily: Path) -> None:
     # Identity duration is the last decoded cue, not the source video duration.
     # Even an identical transcript text digest does not confirm its timestamps.
     verify_timed_captions(plan["clips"], json.loads((daily / "transcript.json").read_bytes()))
+    return speakers, plan
+
+
+def install_plan(daily: Path, speakers: dict, plan: dict) -> None:
     write_json_atomic(daily / "speakers.json", speakers)
     write_json_atomic(daily / "highlight_plan.json", plan)
-    print(f"Restored {len(plan['clips'])} planned clips for {date}")
+    print(f"Restored {len(plan['clips'])} planned clips for {plan['show_date']}")
+
+
+def restore(archive, digest: str, date: str, daily: Path) -> None:
+    install_plan(daily, *verified_plan(archive, digest, date, daily))
 
 
 def github_get(path: str, archive=None):
@@ -101,7 +111,73 @@ def github_get(path: str, archive=None):
             time.sleep(2 ** (attempt + 1))
 
 
+def restore_scheduled(repository: str, date: str, daily: Path) -> None:
+    """Prefer the verified plan with the fewest clips still needing KC work."""
+    # Scheduled show runs have always used three speakers and five clips each.
+    # Never carry those plans into a job requesting different limits.
+    if (os.environ["GITHUB_REF"] != "refs/heads/main" or os.environ["GITHUB_EVENT_NAME"] != "schedule"
+            or os.environ["REPAIR_FAILED_SPEAKERS"] != "false" or os.environ["MAX_SPEAKERS"] != "3"
+            or os.environ["CLIPS_PER_SPEAKER"] != "5"):
+        return
+    actions = f"repos/{repository}/actions"
+    try:
+        artifacts = github_get(f"{actions}/artifacts?per_page=100")["artifacts"]
+        if not isinstance(artifacts, list):
+            raise ValueError("Expected a list of artifacts")
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+        print(f"Recovery lookup unavailable ({type(exc).__name__}). Planning normally.")
+        return
+    best = None
+    for artifact in artifacts:
+        # Never fetch large media bundles automatically. They remain available by explicit ID.
+        if not isinstance(artifact, dict) or artifact.get("expired", True):
+            continue
+        match = re.fullmatch(rf"show-recovery-{date}-([1-9][0-9]*)", str(artifact.get("name")))
+        size = artifact.get("size_in_bytes")
+        if not match or type(size) is not int or not 0 < size <= 8_000_000:
+            continue
+        try:
+            artifact_id = str(artifact["id"])
+            if not re.fullmatch(r"[1-9][0-9]*", artifact_id):
+                continue
+            run = github_get(f"{actions}/runs/{match[1]}")
+            if run["event"] != "schedule":
+                continue
+            check_origin(artifact, run, repository, artifact_id, date)
+            with tempfile.TemporaryFile() as archive:
+                github_get(f"{actions}/artifacts/{artifact_id}/zip", archive)
+                speakers, plan = verified_plan(archive, artifact["digest"], date, daily)
+            if not isinstance(speakers["speakers"], list):
+                continue
+            count = len(speakers["speakers"])
+            clips = plan["clips"]
+            indexes = Counter(clip["daily_speaker_index"] for clip in clips)
+            if (speakers["max_speakers"] != 3 or count > 3 or max(indexes.values()) > 5
+                    or not set(indexes).issubset(range(1, count + 1))):
+                continue
+            ready = sum((clip.get("kc_commentary") or {}).get("version") == COMMENTARY_VERSION
+                        and not editorial_problem(clip) for clip in clips)
+            score = (len(clips) - ready, -ready)
+            if best is None or score < best[0]:
+                best = (score, artifact_id, speakers, plan)
+        except (OSError, subprocess.SubprocessError, BadZipFile, ValueError, KeyError,
+                TypeError, AttributeError, RuntimeError, EOFError) as exc:
+            print(f"Ignoring recovery candidate from run {match[1]} ({type(exc).__name__})")
+    if best is None:
+        print("No matching recovery plan. Planning normally.")
+        return
+    (pending, _), artifact_id, speakers, plan = best
+    install_plan(daily, speakers, plan)
+    with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+        print(f"RECOVER_ARTIFACT_ID={artifact_id}", file=env)
+    print(f"Resuming artifact {artifact_id} with {pending} clips needing KC work")
+
+
 def main() -> None:
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not os.environ["RECOVER_ARTIFACT_ID"]:
+        date = parse_show_date(os.environ["SHOW_DATE"], context="SHOW_DATE")
+        restore_scheduled(os.environ["GITHUB_REPOSITORY"], date, Path("work/daily"))
+        return
     date = parse_show_date(os.environ["SHOW_DATE_INPUT"], context="show_date")
     repository = os.environ["GITHUB_REPOSITORY"]
     artifact_id = os.environ["RECOVER_ARTIFACT_ID"]

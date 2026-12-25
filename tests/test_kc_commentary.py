@@ -260,7 +260,7 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(result["status"], "ready")
         self.assertIn("unsupported execution schedule", request.call_args.args[2])
         with patch.object(kc, "search_sources", return_value=[]), patch.object(kc, "request_deepseek_json",
-                side_effect=[proposal, ungrounded, ungrounded, {"cards": []}, ungrounded, ungrounded]):
+                side_effect=[proposal, ungrounded, ungrounded, ungrounded, ungrounded]):
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["cards"], [])
 
@@ -343,12 +343,17 @@ class KCCommentaryTests(unittest.TestCase):
         draft = {"cards": [first, second]}
         partial = {"cards": [first, {"index": 2, "analysis": ""}]}
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
-                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, draft, partial, {"cards": []}]):
+                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, draft, partial]) as api:
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "ready")
         self.assertEqual([c["copy_stage"] for c in result["cards"]], ["reviewed", "validated_draft"])
+        self.assertEqual([call.kwargs["stage"] for call in api.call_args_list],
+                         ["kc.plan", "kc.draft", "kc.review"])
+        self.assertEqual(api.call_args.kwargs["model"], "deepseek-v4-pro")
+        for call in api.call_args_list:
+            self.assertEqual(call.args[2].count("The release window is shrinking."), 1)
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
-                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, partial, partial, {"cards": []}, {}, {}]):
+                kc, "request_deepseek_json", side_effect=[{"query": "cinema"}, partial, partial, {}, {}]):
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "partial")
         self.assertEqual([(c["start"], c["end"]) for c in result["cards"]], [(0, 17)])
@@ -361,7 +366,7 @@ class KCCommentaryTests(unittest.TestCase):
                 "follow_through": "要分清两群观众有多少，单看首日售票远远不够，还可以问他们为什么当晚要来。"}
         extra = "可以用同城、同场次的相似影片做对照，再看实际到场与预售变化。若上映规模先缩小，票房减少也可能只是可选场次少了。"
         highlights = ["抢先讨论", "预售变化"]
-        replies = [{"query":"cinema"}, {"cards": [item]}, {"cards": [item]}, {"cards": []},
+        replies = [{"query":"cinema"}, {"cards": [item]}, {"cards": [item]},
                    {"append": extra, "comment_highlights": highlights}]
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
                 kc, "request_deepseek_json", side_effect=replies) as api:
@@ -371,6 +376,20 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(result["cards"][0]["comment"], item["observation"] + item["analysis"] + item["follow_through"] + extra)
         self.assertTrue(set(highlights).issubset(result["cards"][0]["comment_highlights"]))
         self.assertIn("请补约", api.call_args.args[2])
+
+    def test_group_context_and_field_budgets_keep_the_preceding_turn_once(self):
+        clip = {"start": 0, "end": 90, "subtitles": [
+            {"start": i*30, "end": (i+1)*30, "en": f"Speaker turn number {i}."} for i in range(3)
+        ]}
+        windows = kc.commentary_windows(clip)
+        fact = {"window_index": 2, "claim": "公司已在海外开设维修中心"}
+        rows = kc.writing_windows(windows[1:], [fact])
+        self.assertEqual(rows[0]["previous_dialogue"], windows[0]["dialogue"])
+        self.assertEqual(rows[0]["field_targets"][0], len(fact["claim"]) + 1)
+        self.assertNotIn("previous_dialogue", rows[1])
+        self.assertEqual(windows[2]["previous_dialogue"], windows[1]["dialogue"])
+        for row in rows:
+            self.assertEqual(sum(row["field_targets"]), row["reading_target"])
 
     def test_overshoot_reports_real_submitted_length_if_no_complete_cut_will_fit(self):
         window = {"index": 2, "start": 30, "end": 60}
@@ -432,6 +451,32 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertEqual(output["cards"][0]["spoken_anchor"],clip["subtitles"][0]["zh"])
         self.assertIn("可能",output["cards"][0]["comment"])
         self.assertTrue(output["cards"][0]["comment"].endswith("。"))
+
+        # The same overlong, grounded column can be shortened without a
+        # second full Pro review or an unconstrained rewrite.
+        clip["kc_editorial_required"] = True
+        first["spoken_anchor"] = clip["subtitles"][0]["zh"]
+        draft = {"cards": [first]}
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=[{}, draft, draft, options]) as api:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(kc.editorial_problem(clip, result), "")
+        self.assertEqual([c.kwargs["stage"] for c in api.call_args_list],
+                         ["kc.plan", "kc.draft", "kc.review", "kc.repair"])
+        self.assertIsNone(api.call_args.kwargs["model"])
+        self.assertIn("analysis_options", api.call_args.args[2])
+        self.assertEqual(result["cards"][0]["spoken_anchor"], first["spoken_anchor"])
+
+        # A free-form response is not an approved shortening. Reject it
+        # and use the review model for the final, single-window repair.
+        unsafe = {"analysis": "这段文字无依据地使用了新数字100。", "follow_through": "新预测。"}
+        with patch.object(kc, "search_sources", return_value=[]), patch.object(
+                kc, "request_deepseek_json", side_effect=[{}, draft, draft, unsafe, options]) as api:
+            result = kc.write_commentary("abc", {}, clip)
+        self.assertEqual(kc.editorial_problem(clip, result), "")
+        self.assertEqual(api.call_args.kwargs["model"], kc.REVIEW_MODEL)
+        self.assertNotIn("100。", api.call_args.args[2])
+        self.assertIn("fixed_opening", api.call_args.args[2])
 
     def test_recovery_can_fit_a_shorter_uncited_opening_without_another_model_call(self):
         quote = "我们计划在当地建三个零件仓库，目前还没有全部建好。"
@@ -545,7 +590,7 @@ class KCCommentaryTests(unittest.TestCase):
         # revision. The next edit must still use the new paragraph as its seed.
         original = opening + "原有素材" * 27 + "。" + "原有后果" * 14 + "。"
         old = {"cards": [{"index": 1, "paragraph": original}]}
-        replies = [{"query": "football film"}, old, old, old, {"paragraph": near}, {"append": ""}]
+        replies = [{"query": "football film"}, old, old, {"paragraph": near}, {"append": ""}]
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
                 kc, "request_deepseek_json", side_effect=replies) as api:
             result = kc.write_commentary("abc", {}, clip)
@@ -586,7 +631,7 @@ class KCCommentaryTests(unittest.TestCase):
                             "claim": "片方公布的安排是先在影院放映，然后开放线上观看"}):
             with self.subTest(with_fact=bool(fact)), patch.object(kc, "search_sources", return_value=[]), patch.object(
                     kc, "verified_facts", return_value=[fact] if fact else []), patch.object(
-                    kc, "request_deepseek_json", side_effect=[{"query":"cinema"}] + [{"cards": [seed]}] * 3 + [fixed]) as api:
+                    kc, "request_deepseek_json", side_effect=[{"query":"cinema"}] + [{"cards": [seed]}] * 2 + [fixed]) as api:
                 result = kc.write_commentary("abc", {}, clip)
             self.assertEqual(result["status"], "ready")
             card = result["cards"][0]
@@ -615,7 +660,7 @@ class KCCommentaryTests(unittest.TestCase):
                 "subtitles": [{"start": 0, "end": 32.12, "en": window[0]["dialogue"]}]}
         invalid = {"cards": [{"index": 1, "analysis": "", "observation": ""}]}
         with patch.object(kc, "search_sources", return_value=[]), patch.object(
-                kc, "request_deepseek_json", side_effect=[{"query": "season film"}, invalid, invalid, invalid,
+                kc, "request_deepseek_json", side_effect=[{"query": "season film"}, invalid, invalid,
                                                           {"paragraph": "".join(sentences)}]) as api:
             result = kc.write_commentary("abc", {}, clip)
         self.assertEqual(result["status"], "ready")

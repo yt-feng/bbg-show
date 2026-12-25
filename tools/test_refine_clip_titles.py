@@ -50,6 +50,12 @@ def passing_scores() -> dict[str, int]:
 
 
 class ResearchQueryTests(unittest.TestCase):
+    @patch.object(titles, "ask_deepseek", return_value={"queries": []})
+    def test_research_queries_use_compact_json_and_report_stage(self, ask_deepseek) -> None:
+        titles.plan_public_research_queries("test-key", [{"index": 3, "current_title": "中文标题"}], 3)
+        self.assertEqual(ask_deepseek.call_args.kwargs["stage"], "title.query")
+        self.assertIn('"current_title":"中文标题"', ask_deepseek.call_args.args[2])
+
     def test_parse_research_queries_deduplicates_and_scopes_indexes(self) -> None:
         result = {
             "queries": [
@@ -482,6 +488,65 @@ class EntityReplacementTests(unittest.TestCase):
         }
         entity.update(overrides)
         return entity
+
+    @patch.object(titles, "ask_deepseek")
+    def test_entity_research_batches_preserve_indexes_and_isolate_evidence_and_failures(self, ask_deepseek) -> None:
+        briefs = [
+            {"index": i, "speaker": "Erling Haaland", "current_title": f"原题{i}"}
+            for i in range(1, 10)
+        ]
+        entity = self.verified_entity(clip_indexes=[1, 5, 9])
+        lookup = [
+            {
+                "query": "shared",
+                "clip_indexes": [1, 5, 9],
+                "results": [{"url": url, "title": "Erling Haaland 哈兰德"} for url in entity["evidence_urls"]],
+                "request_id": "for-audit-only",
+            },
+            {"query": "first", "clip_indexes": [2], "results": []},
+            {"query": "last", "clip_indexes": [9], "results": []},
+            {"query": "background", "results": []},
+        ]
+        ask_deepseek.side_effect = [
+            {
+                "entities": [entity],
+                "clip_research": [
+                    {"index": 1, "source_claim": "首组证据"},
+                    {"index": 5, "source_claim": "越界"},
+                    {"index": 9, "source_claim": "越界"},
+                ],
+                "notes": ["首组备注"],
+            },
+            SystemExit("truncated"),
+            {"clip_research": [{"index": 9, "source_claim": "末组证据"}, {"index": 1, "source_claim": "越界"}]},
+        ]
+        guide = titles.build_entity_translation_guide("test-key", briefs, lookup)
+
+        self.assertEqual(ask_deepseek.call_count, 3)
+        for call, expected, queries in zip(
+            ask_deepseek.call_args_list,
+            ([1, 2, 3, 4], [5, 6, 7, 8], [9]),
+            (["shared", "first", "background"], ["shared", "background"], ["shared", "last", "background"]),
+        ):
+            self.assertEqual(call.kwargs["stage"], "title.entities")
+            prompt = call.args[2]
+            meta = json.JSONDecoder().raw_decode(prompt.split("Source clip metadata:\n")[1])[0]
+            snippets = json.JSONDecoder().raw_decode(prompt.split("Public lookup snippets:\n")[1])[0]
+            self.assertEqual([item["index"] for item in meta], expected)
+            self.assertEqual([item["query"] for item in snippets], queries)
+            self.assertEqual(snippets[0]["clip_indexes"], expected[:1])
+            self.assertNotIn("for-audit-only", prompt)
+        self.assertEqual(lookup[0]["clip_indexes"], [1, 5, 9])
+        self.assertEqual(lookup[0]["request_id"], "for-audit-only")
+        self.assertEqual(guide["entities"][0]["clip_indexes"], [1])
+        self.assertEqual([item["index"] for item in guide["clip_research"]], list(range(1, 10)))
+        self.assertEqual(guide["clip_research"][0]["source_claim"], "首组证据")
+        self.assertEqual(guide["clip_research"][4]["source_claim"], "原题5")
+        self.assertEqual(guide["clip_research"][8]["source_claim"], "末组证据")
+        self.assertEqual(guide["notes"], ["首组备注"])
+        last = titles.research_for_indexes(guide, {9})
+        self.assertEqual(last["entities"], [])
+        self.assertNotIn("首组", titles.prompt_json(last))
 
     def test_verified_common_name_is_used_without_formal_name_expansion(self) -> None:
         guide = {
@@ -1144,6 +1209,7 @@ class RefinementFlowTests(unittest.TestCase):
 
         self.assertFalse(titles.accept_near_miss_after_repair(refined))
 
+    @patch.dict("os.environ", {"KC_REQUIRE_EDITORIAL": "0"})
     @patch.object(titles, "ask_deepseek")
     def test_surgical_repair_changes_only_title_fields(self, ask_deepseek) -> None:
         ask_deepseek.return_value = {
@@ -1210,12 +1276,54 @@ class RefinementFlowTests(unittest.TestCase):
         )
 
         self.assertIsNotNone(repaired)
+        self.assertEqual(ask_deepseek.call_args.kwargs["stage"], "title.repair")
         assert repaired is not None
         self.assertEqual(repaired["title"], "中国AI：既便宜又可靠，海外份额要反转？")
         self.assertEqual(repaired["comment"], current["comment"])
         self.assertEqual(repaired["subtitle_comments"], current["subtitle_comments"])
         self.assertTrue(repaired["title_quality_audit"]["pass"])
 
+    @patch.dict("os.environ", {"KC_REQUIRE_EDITORIAL": "1"})
+    @patch.object(titles, "ask_deepseek")
+    def test_daily_title_judge_and_repair_omit_unused_comments(self, ask_deepseek) -> None:
+        cue = {"index": 1, "zh": "中国AI更可靠也更便宜", "en": "Chinese AI is reliable and inexpensive"}
+        clip = {"title": "中国AI成本优势", "comment": "原有短评", "subtitles": [dict(cue)]}
+        plan = {"clips": [clip]}
+        guide = {"entities": [], "clip_research": []}
+        final = {
+            "index": 1,
+            "title_lines": ["中国AI", "既便宜又可靠", "海外份额要反转？"],
+            "title_highlights": ["中国AI", "海外份额"],
+        }
+        # Ignore any unsolicited notes in the first response when requesting a repair.
+        rejected = dict(final, comment="多余的短评", subtitle_comments=[{"subtitle_index": 1, "comment": "多余的短评"}])
+        ask_deepseek.side_effect = [{"clips": []}, {"clips": [rejected]}, {"clips": [final]}]
+        with patch.object(titles, "title_quality_audit", side_effect=[{"pass": False}, {"pass": True}]):
+            refined = titles.refine_batch(
+                "test-key", plan, [clip], [1], style="test", max_subtitles=24, public_lookup=[], entity_guide=guide,
+            )
+
+        self.assertEqual(ask_deepseek.call_count, 3)
+        self.assertEqual([call.kwargs["stage"] for call in ask_deepseek.call_args_list],
+                         ["title.candidates", "title.judge", "title.repair"])
+        for call in ask_deepseek.call_args_list:
+            prompt = call.args[2]
+            self.assertIn(cue["en"], prompt)
+            self.assertNotIn("短评", prompt)
+            self.assertNotIn("comment", prompt)
+        for call in ask_deepseek.call_args_list[1:]:
+            schema = json.JSONDecoder().raw_decode(call.args[2].split("Return JSON:", 1)[1].lstrip())[0]
+            self.assertIn("title_highlights", schema["clips"][0])
+            self.assertIn("quality_check", schema["clips"][0])
+        self.assertTrue(refined[1]["title_quality_audit"]["pass"])
+        titles.apply_refinements(plan, refined, "test", [], guide)
+        self.assertEqual(clip["title_lines"], final["title_lines"])
+        self.assertEqual(clip["title_highlights"], final["title_highlights"])
+        self.assertEqual(clip["subtitles"], [cue])
+        self.assertEqual(clip["comment"], "原有短评")
+        self.assertNotIn("subtitle_comments", clip)
+
+    @patch.dict("os.environ", {"KC_REQUIRE_EDITORIAL": "0"})
     @patch.object(titles, "ask_deepseek")
     def test_refine_batch_runs_candidate_then_judge(self, ask_deepseek) -> None:
         candidate_result = {
@@ -1290,6 +1398,11 @@ class RefinementFlowTests(unittest.TestCase):
         )
 
         self.assertEqual(ask_deepseek.call_count, 2)
+        judge = ask_deepseek.call_args.args[2]
+        schema = json.JSONDecoder().raw_decode(judge.split("Return JSON:", 1)[1].lstrip())[0]
+        self.assertIn("subtitle_comments", schema["clips"][0])
+        self.assertIn("KC comment rules", judge)
+        self.assertEqual(refined[1]["subtitle_comments"], final_result["clips"][0]["subtitle_comments"])
         self.assertTrue(refined[1]["title_quality_audit"]["pass"])
         self.assertEqual(refined[1]["angle_id"], "china_advantage")
         self.assertEqual(
