@@ -1038,6 +1038,49 @@ def transcript_candidate(raw: dict, window: dict, timed: list, *, final_repair: 
     return card
 
 
+def expansion_prompt(window: dict, seed: dict, units: float) -> str:
+    """Ask for just the missing reasoning, with room for punctuation and Latin text."""
+    size = sum(len(seed[k]) for k in ("observation", "analysis", "follow_through")) + 1
+    low = max(8, math.ceil(window["reading_min"] - units))
+    high = min(MAX_COMMENT_CHARS - size, math.floor(window["reading_max"] - units))
+    if high < low:
+        # Latin text may use the character cap before meeting the reading budget.
+        return ""
+    target = max(low, min(high, round(window["reading_target"] - units)))
+    return (
+        "保留原有三段及核实过的原话。只在 analysis 末尾、follow_through 之前补充一个具体推理步骤。"
+        "据当段讲话说明一个条件如何改变选择或结果，或给出能区分两种解释的对照。"
+        "每个备选独立成句，与前后自然衔接，不复述，不引入数字、日期、引语、新事实或编排词。"
+        f"给出三个互相独立的备选，分别约{low}、{target}、{high}个汉字，含标点。只会采用一条。"
+        '只返回 {"additions":["完整补句。","完整补句。","完整补句。"]}。\n'
+        + prompt_json({"dialogue": window["dialogue"], "draft": seed})
+    )
+
+
+def expanded_transcript_card(raw: dict, seed: dict, window: dict, timed: list) -> dict:
+    """Keep the verified anchor and original fields, and recheck the entire result."""
+    additions = raw.get("additions")
+    accepted = []
+    original = seed["observation"] + "。" + seed["analysis"] + seed["follow_through"]
+    for option in additions[:3] if isinstance(additions, list) else []:
+        if not isinstance(option, str):
+            continue
+        text = sanitize_zh_wording(compact(option))
+        if (not text.endswith(("。", "！", "？")) or re.search(r'[0-9０-９“”「」"《》]', text)
+                or any(part in original for part in re.split(r"[。！？]", text) if part)
+                or len(original + text) > MAX_COMMENT_CHARS
+                or not window["reading_min"] <= character_units(original + text) <= window["reading_max"]):
+            continue
+        try:
+            draft = dict(seed, analysis=seed["analysis"] + text)
+            accepted.append(transcript_candidate(draft, window, timed, final_repair=False))
+        except (ValueError, KeyError, TypeError):
+            continue
+    if not accepted:
+        raise ValueError("no complete addition passed transcript and reading checks")
+    return min(accepted, key=lambda card: abs(character_units(card["comment"]) - window["reading_target"]))
+
+
 def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
     """Keep sound new cards and write only the uncovered speech from the transcript."""
     duration = round(float(clip["end"]) - float(clip["start"]), 3)
@@ -1113,12 +1156,16 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
        f"三部分合计以{target}字为目标，含标点的篇幅必须在{low}至{high}字以内。\n") + json.dumps(
                 {"speaker": clip.get("speaker"), "topic": clip.get("title"), "window": window}, ensure_ascii=False)
             prompt = transcript_prompt
-            long_seed = None
+            long_seed = short_seed = None
             for attempt in range(3):
                 try:
                     raw = request_deepseek_json(api_key, EDITOR, prompt, temperature=.25, timeout=100, attempts=2,
                                                model=os.environ.get("KC_COMMENT_REVIEW_MODEL") or REVIEW_MODEL, stage="kc.recover")
-                    card = choose_shorter_card(raw, long_seed, window, [], final_repair=attempt == 2) if long_seed else None
+                    card = None
+                    if short_seed:
+                        card = expanded_transcript_card(raw, short_seed, window, timed)
+                    elif long_seed:
+                        card = choose_shorter_card(raw, long_seed, window, [], final_repair=attempt == 2)
                     option_keys = ("observation_options", "analysis_options", "follow_through_options")
                     if long_seed and not card and any(key in raw for key in option_keys):
                         counts = {key: [len(v) for v in raw[key] if isinstance(v, str)][:3]
@@ -1134,13 +1181,18 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                     break
                 except (ValueError, KeyError, TypeError) as exc:
                     print(f"KC transcript recovery {a}–{b}s attempt={attempt+1}: {exc}", flush=True)
-                    if attempt == 1 and (long_seed or isinstance(exc, CardLengthError)):
+                    if attempt == 2:
+                        break
+                    if attempt == 1 and (short_seed or long_seed or isinstance(exc, CardLengthError)):
                         # A second identical short draft or an unusable opening can exhaust
                         # the remaining attempt. Ask for whole alternatives in that one call.
-                        long_seed = None
+                        direction = ("把分析写成两到三句，逐步解释原因、代价和判断条件。" if short_seed or
+                                     (isinstance(exc, CardLengthError) and exc.category == "too_short")
+                                     else "用一句更短的前提完整重写三项正文。")
+                        long_seed = short_seed = None
                         window.pop("retained_anchor", None)
                         prompt = (transcript_prompt + "\n上一稿未通过字数或内容校验。重新选取能支撑判断的当段原话，"
-                                  "用一句更短的前提完整重写三项正文。不要沿用旧首句。"
+                                  f"{direction}不要沿用旧首句。"
                                   "保留原话中的主体、限制和不确定性，不得引入新的数字、日期或引文。"
                                   f"分别按约{(low+target)//2}、{target}、{(target+high)//2}字写三版独立完整的正文。"
                                   '最终只返回 {"drafts":[第一版,第二版,第三版]}，每一版都按上面给的完整对象格式填写，'
@@ -1152,19 +1204,12 @@ def recover_transcript_windows(api_key: str, clip: dict, result: dict) -> dict:
                             window["retained_anchor"] = long_seed["spoken_anchor"]
                             prompt = shorter_versions_prompt(window, long_seed)
                             continue
-                        # Switch from self-counting a whole essay to three
-                        # short fields. Keep the verified anchor from this draft.
-                        expected = window["reading_target"]
-                        prompt = ("把上稿压缩或扩写为三句独立完整的中文正文。每项只写一句，避免复述。"
-                                  f"observation 约{round(expected*.16)}字、analysis 约{round(expected*.49)}字、"
-                                  f"follow_through 约{round(expected*.35)}字。合计{expected}字。"
-                                  "沿用给定的锚点。不得新加数字、日期、引文，优先保留本段说话人的主体与关键动作。"
-                                  '只输出 {"observation":"一句前提","analysis":"一句具体判断及理由",'
-                                  '"follow_through":"一句后果或核验方法","comment_highlights":["前段实词","后段实词"]}。\n'
-                                  + json.dumps({"previous_dialogue":window["previous_dialogue"], "dialogue":window["dialogue"],
-                                                "spoken_anchor":raw["spoken_anchor"], "draft":exc.fields,
-                                                "issue":str(exc)}, ensure_ascii=False))
-                        window["retained_anchor"] = transcript_anchor(window, raw["spoken_anchor"])
+                        short_seed = dict(exc.fields, spoken_anchor=transcript_anchor(window, raw["spoken_anchor"]),
+                                          comment_highlights=combined_highlights(raw))
+                        prompt = expansion_prompt(window, short_seed, exc.units)
+                        if not prompt:
+                            short_seed = None
+                            prompt = transcript_prompt + "\n上一稿缺少补写空间。减少外文，改用中文具体解释判断的依据和后果。"
                     else:
                         prompt += ("\n上一稿未通过：" + str(exc) +
                                    "。避开被退回的论证，从另一个具体角度完整重写。单个占比只能描述样本，"
