@@ -1,0 +1,22 @@
+name: Wait for DeepSeek off-peak hours
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  wait:
+    name: Wait for the next Beijing off-peak window
+    runs-on: ubuntu-latest
+    # A full afternoon peak lasts four hours. Keep the production job's
+    # time budget separate and do not pass its secrets to this runner.
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: Check the DeepSeek price window
+        run: python3 -u tools/deepseek_window.py

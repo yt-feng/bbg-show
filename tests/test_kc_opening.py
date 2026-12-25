@@ -25,6 +25,33 @@ from kc_layout import (
 )
 
 
+class ManualDeepSeekWorkflowTests(unittest.TestCase):
+    def test_manual_deepseek_steps_wait_before_starting_the_worker(self):
+        for workflow in ("cut-speaker", "render-speaker-full", "extract-speaker",
+                         "rerender-published-clips", "test-title-refinement", "test-china-show-overlay"):
+            jobs = yaml.safe_load((ROOT / ".github/workflows" / f"{workflow}.yml").read_text())["jobs"]
+            self.assertEqual(jobs["offpeak"]["uses"], "./.github/workflows/wait-for-deepseek.yml")
+            self.assertNotIn("secrets", jobs["offpeak"])
+            for name, job in jobs.items():
+                for step in job.get("steps", []):
+                    if "DEEPSEEK_API_KEY" not in step.get("env", {}):
+                        continue
+                    with self.subTest(workflow=workflow, job=name):
+                        needs = job.get("needs", [])
+                        self.assertIn("offpeak", [needs] if isinstance(needs, str) else needs)
+                        # The next peak can start after the worker has begun.
+                        self.assertEqual(job.get("timeout-minutes", 360), 360)
+                        self.assertGreater(step.get("timeout-minutes", 360), 240)
+
+    def test_rerender_only_skips_the_wait_for_a_fully_reused_batch(self):
+        path = ROOT / ".github/workflows/rerender-published-clips.yml"
+        jobs = yaml.safe_load(path.read_text())["jobs"]
+        self.assertEqual(jobs["offpeak"]["needs"], "selection")
+        self.assertEqual(jobs["offpeak"]["if"], "needs.selection.outputs.clips != '[]'")
+        self.assertIn("needs.render.result == 'skipped' && needs.selection.outputs.clips == '[]'",
+                      jobs["publish"]["if"])
+
+
 class OpeningTests(unittest.TestCase):
     def test_new_renders_switch_at_midnight_in_shanghai(self):
         midnight = datetime(2026, 12, 13, 16, tzinfo=timezone.utc)
@@ -40,7 +67,7 @@ class OpeningTests(unittest.TestCase):
                              ("daily-top-videos", "top-videos"), ("daily-ark-invest-videos", "ark-invest"),
                              ("cut-speaker", "speaker"), ("render-speaker-full", "speaker")]:
             workflow = yaml.safe_load((ROOT / ".github/workflows" / f"{name}.yml").read_text())
-            steps = [s for j in workflow["jobs"].values() for s in j["steps"]
+            steps = [s for j in workflow["jobs"].values() for s in j.get("steps", [])
                      if "KC_OPENING_SERIES" in s.get("env", {})]
             self.assertEqual(len(steps), 1)
             self.assertRegex(steps[0]["run"], r"(render_clips_linux|process_top_videos|process_ark_videos)\.py")

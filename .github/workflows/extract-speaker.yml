@@ -35,10 +35,14 @@ on:
         default: medium
 
 jobs:
+  offpeak:
+    uses: ./.github/workflows/wait-for-deepseek.yml
+
   extract-speaker:
+    needs: offpeak
     name: Download, transcribe, and extract speaker clips
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 

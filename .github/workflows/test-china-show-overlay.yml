@@ -70,6 +70,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The archived live cover and replays of reviewed copy need no DeepSeek calls.
+  offpeak:
+    if: inputs.selection_only || (inputs.live_cover != true && (inputs.published_plan_date == '' || inputs.reviewed_run == ''))
+    uses: ./.github/workflows/wait-for-deepseek.yml
+
   live_cover:
     name: Render the three-second cover on an archived Top Video
     if: inputs.live_cover && !inputs.selection_only
@@ -120,13 +125,16 @@ jobs:
           compression-level: 0
 
   render-published-clip:
+    needs: offpeak
     name: Render a published show sample
     permissions:
       contents: read
       actions: read
-    if: inputs.live_cover != true && inputs.published_plan_date != '' && !inputs.selection_only
+    if: >-
+      ${{ !cancelled() && !inputs.live_cover && inputs.published_plan_date != '' && !inputs.selection_only
+          && (needs.offpeak.result == 'success' || (needs.offpeak.result == 'skipped' && inputs.reviewed_run != '')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 360
     env:
       PREVIEW_DATE: ${{ inputs.published_plan_date }}
       PREVIEW_REF: ${{ inputs.published_ref || 'main' }}
@@ -199,10 +207,11 @@ jobs:
           compression-level: 0
 
   test-overlay:
+    needs: offpeak
     if: inputs.selection_only || (inputs.live_cover != true && inputs.published_plan_date == '')
     name: ${{ inputs.selection_only && 'Check speaker selection' || 'Render One Test Clip' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       SHOW_DATE_INPUT: ${{ github.event.inputs.show_date || '2026-06-26' }}

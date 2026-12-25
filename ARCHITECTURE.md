@@ -36,9 +36,19 @@ gh run view RUN_ID --log | python3 tools/deepseek_usage.py --from-logs
 ```
 
 The RMB estimate uses the [published rate card](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
-as of 2026-12-25. It uses response time and treats possible weekday peaks as
-full price without a holiday calendar. It cannot reconstruct pre-metering runs.
-Cron slots do not guarantee a billing window.
+as of 2026-12-25 and the request start time. It cannot reconstruct pre-metering runs.
+Search is priced separately per successful call.
+
+Scheduled and manual runs use the same Beijing clock. On weekdays outside
+statutory holidays, DeepSeek requests wait from 09:00 until 12:00 and from
+14:00 until 18:00. Update the statutory dates in `tools/deepseek_window.py`
+annually. Unlisted years follow the weekday rule. Daily workflows queue
+overlapping runs and wait on a separate runner before production. Chat,
+Search and balance checks repeat the time check before every HTTP attempt,
+including retries. A call whose configured timeout would reach the next peak
+also waits. No model, clip limit or review setting changes during the wait.
+For backfills, dispatch the current workflow on main with the original date.
+Re-running a historical workflow uses its original code.
 
 Daily titles omit legacy per-subtitle commentary. KC keeps the full editorial
 review and repairs only rejected windows. For overlong copy with a verified

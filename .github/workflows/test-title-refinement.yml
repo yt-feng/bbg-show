@@ -11,10 +11,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  offpeak:
+    uses: ./.github/workflows/wait-for-deepseek.yml
+
   refine-titles:
+    needs: offpeak
     name: Research and Refine Two Titles
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 360
 
     steps:
       - name: Check out repository

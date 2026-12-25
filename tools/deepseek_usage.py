@@ -11,9 +11,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable
-from zoneinfo import ZoneInfo
+from deepseek_window import BEIJING, next_offpeak
 
-BEIJING = ZoneInfo("Asia/Shanghai")
 MARKER = "BBG_DEEPSEEK_USAGE_V1 "
 STAGES = {
     "other", "speakers", "clip_selection", "topic_filter", "subtitles.translate", "subtitles.review",
@@ -38,11 +37,11 @@ def _job_file() -> Path | None:
     return root / f"bbg-deepseek-usage-{key}.jsonl"
 
 
-def _append(**event) -> None:
+def _append(*, started_at: datetime | None, **event) -> None:
     path = _job_file()
     if path is None:
         return
-    event["at"] = datetime.now(BEIJING).isoformat(timespec="seconds")
+    event["at"] = (started_at or datetime.now(BEIJING)).astimezone(BEIJING).isoformat(timespec="seconds")
     line = json.dumps(event, separators=(",", ":")) + "\n"
     try:
         # One O_APPEND write per small event, even across planner subprocesses.
@@ -56,7 +55,8 @@ def _count(value) -> int | None:
     return value if type(value) is int and 0 <= value < 10**9 else None
 
 
-def record_usage(stage: str, model: str, usage: dict | None, *, retry: bool = False) -> None:
+def record_usage(stage: str, model: str, usage: dict | None, *, retry: bool = False,
+                 started_at: datetime | None = None) -> None:
     data = usage if isinstance(usage, dict) else {}
     details = data.get("completion_tokens_details")
     prompt, output = _count(data.get("prompt_tokens")), _count(data.get("completion_tokens"))
@@ -64,14 +64,14 @@ def record_usage(stage: str, model: str, usage: dict | None, *, retry: bool = Fa
     if cached is None and isinstance(data.get("prompt_tokens_details"), dict):
         cached = _count(data["prompt_tokens_details"].get("cached_tokens"))
     reasoning = _count(details.get("reasoning_tokens")) if isinstance(details, dict) else None
-    _append(stage=stage if stage in STAGES else "other", model=model if model in MODELS else "other",
+    _append(started_at=started_at, stage=stage if stage in STAGES else "other", model=model if model in MODELS else "other",
             retry=bool(retry), input=prompt, output=output,
             cached=cached if prompt is not None and cached is not None and cached <= prompt else None,
             reasoning=reasoning if output is not None and reasoning is not None and reasoning <= output else None)
 
 
-def record_search() -> None:
-    _append(stage="search", model="Search")
+def record_search(*, started_at: datetime | None = None) -> None:
+    _append(started_at=started_at, stage="search", model="Search")
 
 
 def _events(lines: Iterable[str], from_logs: bool):
@@ -128,7 +128,7 @@ def report(lines: Iterable[str], *, from_logs: bool = False) -> str:
         if not from_logs:
             # Emit only in the summary step, even when a parent captured a worker's stdout.
             print(MARKER + json.dumps(event, separators=(",", ":")))
-        peak = at.weekday() < 5 and (9 <= at.hour < 12 or 14 <= at.hour < 18)
+        peak = next_offpeak(at) > at
         timestamps.append(at)
         groups[(at.date(), "可能高峰" if peak else "谷", event["stage"], event["model"])].append(event)
         if event["stage"] != "search":
@@ -156,7 +156,7 @@ def report(lines: Iterable[str], *, from_logs: bool = False) -> str:
     result.extend([
         f"| 合计 | | 对话 | | {_metrics(chats)} | |", "",
         f"含 Search 的费用估算（元） {price}。采用 [2026-12-25 公开单价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，实际费用以账单为准。",
-        "按收到响应的北京时间统计。周一至周五 09:00–12:00、14:00–18:00 为可能高峰，未扣除法定节假日。",
+        "按请求发起的北京时间统计。周一至周五 09:00–12:00、14:00–18:00 为可能高峰，已排除已登记的法定节假日。",
         "缓存命中和推理已分别计入输入和输出。— 表示未知或不适用，≥ 表示仅部分响应有数据。"
         "Search 仅统计成功调用，单独计数。", "",
     ])
