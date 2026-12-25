@@ -513,6 +513,35 @@ class KCCommentaryTests(unittest.TestCase):
         self.assertIn("前提约19字、分析约57字、后果约41字", prompt)
         self.assertIn("79至126字", prompt)
 
+    def test_recovery_expands_only_the_short_argument_and_preserves_the_verified_quote(self):
+        quote = "市场一直由算力叙事主导，财报公布时要看企业能不能把投入变成收入。"
+        clip = {"start": 0, "end": 34.9, "subtitles": [{"start": 0, "end": 34.9, "zh": quote}]}
+        draft = {"quote_index": 1, "observation": "市场把AI算力投入视为增长动力，财报季才看得到企业的实际回报。",
+                 "analysis": "采购设备会让供应商先确认一笔销售，但买方还得找到愿意为新服务付费的客户，这两端的收入可能隔着很长时间。这也会影响AI项目的回本周期。",
+                 "follow_through": "判断投入能否延续，可以对照企业新增的服务收入和使用这些设备的成本。",
+                 "comment_highlights": ["算力投入", "服务收入"]}
+        first = "如果客户只是把原来购买的服务换成新版本，供应商虽然多卖了设备，买方的总收入却可能没有随之增加。"
+        best = "如果新服务只替代了原有订单，企业的销售总额可能不变，新增设备的折旧却会继续发生，给原有业务带来额外的成本。"
+        reply = {"spoken_anchor": "与当段无关的另一条原话", "additions": [first, best, best + first]}
+        with patch.object(kc, "request_deepseek_json", side_effect=[dict(draft), reply]) as api:
+            result = kc.recover_transcript_windows("test", clip, {"cards": []})
+        self.assertEqual(api.call_count, 2)
+        self.assertIn("44、52、60", api.call_args.args[2])
+        self.assertEqual(kc.editorial_problem(clip, result), "")
+        card = result["cards"][0]
+        self.assertEqual(card["spoken_anchor"], quote)
+        self.assertEqual(card["comment"], draft["observation"] + draft["analysis"] + best + draft["follow_through"])
+
+        # A failed expansion releases the previous quote for the final full rewrite.
+        invalid = [best.replace("原有", "200"), best.replace("原有", "“新”"), draft["analysis"]]
+        with patch.object(kc, "request_deepseek_json", side_effect=[
+                dict(draft), {"additions": invalid}, {"drafts": []}]) as api:
+            failed = kc.recover_transcript_windows("test", clip, {"cards": []})
+        self.assertEqual(failed["status"], "unavailable")
+        self.assertEqual(api.call_count, 3)
+        self.assertIn('"drafts"', api.call_args.args[2])
+        self.assertNotIn("更短的前提", api.call_args.args[2])
+
     def test_short_window_last_call_selects_only_complete_anchored_drafts(self):
         quote = "现在他们准备在当地设厂和储备维修配件。"
         clip = {"start": 0, "end": 26.92, "subtitles": [{"start": 0, "end": 26.92, "zh": quote}]}
