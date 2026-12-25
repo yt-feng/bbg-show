@@ -52,6 +52,7 @@ env:
 concurrency:
   group: daily-bloomberg-top-videos-main
   cancel-in-progress: false
+  queue: max
 
 jobs:
   delivery:
@@ -94,12 +95,20 @@ jobs:
               print(f"Top Videos {run_date} already has {delivered} MP4(s). Run batch: {needed}.", file=report)
           PY
 
+  # Already published days and artifact-only recovery need no API requests.
+  offpeak:
+    needs: delivery
+    if: needs.delivery.outputs.needed == 'true' && !inputs.recover_run_id
+    uses: ./.github/workflows/wait-for-deepseek.yml
+
   scrape:
     name: Scrape Top Videos
-    needs: delivery
-    if: needs.delivery.outputs.needed == 'true'
+    needs: [delivery, offpeak]
+    if: >-
+      ${{ !cancelled() && needs.delivery.outputs.needed == 'true' &&
+          (needs.offpeak.result == 'success' || (needs.offpeak.result == 'skipped' && inputs.recover_run_id != '')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 360
     outputs:
       run_date: ${{ needs.delivery.outputs.run_date }}
       revision: ${{ needs.delivery.outputs.revision }}
@@ -263,7 +272,7 @@ jobs:
     # the whole batch failed (zero successful videos).
     continue-on-error: true
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 3

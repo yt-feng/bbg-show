@@ -8,9 +8,10 @@ import os
 import time
 from typing import Any, Callable, Sequence
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from deepseek_usage import record_usage
+from deepseek_window import gated_urlopen as urlopen
 
 
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
@@ -115,7 +116,7 @@ def request_deepseek_json(
                 result = json.loads(response.read())
             # A truncated or invalid model reply can still be billed.
             record_usage(stage, payload["model"], result.get("usage") if isinstance(result, dict) else None,
-                         retry=attempt_index > 0)
+                         retry=attempt_index > 0, started_at=getattr(request, "deepseek_started_at", None))
             choice = result["choices"][0]
             content = choice["message"]["content"]
             try:

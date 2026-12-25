@@ -55,10 +55,14 @@ on:
         default: noto-serif-sc
 
 jobs:
+  offpeak:
+    uses: ./.github/workflows/wait-for-deepseek.yml
+
   render-full:
+    needs: offpeak
     name: Download → Transcribe → Translate → Render Full
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 

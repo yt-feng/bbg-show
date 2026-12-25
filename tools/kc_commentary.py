@@ -17,11 +17,12 @@ from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from zoneinfo import ZoneInfo
 
 from deepseek_api import DeepSeekAPIError, RETRYABLE_HTTP_STATUSES, request_deepseek_json
 from deepseek_usage import record_search
+from deepseek_window import gated_urlopen as urlopen
 from kc_highlights import choose_comment_highlights
 from wording_guard import WORDING_GUARD_PROMPT, placeholder_comment, sanitize_zh_wording
 
@@ -129,7 +130,7 @@ def search_sources(api_key: str, query: str) -> list[dict]:
         try:
             with urlopen(request, timeout=25) as response:
                 results = json.load(response)["results"]
-                record_search()
+                record_search(started_at=getattr(request, "deepseek_started_at", None))
             break
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             if attempt or (isinstance(exc, HTTPError) and exc.code not in RETRYABLE_HTTP_STATUSES):

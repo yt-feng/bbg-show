@@ -4,7 +4,9 @@ import json
 import os
 import sys
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from deepseek_window import gated_urlopen as urlopen
 
 
 def check_balance(api_key: str) -> int:

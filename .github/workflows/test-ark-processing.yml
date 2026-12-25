@@ -13,6 +13,7 @@ on:
       - .github/workflows/daily-top-videos.yml
       - .github/workflows/test-china-show-overlay.yml
       - .github/workflows/test-ark-processing.yml
+      - .github/workflows/wait-for-deepseek.yml
   push:
     branches: [main]
     paths:
@@ -26,6 +27,7 @@ on:
       - .github/workflows/daily-top-videos.yml
       - .github/workflows/test-china-show-overlay.yml
       - .github/workflows/test-ark-processing.yml
+      - .github/workflows/wait-for-deepseek.yml
 
 permissions:
   contents: read
@@ -59,7 +61,8 @@ jobs:
           tests.test_top_video_youtube_backup tests.test_top_video_source_dedup
           tests.test_top_content_dedup_pipeline tests.test_top_video_recovery tests.test_weekend_processing
           tests.test_encrypted_transcript_workflows
-          tests.test_deepseek_api tests.test_select_daily_speakers tests.test_plan_speaker_highlights
+          tests.test_deepseek_api tests.test_deepseek_window tests.test_offpeak_workflows tests.test_check_deepseek_balance
+          tests.test_select_daily_speakers tests.test_plan_speaker_highlights
       - name: Verify title research and daily editorial mode
         run: python -m unittest discover -s tools -p 'test_refine_clip_titles.py'
       - name: Verify KC commentary, layout and timed inserts
