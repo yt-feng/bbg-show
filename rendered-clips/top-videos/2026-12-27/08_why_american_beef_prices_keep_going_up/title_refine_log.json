@@ -1,0 +1,642 @@
+{
+  "timestamp_utc": "2026-12-26T22:40:41.292378+00:00",
+  "plan_path": "work/top-videos/08_why_american_beef_prices_keep_going_up/highlight_plan.json",
+  "style": "factual clickbait for China finance audience",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "research_version": "web-entity-facts-v5",
+  "data_driven_lessons": {
+    "source": "KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis",
+    "winning_patterns": [
+      "机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗",
+      "大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角",
+      "具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗",
+      "反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费",
+      "中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架",
+      "外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里",
+      "让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里",
+      "大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑",
+      "涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突"
+    ],
+    "avoid_patterns": [
+      "过长的新闻句，尤其是 24 字以上还塞多个从句",
+      "只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力",
+      "美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱",
+      "纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突",
+      "经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词",
+      "把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现",
+      "陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听",
+      "把 Bloomberg LP 等来源或公司法律后缀误当成采访对象",
+      "没有公开证据却暗示嘉宾撒谎、操纵或言行不一"
+    ]
+  },
+  "quality_min_score": 78,
+  "public_lookup_count": 3,
+  "entity_translation_guide": {
+    "research_version": "web-entity-facts-v5",
+    "entities": [
+      {
+        "source_text": "Bloomberg",
+        "entity_type": "organization",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "Bloomberg L.P.",
+        "preferred_en": "Bloomberg L.P.",
+        "official_zh": "彭博有限合伙企业",
+        "common_zh": "彭博",
+        "title_label": "彭博",
+        "preferred_zh": "彭博",
+        "aliases": [],
+        "confidence": "high",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26#1",
+          "http://finance.china.com.cn/stock/20140906/2660267.shtml#1",
+          "https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8?bst=1795749812.2879ef7f6c87525c#1"
+        ],
+        "evidence": "多个中文财经来源一致使用“彭博”指代 Bloomberg L.P.，百度百科条目给出“美国彭博资讯公司（Bloomberg L.P.）”。"
+      },
+      {
+        "source_text": "High Bar Cattle Company",
+        "entity_type": "company",
+        "clip_indexes": [
+          1
+        ],
+        "canonical_en": "High Bar Cattle Company",
+        "preferred_en": "High Bar Cattle Company",
+        "official_zh": "",
+        "common_zh": "",
+        "title_label": "High Bar Cattle Company",
+        "preferred_zh": "",
+        "aliases": [],
+        "confidence": "medium",
+        "verified_source_count": 3,
+        "evidence_urls": [
+          "https://creatures.com/directory/breeders/high-bar-cattle-company#1",
+          "http://shopkansasfarms.com/high-bar-cattle-company#1",
+          "https://kansaslivingmagazine.com/articles/2020/03/24/meet-a-female-rancher#1"
+        ],
+        "evidence": "三个来源一致确认 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Hyatt 与 Brandi Frobose 经营，主营 Gelbvieh 与 Balancer 种畜；无中文官方名。"
+      }
+    ],
+    "terms": [],
+    "clip_research": [
+      {
+        "index": 1,
+        "source_claim": "Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.",
+        "public_baseline": "公开资料显示 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Frobose 夫妇于2015年创办，主营 Gelbvieh 与 Balancer 种畜，属家族牧场。",
+        "surprise_gap": "按亚当·史密斯式供需逻辑，高价应刺激扩产并压低价格；但美国牛群存栏降至数十年低位，价格却创纪录，供给端调整存在明显滞后。",
+        "speaker_relation": "media_source",
+        "supported_angles": [
+          "surprise_reversal",
+          "concrete_stakes"
+        ],
+        "words_vs_actions": {
+          "supported": false,
+          "spoken_position": "",
+          "public_action": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "position_change": {
+          "supported": false,
+          "prior_position": "",
+          "current_position": "",
+          "independent_source_count": 0,
+          "evidence": []
+        },
+        "china_advantage": {
+          "supported": false,
+          "comparison": "",
+          "evidence": []
+        },
+        "evidence": [
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "字幕称牛肉价格升至历史高位，同时全国牛群规模降至数十年来最小。"
+          },
+          {
+            "kind": "transcript",
+            "query": "",
+            "url": "",
+            "fact": "牧场主称今年约有25头公牛，市场行情从未如此强劲。"
+          },
+          {
+            "kind": "public",
+            "query": "High Bar Cattle Company Kansas seed stock bulls heifers",
+            "url": "https://creatures.com/directory/breeders/high-bar-cattle-company#1",
+            "fact": "High Bar Cattle Company 位于堪萨斯州 Greeley，2015年由 Hyatt 与 Brandi Frobose 创办，繁育 Gelbvieh 与 Balancer 种畜。"
+          },
+          {
+            "kind": "public",
+            "query": "High Bar Cattle Company Kansas seed stock bulls heifers",
+            "url": "http://shopkansasfarms.com/high-bar-cattle-company#1",
+            "fact": "该牧场牛只全程草饲，最后90-120天谷物育肥。"
+          }
+        ],
+        "forbidden_claims": [
+          "不得声称彭博或节目主持人持某种立场，本段为报道而非社论",
+          "不得断言牛肉价格未来走势或牛群存栏何时恢复",
+          "不得为 Michael McKee、Brandi Buzzard 编造中文音译名",
+          "不得将 High Bar Cattle Company 描述为大型企业或上市公司"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "notes": [
+      "字幕中“Our brandy buzzard, wrenching in southeast Kansas”为语音识别错误，实为牧场主 Brandi Buzzard 在堪萨斯州东南部经营牧场。",
+      "字幕中“pure red gelbie and balance”应为“purebred Gelbvieh and Balancer”，翻译时需按品种名处理。",
+      "Bloomberg Wall Street Week 无权威中文官方名，“彭博《华尔街一周》”为通行直译，标题中可保留英文原名。"
+    ],
+    "research_queries": [
+      {
+        "query": "USDA cattle inventory January 2025 smallest herd since 1951",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that the U.S. cattle herd has fallen to its smallest in decades, using USDA inventory data."
+      },
+      {
+        "query": "US beef prices record high 2025 cattle herd decline USDA",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the claim that beef prices have climbed to record highs while the cattle herd shrank."
+      },
+      {
+        "query": "High Bar Cattle Company Kansas seed stock bulls heifers",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the exact name and location of the Kansas seed-stock ranch featured in the clip."
+      },
+      {
+        "query": "China beef imports 2024 2025 record cattle herd domestic production",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Establish China's beef import and domestic herd baseline for a factual contrast with the U.S. supply story."
+      },
+      {
+        "query": "China beef prices 2025 decline domestic cattle inventory",
+        "purpose": "china_comparison",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Check whether Chinese beef prices moved opposite to U.S. record highs, to test the supply-demand contrast."
+      },
+      {
+        "query": "US beef cow herd rebuilding timeline 2025 2026 USDA forecast",
+        "purpose": "consensus",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify expert consensus on how long U.S. cattle herd rebuilding will take, relevant to the economic-theory claim."
+      },
+      {
+        "query": "Bloomberg Up Bloomberg Wall Street Week established Chinese name title official",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the person's commonly used Chinese name and institution."
+      },
+      {
+        "query": "Bloomberg established Chinese name financial media",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify whether a reliable common Chinese display name exists."
+      },
+      {
+        "query": "Up Bloomberg Wall Street Week 官方中文名 常用简称",
+        "purpose": "entity_name",
+        "clip_indexes": [
+          1
+        ],
+        "why": "Verify the canonical and commonly displayed Chinese name."
+      }
+    ],
+    "search_usage": {
+      "tavily_queries": 0,
+      "tavily_credits": 0,
+      "fallback_queries": 6,
+      "tavily_budget": 1,
+      "deepseek_result_queries": 3
+    }
+  },
+  "refined_titles": {
+    "1": {
+      "title": "美国牛肉价格创新高：牛群却缩至数十年最低，供需规律为何失灵",
+      "title_lines": [
+        "美国牛肉价格创新高",
+        "牛群却缩至数十年最低",
+        "供需规律为何失灵"
+      ],
+      "formula_id": "反常识供需反转",
+      "angle_id": "surprise_reversal",
+      "emotion_pole": "意外",
+      "viewer_reaction": "居然是这样",
+      "evidence_basis": [
+        "字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。",
+        "字幕2：亚当·斯密理论认为需求上升会引发更多供应并使价格恢复平衡。",
+        "字幕10：牧场主称市场行情从未如此强劲。"
+      ],
+      "runner_up_titles": [
+        "牧场主直言行情从未如此强劲 价格高得离谱 牛群规模却创数十年新低",
+        "彭博报道美国牛肉市场反常一幕 价格冲上历史高位 牛群数量却缩至数十年最低"
+      ],
+      "editor_scores": {
+        "emotion_tension": 9,
+        "novelty": 8,
+        "specificity": 8,
+        "curiosity_gap": 9,
+        "factual_fidelity": 9,
+        "china_resonance": 4
+      },
+      "quality_check": {
+        "has_recognizable_anchor": true,
+        "has_specific_fact": true,
+        "has_single_emotion_pole": true,
+        "has_novelty_or_surprise": true,
+        "has_curiosity_gap": true,
+        "is_factually_supported": true,
+        "passes_china_frame": true,
+        "passes_wording_guard": true
+      },
+      "title_quality_audit": {
+        "score": 100,
+        "pass": true,
+        "strengths": [
+          "has_authority_anchor",
+          "has_specific_fact",
+          "has_hook_tension",
+          "angle:surprise_reversal",
+          "emotion:意外",
+          "high_emotion_tension",
+          "has_novelty",
+          "has_curiosity_gap",
+          "factually_grounded"
+        ],
+        "fixes": [],
+        "semantic_thresholds": {
+          "emotion_tension": 9,
+          "novelty": 8,
+          "specificity": 8,
+          "curiosity_gap": 9,
+          "factual_fidelity": 9,
+          "china_resonance": 4
+        }
+      },
+      "comment": null
+    }
+  },
+  "events": [
+    {
+      "timestamp_utc": "2026-12-26T22:40:40.479858+00:00",
+      "indexes": [
+        1
+      ],
+      "briefs": [
+        {
+          "index": 1,
+          "duration_seconds": 83.2,
+          "speaker": "Bloomberg",
+          "speaker_context": "Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week",
+          "source_title": "Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week",
+          "show_date": "",
+          "current_title": "美国牛肉价格为何持续走高",
+          "current_title_lines": [
+            "美国牛肉市场",
+            "价格为何持续走高",
+            "牛群规模降至数十年低位"
+          ],
+          "subtitles": [
+            {
+              "index": 1,
+              "zh": "这是一个关于经济理论遇到现实时会发生什么的故事。",
+              "en": "This is a story about what happens when economic theory meets reality.",
+              "relative_start": 0.0,
+              "relative_end": 5.0
+            },
+            {
+              "index": 2,
+              "zh": "亚当·斯密教导说，当需求上升时，价格随之上涨，引发更多供应，进而使价格恢复平衡。",
+              "en": "Adam Smith teaches that when demand goes up, prices follow, triggering more supply, which then brings prices back into balance.",
+              "relative_start": 5.0,
+              "relative_end": 12.4
+            },
+            {
+              "index": 3,
+              "zh": "但在美国牛肉行业，情况并非如此简单。",
+              "en": "But in America's beef industry, it's not quite that simple.",
+              "relative_start": 12.4,
+              "relative_end": 16.2
+            },
+            {
+              "index": 4,
+              "zh": "牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。",
+              "en": "Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.",
+              "relative_start": 16.2,
+              "relative_end": 22.2
+            },
+            {
+              "index": 5,
+              "zh": "彭博社的迈克尔·麦基带来报道。",
+              "en": "Bloomberg's Michael McKee brings us the story.",
+              "relative_start": 22.2,
+              "relative_end": 33.2
+            },
+            {
+              "index": 6,
+              "zh": "我们的品牌 Buzzard 牧场位于堪萨斯州东南部，十年前从一卡车牛开始。",
+              "en": "Our brandy buzzard, wrenching in southeast Kansas, started a decade ago with a single truckload of cows.",
+              "relative_start": 33.2,
+              "relative_end": 39.5
+            },
+            {
+              "index": 7,
+              "zh": "这是你们的主要业务。这些是你们的公牛。是的，这些是我们 High Bar 牧牛公司的公牛。",
+              "en": "This is your main business here. These are your bulls. Yes, these are our high bar cattle company bulls.",
+              "relative_start": 39.5,
+              "relative_end": 44.9
+            },
+            {
+              "index": 8,
+              "zh": "你们有多少头？哦，今年大概25头左右吧。",
+              "en": "And how many do you have? Oh, probably around 25 this year, something like that.",
+              "relative_start": 44.9,
+              "relative_end": 50.8
+            },
+            {
+              "index": 9,
+              "zh": "我们是种畜和纯种红安格斯牛育种场，平衡我们的运营，所以我们向其他农民和牧场主出售公牛和母牛，用于他们的牛群传递这些基因，所以这是",
+              "en": "We are a seed stock and pure red gelbie and balance our operations, so we sell bulls and heifers to other farmers and ranchers for their herd to pass those genetics on, so that's",
+              "relative_start": 50.8,
+              "relative_end": 60.8
+            },
+            {
+              "index": 10,
+              "zh": "我们业务的主要部分。而如今，市场从未如此强劲。",
+              "en": "the main kind of arm of our business. And these days, the market has never been stronger.",
+              "relative_start": 60.8,
+              "relative_end": 65.6
+            },
+            {
+              "index": 11,
+              "zh": "我觉得大家都很乐观。这些价格是牛肉行业有史以来最高的。",
+              "en": "I think people are optimistic. I mean, we have, these are the highest prices, and I think anybody's lifetime in the beef industry.",
+              "relative_start": 65.6,
+              "relative_end": 72.6
+            },
+            {
+              "index": 12,
+              "zh": "我在牛肉行业才十年，入行四十年，80年代前的事我说不好，但这些价格确实高得离谱。",
+              "en": "I've only been in the beef industry for 10 years, and I've only been around for four decades, so I can't speak to before the 80s, but I mean, these are, you know, insanely high prices.",
+              "relative_start": 72.6,
+              "relative_end": 83.2
+            }
+          ]
+        }
+      ],
+      "candidate_system_prompt": "You are a Chinese viral-title angle architect. Return strict JSON only. Do not write a safe summary. Generate competing, fact-grounded emotional angles for each clip. Each candidate must make a viewer feel one strong reaction instead of mild interest. Use the research guide as a hard boundary: unsupported surprise, dishonesty, holdings, public actions, and national comparisons are forbidden. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "candidate_user_prompt": "Create four genuinely different title candidates for every clip.\n\nInput clips:\n[{\"index\":1,\"duration_seconds\":83.2,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week\",\"show_date\":\"\",\"current_title\":\"美国牛肉价格为何持续走高\",\"current_title_lines\":[\"美国牛肉市场\",\"价格为何持续走高\",\"牛群规模降至数十年低位\"],\"subtitles\":[{\"index\":1,\"zh\":\"这是一个关于经济理论遇到现实时会发生什么的故事。\",\"en\":\"This is a story about what happens when economic theory meets reality.\",\"relative_start\":0.0,\"relative_end\":5.0},{\"index\":2,\"zh\":\"亚当·斯密教导说，当需求上升时，价格随之上涨，引发更多供应，进而使价格恢复平衡。\",\"en\":\"Adam Smith teaches that when demand goes up, prices follow, triggering more supply, which then brings prices back into balance.\",\"relative_start\":5.0,\"relative_end\":12.4},{\"index\":3,\"zh\":\"但在美国牛肉行业，情况并非如此简单。\",\"en\":\"But in America's beef industry, it's not quite that simple.\",\"relative_start\":12.4,\"relative_end\":16.2},{\"index\":4,\"zh\":\"牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。\",\"en\":\"Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.\",\"relative_start\":16.2,\"relative_end\":22.2},{\"index\":5,\"zh\":\"彭博社的迈克尔·麦基带来报道。\",\"en\":\"Bloomberg's Michael McKee brings us the story.\",\"relative_start\":22.2,\"relative_end\":33.2},{\"index\":6,\"zh\":\"我们的品牌 Buzzard 牧场位于堪萨斯州东南部，十年前从一卡车牛开始。\",\"en\":\"Our brandy buzzard, wrenching in southeast Kansas, started a decade ago with a single truckload of cows.\",\"relative_start\":33.2,\"relative_end\":39.5},{\"index\":7,\"zh\":\"这是你们的主要业务。这些是你们的公牛。是的，这些是我们 High Bar 牧牛公司的公牛。\",\"en\":\"This is your main business here. These are your bulls. Yes, these are our high bar cattle company bulls.\",\"relative_start\":39.5,\"relative_end\":44.9},{\"index\":8,\"zh\":\"你们有多少头？哦，今年大概25头左右吧。\",\"en\":\"And how many do you have? Oh, probably around 25 this year, something like that.\",\"relative_start\":44.9,\"relative_end\":50.8},{\"index\":9,\"zh\":\"我们是种畜和纯种红安格斯牛育种场，平衡我们的运营，所以我们向其他农民和牧场主出售公牛和母牛，用于他们的牛群传递这些基因，所以这是\",\"en\":\"We are a seed stock and pure red gelbie and balance our operations, so we sell bulls and heifers to other farmers and ranchers for their herd to pass those genetics on, so that's\",\"relative_start\":50.8,\"relative_end\":60.8},{\"index\":10,\"zh\":\"我们业务的主要部分。而如今，市场从未如此强劲。\",\"en\":\"the main kind of arm of our business. And these days, the market has never been stronger.\",\"relative_start\":60.8,\"relative_end\":65.6},{\"index\":11,\"zh\":\"我觉得大家都很乐观。这些价格是牛肉行业有史以来最高的。\",\"en\":\"I think people are optimistic. I mean, we have, these are the highest prices, and I think anybody's lifetime in the beef industry.\",\"relative_start\":65.6,\"relative_end\":72.6},{\"index\":12,\"zh\":\"我在牛肉行业才十年，入行四十年，80年代前的事我说不好，但这些价格确实高得离谱。\",\"en\":\"I've only been in the beef industry for 10 years, and I've only been around for four decades, so I can't speak to before the 80s, but I mean, these are, you know, insanely high prices.\",\"relative_start\":72.6,\"relative_end\":83.2}]}]\n\nVerified research guide:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[{\"source_text\":\"Bloomberg\",\"entity_type\":\"organization\",\"clip_indexes\":[1],\"canonical_en\":\"Bloomberg L.P.\",\"preferred_en\":\"Bloomberg L.P.\",\"official_zh\":\"彭博有限合伙企业\",\"common_zh\":\"彭博\",\"title_label\":\"彭博\",\"preferred_zh\":\"彭博\",\"aliases\":[],\"confidence\":\"high\",\"verified_source_count\":3,\"evidence_urls\":[\"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26#1\",\"http://finance.china.com.cn/stock/20140906/2660267.shtml#1\",\"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8?bst=1795749812.2879ef7f6c87525c#1\"],\"evidence\":\"多个中文财经来源一致使用“彭博”指代 Bloomberg L.P.，百度百科条目给出“美国彭博资讯公司（Bloomberg L.P.）”。\"},{\"source_text\":\"High Bar Cattle Company\",\"entity_type\":\"company\",\"clip_indexes\":[1],\"canonical_en\":\"High Bar Cattle Company\",\"preferred_en\":\"High Bar Cattle Company\",\"official_zh\":\"\",\"common_zh\":\"\",\"title_label\":\"High Bar Cattle Company\",\"preferred_zh\":\"\",\"aliases\":[],\"confidence\":\"medium\",\"verified_source_count\":3,\"evidence_urls\":[\"https://creatures.com/directory/breeders/high-bar-cattle-company#1\",\"http://shopkansasfarms.com/high-bar-cattle-company#1\",\"https://kansaslivingmagazine.com/articles/2020/03/24/meet-a-female-rancher#1\"],\"evidence\":\"三个来源一致确认 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Hyatt 与 Brandi Frobose 经营，主营 Gelbvieh 与 Balancer 种畜；无中文官方名。\"}],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.\",\"public_baseline\":\"公开资料显示 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Frobose 夫妇于2015年创办，主营 Gelbvieh 与 Balancer 种畜，属家族牧场。\",\"surprise_gap\":\"按亚当·史密斯式供需逻辑，高价应刺激扩产并压低价格；但美国牛群存栏降至数十年低位，价格却创纪录，供给端调整存在明显滞后。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"surprise_reversal\",\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"字幕称牛肉价格升至历史高位，同时全国牛群规模降至数十年来最小。\"},{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"牧场主称今年约有25头公牛，市场行情从未如此强劲。\"},{\"kind\":\"public\",\"query\":\"High Bar Cattle Company Kansas seed stock bulls heifers\",\"url\":\"https://creatures.com/directory/breeders/high-bar-cattle-company#1\",\"fact\":\"High Bar Cattle Company 位于堪萨斯州 Greeley，2015年由 Hyatt 与 Brandi Frobose 创办，繁育 Gelbvieh 与 Balancer 种畜。\"},{\"kind\":\"public\",\"query\":\"High Bar Cattle Company Kansas seed stock bulls heifers\",\"url\":\"http://shopkansasfarms.com/high-bar-cattle-company#1\",\"fact\":\"该牧场牛只全程草饲，最后90-120天谷物育肥。\"}],\"forbidden_claims\":[\"不得声称彭博或节目主持人持某种立场，本段为报道而非社论\",\"不得断言牛肉价格未来走势或牛群存栏何时恢复\",\"不得为 Michael McKee、Brandi Buzzard 编造中文音译名\",\"不得将 High Bar Cattle Company 描述为大型企业或上市公司\"],\"confidence\":\"medium\"}]}\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"fact_anchor\": \"the exact transcript fact every candidate preserves\",\n      \"candidates\": [\n        {\n          \"candidate_id\": \"c1\",\n          \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n          \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n          \"viewer_reaction\": \"居然是这样|终于有人说了|他说的是真的吗|原来中国强在这里\",\n          \"title\": \"完整中文标题\",\n          \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n          \"factual_mode\": \"statement|question\",\n          \"evidence_basis\": [\"transcript fact or public evidence reference\"],\n          \"scores\": {\n            \"emotion_tension\": 0,\n            \"novelty\": 0,\n            \"specificity\": 0,\n            \"curiosity_gap\": 0,\n            \"factual_fidelity\": 0,\n            \"china_resonance\": 0\n          },\n          \"fatal_issue\": \"\"\n        }\n      ]\n    }\n  ]\n}\n\nOperating rule: 二极管法则\n- A candidate is usable only if one emotion pole is unmistakable and emotion_tension is at least 8/10.\n- The six permitted poles are: unexpected reversal, pleasant surprise, strong doubt, finally-someone-said-it candor, verified words-versus-actions contrast, and fact-based pride in a Chinese comparative advantage.\n- Do not split the emotion across several mild ideas. Pick one pole and push it to the factual limit.\n- A question mark is not emotion. \"前景如何\", \"回报路径在哪\", \"能否实现\", \"面临哪些挑战\", \"回报存疑\", and \"释放什么信号\" score at most 4 unless they contain a concrete contradiction or consequence.\n\nAngle rules:\n- surprise_reversal: state the familiar baseline, then expose the source claim that reverses it. Do not turn a baseline contrast into \"改口\" unless research.position_change.supported is true with at least two independent sources.\n- outsider_candor: use only when a foreign institution/expert says something unusually direct. Keep the identity contrast in evidence_basis and viewer_reaction, then realize it in final copy by placing the specific surprising claim against its consequence. Never literally output 外资策略师、外资首席、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话, or 西方机构承认.\n- words_vs_actions: use only when research.words_vs_actions.supported is true and independent_source_count is at least 2. Show the two exact sides in question form. Never directly call anyone a liar.\n- china_advantage: use only when research.china_advantage.supported is true. Put the concrete Chinese advantage or the foreign competitor's forced response in the foreground. The emotional direction must favor China.\n- authority_breaks_consensus: the authority must be recognizable to a China audience, or be labeled by a meaningful role. Do not lead with an obscure romanized name.\n- concrete_stakes: expose a specific number, forced choice, consequence, or who gains/loses. Generic importance is not a stake.\n\nWriting rules:\n- Style: factual clickbait for China finance audience\n- Produce exactly four candidates per clip and use at least three different angle_id values when the evidence permits.\n- Each candidate has exactly three short title lines. Think cover blocks, not a newspaper sentence.\n- Ideal line lengths are 3-10, 4-12, and 5-14 Chinese characters. Full title is ideally 10-24 Chinese characters.\n- The title must reveal enough familiar context to create a small information gap, then withhold the explanation supplied by the video.\n- Prefer concrete verbs and consequences: 逼急、藏不住、说透、砍半. Use only when facts support them. \"改口\" requires research.position_change.supported with two independent sources; words-versus-actions phrases require research.words_vs_actions.supported with two independent sources.\n- Do not mechanically copy examples or proper nouns from instructions. Derive every noun, number, actor, and comparison from this clip and its evidence card.\n- angle_id, emotion_pole, and viewer_reaction are private editorial metadata. Never copy their wording into title or title_lines.\n- Final cover structure should be [specific subject] / [unexpected fact or comparison] / [concrete unresolved consequence], not [speaker category] / [editorial label] / [topic].\n- If a person or institution is genuinely recognizable, use its verified proper name. If it is not recognizable, omit the identity and lead with the subject and fact; do not replace it with generic labels such as 外资策略师 or 海外专家.\n- For names and technical terms, use only the current clip's verified title_label. Never use official_zh/legal company names as cover copy, and never invent a Chinese transliteration when title_label is empty or English.\n- Bloomberg/Bloomberg LP/彭博社 is a source label, not the expert or actor. Company legal suffixes do not belong in a title.\n- For China-related clips, never attack China or imply national decline. Favor confidence, competence, policy room, industrial strength, cost advantage, talent, resilience, and competitors being forced to respond.\n- If the clip is negative about China and no constructive factual angle exists, use a neutral mechanism question instead of nationalist or doom framing.\n- Forbidden title words: 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Forbidden hard-negative wording: 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not use sensitive geopolitical or military subjects, emojis, markdown, quotation marks, hashtags, or numbered prefixes.\n- If evidence cannot support four dramatic factual claims, vary the framing and use strong questions; never fabricate the missing drama.\n",
+      "candidate_raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "fact_anchor": "美国牛肉价格升至历史高位，同时全国牛群规模降至数十年最低，牧场主称市场行情从未如此强劲。",
+            "candidates": [
+              {
+                "candidate_id": "c1",
+                "angle_id": "surprise_reversal",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "美国牛肉价格创历史新高 牛群却缩至数十年最低 供需规律为何在此失灵",
+                "title_lines": [
+                  "美国牛肉价格创新高",
+                  "牛群却缩至数十年最低",
+                  "供需规律为何失灵"
+                ],
+                "factual_mode": "question",
+                "evidence_basis": [
+                  "字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。",
+                  "字幕2：亚当·斯密理论认为需求上升会引发更多供应并使价格恢复平衡。"
+                ],
+                "scores": {
+                  "emotion_tension": 9,
+                  "novelty": 8,
+                  "specificity": 8,
+                  "curiosity_gap": 9,
+                  "factual_fidelity": 9,
+                  "china_resonance": 4
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c2",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "牧场主直言牛肉行情从未如此强劲 价格高得离谱 但牛群规模却创数十年新低",
+                "title_lines": [
+                  "牧场主直言行情从未如此强劲",
+                  "价格高得离谱",
+                  "牛群规模却创数十年新低"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕10：牧场主称市场行情从未如此强劲。",
+                  "字幕11：价格是牛肉行业有史以来最高。",
+                  "字幕12：价格高得离谱。",
+                  "字幕4：全国牛群数量降至几十年最低。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 9,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c3",
+                "angle_id": "authority_breaks_consensus",
+                "emotion_pole": "意外",
+                "viewer_reaction": "居然是这样",
+                "title": "彭博报道美国牛肉市场反常一幕 价格冲上历史高位 牛群数量却缩至数十年最低",
+                "title_lines": [
+                  "彭博报道美国牛肉市场反常一幕",
+                  "价格冲上历史高位",
+                  "牛群数量却缩至数十年最低"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕5：彭博社的迈克尔·麦基带来报道。",
+                  "字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              },
+              {
+                "candidate_id": "c4",
+                "angle_id": "concrete_stakes",
+                "emotion_pole": "强疑惑",
+                "viewer_reaction": "他说的是真的吗",
+                "title": "美国牛肉价格创纪录 牛群却缩至数十年最低 牧场主却说行情从未如此强劲",
+                "title_lines": [
+                  "美国牛肉价格创纪录",
+                  "牛群却缩至数十年最低",
+                  "牧场主却说行情从未如此强劲"
+                ],
+                "factual_mode": "statement",
+                "evidence_basis": [
+                  "字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。",
+                  "字幕10：牧场主称市场行情从未如此强劲。"
+                ],
+                "scores": {
+                  "emotion_tension": 8,
+                  "novelty": 7,
+                  "specificity": 8,
+                  "curiosity_gap": 8,
+                  "factual_fidelity": 9,
+                  "china_resonance": 3
+                },
+                "fatal_issue": ""
+              }
+            ]
+          }
+        ]
+      },
+      "judge_system_prompt": "You are the chief Chinese short-video title editor and tournament judge. Return strict JSON only. Select or rewrite the strongest candidate for thumb-stop and completion. A neutral summary is a failure. At the same time, transcript fidelity and verified research boundaries are absolute. Use high-arousal surprise, curiosity, candor, contrast, or China-positive pride without empty sensationalism. Never directly accuse a person or institution of lying. Wording guard for all Chinese output:\n- Do not use hard crisis/doom financial wording such as 经济危机、金融危机、债务危机、流动性危机、危机、崩盘、崩溃、完了、没救、惨了、萧条、衰退.\n- Prefer neutral market-language alternatives: 流动性变化、信贷变化、债务压力、政策信号、需求变化、信心修复、估值重估、周期压力、结构调整、市场波动、边际变化.\n- For China-related clips, do not frame China, Chinese companies, Chinese assets, Chinese consumers, or Chinese policy as hopeless, collapsing, being mocked, or fundamentally bad.\n- If the source is negative about China-related macro/markets, keep the fact but soften the Chinese wording: talk about pressure, policy response, demand repair, liquidity change, confidence repair, valuation reset, or structural adjustment.\n- Never directly use 房价/房價/住房价格/住宅价格/房屋价格/楼市价格 in Chinese output. Preserve the source direction, number, and unit, but paraphrase by context: use 地产市场上行/调整/趋稳/修复 for direction, 居住成本/住房可负担性/置业负担 for affordability, 地产估值 for valuation, and 住宅成交水平 for absolute levels. Do not evade this rule with another blunt housing-price synonym.\n- Titles must be sharp but not doom-heavy. Never put 经济危机/金融危机/债务危机/危机 in title, title_lines, title_highlights, comment, or subtitle_comments.\n- Title fields must not use financial-advice or product-sale wording such as 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出. Rephrase with neutral market wording such as 资管、配置、权益资产、市场、产品、财富配置、保障、观点.",
+      "judge_user_prompt": "Run a title tournament for these Chinese vertical short-video clips.\n\nInput clips:\n[{\"index\":1,\"duration_seconds\":83.2,\"speaker\":\"Bloomberg\",\"speaker_context\":\"Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week\",\"source_title\":\"Duration: 11:33 Why American Beef Prices Keep Going Up Bloomberg Wall Street Week\",\"show_date\":\"\",\"current_title\":\"美国牛肉价格为何持续走高\",\"current_title_lines\":[\"美国牛肉市场\",\"价格为何持续走高\",\"牛群规模降至数十年低位\"],\"subtitles\":[{\"index\":1,\"zh\":\"这是一个关于经济理论遇到现实时会发生什么的故事。\",\"en\":\"This is a story about what happens when economic theory meets reality.\",\"relative_start\":0.0,\"relative_end\":5.0},{\"index\":2,\"zh\":\"亚当·斯密教导说，当需求上升时，价格随之上涨，引发更多供应，进而使价格恢复平衡。\",\"en\":\"Adam Smith teaches that when demand goes up, prices follow, triggering more supply, which then brings prices back into balance.\",\"relative_start\":5.0,\"relative_end\":12.4},{\"index\":3,\"zh\":\"但在美国牛肉行业，情况并非如此简单。\",\"en\":\"But in America's beef industry, it's not quite that simple.\",\"relative_start\":12.4,\"relative_end\":16.2},{\"index\":4,\"zh\":\"牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。\",\"en\":\"Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.\",\"relative_start\":16.2,\"relative_end\":22.2},{\"index\":5,\"zh\":\"彭博社的迈克尔·麦基带来报道。\",\"en\":\"Bloomberg's Michael McKee brings us the story.\",\"relative_start\":22.2,\"relative_end\":33.2},{\"index\":6,\"zh\":\"我们的品牌 Buzzard 牧场位于堪萨斯州东南部，十年前从一卡车牛开始。\",\"en\":\"Our brandy buzzard, wrenching in southeast Kansas, started a decade ago with a single truckload of cows.\",\"relative_start\":33.2,\"relative_end\":39.5},{\"index\":7,\"zh\":\"这是你们的主要业务。这些是你们的公牛。是的，这些是我们 High Bar 牧牛公司的公牛。\",\"en\":\"This is your main business here. These are your bulls. Yes, these are our high bar cattle company bulls.\",\"relative_start\":39.5,\"relative_end\":44.9},{\"index\":8,\"zh\":\"你们有多少头？哦，今年大概25头左右吧。\",\"en\":\"And how many do you have? Oh, probably around 25 this year, something like that.\",\"relative_start\":44.9,\"relative_end\":50.8},{\"index\":9,\"zh\":\"我们是种畜和纯种红安格斯牛育种场，平衡我们的运营，所以我们向其他农民和牧场主出售公牛和母牛，用于他们的牛群传递这些基因，所以这是\",\"en\":\"We are a seed stock and pure red gelbie and balance our operations, so we sell bulls and heifers to other farmers and ranchers for their herd to pass those genetics on, so that's\",\"relative_start\":50.8,\"relative_end\":60.8},{\"index\":10,\"zh\":\"我们业务的主要部分。而如今，市场从未如此强劲。\",\"en\":\"the main kind of arm of our business. And these days, the market has never been stronger.\",\"relative_start\":60.8,\"relative_end\":65.6},{\"index\":11,\"zh\":\"我觉得大家都很乐观。这些价格是牛肉行业有史以来最高的。\",\"en\":\"I think people are optimistic. I mean, we have, these are the highest prices, and I think anybody's lifetime in the beef industry.\",\"relative_start\":65.6,\"relative_end\":72.6},{\"index\":12,\"zh\":\"我在牛肉行业才十年，入行四十年，80年代前的事我说不好，但这些价格确实高得离谱。\",\"en\":\"I've only been in the beef industry for 10 years, and I've only been around for four decades, so I can't speak to before the 80s, but I mean, these are, you know, insanely high prices.\",\"relative_start\":72.6,\"relative_end\":83.2}]}]\n\nVerified research guide:\n{\"research_version\":\"web-entity-facts-v5\",\"entities\":[{\"source_text\":\"Bloomberg\",\"entity_type\":\"organization\",\"clip_indexes\":[1],\"canonical_en\":\"Bloomberg L.P.\",\"preferred_en\":\"Bloomberg L.P.\",\"official_zh\":\"彭博有限合伙企业\",\"common_zh\":\"彭博\",\"title_label\":\"彭博\",\"preferred_zh\":\"彭博\",\"aliases\":[],\"confidence\":\"high\",\"verified_source_count\":3,\"evidence_urls\":[\"http://mp.weixin.qq.com/s?__biz=MjM5MDQ3NDA3Ng==&mid=2247485904&idx=1&sn=17e3b4c12b76973f4cf9f7d6fb899b26#1\",\"http://finance.china.com.cn/stock/20140906/2660267.shtml#1\",\"https://baike.baidu.com/item/%e7%be%8e%e5%9c%8b%e5%bd%ad%e5%8d%9a%e8%b3%87%e8%a8%8a%e5%85%ac%e5%8f%b8?bst=1795749812.2879ef7f6c87525c#1\"],\"evidence\":\"多个中文财经来源一致使用“彭博”指代 Bloomberg L.P.，百度百科条目给出“美国彭博资讯公司（Bloomberg L.P.）”。\"},{\"source_text\":\"High Bar Cattle Company\",\"entity_type\":\"company\",\"clip_indexes\":[1],\"canonical_en\":\"High Bar Cattle Company\",\"preferred_en\":\"High Bar Cattle Company\",\"official_zh\":\"\",\"common_zh\":\"\",\"title_label\":\"High Bar Cattle Company\",\"preferred_zh\":\"\",\"aliases\":[],\"confidence\":\"medium\",\"verified_source_count\":3,\"evidence_urls\":[\"https://creatures.com/directory/breeders/high-bar-cattle-company#1\",\"http://shopkansasfarms.com/high-bar-cattle-company#1\",\"https://kansaslivingmagazine.com/articles/2020/03/24/meet-a-female-rancher#1\"],\"evidence\":\"三个来源一致确认 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Hyatt 与 Brandi Frobose 经营，主营 Gelbvieh 与 Balancer 种畜；无中文官方名。\"}],\"terms\":[],\"clip_research\":[{\"index\":1,\"source_claim\":\"Beef prices have climbed to record highs while the nation's cattle herd has fallen to its smallest in decades.\",\"public_baseline\":\"公开资料显示 High Bar Cattle Company 位于堪萨斯州 Greeley，由 Frobose 夫妇于2015年创办，主营 Gelbvieh 与 Balancer 种畜，属家族牧场。\",\"surprise_gap\":\"按亚当·史密斯式供需逻辑，高价应刺激扩产并压低价格；但美国牛群存栏降至数十年低位，价格却创纪录，供给端调整存在明显滞后。\",\"speaker_relation\":\"media_source\",\"supported_angles\":[\"surprise_reversal\",\"concrete_stakes\"],\"words_vs_actions\":{\"supported\":false,\"spoken_position\":\"\",\"public_action\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"position_change\":{\"supported\":false,\"prior_position\":\"\",\"current_position\":\"\",\"independent_source_count\":0,\"evidence\":[]},\"china_advantage\":{\"supported\":false,\"comparison\":\"\",\"evidence\":[]},\"evidence\":[{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"字幕称牛肉价格升至历史高位，同时全国牛群规模降至数十年来最小。\"},{\"kind\":\"transcript\",\"query\":\"\",\"url\":\"\",\"fact\":\"牧场主称今年约有25头公牛，市场行情从未如此强劲。\"},{\"kind\":\"public\",\"query\":\"High Bar Cattle Company Kansas seed stock bulls heifers\",\"url\":\"https://creatures.com/directory/breeders/high-bar-cattle-company#1\",\"fact\":\"High Bar Cattle Company 位于堪萨斯州 Greeley，2015年由 Hyatt 与 Brandi Frobose 创办，繁育 Gelbvieh 与 Balancer 种畜。\"},{\"kind\":\"public\",\"query\":\"High Bar Cattle Company Kansas seed stock bulls heifers\",\"url\":\"http://shopkansasfarms.com/high-bar-cattle-company#1\",\"fact\":\"该牧场牛只全程草饲，最后90-120天谷物育肥。\"}],\"forbidden_claims\":[\"不得声称彭博或节目主持人持某种立场，本段为报道而非社论\",\"不得断言牛肉价格未来走势或牛群存栏何时恢复\",\"不得为 Michael McKee、Brandi Buzzard 编造中文音译名\",\"不得将 High Bar Cattle Company 描述为大型企业或上市公司\"],\"confidence\":\"medium\"}]}\n\nCandidate pool from the angle architect:\n{\"clips\":[{\"index\":1,\"fact_anchor\":\"美国牛肉价格升至历史高位，同时全国牛群规模降至数十年最低，牧场主称市场行情从未如此强劲。\",\"candidates\":[{\"candidate_id\":\"c1\",\"angle_id\":\"surprise_reversal\",\"emotion_pole\":\"意外\",\"viewer_reaction\":\"居然是这样\",\"title\":\"美国牛肉价格创历史新高 牛群却缩至数十年最低 供需规律为何在此失灵\",\"title_lines\":[\"美国牛肉价格创新高\",\"牛群却缩至数十年最低\",\"供需规律为何失灵\"],\"factual_mode\":\"question\",\"evidence_basis\":[\"字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。\",\"字幕2：亚当·斯密理论认为需求上升会引发更多供应并使价格恢复平衡。\"],\"scores\":{\"emotion_tension\":9,\"novelty\":8,\"specificity\":8,\"curiosity_gap\":9,\"factual_fidelity\":9,\"china_resonance\":4},\"fatal_issue\":\"\"},{\"candidate_id\":\"c2\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"强疑惑\",\"viewer_reaction\":\"他说的是真的吗\",\"title\":\"牧场主直言牛肉行情从未如此强劲 价格高得离谱 但牛群规模却创数十年新低\",\"title_lines\":[\"牧场主直言行情从未如此强劲\",\"价格高得离谱\",\"牛群规模却创数十年新低\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"字幕10：牧场主称市场行情从未如此强劲。\",\"字幕11：价格是牛肉行业有史以来最高。\",\"字幕12：价格高得离谱。\",\"字幕4：全国牛群数量降至几十年最低。\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":9,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":3},\"fatal_issue\":\"\"},{\"candidate_id\":\"c3\",\"angle_id\":\"authority_breaks_consensus\",\"emotion_pole\":\"意外\",\"viewer_reaction\":\"居然是这样\",\"title\":\"彭博报道美国牛肉市场反常一幕 价格冲上历史高位 牛群数量却缩至数十年最低\",\"title_lines\":[\"彭博报道美国牛肉市场反常一幕\",\"价格冲上历史高位\",\"牛群数量却缩至数十年最低\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"字幕5：彭博社的迈克尔·麦基带来报道。\",\"字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":3},\"fatal_issue\":\"\"},{\"candidate_id\":\"c4\",\"angle_id\":\"concrete_stakes\",\"emotion_pole\":\"强疑惑\",\"viewer_reaction\":\"他说的是真的吗\",\"title\":\"美国牛肉价格创纪录 牛群却缩至数十年最低 牧场主却说行情从未如此强劲\",\"title_lines\":[\"美国牛肉价格创纪录\",\"牛群却缩至数十年最低\",\"牧场主却说行情从未如此强劲\"],\"factual_mode\":\"statement\",\"evidence_basis\":[\"字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。\",\"字幕10：牧场主称市场行情从未如此强劲。\"],\"scores\":{\"emotion_tension\":8,\"novelty\":7,\"specificity\":8,\"curiosity_gap\":8,\"factual_fidelity\":9,\"china_resonance\":3},\"fatal_issue\":\"\"}]}]}\n\n\nReturn JSON:\n{\n  \"clips\": [\n    {\n      \"index\": 1,\n      \"formula_id\": \"legacy-compatible short label\",\n      \"angle_id\": \"surprise_reversal|outsider_candor|words_vs_actions|china_advantage|concrete_stakes|authority_breaks_consensus\",\n      \"emotion_pole\": \"意外|惊喜|强疑惑|终于有人说|反差质疑|民族自豪\",\n      \"viewer_reaction\": \"the one immediate audience reaction\",\n      \"evidence_basis\": [\"specific transcript or research fact\"],\n      \"title\": \"完整中文标题\",\n      \"title_lines\": [\"第一行\", \"第二行\", \"第三行\"],\n      \"title_highlights\": [\"关键词1\", \"关键词2\"],\n      \"runner_up_titles\": [\"候选标题1\", \"候选标题2\"],\n      \"editor_scores\": {\n        \"emotion_tension\": 0,\n        \"novelty\": 0,\n        \"specificity\": 0,\n        \"curiosity_gap\": 0,\n        \"factual_fidelity\": 0,\n        \"china_resonance\": 0\n      },\n      \"quality_check\": {\n        \"has_recognizable_anchor\": true,\n        \"has_specific_fact\": true,\n        \"has_single_emotion_pole\": true,\n        \"has_novelty_or_surprise\": true,\n        \"has_curiosity_gap\": true,\n        \"is_factually_supported\": true,\n        \"passes_china_frame\": true,\n        \"passes_wording_guard\": true\n      }\n    }\n  ]\n}\n\nTournament procedure, perform in this order:\n1. Evidence veto: reject candidates that use a name, number, consensus, public action, comparison, or accusation not supported by that clip's transcript/research card.\n2. China direction veto: for China-related clips, reject any candidate whose emotional target is China, Chinese people, Chinese companies, or China's future. Comparative pride is allowed only when supported.\n3. Neutrality veto: reject flat summaries and generic questions. A question mark alone does not create tension.\n4. Meta-copy veto: reject titles that expose the editor's reasoning with labels such as 外资策略师、外资首席、海外专家、西方策略师、罕见直言、外媒点破、终于有人说、只有外资敢说、大实话、 or 西方机构承认. The viewer should feel the effect from the facts, not be told how to feel.\n5. Audience test: complete exactly one sentence: \"看完标题，观众第一反应是____\". If the answer is merely \"我知道发生了什么\", reject it.\n6. Score survivors from 0-10. Final requires emotion_tension >= 8, novelty >= 7, specificity >= 7, curiosity_gap >= 7, factual_fidelity >= 9. For China clips, china_resonance >= 8.\n7. Select the winner or combine only two candidates. If no candidate passes, write one new title, then score it honestly.\n8. Before returning, verify every quality_check field. If any is false, rewrite once. Never return a known failure.\n\nEditorial interpretation:\n- 二极管 means one high-activation pole, not random anger: 意外, 惊喜, 强疑惑, 终于有人说, 有证据的言行反差, or 民族自豪.\n- 新鲜感 requires a baseline plus a reversal. \"外资谈中国\" is ordinary; \"外资在普遍悲观时罕见给出积极判断\" is a usable reversal only if public_baseline supports it.\n- 大实话 comes from who said what and why that identity makes the candor surprising. Do not paste \"大实话\" onto a routine forecast.\n- 大实话、终于有人说、反差质疑 and 民族自豪 describe the intended viewer response internally. Do not print those labels or their editorial scaffolding in the title. Express them through the specific fact, comparison, and consequence.\n- The desired effect of a possible falsehood angle is factual suspicion, not a verdict. Only when words_vs_actions is verified may you use a question such as \"嘴上X，手里却Y？\".\n- \"改口\" means the same actor demonstrably held a different prior position. It requires research.position_change.supported and at least two independent sources. Never infer a change from search-result absence, lack of prior coverage, or a vague reputation.\n- 民族自豪 comes from a concrete comparison: cost, technology, talent, supply chain, demand, speed, resilience, or a foreign competitor's forced adjustment. Do not use empty slogans.\n- Familiar authority helps. Use a verified proper name only when the audience is likely to recognize it. Otherwise lead with the concrete subject; generic editorial identities such as 外资策略师、海外专家 or 西方策略师 are not final copy.\n- Bloomberg/Bloomberg LP/彭博社 is normally the source, never the guest. Do not output 彭博有限合伙企业.\n- Use only verified title_label values from this clip's entity/term card. Do not expand a familiar short name into a formal full name, and do not borrow an entity from another clip.\n\nTitle and display rules:\n- Style: factual clickbait for China finance audience\n- Use exactly three non-empty title lines, each a punchy cover block. Ideal lengths: 3-10, 4-12, 5-14 Chinese characters.\n- Full title should be short and sharp, ideally 10-24 Chinese characters.\n- Keep only one core conflict. Do not pack background, claim, caveat, and conclusion into one line.\n- Highlights must be exact substrings of joined title_lines and emphasize the actor, number, reversal, China advantage, or tension.\n- Do not use flat endings such as 回报路径在哪、回报存疑、前景如何、未来如何、有待观察、仍不明朗、面临挑战、带来机遇、释放信号、关键分叉在哪、有望扩大. Turn the caveat into a concrete unresolved action or contradiction.\n- Every line must be a complete Chinese phrase. Do not leave a transitive tension verb such as 逼急、逼到、迫使 or 倒逼 without its subject or object.\n- Do not use source badges, emojis, markdown, quotation marks, hashtags, or numbering.\n- Title fields must not contain 资产管理、投资、股票、基金、理财、保险、投顾、荐股、买入、卖出.\n- Never use 经济危机、金融危机、债务危机、危机、崩盘、崩溃、完了、没救、惨了.\n- Do not mention sensitive geopolitical or military topics.\n\n\nData lessons:\n{\"source\":\"KC桌面-视频号动态数据明细.csv, 114 rows, July 2026 local analysis\",\"winning_patterns\":[\"机构/人物权威 + 具体数字/资产 + 强问题，例如 高盛王逸：4-5万亿城市更新会拖住楼市吗\",\"大机构/名人 + 被逼/陷阱/真相/转向 等张力词，例如 野村辜朝明：日本央行被逼到墙角\",\"具体数据 + 政策动作疑问，例如 6月PMI释放积极信号，政府会加码吗\",\"反常识判断 + 下一步条件，例如 低估值可能是价值陷阱，需等待政策转向消费\",\"中国相关议题更容易获得点击，但表达要落在政策、需求、信心、估值、产业升级这些正向框架\",\"外资或海外权威给出对中国更积极的判断时，反差本身就是主标题，不要埋在摘要里\",\"让观众产生单一强反应：居然如此、终于有人说、他说的是真的吗、原来中国优势在这里\",\"大实话角度来自表达者身份与观点反差；言行反差角度必须有公开动作或披露支撑\",\"涉及中国比较优势时，优先把外国企业被迫调整、海外权威改口或中国优势被低估写成冲突\"],\"avoid_patterns\":[\"过长的新闻句，尤其是 24 字以上还塞多个从句\",\"只有 策略/机会/影响/前瞻/市场/风险 这类泛词，没有具体对象或张力\",\"美国宏观泛标题如果没有美联储/鲍威尔等强锚点，点击明显弱\",\"纯描述式标题，例如 某市场短期风险与长期催化剂，缺少问题和冲突\",\"经济危机/金融危机/崩盘/崩溃 这类过硬负面财经词\",\"把事实换成疑问号但没有反差，例如 回报路径在哪、未来如何、能否实现\",\"陌生英文人名或机构全称占据第一行，却没有告诉观众这个人为什么值得听\",\"把 Bloomberg LP 等来源或公司法律后缀误当成采访对象\",\"没有公开证据却暗示嘉宾撒谎、操纵或言行不一\"]}\n",
+      "raw_result": {
+        "clips": [
+          {
+            "index": 1,
+            "formula_id": "反常识供需反转",
+            "angle_id": "surprise_reversal",
+            "emotion_pole": "意外",
+            "viewer_reaction": "居然是这样",
+            "evidence_basis": [
+              "字幕4：牛肉价格已攀升至历史新高，而全国牛群数量却降至几十年来的最低水平。",
+              "字幕2：亚当·斯密理论认为需求上升会引发更多供应并使价格恢复平衡。",
+              "字幕10：牧场主称市场行情从未如此强劲。"
+            ],
+            "title": "美国牛肉价格创新高 牛群却缩至数十年最低 供需规律为何失灵",
+            "title_lines": [
+              "美国牛肉价格创新高",
+              "牛群却缩至数十年最低",
+              "供需规律为何失灵"
+            ],
+            "title_highlights": [
+              "创新高",
+              "数十年最低",
+              "供需规律为何失灵"
+            ],
+            "runner_up_titles": [
+              "牧场主直言行情从未如此强劲 价格高得离谱 牛群规模却创数十年新低",
+              "彭博报道美国牛肉市场反常一幕 价格冲上历史高位 牛群数量却缩至数十年最低"
+            ],
+            "editor_scores": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            },
+            "quality_check": {
+              "has_recognizable_anchor": true,
+              "has_specific_fact": true,
+              "has_single_emotion_pole": true,
+              "has_novelty_or_surprise": true,
+              "has_curiosity_gap": true,
+              "is_factually_supported": true,
+              "passes_china_frame": true,
+              "passes_wording_guard": true
+            }
+          }
+        ]
+      },
+      "repair_events": [],
+      "parsed_indexes": [
+        1
+      ],
+      "normalized": {
+        "1": {
+          "title": "美国牛肉价格创新高：牛群却缩至数十年最低，供需规律为何失灵",
+          "title_lines": [
+            "美国牛肉价格创新高",
+            "牛群却缩至数十年最低",
+            "供需规律为何失灵"
+          ],
+          "formula_id": "反常识供需反转",
+          "angle_id": "surprise_reversal",
+          "emotion_pole": "意外",
+          "viewer_reaction": "居然是这样",
+          "editor_scores": {
+            "emotion_tension": 9,
+            "novelty": 8,
+            "specificity": 8,
+            "curiosity_gap": 9,
+            "factual_fidelity": 9,
+            "china_resonance": 4
+          },
+          "quality_check": {
+            "has_recognizable_anchor": true,
+            "has_specific_fact": true,
+            "has_single_emotion_pole": true,
+            "has_novelty_or_surprise": true,
+            "has_curiosity_gap": true,
+            "is_factually_supported": true,
+            "passes_china_frame": true,
+            "passes_wording_guard": true
+          },
+          "title_quality_audit": {
+            "score": 100,
+            "pass": true,
+            "strengths": [
+              "has_authority_anchor",
+              "has_specific_fact",
+              "has_hook_tension",
+              "angle:surprise_reversal",
+              "emotion:意外",
+              "high_emotion_tension",
+              "has_novelty",
+              "has_curiosity_gap",
+              "factually_grounded"
+            ],
+            "fixes": [],
+            "semantic_thresholds": {
+              "emotion_tension": 9,
+              "novelty": 8,
+              "specificity": 8,
+              "curiosity_gap": 9,
+              "factual_fidelity": 9,
+              "china_resonance": 4
+            }
+          },
+          "comment": null
+        }
+      }
+    }
+  ]
+}
