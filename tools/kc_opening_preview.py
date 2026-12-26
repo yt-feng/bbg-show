@@ -11,7 +11,7 @@ from kc_cover_topic import cover_keywords, english_topic
 from kc_layout import COVER_SECONDS
 from kc_opening import DURATION_TAG
 from kc_opening_art import cover_filter, render_cover
-from verify_opening_preview import check_trim, probe, verify
+from verify_opening_preview import check_trim, poster_frame, probe, verify
 
 
 def ffmpeg(*args):
@@ -44,15 +44,19 @@ def preview(source: Path, plan: Path, out: Path):
     trim = check_trim(source, body, offset)
     render_cover(clip).save(plate)
     video, _ = probe(body)
+    poster = out / "poster.png"
+    seek, _ = poster_frame(body, float(video["duration"]))
+    ffmpeg("-ss", str(seek), "-i", body, "-map", "0:v:0", "-frames:v", "1", "-update", "1", poster)
     # Keep the original PTS, including gaps at archive edit points. The
-    # interview drives framesync and the single overlay frame repeats.
-    overlay = cover_filter("0:v", "1:v", "v", COVER_SECONDS)
-    ffmpeg("-i", body, "-i", plate, "-filter_complex", overlay,
+    # interview drives framesync and both still-image inputs repeat.
+    overlay = cover_filter("0:v", "1:v", "v", COVER_SECONDS, poster="2:v")
+    ffmpeg("-i", body, "-i", plate, "-i", poster, "-filter_complex", overlay,
            "-map", "[v]", "-map", "0:a:0", "-c:a", "copy",
            "-c:v", "libx264", "-crf", "15", "-preset", "veryfast",
            "-fps_mode", "passthrough", "-enc_time_base:v", video["time_base"],
            "-movflags", "+faststart", movie)
     ffmpeg("-i", movie, "-frames:v", "1", "-update", "1", out / "first.png")
+    ffmpeg("-ss", str(COVER_SECONDS / 2), "-i", movie, "-frames:v", "1", "-update", "1", out / "live.png")
     report = {"topic": topic, "keywords": cover_keywords(clip), **trim, **verify(body, movie, plate)}
     receipt.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report

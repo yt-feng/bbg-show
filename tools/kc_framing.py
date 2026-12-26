@@ -77,7 +77,8 @@ def framing_mode():
     return "yunet" if MODEL.is_file() and hasattr(cv2, "FaceDetectorYN") else "center"
 
 
-def analyse(source: Path, start: float, end: float, *, aspect=1080/768, retained_height=0.68) -> tuple[Shot, ...]:
+def analyse(source: Path, start: float, end: float, *, aspect=1080/768, retained_height=0.68,
+            face_times: list[float] | None = None) -> tuple[Shot, ...]:
     if framing_mode() == "center":
         print("Warning: OpenCV or YuNet unavailable, using a full-bleed center crop", file=sys.stderr)
         return (Shot(0),)
@@ -102,6 +103,8 @@ def analyse(source: Path, start: float, end: float, *, aspect=1080/768, retained
                 (float((x + width/2) / w), float(width / w)) for x, y, width, height, *_ in faces
                 if height >= h * 0.075 and y + height/2 < h * 0.78
             ])
+            if face_times is not None and frames[-1] and not cut:
+                face_times.append(stamp)
     shots.append(compose(shot_start, frames, visible))
     # Ignore tiny changes across flashes, graphics updates and near-identical cuts.
     stable = []
@@ -116,7 +119,7 @@ def analyse(source: Path, start: float, end: float, *, aspect=1080/768, retained
     return tuple(stable)
 
 
-def framing_filter(shots, width, height, *, offset=0.0, duration=None):
+def framing_filter(shots, width, height, *, offset=0.0, duration=None, prefix="kc"):
     """FFmpeg chain after removing source graphics. Times are relative to clip start."""
     active = [Shot(0)]
     for shot in shots:
@@ -151,5 +154,5 @@ def framing_filter(shots, width, height, *, offset=0.0, duration=None):
 
     if not split:
         return f"{scale},{crop(0)}"
-    return (f"{scale},split=2[kcleft][kcright];[kcleft]{crop(0)}[kca];"
-            f"[kcright]{crop(1)}[kcb];[kca][kcb]hstack=inputs=2")
+    return (f"{scale},split=2[{prefix}left][{prefix}right];[{prefix}left]{crop(0)}[{prefix}a];"
+            f"[{prefix}right]{crop(1)}[{prefix}b];[{prefix}a][{prefix}b]hstack=inputs=2")

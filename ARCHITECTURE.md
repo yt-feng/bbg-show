@@ -1043,12 +1043,9 @@ Secrets required:
   - Port of `vid_cut/render_highlight_clips.py` for Linux.
   - Calls `render_overlays_pillow.py` to generate PNGs, then composites with ffmpeg.
   - Uses `libx264` encoder (no VideoToolbox dependency).
-  - Same `filter_complex` structure as vid_cut:
-    - Source split → blurred/darkened background (1080×1920) + cropped main panel
-    - Main panel at y=690, black subtitle panel at y=1110
-    - Static overlay (title/watermark/CTA) composited full-frame
-    - Subtitle PNGs composited at y=1125 with `enable=between(t,start,end)`
-    - Audio: highpass/lowpass, compression, EQ, fade in/out
+  - The interview occupies 1080×768 at y=420. Timed caption, commentary and KC insert layers use the coordinates in `tools/kc_layout.py`.
+  - Starting on the 2026-12-27 Shanghai production day, `tools/kc_opening.py` selects a body frame near the clip midpoint between inserts. The renderer seeks once and uses the regular picture, caption and comment filters to make a full-frame poster.
+  - The poster is visible for timestamps below 0.1 seconds. Through the rest of the first three seconds the renderer frames the 992×558 interview from the source, independently of the narrower body crop. The original audio and subtitle timeline run continuously.
   - No throttling (SIGSTOP/SIGCONT) since Actions runners have no thermal concern.
 
 - `tools/extract_speaker_clips.py`

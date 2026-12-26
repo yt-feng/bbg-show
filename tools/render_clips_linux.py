@@ -21,13 +21,13 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kc_cutaways import render_cutaways, verify_cutaways
 from kc_highlights import choose_comment_highlights
-from kc_opening import DURATION_TAG, active_series, configure
-from kc_opening_art import COVER_FILE, cover_filter, render_cover
+from kc_opening import DURATION_TAG, active_series, configure, midpoint_cover_enabled, poster_time
+from kc_opening_art import COVER_FILE, LEGACY_COVER_FILE, POSTER_FILE, cover_filter, render_cover
 from render_overlays_pillow import caption_pages
 from kc_commentary import editorial_problem, editorial_required
 from kc_framing import analyse, framing_filter, framing_mode
 from kc_layout import (  # noqa: E402
-    COVER_ART_Y, COVER_SECONDS, LAYOUT_VERSION,
+    COVER_ART_Y, COVER_H, COVER_SECONDS, COVER_W, LAYOUT_VERSION, POSTER_SECONDS,
     CAPTION_H, CAPTION_W, CAPTION_Y, COMMENT_H, COMMENT_W, COMMENT_Y,
     MAIN_H, MAIN_Y, OUT_H, OUT_W, PANEL_Y, source_publisher,
 )
@@ -230,11 +230,13 @@ def main() -> None:
         renderable.append((one_based, clip))
 
     series = active_series()
+    wide_opening = midpoint_cover_enabled()
     mode = framing_mode()
     rendered_count = 0
     for one_based, clip in renderable:
         if series:
             clip = configure(clip, series)
+            clip["wide_opening"] = wide_opening
         output = args.out_dir / output_name(one_based, clip)
         clip_dir = args.work_dir / f"clip_{one_based:02d}"
         receipt = clip_dir / "rendered-commentary.json"
@@ -442,8 +444,9 @@ def render_overlay_images(
     timed_overlays.extend(cutaways)
     if clip.get("opening_series"):
         # Composite the cover last so it can reuse the same shot and timed captions.
-        cover = clip_dir / COVER_FILE
-        render_cover(clip).save(cover)
+        legacy = not clip.get("wide_opening")
+        cover = clip_dir / (LEGACY_COVER_FILE if legacy else COVER_FILE)
+        render_cover(clip, legacy=legacy).save(cover)
         timed_overlays.append((cover, 0.0, min(COVER_SECONDS, duration_of(clip)), COVER_ART_Y))
     return static_png, timed_overlays
 
@@ -560,9 +563,26 @@ def _render_clip_to_file(
     threads: int,
 ) -> None:
     # Decide once on the original clip clock, independent of subtitle boundaries.
+    face_times = []
     shots = analyse(source, float(clip["start"]), float(clip["end"]), aspect=OUT_W / MAIN_H,
-                    retained_height=0.68 if is_bloomberg_source(clip) else 0.75)
-    if len(timed_overlays) > CHUNKED_SUBTITLE_THRESHOLD:
+                    retained_height=0.68 if is_bloomberg_source(clip) else 0.75, face_times=face_times)
+    chunked = len(timed_overlays) > CHUNKED_SUBTITLE_THRESHOLD
+    if clip.get("wide_opening") and clip.get("opening_series"):
+        # Render just one regular programme frame with the same source seek,
+        # face framing, subtitle and commentary layers as the body.
+        stamp = poster_time(duration_of(clip), timed_overlays, face_times)
+        layers = [layer for layer in timed_overlays
+                  if layer[3] in (CAPTION_Y, COMMENT_Y) and layer[1] <= stamp < layer[2]]
+        poster = static_png.parent / POSTER_FILE
+        command = build_video_piece_command(
+            source=source, clip=clip, static_png=static_png, timed_overlays=layers,
+            piece_start=stamp, piece_duration=.5, output=poster, threads=threads,
+            shots=shots, still=True,
+        )
+        run_render_command(command, stage=f"interview poster at {stamp:.3f}s",
+                           duration=.5, outputs=(poster,))
+        timed_overlays = [*timed_overlays, (poster, 0.0, POSTER_SECONDS, COVER_ART_Y)]
+    if chunked:
         print(
             f"  Using chunked renderer for {len(timed_overlays)} timed overlays",
             flush=True,
@@ -717,6 +737,17 @@ def build_render_pieces(
     ]
 
 
+def image_inputs(static_png: Path, timed_overlays: list[TimedOverlay], duration: float) -> list[str]:
+    args = []
+    for png in [static_png, *(layer[0] for layer in timed_overlays)]:
+        # A single PNG repeats through overlay framesync. Avoid decoding the
+        # full-frame poster on every frame of a potentially long interview.
+        if png.name != POSTER_FILE:
+            args.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}"])
+        args.extend(["-i", str(png)])
+    return args
+
+
 def build_video_piece_command(
     *,
     source: Path,
@@ -728,17 +759,12 @@ def build_video_piece_command(
     output: Path,
     threads: int,
     shots=(),
+    still: bool = False,
 ) -> list[str]:
-    image_inputs = [
-        "-loop", "1", "-framerate", "30000/1001",
-        "-t", f"{piece_duration:.3f}", "-i", str(static_png),
+    encoding = ["-frames:v", "1", "-threads", str(threads), "-update", "1"] if still else [
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-threads", str(threads), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
     ]
-    for overlay_png, _, _, _ in timed_overlays:
-        image_inputs.extend([
-            "-loop", "1", "-framerate", "30000/1001",
-            "-t", f"{piece_duration:.3f}", "-i", str(overlay_png),
-        ])
-
     return [
         "ffmpeg",
         "-hide_banner", "-y", "-nostdin", "-loglevel", "error", "-nostats",
@@ -747,7 +773,7 @@ def build_video_piece_command(
         "-ss", f"{float(clip['start']) + piece_start:.3f}",
         "-t", f"{piece_duration:.3f}",
         "-i", str(source),
-        *image_inputs,
+        *image_inputs(static_png, timed_overlays, piece_duration),
         "-filter_complex", build_video_piece_filter(
             piece_start=piece_start,
             piece_duration=piece_duration,
@@ -756,9 +782,7 @@ def build_video_piece_command(
         ),
         "-map", "[vout]",
         "-an",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-threads", str(threads), "-pix_fmt", "yuv420p",
-        "-movflags", "+faststart",
+        *encoding,
         str(output),
     ]
 
@@ -768,7 +792,8 @@ def is_bloomberg_source(clip: dict[str, Any]) -> bool:
     return publisher in ("彭博社", "Bloomberg")
 
 
-def base_video_filter(*, bloomberg_source: bool = False, shots=(), offset=0.0, duration=None) -> str:
+def base_video_filter(*, bloomberg_source: bool = False, shots=(), offset=0.0, duration=None,
+                      opening_end=0.0) -> str:
     # Fill the interview window with widescreen footage, removing the TV
     # chyron from the bottom. Keep more of the person in narrower sources.
     crop_height = (
@@ -779,9 +804,17 @@ def base_video_filter(*, bloomberg_source: bool = False, shots=(), offset=0.0, d
     # The widescreen Bloomberg corner bug ends at row 114 on its 1080p feed.
     # Round upward to a chroma-aligned row for other copies of that format.
     top = "if(gte(iw/ih\\,1.6)\\,2*ceil(ih*116/1080/2)\\,0)" if bloomberg_source else "0"
+    wide = ""
+    if opening_end:
+        # Share source decoding and the TV graphics crop. Fit the wider live
+        # window before the body crop so faces retain their original proportions.
+        fit = framing_filter(shots, COVER_W, COVER_H, offset=offset, duration=opening_end, prefix="intro")
+        wide = (f"split[body_src][wide_src];[wide_src]trim=end={opening_end:.3f},"
+                f"{fit},{MAIN_DEDUPE_FILTER},format=yuv420p[wide];[body_src]")
     return (
         "[0:v]setpts=PTS-STARTPTS,"
         f"crop=iw:max(2\\,trunc({crop_height}/2)*2):0:{top},"
+        f"{wide}"
         f"{framing_filter(shots, OUT_W, MAIN_H, offset=offset, duration=duration)},"
         f"{MAIN_DEDUPE_FILTER},pad={OUT_W}:{OUT_H}:0:{MAIN_Y}:color=black[base];"
         "[base][1:v]overlay=0:0:format=auto[v1]"
@@ -795,18 +828,29 @@ def build_video_piece_filter(
     timed_overlays: list[TimedOverlay],
     bloomberg_source: bool = False, shots=(),
 ) -> str:
+    opening_end = 0.0
+    poster = None
+    for idx, (path, start, end, y) in enumerate(timed_overlays, start=2):
+        if y != COVER_ART_Y or start >= piece_start + piece_duration or end <= piece_start:
+            continue
+        if path.name == COVER_FILE:
+            opening_end = min(piece_duration, end - piece_start)
+        elif path.name == POSTER_FILE:
+            poster = f"{idx}:v"
     parts = [base_video_filter(bloomberg_source=bloomberg_source, shots=shots,
-                               offset=piece_start, duration=piece_duration)]
+                               offset=piece_start, duration=piece_duration, opening_end=opening_end)]
 
     previous = "v1"
-    for input_idx, (_, start, end, y) in enumerate(timed_overlays, start=2):
+    for input_idx, (path, start, end, y) in enumerate(timed_overlays, start=2):
         local_start = max(0.0, start - piece_start)
         local_end = min(piece_duration, end - piece_start)
-        if local_end <= local_start:
+        if local_end <= local_start or path.name == POSTER_FILE:
             continue
         label = f"v{input_idx}"
         if y == COVER_ART_Y:
-            parts.append(cover_filter(previous, f"{input_idx}:v", label, local_end))
+            parts.append(cover_filter(previous, f"{input_idx}:v", label, local_end,
+                                      live="wide" if opening_end else None,
+                                      poster=poster, legacy=path.name == LEGACY_COVER_FILE))
         else:
             expr = f"between(t\\,{local_start:.3f}\\,{local_end:.3f})"
             parts.append(f"[{previous}][{input_idx}:v]overlay=0:{y}:format=auto:enable={expr}[{label}]")
@@ -827,10 +871,6 @@ def build_ffmpeg_command(
     shots=(),
 ) -> list[str]:
     duration = duration_of(clip)
-    image_inputs: list[str] = []
-    for png in [static_png] + [item[0] for item in timed_overlays]:
-        image_inputs.extend(["-loop", "1", "-framerate", "30000/1001", "-t", f"{duration:.3f}", "-i", str(png)])
-
     filter_complex = build_filter_complex(
         duration, timed_overlays, bloomberg_source=is_bloomberg_source(clip), shots=shots,
     )
@@ -842,7 +882,7 @@ def build_ffmpeg_command(
         "-ss", f"{float(clip['start']):.3f}",
         "-t", f"{duration:.3f}",
         "-i", str(source),
-        *image_inputs,
+        *image_inputs(static_png, timed_overlays, duration),
         "-filter_complex", filter_complex,
         "-map", "[vout]",
         "-map", "[aout]",

@@ -7,28 +7,47 @@ from PIL import Image, ImageDraw
 from kc_cover_topic import cover_keywords, english_topic
 from kc_layout import (
     CAPTION_H, CAPTION_Y, COVER_CAPTION_Y, COVER_H, COVER_W, COVER_X, COVER_Y,
-    MAIN_H, MAIN_Y, OUT_H, OUT_W,
+    COVER_DIAGRAM_Y, LEGACY_COVER_X, LEGACY_COVER_Y, LEGACY_COVER_CAPTION_Y,
+    LEGACY_COVER_H, LEGACY_COVER_W, MAIN_H, MAIN_Y, OUT_H, OUT_W, POSTER_SECONDS,
 )
 from render_overlays_pillow import BLACK, WHITE, YELLOW, get_font
 
 COVER_FILE = "live_cover.png"
+LEGACY_COVER_FILE = "legacy_cover.png"
+POSTER_FILE = "interview_poster.png"
 INK = (15, 14, 12, 255)
 SLATE = (39, 36, 31, 255)
 RULE = (159, 141, 100, 255)
 
 
-def cover_filter(body: str, art: str, output: str, end: float) -> str:
-    """Scale just the moving interview. Keep the title, PTS and subtitle pixels intact."""
+def cover_filter(body: str, art: str, output: str, end: float, *, live=None, poster=None, legacy=False) -> str:
+    """Keep the interview clock running underneath the short full-frame poster."""
     enabled = f"enable=lt(t\\,{end:.3f})"
-    return (
-        f"[{body}]format=yuv420p,split[full][opening];"
-        f"[opening]trim=end={end:.3f},split[shot][captions];"
-        f"[shot]crop={OUT_W}:{MAIN_H}:0:{MAIN_Y},scale={COVER_W}:{COVER_H}:flags=lanczos[inset];"
+    x, y, caption = COVER_X, COVER_Y, COVER_CAPTION_Y
+    graph = f"[{body}]format=yuv420p,split[full][opening];[opening]trim=end={end:.3f}"
+    if live:
+        # Production frames the wide view directly from the original feed.
+        graph += "[captions];"
+    else:
+        # Archived previews have only a finished 1080x768 interview window.
+        height, w, h = 608, COVER_W, COVER_H
+        if legacy:
+            x, y, caption = LEGACY_COVER_X, LEGACY_COVER_Y, LEGACY_COVER_CAPTION_Y
+            height, w, h = MAIN_H, LEGACY_COVER_W, LEGACY_COVER_H
+        top = MAIN_Y + (MAIN_H - height) // 2
+        graph += (f",split[shot][captions];[shot]crop={OUT_W}:{height}:0:{top},"
+                  f"scale={w}:{h}:flags=lanczos[inset];")
+        live = "inset"
+    final = "with_captions" if poster else output
+    graph += (
         f"[captions]crop={OUT_W}:{CAPTION_H}:0:{CAPTION_Y}[cue];"
         f"[full][{art}]overlay=0:0:{enabled}[composed];"
-        f"[composed][inset]overlay={COVER_X}:{COVER_Y}:{enabled}[interview];"
-        f"[interview][cue]overlay=0:{COVER_CAPTION_Y}:{enabled}[{output}]"
+        f"[composed][{live}]overlay={x}:{y}:{enabled}[interview];"
+        f"[interview][cue]overlay=0:{caption}:{enabled}[{final}]"
     )
+    if poster:
+        graph += f";[{final}][{poster}]overlay=0:0:enable=lt(t\\,{POSTER_SECONDS:.3f})[{output}]"
+    return graph
 
 
 def _circle(draw, x, y, radius, color, width=0):
@@ -128,38 +147,49 @@ def _text(draw, text, x, y, width, size, color):
     draw.text((x-left, round(y - (top + bottom) / 2)), text, font=face, fill=color)
 
 
-def render_cover(clip: dict) -> Image.Image:
-    """Keep the title visible and give the topic diagram the largest area."""
+def render_cover(clip: dict, *, legacy: bool = False) -> Image.Image:
+    """Leave the title transparent and reserve the picture and caption bands for live video."""
     labels = [word for word in cover_keywords(clip) if word]
     topic = english_topic(clip)
     plate = Image.new("RGBA", (OUT_W, OUT_H))
     draw = ImageDraw.Draw(plate)
     draw.rectangle((0, MAIN_Y, OUT_W, OUT_H), fill=BLACK)
-    if topic:
-        # The English phrase shares a row with the small interview on the right.
-        _text(draw, topic, 62, COVER_Y + 90, COVER_X - 114, 90, WHITE)
-        draw.rectangle((62, COVER_Y + 163, 185, COVER_Y + 168), fill=YELLOW)
+    if legacy:
+        if topic:
+            _text(draw, topic, 62, LEGACY_COVER_Y + 90, LEGACY_COVER_X - 114, 90, WHITE)
+            draw.rectangle((62, LEGACY_COVER_Y + 163, 185, LEGACY_COVER_Y + 168), fill=YELLOW)
+        center, size, icon_x = 1320, 460, 22
+        pitch, half_height, line_x, label_x = 238, 260, 463, 672
+    else:
+        if topic:
+            # The English subject now has its own row above the wider shot.
+            row_y = (MAIN_Y + COVER_Y) // 2
+            draw.rectangle((COVER_X, row_y - 19, COVER_X + 5, row_y + 19), fill=YELLOW)
+            _text(draw, topic, COVER_X + 22, row_y, COVER_W - 44, 42, WHITE)
+        # Fit the pictogram and all branches between subtitles and player controls.
+        center = (COVER_DIAGRAM_Y + OUT_H - 280) // 2
+        size, icon_x = 336, 58
+        pitch, half_height, line_x, label_x = 114, 132, 388, 584
     if not labels:
         return plate
 
-    center = 1320
-    size = 460
     icon = _symbol(_subject(clip.get("title") or "", *labels), size)
-    plate.alpha_composite(icon, (22, center - size // 2))
+    plate.alpha_composite(icon, (icon_x, center - size // 2))
 
-    # All three terms and their connections are visible from frame zero.
-    # Supersample the curves and leave the bottom clear for player controls.
-    lines = Image.new("RGBA", (360, 1040))
+    # Supersample curves and markers together at twice their final size.
+    mid = 2 * half_height
+    lines = Image.new("RGBA", (360, 2 * mid))
     pen = ImageDraw.Draw(lines)
     for i, label in enumerate(labels):
-        offset = round(238 * (i - (len(labels) - 1) / 2))
+        offset = round(pitch * (i - (len(labels) - 1) / 2))
         curve = []
         for k in range(151):
             t = k / 150
-            curve.append((24 + 2*k, round(520 + 2*offset*t*t*(3 - 2*t))))
+            curve.append((24 + 2*k, round(mid + 2*offset*t*t*(3 - 2*t))))
         pen.line(curve, fill=RULE, width=9, joint="curve")
-        _circle(pen, 324, 520 + 2*offset, 22, YELLOW)
-        _text(draw, label, 672, center + offset, 350, 85, YELLOW if i == 1 else WHITE)
-    _circle(pen, 24, 520, 20, YELLOW)
-    plate.alpha_composite(lines.resize((180, 520), Image.Resampling.LANCZOS), (463, center - 260))
+        _circle(pen, 324, mid + 2*offset, 22, YELLOW)
+        _text(draw, label, label_x, center + offset, OUT_W - 58 - label_x,
+              85, YELLOW if i == 1 else WHITE)
+    _circle(pen, 24, mid, 20, YELLOW)
+    plate.alpha_composite(lines.resize((180, mid), Image.Resampling.LANCZOS), (line_x, center - half_height))
     return plate
