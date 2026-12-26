@@ -13,7 +13,7 @@ from PIL import Image
 
 from kc_layout import (
     CAPTION_Y, COMMENT_Y, COVER_CAPTION_Y, COVER_DIAGRAM_Y, COVER_H, COVER_SECONDS,
-    COVER_W, COVER_X, COVER_Y, MAIN_Y, OUT_H, OUT_W,
+    COVER_W, COVER_X, COVER_Y, MAIN_Y, OUT_H, OUT_W, POSTER_SECONDS,
 )
 
 
@@ -75,6 +75,28 @@ def pictures(path, indices):
     return dict(zip(indices, frames))
 
 
+def poster_frame(interview, duration):
+    """Prefer the midpoint. Archived KC cards have a mostly solid background."""
+    best = None
+    for shift in (0, -1.7, 1.7, -3.4, 3.4):
+        offset = round(duration / 2 + shift, 3)
+        if not 0 < offset < duration:
+            continue
+        raw = decode(interview, "-map", "0:v:0", "-vf", "extractplanes=y",
+                     "-frames:v", "1", "-f", "rawvideo", offset=offset)
+        if not raw:
+            continue
+        frame = np.frombuffer(raw, dtype=np.uint8).reshape(OUT_H, OUT_W)
+        window = frame[MAIN_Y:CAPTION_Y:4, ::4]
+        contrast = np.mean(np.abs(window - np.median(window)) > 5)
+        if best is None or contrast > best[0]:
+            best = (contrast, offset, frame)
+        if contrast > .5:
+            break
+    require(best is not None, "No frame available near the interview midpoint")
+    return best[1], best[2]
+
+
 def mean_error(a, b):
     return float(np.abs(a.astype(np.int16) - b).mean())
 
@@ -96,14 +118,16 @@ def verify(interview: Path, preview: Path, cover: Path):
     require(audio_hash(preview) == digest, "Preview did not copy the original interview soundtrack")
 
     times = timestamps(interview)
+    live = bisect_left(times, POSTER_SECONDS)
     switch = bisect_left(times, COVER_SECONDS)
-    require(1 < switch < len(times) and times[0] == 0, "Missing frames around the cover transition")
-    indices = sorted({0, switch // 2, switch - 1, switch,
+    require(0 < live < switch < len(times) and times[0] == 0, "Missing frames around the cover transition")
+    indices = sorted({*range(live), live, (live + switch) // 2, switch - 1, switch,
                       min(len(times) - 1, bisect_left(times, COVER_SECONDS + 1))})
     end = indices[-1] + 1
     require(times[:end] == timestamps(preview)[:end], "Frame timing changed around the cover")
     old, new = pictures(interview, indices), pictures(preview, indices)
-    before = [i for i in indices if i < switch]
+    poster_time, poster = poster_frame(interview, float(v0["duration"]))
+    before = [i for i in indices if live <= i < switch]
     after = [i for i in indices if i >= switch]
     with Image.open(cover) as image:
         require(image.size == (OUT_W, OUT_H), "Incorrect cover dimensions")
@@ -113,18 +137,22 @@ def verify(interview: Path, preview: Path, cover: Path):
     # Independently reproduce the opening's fit on the corresponding source
     # frames. The English line and margins come from the full-size plate.
     def scaled_video(frame):
-        window = Image.fromarray(frame[MAIN_Y:CAPTION_Y])
+        # The archived interview window is 1080x768. Match the central
+        # chroma-aligned 1080x608 crop used by the preview renderer.
+        top = (MAIN_Y + CAPTION_Y - 608) // 2
+        window = Image.fromarray(frame[top:top + 608])
         return np.asarray(window.resize((COVER_W, COVER_H), Image.Resampling.LANCZOS))
 
     right, bottom = COVER_X + COVER_W, COVER_Y + COVER_H
     window = np.s_[COVER_Y:bottom, COVER_X:right]
-    english = np.s_[MAIN_Y:COVER_CAPTION_Y, :COVER_X]
-    margins = (np.s_[MAIN_Y:COVER_Y, COVER_X:],
+    english = np.s_[MAIN_Y:COVER_Y, :]
+    margins = (np.s_[COVER_Y:bottom, :COVER_X],
                np.s_[COVER_Y:bottom, right:],
-               np.s_[bottom:COVER_CAPTION_Y, COVER_X:])
+               np.s_[bottom:COVER_CAPTION_Y, :])
     diagram = slice(COVER_DIAGRAM_Y, OUT_H)
     errors = {
-        "title": max(mean_error(new[i][:MAIN_Y], old[i][:MAIN_Y]) for i in indices),
+        "poster": max(mean_error(new[i], poster) for i in range(live)),
+        "title": max(mean_error(new[i][:MAIN_Y], old[i][:MAIN_Y]) for i in indices if i >= live),
         "cover_video": max(mean_error(new[i][window], scaled_video(old[i])) for i in before),
         "cover_english": max(mean_error(new[i][english], expected[english]) for i in before),
         "cover_margins": max(mean_error(new[i][side], expected[side]) for i in before for side in margins),
@@ -140,7 +168,8 @@ def verify(interview: Path, preview: Path, cover: Path):
         require(error < 3, f"Incorrect {name} content or position (luma MAE {error:.3f})")
     require(mean_error(new[switch - 1][diagram], new[switch][diagram]) > 3,
             "Missing visible cover transition")
-    return {"cover_seconds": COVER_SECONDS, "cover_frames": switch,
+    return {"poster_seconds": POSTER_SECONDS, "poster_frames": live, "poster_source_seek": poster_time,
+            "first_live_pts": times[live], "cover_seconds": COVER_SECONDS, "cover_frames": switch - live,
             "cover_video": {"x": COVER_X, "y": COVER_Y, "width": COVER_W, "height": COVER_H},
             "cover_caption_y": COVER_CAPTION_Y, "cover_diagram_y": COVER_DIAGRAM_Y,
             "last_cover_pts": times[switch - 1], "first_body_panel_pts": times[switch],

@@ -108,6 +108,13 @@ Bilingual subtitles sit below the video. KC commentary keeps the full text
 of each card, with regular type up to 36 pixels and gold highlights. The
 footer credits footage and cited research alongside the disclaimer.
 
+From 27 December 2026 (Beijing production date), fresh renders open with
+about 0.1 seconds of the normal layout sampled near the middle of the clip.
+The renderer skips KC inserts and favors interview frames with a visible
+speaker, captions and commentary. A centered 992 × 558 live interview,
+English subject, bilingual captions and topic diagram then run until the
+three-second mark. Both switches preserve the original sound and clip length.
+
 The planner stores each cited source URL and supporting excerpt with the
 corresponding card in `highlight_plan.json`.
 
