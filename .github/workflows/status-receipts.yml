@@ -1,0 +1,54 @@
+name: Status receipts
+
+on:
+  pull_request:
+    paths:
+      - 'ops/**'
+      - '.github/workflows/status-receipts.yml'
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+    inputs:
+      verify:
+        type: boolean
+        description: Require at least one matching receipt on readback
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ops
+          persist-credentials: false
+      - run: python3 -m unittest discover -s ops
+  reconcile:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    needs: checks
+    concurrency:
+      group: status-receipts
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ops
+          persist-credentials: false
+      - name: Check completed runs and verify receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIPT_PROFILE: ${{ secrets.RECEIPT_PROFILE }}
+          DAV_ENDPOINT: ${{ secrets.JIANGUOYUN_WEBDAV_URL }}
+          DAV_USER: ${{ secrets.JIANGUOYUN_WEBDAV_USERNAME }}
+          DAV_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
+          REQUIRE_MATCH: ${{ inputs.verify }}
+        run: python3 ops/receipts.py
