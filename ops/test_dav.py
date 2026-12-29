@@ -72,3 +72,19 @@ class DavTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r'^GET failed \(HTTP 302\)$'):
             self.client.read(['secret'])
         self.assertEqual(self.conn.request.call_count, 1)
+
+    def test_read_only_redirect_carries_no_authentication(self):
+        source = response(302)
+        source.getheader.return_value = 'https://cdn.example.invalid/get?sig=a'
+        self.conn.getresponse.side_effect = [source, response(200, b'text')]
+        client = Dav('https://example.invalid', 'a', 'b', read_hosts=['example.invalid'])
+        self.assertEqual(client.read(['note']), b'text')
+        download = self.conn.request.call_args
+        self.assertEqual(download.args, ('GET', '/get?sig=a'))
+        self.assertNotIn('Authorization', download.kwargs['headers'])
+        for url in ['https://outside.invalid/file', 'http://example.invalid/file',
+                    'https://otherexample.invalid/file', 'https://example.invalid:9999/file']:
+            source.getheader.return_value = url
+            self.conn.getresponse.side_effect = [source]
+            with self.assertRaisesRegex(RuntimeError, 'Unapproved'):
+                client.read(['note'])
