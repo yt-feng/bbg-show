@@ -12,7 +12,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from dav import Dav
+from dav import Dav, ReceiptError
 
 STAMP = re.compile(r'^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d+)?Z (.*)$')
 
@@ -28,7 +28,8 @@ def api(path, *, plain=False):
             return raw.decode('utf-8-sig', errors='replace') if plain else json.loads(raw)
         except (subprocess.SubprocessError, ValueError):
             if attempt == 2:
-                raise RuntimeError('Run history unavailable') from None
+                stage = 'log' if plain else ('jobs' if '/jobs?' in path else 'runs')
+                raise ReceiptError(f'History unavailable ({stage})') from None
             time.sleep(2 ** attempt)
 
 
@@ -126,11 +127,15 @@ def main():
     zone = ZoneInfo(config['zone'])
     today = datetime.now(zone).date()
     start = max(date.fromisoformat(config['first']), today - timedelta(days=config['lookback']))
-    dav = Dav(os.environ['DAV_ENDPOINT'], os.environ['DAV_USER'], os.environ['DAV_PASSWORD'])
+    dav = Dav(os.environ['DAV_ENDPOINT'], os.environ['DAV_USER'], os.environ['DAV_PASSWORD'],
+              read_hosts=config.get('read_hosts', ()))
     verified = failed = 0
     for source in config['sources']:
         try:
             verified += reconcile(dav, config, source, events(source, zone, start, today))
+        except ReceiptError as exc:
+            print(f'Check failed ({exc}).', file=sys.stderr)
+            failed += 1
         except Exception as exc:
             # Exception text, paths and response bodies can contain private data.
             print(f'Check failed ({type(exc).__name__}).', file=sys.stderr)
