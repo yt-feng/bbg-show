@@ -1,4 +1,6 @@
+import io
 import os
+from zipfile import ZipFile
 from datetime import date
 from unittest import TestCase, mock
 from zoneinfo import ZoneInfo
@@ -33,7 +35,8 @@ class ReceiptTests(TestCase):
         step = dict(name='Inspect',conclusion='success')
         job = dict(id=44,conclusion='success',steps=[step])
         history = [run,dict(run,status='queued'),dict(run,head_branch='other'),dict(run,event='pull_request')]
-        with mock.patch.object(app,'api',side_effect=[dict(workflow_runs=history),dict(jobs=[job]),LOG]):
+        with mock.patch.object(app, 'job_log', return_value=LOG), \
+                mock.patch.object(app,'api',side_effect=[dict(workflow_runs=history),dict(jobs=[job])]):
             items = list(app.events(SOURCE,ZONE,DAY,DAY))
         self.assertEqual(len(items),1)
         self.assertEqual(items[0][0],DAY)
@@ -65,3 +68,18 @@ class ReceiptTests(TestCase):
         with self.assertRaises(ValueError):
             app.reconcile(dav,CONFIG,SOURCE,entries)
         self.assertEqual(dav.write.call_count,2)
+
+
+    @mock.patch.dict(os.environ, GITHUB_REPOSITORY='a/b')
+    @mock.patch('receipts.time.sleep')
+    def test_fallback_reads_only_the_selected_job(self, sleep):
+        archive = io.BytesIO()
+        with ZipFile(archive, 'w') as bundle:
+            bundle.writestr('1_Check.txt', LOG)
+            bundle.writestr('2_Other.txt', 'wrong')
+        failure = app.ReceiptError('HTTP 404')
+        with mock.patch.object(app, 'gh', side_effect=[failure,archive.getvalue()]):
+            self.assertEqual(app.job_log(4,1,dict(id=12,name='Check')), LOG)
+        lines = '\n'.join('Job\tStep\t'+line for line in LOG.splitlines())
+        with mock.patch.object(app, 'gh', side_effect=[failure,failure,lines.encode()]):
+            self.assertEqual(app.job_log(4,1,dict(id=12,name='Check')), LOG)

@@ -4,12 +4,14 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from dav import Dav, ReceiptError
@@ -17,20 +19,63 @@ from dav import Dav, ReceiptError
 STAMP = re.compile(r'^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d+)?Z (.*)$')
 
 
-def api(path, *, plain=False):
-    # Only the repository token is needed in the child process.
+def gh(*args):
     env = {k: os.environ[k] for k in ('PATH', 'HOME', 'GH_TOKEN')}
+    try:
+        return subprocess.check_output(['gh', *args], env=env, timeout=60, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as exc:
+        status = re.search(rb'HTTP (\d{3})\b', exc.stderr or b'')
+        code = 'HTTP ' + status[1].decode() if status else 'exit ' + str(exc.returncode)
+        raise ReceiptError(code) from None
+    except subprocess.TimeoutExpired:
+        raise ReceiptError('timeout') from None
+
+
+def api(path):
     url = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"
     for attempt in range(3):
         try:
-            raw = subprocess.check_output(['gh', 'api', url], env=env, timeout=45,
-                                          stderr=subprocess.DEVNULL)
-            return raw.decode('utf-8-sig', errors='replace') if plain else json.loads(raw)
-        except (subprocess.SubprocessError, ValueError):
+            return json.loads(gh('api', url))
+        except (ReceiptError, ValueError):
             if attempt == 2:
-                stage = 'log' if plain else ('jobs' if '/jobs?' in path else 'runs')
-                raise ReceiptError(f'History unavailable ({stage})') from None
+                raise ReceiptError('Run history unavailable') from None
             time.sleep(2 ** attempt)
+
+
+def job_log(run_id, attempt, job):
+    """Try the job export and the run archive without persisting log data."""
+    repo = os.environ['GITHUB_REPOSITORY']
+    prefix = f'repos/{repo}/actions'
+    job_id = int(job['id'])
+    errors = []
+    try:
+        raw = gh('api', f'{prefix}/jobs/{job_id}/logs')
+        if raw.strip():
+            return raw.decode('utf-8-sig', errors='replace')
+    except ReceiptError as exc:
+        errors.append(str(exc))
+    time.sleep(1)
+    try:
+        raw = gh('api', f'{prefix}/runs/{run_id}/attempts/{attempt}/logs')
+        with ZipFile(io.BytesIO(raw)) as bundle:
+            name = job['name'].replace('/', '').replace(':', '')
+            paths = [p for p in bundle.namelist() if '/' not in p and p.endswith(f'_{name}.txt')]
+            if len(paths) == 1:
+                return bundle.read(paths[0]).decode('utf-8-sig', errors='replace')
+    except ReceiptError as exc:
+        errors.append(str(exc))
+    except BadZipFile:
+        errors.append('invalid archive')
+    time.sleep(2)
+    try:
+        raw = gh('run', 'view', '--repo', repo, '--job', str(job_id), '--log')
+        lines = raw.decode('utf-8-sig', errors='replace').splitlines()
+        output = [line.split('\t', 2)[2].lstrip('\ufeff') for line in lines if line.count('\t') >= 2]
+        if output:
+            return '\n'.join(output)
+    except ReceiptError as exc:
+        errors.append(str(exc))
+    raise ReceiptError('Log unavailable: ' + ', '.join(errors)) from None
 
 
 def classify(log, source, zone):
@@ -73,7 +118,7 @@ def events(source, zone, start, today):
             if not any(s['name'] == source['step'] and s['conclusion'] in ('success','failure')
                        for s in job.get('steps', [])):
                 continue
-            log = api(f"jobs/{int(job['id'])}/logs", plain=True)
+            log = job_log(run_id, attempt, job)
             match = classify(log, source, zone)
             if match:
                 day, checked, label, reason = match
