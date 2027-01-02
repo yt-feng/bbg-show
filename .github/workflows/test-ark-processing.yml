@@ -51,7 +51,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
-          python -m pip install 'Pillow>=10' 'requests>=2.31' 'jieba==0.42.1' 'opencv-python-headless>=4.10,<5' 'PyYAML>=6'
+          python -m pip install -r requirements.txt 'requests>=2.31' 'PyYAML>=6'
+      - name: Decode a synthetic audio sample with the installed transcription dependencies
+        run: python -m unittest tests.test_audio_decode
       - name: Verify delivery recovery, exclusions, and processing failures
         run: >-
           python -m unittest tests.test_ark_processing_outcomes tests.test_ark_title_refinement_fallback

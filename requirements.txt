@@ -1,5 +1,7 @@
 yt-dlp[default]>=2025.11.12
-faster-whisper>=1.0.0
+# This decoder calls av.open(..., metadata_errors="ignore").
+faster-whisper==1.2.1
+av==18.1.1
 Pillow>=10.0.0
 jieba==0.42.1
 opencv-python-headless>=4.10,<5
