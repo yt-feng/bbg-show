@@ -82,12 +82,16 @@ jobs:
       - name: Sync Bloomberg Top Videos
         if: ${{ inputs.kind == 'both' || inputs.kind == 'top-videos' }}
         env:
+          BATCH_WORKSPACE_ROOT: ${{ secrets.BATCH_WORKSPACE_ROOT }}
           JIANGUOYUN_WEBDAV_URL: ${{ secrets.JIANGUOYUN_WEBDAV_URL }}
           JIANGUOYUN_WEBDAV_USERNAME: ${{ secrets.JIANGUOYUN_WEBDAV_USERNAME }}
           JIANGUOYUN_WEBDAV_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
         run: |
+          python tools/batch_workspace.py reconcile rendered-clips/top-videos --day "$TARGET_DATE" --kind top-videos
+          if [ -f "rendered-clips/top-videos/$TARGET_DATE/_verified.json" ]; then exit 0; fi
+          # Older snapshots predate the private workspace.
           python tools/sync_rendered_clips_to_jianguoyun.py \
             --kind top-videos \
             --date "$TARGET_DATE" \
             --source-dir "rendered-clips/top-videos/$TARGET_DATE" \
-            --allow-empty
+            --allow-empty > "$RUNNER_TEMP/legacy-sync.log" 2>&1

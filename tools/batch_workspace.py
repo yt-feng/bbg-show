@@ -46,19 +46,22 @@ def read(store, name, *, optional=False):
     return data
 
 
-def write(store, name, data):
-    if not data or len(data) > LIMIT:
-        raise WorkspaceError("Invalid private file size")
-    store._request("PUT", [*store.root_parts, name], accepted={200, 201, 204},
-                   headers={"Content-Type": "application/octet-stream"},
-                   data_factory=lambda: data, timeout=900)
-    digest = hashlib.sha256(data).digest()
+def verify_upload(store, name, digest):
     for delay in (0, 1, 2, 4):
         if delay:
             time.sleep(delay)
         if store.remote_sha256([name]) == digest:
             return
     raise WorkspaceError("Private file verification failed")
+
+
+def write(store, name, data):
+    if not data or len(data) > LIMIT:
+        raise WorkspaceError("Invalid private file size")
+    store._request("PUT", [*store.root_parts, name], accepted={200, 201, 204},
+                   headers={"Content-Type": "application/octet-stream"},
+                   data_factory=lambda: data, timeout=900)
+    verify_upload(store, name, hashlib.sha256(data).digest())
 
 
 def batch_name(run, day, index):
@@ -141,25 +144,65 @@ def save_history(store, root, day, destination):
     print(f"Verified {len(receipt)} delivered files by SHA-256 and saved private history.")
 
 
-def hydrate(folder, destination):
+def recover_file(store, day, out, digest):
+    """Find a retained worker copy even after a same-day refill renumbered folders."""
+    metadata = out.with_name("video.json")
+    if metadata.is_file():
+        index = int(json.loads(metadata.read_bytes())["index"])
+    else:
+        index = int(out.parent.name.split("_", 1)[0])
+    records = json.loads(read(store, "transfers-v1.json", optional=True) or b"{}")
+    for run, record in reversed(records.items()):
+        if (record["day"] != day or time.time() - record["time"] > RETENTION
+                or not 1 <= index <= record["count"]):
+            continue
+        staged = read(store, batch_name(run, day, index), optional=True)
+        if not staged:
+            continue
+        with zipfile.ZipFile(io.BytesIO(staged)) as archive:
+            for member in archive.infolist():
+                if Path(member.filename).name == out.name and 0 < member.file_size <= LIMIT:
+                    data = archive.read(member)
+                    if hashlib.sha256(data).hexdigest() == digest:
+                        return data
+    raise WorkspaceError("No matching retained copy for the verified delivery")
+
+
+def hydrate(folder, destination, store, *, reconcile=False):
     receipt = folder / RECEIPT
     if not receipt.is_file():
         return
-    for relative, (name, digest) in json.loads(receipt.read_bytes()).items():
+    records = json.loads(receipt.read_bytes())
+    repaired = 0
+    for relative, (name, digest) in records.items():
         out = folder / relative
-        if (out.suffix != ".mp4" or not out.resolve().is_relative_to(folder.resolve())
-                or Path(name).name != name or not name.endswith(".mp4")):
+        if (out.suffix != ".mp4" or Path(relative).is_absolute() or ".." in Path(relative).parts
+                or not out.resolve().is_relative_to(folder.resolve())
+                or Path(name).name != name or not name.endswith(".mp4")
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)):
             raise WorkspaceError("Invalid delivery reference")
-        data = read(destination, name)
-        if hashlib.sha256(data).hexdigest() != digest:
-            raise WorkspaceError("Previous delivery readback mismatch")
+        data = read(destination, name, optional=True)
+        if data is None or hashlib.sha256(data).hexdigest() != digest:
+            original = recover_file(store, folder.name, out, digest)
+            if data and not original.startswith(data):
+                raise WorkspaceError("Previous delivery readback mismatch")
+            data = original
+        elif reconcile:
+            continue
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
+        if reconcile:
+            destination.ensure_collection()
+            destination.upload(out, [name])
+            verify_upload(destination, name, bytes.fromhex(digest))
+            repaired += 1
+    if reconcile:
+        print(f"Verified {len(records)} files by SHA-256. Repaired {repaired}.")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["restore", "publish", "save", "load", "collect", "inventory"])
+    p.add_argument("mode", choices=["restore", "publish", "save", "load", "collect", "inventory", "reconcile"])
     p.add_argument("path", type=Path)
     p.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID", ""))
     p.add_argument("--day", default=os.environ.get("RUN_DATE", ""))
@@ -169,18 +212,18 @@ def main():
     args = p.parse_args()
     store = target(require_env("BATCH_WORKSPACE_ROOT"))
     root = args.path
-    if args.mode == "restore":
+    if args.mode in {"restore", "reconcile"}:
         data = read(store, STATE, optional=True)
         if data is not None:
             unpack(data, root)
-        if not args.kind:
+        if not args.kind and args.mode == "restore":
             return
     name = batch_name(args.run, args.day, args.index)
     if args.kind:
         dest = target(DEFAULT_REMOTE_ROOT)
         dest.root_parts.extend([args.day, KIND_CATEGORIES[args.kind]])
-        if args.mode == "restore":
-            return hydrate(root / args.day, dest)
+        if args.mode in {"restore", "reconcile"}:
+            return hydrate(root / args.day, dest, store, reconcile=args.mode == "reconcile")
         if args.mode == "publish":
             return save_history(store, root, args.day, dest)
     if args.mode == "save":

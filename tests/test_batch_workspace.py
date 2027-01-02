@@ -29,6 +29,9 @@ class MemoryStore:
     def ensure_collection(self):
         pass
 
+    def upload(self, path, parts):
+        self.data[parts[-1]] = path.read_bytes()
+
     def _request(self, method, parts, *, accepted, data_factory=None, **kwargs):
         key = parts[-1]
         if method == "GET":
@@ -111,6 +114,39 @@ class WorkspaceTests(unittest.TestCase):
                 self.invoke("inventory", self.base)
         with self.assertRaisesRegex(ValueError, "Missing recovery"):
             self.invoke("inventory", self.base)
+
+    def test_reconcile_repairs_only_missing_or_truncated_exact_matches(self):
+        worker = self.base / "worker"
+        source = worker / "01_sample"
+        source.mkdir(parents=True)
+        (source / "video.json").write_text('{"index":1}')
+        (source / "clip.mp4").write_bytes(b"original")
+        (worker / "summary_01.json").write_text("{}")
+        workspace.register(self.store, "123", self.day, 1, workspace.time.time())
+        self.invoke("save", worker, "--index", "1")
+        root = self.base / "history"
+        (root / self.day).mkdir(parents=True)
+        source.rename(root / self.day / "13_sample")
+        self.dest.data.update({"clip.mp4": b"original", "other.mp4": b"unrelated"})
+        self.invoke("publish", root, "--kind", self.kind)
+        restored = self.base / "manual"
+        for prefix in (None, b"orig"):
+            if prefix is None:
+                del self.dest.data["clip.mp4"]
+            else:
+                self.dest.data["clip.mp4"] = prefix
+            self.invoke("reconcile", restored, "--kind", self.kind)
+            self.assertEqual(self.dest.data, {"clip.mp4": b"original", "other.mp4": b"unrelated"})
+        with patch.object(self.dest, "upload") as upload:
+            self.invoke("reconcile", restored, "--kind", self.kind)
+            self.dest.data["clip.mp4"] = b"edited"
+            with self.assertRaisesRegex(ValueError, "readback mismatch"):
+                self.invoke("reconcile", restored, "--kind", self.kind)
+            upload.assert_not_called()
+        del self.dest.data["clip.mp4"]
+        with patch.object(workspace.time, "time", return_value=10**10):
+            with self.assertRaisesRegex(ValueError, "No matching"):
+                self.invoke("reconcile", restored, "--kind", self.kind)
 
     def test_only_registered_staging_files_expire(self):
         workspace.register(self.store, "123", self.day, 2, 10)

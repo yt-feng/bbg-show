@@ -138,27 +138,28 @@ the failed speakers and appends eligible clips while preserving existing MP4s.
 New runs fail on actual speaker-planning errors instead of publishing an
 incomplete show as successful; intentional content exclusions remain valid.
 
-## Daily Bloomberg Top Videos
+## Daily video batches
 
-`.github/workflows/daily-top-videos.yml` is scheduled at 06:00 and 13:30 Beijing
-time. Either run can start first. Both check the current delivery date and
-skip generation when it already contains at least five nonempty videos.
-It opens `https://www.bloomberg.com/videos`, extracts up to nine current Top
-Videos, and appends up to three fresh, eligible backup candidates from Bloomberg
-Television's official YouTube feed. A same-day refill at the default batch size
-uses additional Bloomberg candidates first for those three slots. Each refill
-appends new clips and preserves earlier deliveries. Shorts, live/full episodes, duplicates, and
-sensitive-topic items are excluded. Each source is downloaded, transcribed, and
-rendered as a KC Desktop vertical clip. If at least one candidate succeeds, all
-successful clips are committed and individual failures are reported as warnings;
-the batch fails only when every processable candidate fails. Generated files go to:
+The early check starts an empty day. The two later checks refill days with
+fewer than five verified videos. Each batch selects up to nine primary
+candidates and three backups. Same-day refills prefer eligible primary
+sources for spare slots. Workers independently download, transcribe, plan
+and render the selected clips. The collector checks for duplicates and
+preserves earlier deliveries on the same day.
 
-```text
-rendered-clips/top-videos/YYYY-MM-DD/
-```
+The collector saves media, manifests and source history in private WebDAV
+storage. It verifies each delivered file by SHA-256 before recording the
+delivery. The repository receives only encrypted transcript pairs from
+this batch. Keep the WebDAV credentials and the separate staging directory
+(`BATCH_WORKSPACE_ROOT`) in repository secrets.
 
-Manual dispatch accepts optional `run_date`, `page_url`, `max_videos`, and
-`font_preset` inputs. `run_date` defaults to today in `Asia/Shanghai`.
+Manual dispatch takes `run_date`, `page_url`, `max_videos`, `prefer_primary`
+and `font_preset`. The date defaults to the current day in Asia/Shanghai.
+To reuse existing results, supply the original date and `recover_run_id`.
+If every candidate failed before rendering, start a new batch on the
+current default branch. For missing files after successful delivery, run
+the manual sync with the delivery date. It checks the receipt and recovers
+matching copies without rendering again.
 
 ## Encrypted transcript archive
 

@@ -6,11 +6,10 @@ This repository preserves the repeatable, direct-first, headless/background code
 
 The workflow downloads public HLS media URLs exposed by Bloomberg's own media manifests. It does not bypass DRM, paywall checks, or encrypted streams. If a future page exposes only DRM-protected media, this workflow should stop rather than attempt circumvention.
 
-Raw Bloomberg downloads, HLS segment caches, and temporary proxy material are intentionally
-excluded from git. The verified short-form publishing outputs are different: rendered MP4s,
-their plans, source identities, summaries, and duplicate-prevention ledgers under
-`rendered-clips/` are intentionally committed to `main`. That committed tree is the publishing
-source of truth and the retryable input for downstream delivery.
+Raw downloads, segment caches and temporary access material remain outside Git.
+The daily video matrix exchanges files through a private WebDAV workspace.
+The episode workflows retain their existing repository-backed output paths.
+The publication rules for each producer appear below.
 
 Full transcripts for final successful, non-duplicate Show, Top Videos, and ARK
 Invest sources are retained separately under `transcripts/`. This tree contains
@@ -287,28 +286,15 @@ GitHub Actions-specific notes:
 - The primary path is BRP metadata discovery plus direct Bloomberg CDN download through `yt-dlp`; it should not require Chrome, AppleScript, local macOS state, or the user's browser profile.
 - Keep `--yt-dlp-proxy-mode auto` so the job tries direct CDN first and uses the proxy only after a direct CDN failure.
 - Keep proxy subscription material in GitHub Secrets. Do not write decoded proxy nodes to logs.
-- Raw Bloomberg episodes are commonly 3-4 GiB and remain transient runner inputs. The much
-  smaller verified clips and their publishing metadata are committed under `rendered-clips/`.
-- The two production publishing workflows are `.github/workflows/daily-china-show.yml` and
-  `.github/workflows/daily-top-videos.yml`; their complete publish-and-deliver contract is
-  documented below.
+- Keep raw inputs on the runner. Transfer approved outputs using the relevant
+  producer's delivery path.
 
-## Production Automation And Jianguoyun Delivery (2026-07-25)
+## Production and delivery (2027-01-02)
 
-The production pipeline has two independent producers, one committed source of truth, and two
-WebDAV reconciliation layers:
-
-```text
-Bloomberg Show (content date D) ─┐
-                                ├─ verify/deduplicate ─ commit `rendered-clips/` to `main`
-Bloomberg Top Videos (date D) ───┘                         │
-                                                          ├─ immediate Jianguoyun reconcile
-                                                          └─ rpt_edit hourly 3-day reconcile
-```
-
-Committing verified clips is the publication boundary. Jianguoyun delivery happens immediately
-after that commit, but it is a reconciliation step rather than a second source of truth. This
-ordering makes a missed or interrupted upload recoverable without rendering the video again.
+The episode workflow commits its output before reconciling remote files. The
+daily matrix stages worker results privately and confirms remote delivery
+before recording its output history. Both paths retain encrypted transcript
+pairs in the repository.
 
 ### Daily Bloomberg Show
 
@@ -359,43 +345,43 @@ Show duplicate state is durable:
   before rebasing a publication commit. If a long run outlives that shallow window, it deepens to
   the complete commit graph with `blob:none`, so historical MP4 blobs are still not downloaded.
 
-### Daily Bloomberg Top Videos
+### Daily video matrix (2027-01-02)
 
-`.github/workflows/daily-top-videos.yml` scrapes Bloomberg Top Videos, appends the configured
-Bloomberg Television YouTube backup candidates, and processes candidates in a bounded matrix.
+The delivery check reads the latest branch revision under the concurrency
+lock and pins all jobs to it. The 02:37 check starts an empty day. The 06:00
+and 13:30 checks refill days with fewer than five verified files. All three
+use Asia/Shanghai time. The receipt count takes precedence over legacy files.
+Manual dispatch can explicitly refill any current batch.
 
-- The 06:00 and 13:30 `Asia/Shanghai` runs check the latest branch state after queuing.
-  Each reads the delivery date once and pins the same commit for all subsequent jobs.
-  Both skip generation if five or more nonempty MP4s already exist for that date.
-  Manual dispatch remains available regardless of the count.
-- At the default size, a same-day refill can use eligible Bloomberg candidates for
-  the three backup slots before trying YouTube. The matrix remains capped at 12.
-  Topic exclusions, duplicate content and sources with no recognized speech stay out
-  of the pool while their summaries are retained. Download and transcription errors
-  remain retryable.
-- Candidate discovery uses direct HTTP and Bloomberg's BRP page. It scans up to six times the
-  requested primary quota (capped at 72), applies the existing semantic content filter, and
-  fills the quota from eligible later candidates. Rejections are saved in the scrape manifest.
-- The source output directory is
-  `OUTPUT_DIR=rendered-clips/top-videos/D`.
-- The normal delivery mapping is **Top Videos `D` → delivery date `D`**, for example
-  `rendered-clips/top-videos/2026-07-25/` to
-  `2026-07-25/BBG Top Videos/`.
-- Matrix workers may fail independently. The collect job validates artifacts, removes partial or
-  undeclared files, deduplicates successful results, records summaries, commits all usable clips,
-  and publishes whenever at least one candidate succeeds.
-- One successful video is a publishable batch: other candidate failures are warnings and do not
-  turn the Action red. New batches append to the daily manifest, summaries and files with
-  fresh indices. All-filtered reruns preserve earlier clips and append the new
-  exclusions. A completely empty scrape restores the previous delivery unchanged.
-  After committing diagnostics and attempting storage sync, the final delivery check
-  fails if the output directory still has zero MP4s, including an all-filtered empty batch.
+The selector scans up to six times the primary quota, capped at 72 candidates.
+It screens topics, removes processed identities and fills up to nine slots plus
+three backups. Refills and manual runs with `prefer_primary` at the default
+size offer the spare slots to the primary source first. The matrix runs at
+most three workers concurrently. A worker failure does not cancel its peers.
 
-Top Videos duplicate state lives in
-`rendered-clips/top-videos/processed_sources.json`. It records successful source identities and
-content fingerprints, is backfilled from complete Git history, and is checked both against
-historical publications and within the current batch. Renaming a title or rediscovering a source
-therefore does not make the same clip publishable again.
+The dependency file pins the transcription library and its audio decoder
+together. Change the pair only after the synthetic PCM test exercises the
+installed decoder. This test reads a real WAV without loading model weights.
+
+`tools/batch_workspace.py` transfers manifests, worker archives and a recent
+history snapshot over authenticated WebDAV. Each upload is read back and
+checked by SHA-256. The workspace secret points to a separate staging
+collection. The job log contains aggregate outcomes and fixed diagnostics.
+Worker output and manifests stay out of public Actions artifacts.
+
+The collector validates each declared file, removes partial output, checks
+content fingerprints within the batch and against prior deliveries, then
+appends accepted results to the same day's files. The history snapshot holds
+the persistent source ledger, recent plans and summaries, and a mapping from
+each relative file path to its delivered name and digest. The initial ledger
+comes from the legacy checkout and Git history. Failed downloads and failed
+transcriptions remain retryable. Recent intentional exclusions stay filtered.
+
+The collector stages only verified encrypted transcript pairs in Git.
+After transferring the media it reads each remote file back, compares its
+SHA-256 and records the private history. A successful batch needs at least
+one delivered file. Failed candidates can coexist with successful delivery.
+A failed transfer or digest mismatch fails the job.
 
 ### Daily ARK Invest Videos
 
@@ -442,40 +428,19 @@ a translated KC Desktop clip. YouTube is a secondary source, not the primary del
 - The workflow uses a one-commit checkout and initially fetches only recent main history before
   rebasing a publication commit, with the same metadata-only unshallow fallback used by Show.
 
-### Immediate WebDAV Reconciliation
+### WebDAV delivery
 
-The Show and Top Videos workflows invoke `tools/sync_rendered_clips_to_jianguoyun.py`
-immediately after the `rendered-clips/` commit step. The script recursively discovers MP4s in
-the workflow's source directory and flattens them into the appropriate category directory:
+The uploader creates missing collections, encodes each path component and
+flattens media filenames into the configured category. Colliding sanitized
+filenames receive content-derived suffixes. Matching nonempty sizes avoid
+redundant writes. The daily matrix additionally verifies remote content,
+including files skipped by the size check.
 
-```text
-/我的坚果云/KCdesk/Ops/<delivery-date>/BBG Show/<clip>.mp4
-/我的坚果云/KCdesk/Ops/<delivery-date>/BBG Top Videos/<clip>.mp4
-```
-
-Remote path components are encoded independently so Chinese titles remain valid WebDAV paths.
-Names that become identical after sanitization receive a stable content-derived suffix.
-
-The reconciliation is idempotent per file:
-
-1. Create each missing WebDAV collection; an already-existing collection is success.
-2. Inspect the remote filename.
-3. If the remote and local byte sizes are equal and non-zero, skip the upload.
-4. If the file is missing or its size differs, upload it and verify the final remote size.
-
-The remote-size check prevents routine scheduled runs, workflow reruns, and the downstream
-reconciler from uploading the same completed file again. It also ensures that a truncated remote
-file is replaced instead of being mistaken for a completed delivery.
-
-WebDAV availability must not undo a completed video publication. Once at least one verified clip
-has been committed, an immediate WebDAV error is reported as an Action warning and the already
-published Action remains green. The next workflow rerun and the downstream reconciler can fill
-the missing files. Top Videos is green with one or more delivered clips; a zero-MP4 batch is red.
-
-The GitHub Actions integration requires exactly these repository secrets:
+The integration uses the following repository secrets.
 
 | Secret | Purpose |
 | --- | --- |
+| `BATCH_WORKSPACE_ROOT` | Private staging collection for batch transfers and history. |
 | `JIANGUOYUN_WEBDAV_URL` | Jianguoyun WebDAV HTTPS endpoint. |
 | `JIANGUOYUN_WEBDAV_USERNAME` | Jianguoyun WebDAV account name. |
 | `JIANGUOYUN_WEBDAV_PASSWORD` | Jianguoyun application-specific WebDAV password. |
@@ -483,52 +448,35 @@ The GitHub Actions integration requires exactly these repository secrets:
 Secret values must never appear in this document, committed configuration, command output, or
 diagnostic logs.
 
-### Downstream And Manual Recovery
+### Recovery and retention (2027-01-02)
 
-The `yt-feng/rpt_edit` operations repository provides a second reconciliation layer. Its
-Jianguoyun sync runs hourly over the latest three delivery dates and uploads only files still
-missing from the same date/category layout. This is deliberately redundant with the immediate
-post-commit upload: either layer can repair a transient omission without creating duplicate
-remote files.
+For an interrupted collection, use `recover_run_id` with the original delivery
+date on the default branch. Recovery checks the repository, workflow, event,
+branch, run status, date and available slots. It supports both historical
+Actions artifacts and the private transfer registry. A run with no rendered
+files needs a new processing pass.
 
-Manual recovery uses `.github/workflows/sync-jianguoyun.yml` and is selected by **delivery
-date**, not by guessing a Bloomberg content date:
+Manual sync uses the delivery date. Episode files come from the preceding
+content date. Daily batches use the same date. For a private batch, sync
+checks the recorded digest of every file. A missing file or an exact truncated
+prefix can be restored from an unexpired worker archive when the digest
+matches. A conflicting file stops the repair. Older deliveries without a
+receipt use the legacy checkout. Manual sync does not regenerate media.
 
-- For delivery date `P`, reconcile Show from `rendered-clips/(P-1)` into
-  `P/BBG Show/`.
-- For delivery date `P`, reconcile Top Videos from `rendered-clips/top-videos/P` into
-  `P/BBG Top Videos/`.
+The next manifest registration removes only registered temporary transfers
+older than seven days. The history snapshot retains the cumulative ledger
+and applies the 72-hour window to dated metadata. The final destination is
+separate from temporary storage. The existing sparse cleanup job removes
+expired legacy Git paths without downloading the historical media.
 
-The manual path performs reconciliation only. Existing equal-size files are skipped, missing or
-truncated files are uploaded, unrelated files in the delivery folder are left untouched, and no
-video is regenerated.
+### Concurrency and failure handling
 
-### Rendered Clip Retention
-
-GitHub keeps `rendered-clips/` as a short retry cache, not a permanent media archive. The
-standalone `.github/workflows/cleanup-rendered-clips.yml` workflow removes rendered Show and Top
-Videos date folders older than 72 hours. Jianguoyun remains the durable operator-facing copy.
-
-The standalone cleanup workflow uses a shallow sparse checkout and runs
-`tools/cleanup_rendered_clips.py --git-index`. In that mode the script reads date directories
-from the Git tree and removes expired paths with `git rm --sparse`, so the runner does not need
-to materialize MP4 blobs just to delete them. The daily producer workflows still call the same
-script in normal worktree mode after rendering clips locally.
-
-### Concurrency And Failure Boundaries
-
-The Show and Top Videos workflows use separate concurrency groups with
-`cancel-in-progress: false`. Runs of the same producer are serialized, while Show and Top Videos
-may publish concurrently. Their distinct category directories prevent filename collisions; the
-idempotent collection creation and per-file size checks make concurrent delivery safe.
-
-The boundaries are:
-
-- download, transcription, planning, rendering, verification, and Git publication are producer
-  responsibilities;
-- `main` plus the committed ledgers are the authoritative history;
-- immediate WebDAV sync is best-effort delivery and cannot invalidate already-committed clips;
-- hourly `rpt_edit` and manual delivery-date reconciliation repair omissions.
+Each producer serializes its own runs without cancelling active work. Separate
+categories allow the producers to deliver concurrently. The episode workflow
+can retry delivery from its committed files. The daily matrix relies on the
+private workspace, mandatory readback and manual recovery. Only the collector
+has repository write access in the daily matrix. Storage credentials are
+scoped to transfer steps.
 
 ### Architecture Document Maintenance
 
