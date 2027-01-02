@@ -28,9 +28,7 @@ def validate_inputs(run_id: str, run_date: str) -> None:
         raise ValueError("run_date must use strict YYYY-MM-DD format")
 
 
-def validate_source(
-    run: dict, artifacts: list[dict], repository: str, run_id: str, run_date: str
-) -> list[int]:
+def validate_run(run: dict, repository: str, run_id: str, run_date: str) -> None:
     validate_inputs(run_id, run_date)
     if str(run.get("id")) != run_id:
         raise ValueError("Recovery source run ID does not match the requested run")
@@ -44,6 +42,11 @@ def validate_source(
     if run.get("status") != "completed":
         raise ValueError("Recovery source must have completed before its artifacts are reused")
 
+
+def validate_source(
+    run: dict, artifacts: list[dict], repository: str, run_id: str, run_date: str
+) -> list[int]:
+    validate_run(run, repository, run_id, run_date)
     manifests = [item for item in artifacts if item.get("name") == "top-videos-manifest"]
     if len(manifests) != 1 or manifests[0].get("expired", True):
         raise ValueError("Recovery source must have one unexpired top-videos-manifest artifact")
@@ -103,7 +106,12 @@ def main() -> int:
             if len(batch) < 100:
                 break
             page += 1
-        indexes = validate_source(run, artifacts, args.repository, args.run_id, args.run_date)
+        if artifacts:
+            indexes = validate_source(run, artifacts, args.repository, args.run_id, args.run_date)
+        else:
+            # A private inventory check must still validate the date, files and retention.
+            validate_run(run, args.repository, args.run_id, args.run_date)
+            indexes = None
     except HTTPError as exc:
         print(f"Recovery source lookup failed: GitHub API returned HTTP {exc.code}", file=sys.stderr)
         return 1
@@ -115,7 +123,9 @@ def main() -> int:
         return 1
     print(f"artifact_run_id={args.run_id}")
     print("recovery_mode=true")
-    print("video_indexes=" + json.dumps(indexes, separators=(",", ":")))
+    print("legacy=" + str(indexes is not None).lower())
+    if indexes is not None:
+        print("video_indexes=" + json.dumps(indexes, separators=(",", ":")))
     return 0
 
 

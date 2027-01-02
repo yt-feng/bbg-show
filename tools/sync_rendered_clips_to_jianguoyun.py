@@ -201,6 +201,7 @@ class WebDavTarget:
         timeout: int = 60,
         attempts: int = 4,
         digest_body: bool = False,
+        max_bytes: int | None = None,
     ) -> tuple[int, Mapping[str, str], bytes]:
         max_attempts = max(1, attempts)
         display_path = "/".join(parts)
@@ -220,7 +221,14 @@ class WebDavTarget:
                 with self.opener(request, timeout=timeout) as response:
                     status = _status_of(response)
                     response_headers = response.headers
-                    response_body = sha256_bytes(response) if digest_body and status == 200 else response.read()
+                    if digest_body and status == 200:
+                        response_body = sha256_bytes(response)
+                    elif max_bytes is not None:
+                        response_body = response.read(max_bytes + 1)
+                        if len(response_body) > max_bytes:
+                            raise JianguoyunSyncError("Private file exceeds transfer limit")
+                    else:
+                        response_body = response.read()
                 if status in accepted:
                     return status, response_headers, response_body
                 last_error = f"HTTP {status}"
