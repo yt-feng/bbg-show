@@ -35,7 +35,8 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Include the last slow package transfer and the test suite.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
