@@ -49,11 +49,10 @@ jobs:
           python-version: '3.11'
       - name: Install video rendering test dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          bash tools/install_media_packages.sh
           python -m pip install -r requirements.txt 'requests>=2.31' 'PyYAML>=6'
       - name: Verify audio decoding and private batch transfer
-        run: python -m unittest tests.test_audio_decode tests.test_batch_workspace
+        run: python -m unittest tests.test_audio_decode tests.test_batch_workspace tests.test_package_downloads
       - name: Verify delivery recovery, exclusions, and processing failures
         run: >-
           python -m unittest tests.test_ark_processing_outcomes tests.test_ark_title_refinement_fallback
