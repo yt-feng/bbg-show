@@ -519,7 +519,7 @@ class JianguoyunWorkflowWiringTests(unittest.TestCase):
 
         self.assertGreater(
             command_index,
-            workflow.index("- name: Commit rendered clips to main"),
+            workflow.index("- name: Commit only verified encrypted archives"),
         )
         step = self.upload_step(workflow)
         self.assertIn("--kind top-videos", step)

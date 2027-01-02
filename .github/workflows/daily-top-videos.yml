@@ -22,10 +22,15 @@ on:
         type: string
         default: ""
       page_url:
-        description: "Bloomberg videos page URL."
+        description: "Optional listing page."
         required: false
         type: string
-        default: "https://www.bloomberg.com/videos"
+        default: ""
+      prefer_primary:
+        description: "Fill spare backup slots from the primary source first."
+        required: false
+        type: boolean
+        default: false
       max_videos:
         description: "Primary slots. On same-day refills at the default size, prefer Bloomberg for the three backup slots."
         required: false
@@ -43,7 +48,7 @@ on:
         default: noto-serif-sc
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 env:
@@ -69,7 +74,17 @@ jobs:
         with:
           # Read the branch after entering the concurrency group, then pin every job.
           ref: ${{ github.ref }}
-          sparse-checkout: rendered-clips/top-videos
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            rendered-clips/top-videos
+      - name: Read verified delivery history
+        env: &workspace
+          BATCH_WORKSPACE_ROOT: ${{ secrets.BATCH_WORKSPACE_ROOT }}
+          JIANGUOYUN_WEBDAV_URL: ${{ secrets.JIANGUOYUN_WEBDAV_URL }}
+          JIANGUOYUN_WEBDAV_USERNAME: ${{ secrets.JIANGUOYUN_WEBDAV_USERNAME }}
+          JIANGUOYUN_WEBDAV_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
+        run: python3 tools/batch_workspace.py restore rendered-clips/top-videos
       - id: check
         env:
           IS_SCHEDULED: ${{ github.event_name == 'schedule' }}
@@ -77,6 +92,7 @@ jobs:
           RUN_DATE_INPUT: ${{ github.event.inputs.run_date || '' }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
           import os
           from datetime import datetime
           from pathlib import Path
@@ -87,6 +103,9 @@ jobs:
               raise SystemExit("run_date must use strict YYYY-MM-DD format")
           folder = Path("rendered-clips/top-videos") / run_date
           delivered = sum(1 for p in folder.rglob("*.mp4") if p.is_file() and p.stat().st_size)
+          receipt = folder / "_verified.json"
+          if receipt.is_file():
+              delivered = len(json.loads(receipt.read_bytes()))
           minimum = 1 if os.environ.get("EARLY_CHECK") == "true" else 5
           needed = os.environ["IS_SCHEDULED"] != "true" or delivered < minimum
           print(f"run_date={run_date}")
@@ -118,11 +137,11 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       artifact_run_id: ${{ steps.recovery.outputs.artifact_run_id || github.run_id }}
       recovery_mode: ${{ steps.recovery.outputs.recovery_mode || 'false' }}
+      legacy: ${{ steps.recovery.outputs.legacy || 'false' }}
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       RUN_DATE: ${{ needs.delivery.outputs.run_date }}
       RECOVER_RUN_ID: ${{ github.event.inputs.recover_run_id || '' }}
-      PAGE_URL: ${{ github.event.inputs.page_url || 'https://www.bloomberg.com/videos' }}
       MAX_VIDEOS_INPUT: ${{ github.event.inputs.max_videos || '9' }}
       YOUTUBE_BACKUP_VIDEOS: "3"
 
@@ -131,6 +150,12 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ needs.delivery.outputs.revision }}
+          persist-credentials: false
+
+      - name: Load private history
+        if: env.RECOVER_RUN_ID == ''
+        env: *workspace
+        run: python3 tools/batch_workspace.py restore rendered-clips/top-videos
 
       - name: Resolve run settings
         id: resolve
@@ -170,8 +195,16 @@ jobs:
             --run-id "$RECOVER_RUN_ID" \
             --run-date "$RUN_DATE" >> "$GITHUB_OUTPUT"
 
+      - name: Validate private recovery files and load manifest
+        if: steps.recovery.outputs.legacy == 'false'
+        id: private
+        env: *workspace
+        run: |
+          python3 tools/batch_workspace.py inventory work/top-videos --run "$RECOVER_RUN_ID" >> "$GITHUB_OUTPUT"
+          python3 tools/batch_workspace.py load work/top-videos --run "$RECOVER_RUN_ID"
+
       - name: Download existing scrape manifest
-        if: env.RECOVER_RUN_ID != ''
+        if: steps.recovery.outputs.legacy == 'true'
         uses: actions/download-artifact@v5
         with:
           name: top-videos-manifest
@@ -194,23 +227,24 @@ jobs:
         run: |
           mkdir -p work/top-videos
           extra_args=()
-          if [ "$MAX_VIDEOS" = 9 ] && [ -f "rendered-clips/top-videos/$RUN_DATE/summary.json" ]; then
+          page=$(jq -r '.inputs.page_url // empty' "$GITHUB_EVENT_PATH")
+          if [ -n "$page" ]; then extra_args+=(--url "$page"); fi
+          if [ "$MAX_VIDEOS" = 9 ] && { [ -f "rendered-clips/top-videos/$RUN_DATE/summary.json" ] || [ "${{ inputs.prefer_primary }}" = true ]; }; then
             extra_args+=(--prefer-bloomberg)
           fi
           python tools/scrape_top_videos.py "${extra_args[@]}" \
-            --url "$PAGE_URL" \
             --max-videos "$MAX_VIDEOS" \
             --youtube-backup-videos "$YOUTUBE_BACKUP_VIDEOS" \
             --processed-sources rendered-clips/top-videos/processed_sources.json \
             --history-root rendered-clips/top-videos \
             --method http \
             --semantic-prefilter \
-            --out work/top-videos/top_videos.json
+            --out work/top-videos/top_videos.json > "$RUNNER_TEMP/selection.log" 2>&1
 
       - name: Read scrape manifest
         id: manifest
         env:
-          RECOVERED_VIDEO_INDEXES: ${{ steps.recovery.outputs.video_indexes }}
+          RECOVERED_VIDEO_INDEXES: ${{ steps.private.outputs.video_indexes || steps.recovery.outputs.video_indexes }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
@@ -249,14 +283,10 @@ jobs:
           print("indexes=" + ",".join(str(index) for index in indexes))
           PY
 
-      - name: Upload scrape manifest
+      - name: Save private manifest
         if: env.RECOVER_RUN_ID == ''
-        uses: actions/upload-artifact@v5
-        with:
-          name: top-videos-manifest
-          path: work/top-videos/top_videos.json
-          if-no-files-found: error
-          retention-days: 7
+        env: *workspace
+        run: python3 tools/batch_workspace.py save work/top-videos/top_videos.json
 
       - name: Summarize DeepSeek usage
         if: always()
@@ -288,6 +318,13 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ needs.scrape.outputs.revision }}
+          persist-credentials: false
+
+      - name: Load private manifest and history
+        env: *workspace
+        run: |
+          python3 tools/batch_workspace.py load work/top-videos
+          python3 tools/batch_workspace.py restore rendered-clips/top-videos
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -311,28 +348,7 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-cjk fonts-wqy-zenhei fonts-wqy-microhei
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-          python -m pip install faster-whisper Pillow
-
-      - name: Download scrape manifest
-        uses: actions/download-artifact@v5
-        with:
-          name: top-videos-manifest
-          path: work/top-videos
-
-      - name: Show selected video
-        env:
-          VIDEO_INDEX: ${{ matrix.index }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-
-          index = int(os.environ["VIDEO_INDEX"])
-          payload = json.load(open("work/top-videos/top_videos.json", encoding="utf-8"))
-          video = payload["videos"][index - 1]
-          print(f"Processing Top Video {index}: {video.get('title', '')}")
-          print(video.get("url", ""))
-          PY
+          python -m unittest tests.test_audio_decode
 
       - name: Download, transcribe, plan, and render
         id: render
@@ -365,13 +381,17 @@ jobs:
             --threads 2 \
             --max-clip-seconds 90 \
             --clean-output-dir \
-            --no-copy-manifest
+            --no-copy-manifest > "$RUNNER_TEMP/worker.log" 2>&1
           STATUS=$?
           set -e
 
           SUMMARY_PATH=$(printf "rendered-clips/top-videos/%s/summary_%02d.json" "$RUN_DATE" "$VIDEO_INDEX")
           if [ "$STATUS" -ne 0 ]; then
-            echo "::warning::Top Video ${VIDEO_INDEX} failed with exit code ${STATUS}; the collect job will preserve any successful clips."
+            stage=processing
+            for label in download transcribe plan render; do
+              if grep -q "^FAILED .*tools/${label}" "$RUNNER_TEMP/worker.log"; then stage=$label; break; fi
+            done
+            echo "::warning::Worker ${VIDEO_INDEX} failed during ${stage} (exit ${STATUS})."
             if [ ! -f "$SUMMARY_PATH" ]; then
               WRITE_FALLBACK_SUMMARY=1
             fi
@@ -425,12 +445,8 @@ jobs:
 
       - name: Upload top video output
         if: steps.render.outcome == 'success'
-        uses: actions/upload-artifact@v5
-        with:
-          name: top-video-${{ needs.scrape.outputs.run_date }}-${{ matrix.index }}
-          path: rendered-clips/top-videos/${{ needs.scrape.outputs.run_date }}/
-          if-no-files-found: ignore
-          retention-days: 7
+        env: *workspace
+        run: python tools/batch_workspace.py save "rendered-clips/top-videos/$RUN_DATE" --index ${{ matrix.index }}
 
       - name: Summarize DeepSeek usage
         if: always()
@@ -444,7 +460,10 @@ jobs:
       - process
     if: ${{ always() && needs.scrape.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       RUN_DATE: ${{ needs.scrape.outputs.run_date }}
@@ -452,6 +471,7 @@ jobs:
       VIDEO_COUNT: ${{ needs.scrape.outputs.video_count }}
       TOTAL_VIDEOS: ${{ needs.scrape.outputs.total_videos }}
       PREVIOUS_OUTPUT_DIR: work/top-videos/previous-output
+      SOURCE_RUN: ${{ needs.scrape.outputs.artifact_run_id }}
 
     steps:
       - name: Check out repository
@@ -463,6 +483,10 @@ jobs:
           fetch-depth: 0
           filter: blob:none
 
+      - name: Restore previous delivery and history
+        env: *workspace
+        run: python3 tools/batch_workspace.py restore rendered-clips/top-videos --kind top-videos
+
       - name: Seed content ledger from complete Git history
         run: |
           python tools/collect_top_video_outputs.py \
@@ -471,7 +495,13 @@ jobs:
             --processed-sources rendered-clips/top-videos/processed_sources.json \
             --repo-root .
 
+      - name: Load private manifest
+        if: needs.scrape.outputs.legacy != 'true'
+        env: *workspace
+        run: python3 tools/batch_workspace.py load work/top-videos --run "$SOURCE_RUN"
+
       - name: Download scrape manifest
+        if: needs.scrape.outputs.legacy == 'true'
         uses: actions/download-artifact@v5
         with:
           name: top-videos-manifest
@@ -493,8 +523,13 @@ jobs:
           mkdir -p "$OUTPUT_DIR"
           cp work/top-videos/top_videos.json "$OUTPUT_DIR/top_videos.json"
 
+      - name: Collect private worker files
+        if: env.VIDEO_COUNT != '0' && needs.scrape.outputs.legacy != 'true'
+        env: *workspace
+        run: python3 tools/batch_workspace.py collect "$OUTPUT_DIR" --run "$SOURCE_RUN" --count "$VIDEO_COUNT"
+
       - name: Download rendered top video artifacts
-        if: env.VIDEO_COUNT != '0'
+        if: env.VIDEO_COUNT != '0' && needs.scrape.outputs.legacy == 'true'
         uses: actions/download-artifact@v5
         with:
           pattern: top-video-${{ needs.scrape.outputs.run_date }}-*
@@ -509,7 +544,7 @@ jobs:
             --output-dir "$OUTPUT_DIR" \
             --expected-total "$VIDEO_COUNT" \
             --deduplicate-content \
-            --processed-sources rendered-clips/top-videos/processed_sources.json
+            --processed-sources rendered-clips/top-videos/processed_sources.json > "$RUNNER_TEMP/validation.log" 2>&1
 
       - name: Build summary
         run: |
@@ -574,7 +609,7 @@ jobs:
               json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
-          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          print({k: summary[k] for k in ("total", "succeeded", "failed", "skipped", "rendered_mp4_count")})
           PY
 
       - name: Evaluate batch results
@@ -587,7 +622,7 @@ jobs:
         run: |
           python tools/promote_encrypted_transcripts.py \
             --staging-root "$OUTPUT_DIR" \
-            --output-dir "transcripts/top-videos/${RUN_DATE}"
+            --output-dir "transcripts/top-videos/${RUN_DATE}" > "$RUNNER_TEMP/promotion.log" 2>&1
 
       - name: Record successful source identities
         run: |
@@ -615,30 +650,25 @@ jobs:
             echo "No rendered top video clips produced" >&2
             exit 1
           fi
-          find "$OUTPUT_DIR" -maxdepth 3 -type f -print -exec ls -lh {} \;
 
       - name: Clean rendered clips older than 72 hours
         run: |
-          python3 tools/cleanup_rendered_clips.py --retention-hours 72
+          python3 tools/cleanup_rendered_clips.py --target rendered-clips/top-videos --retention-hours 72 > "$RUNNER_TEMP/cleanup.log" 2>&1
 
-      - name: Commit rendered clips to main
+      - name: Commit only verified encrypted archives
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python tools/verify_encrypted_transcript_tree.py --root transcripts
-          git add -A -- rendered-clips transcripts
-          if git diff --cached --quiet; then
-            echo "No rendered top video or encrypted transcript changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: publish top videos ${RUN_DATE}"
-          # Daily cleanup and new outputs can otherwise be mistaken for renames.
-          git -c merge.renames=false pull --rebase origin main
+          git add -A -- transcripts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit --quiet -m "Store verified encrypted archive pairs"
+          # The restored ledger is runner-local and must never be staged.
+          git -c merge.renames=false pull --quiet --rebase --autostash origin main
           git push origin HEAD:main
 
       - name: Sync rendered clips to Jianguoyun
         if: ${{ success() }}
-        continue-on-error: true
         timeout-minutes: 45
         env:
           JIANGUOYUN_WEBDAV_URL: ${{ secrets.JIANGUOYUN_WEBDAV_URL }}
@@ -649,7 +679,11 @@ jobs:
             --kind top-videos \
             --date "$RUN_DATE" \
             --source-dir "$OUTPUT_DIR" \
-            --allow-empty
+            --allow-empty > "$RUNNER_TEMP/delivery.log" 2>&1
+
+      - name: Verify remote files and record private history
+        env: *workspace
+        run: python3 tools/batch_workspace.py publish rendered-clips/top-videos --kind top-videos
 
       - name: Require a delivered video
         run: |

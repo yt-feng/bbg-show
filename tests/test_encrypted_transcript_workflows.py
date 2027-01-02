@@ -82,15 +82,16 @@ class EncryptedTranscriptWorkflowTests(unittest.TestCase):
     def test_each_commit_verifies_tree_then_stages_only_expected_roots(self) -> None:
         cases = (
             (SHOW_WORKFLOW, "Commit rendered clips to main"),
-            (TOP_WORKFLOW, "Commit rendered clips to main"),
+            (TOP_WORKFLOW, "Commit only verified encrypted archives"),
             (ARK_WORKFLOW, "Commit rendered clips to main"),
         )
-        expected_add = "git add -A -- rendered-clips transcripts"
         verifier = "python tools/verify_encrypted_transcript_tree.py --root transcripts"
 
         for path, step_name in cases:
             with self.subTest(workflow=path.name):
                 workflow = workflow_text(path)
+                expected_add = ("git add -A -- transcripts" if path == TOP_WORKFLOW
+                                else "git add -A -- rendered-clips transcripts")
                 block = step_block(workflow, step_name)
                 self.assertIn(verifier, block)
                 self.assertIn(expected_add, block)

@@ -52,8 +52,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
           python -m pip install -r requirements.txt 'requests>=2.31' 'PyYAML>=6'
-      - name: Decode a synthetic audio sample with the installed transcription dependencies
-        run: python -m unittest tests.test_audio_decode
+      - name: Verify audio decoding and private batch transfer
+        run: python -m unittest tests.test_audio_decode tests.test_batch_workspace
       - name: Verify delivery recovery, exclusions, and processing failures
         run: >-
           python -m unittest tests.test_ark_processing_outcomes tests.test_ark_title_refinement_fallback
